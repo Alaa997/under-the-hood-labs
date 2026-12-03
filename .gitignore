@@ -30,10 +30,9 @@ engines/remotion_studio/.remotion/
 npm-debug.log*
 
 # Intermediate episode render artifacts (purged post-push)
-episodes/*/renders/temp_*
-episodes/*/renders/*.mov
-episodes/*/renders/*.prores
-episodes/*/renders/raw_*
+episodes/*/renders/*
+!episodes/*/renders/.gitkeep
+episodes/*/audio/voice_raw.wav
 episodes/*/audio/voice_raw_chunks/
 
 # OS / Editor
