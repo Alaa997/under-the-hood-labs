@@ -1,11 +1,11 @@
 {
   "project_version": "1.0.0",
   "phase_0_environment_ready": true,
-  "github_remote_configured": false,
+  "github_remote_configured": true,
   "active_batch": 1,
   "active_episode_id": "EP-01",
   "auto_pause_after_each_episode": true,
-  "last_updated_utc": "2026-12-03T12:27:49Z",
+  "last_updated_utc": "2026-12-03T13:24:27Z",
   "episodes": {
     "EP-01": {
       "batch": 1,
