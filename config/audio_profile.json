@@ -1,0 +1,96 @@
+{
+  "version": "1.0.0",
+  "sample_rate_hz": 48000,
+  "bit_depth": 24,
+  "channels": 2,
+  "aac_bitrate": "256k",
+  "voice_mastering": {
+    "highpass_hz": 80,
+    "presence_eq": {
+      "frequency_hz": 3500,
+      "gain_db": 2.0,
+      "width_type": "q",
+      "width": 1.2
+    },
+    "deesser": {
+      "enabled": true,
+      "frequency_hz": 6800,
+      "intensity": 0.35
+    },
+    "compressor": {
+      "threshold_db": -18.0,
+      "ratio": 3.0,
+      "attack_ms": 8,
+      "release_ms": 120,
+      "makeup_db": 2.0
+    },
+    "loudnorm": {
+      "two_pass": true,
+      "target_integrated_lufs": -14.0,
+      "target_true_peak_dbtp": -1.0,
+      "target_lra": 7.0
+    },
+    "qa_bounds": {
+      "lufs_min": -14.8,
+      "lufs_max": -13.2,
+      "true_peak_max_dbtp": -0.8,
+      "max_silent_gap_sec": 1.2
+    }
+  },
+  "music_bed": {
+    "target_lufs": -30.0,
+    "sidechain": {
+      "threshold": 0.02,
+      "ratio": 4,
+      "attack_ms": 15,
+      "release_ms": 250,
+      "knee": 2.8
+    },
+    "fade_in_sec": 0.2,
+    "fade_out_sec": 0.4
+  },
+  "sfx": {
+    "mix_level_db_min": -16.0,
+    "mix_level_db_max": -12.0,
+    "default_gain_db": -14.0,
+    "sync_tolerance_ms": 80,
+    "library": [
+      "whoosh",
+      "pop",
+      "click",
+      "keystroke",
+      "error_buzz",
+      "lock_snap",
+      "data_ping",
+      "bass_drop",
+      "success_chime",
+      "glitch_static",
+      "radar_ping",
+      "rewind_zip",
+      "shield_clang",
+      "counter_tick"
+    ]
+  },
+  "tts_providers": {
+    "priority_order": [
+      "elevenlabs",
+      "openai",
+      "local_expressive"
+    ],
+    "elevenlabs": {
+      "model_id": "eleven_multilingual_v2",
+      "fallback_model_id": "eleven_turbo_v2_5",
+      "voice_settings": {
+        "stability": 0.42,
+        "similarity_boost": 0.80,
+        "style": 0.45,
+        "use_speaker_boost": true
+      }
+    },
+    "openai": {
+      "model": "tts-1-hd",
+      "voice": "onyx",
+      "speed": 1.04
+    }
+  }
+}

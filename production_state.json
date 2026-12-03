@@ -1,0 +1,231 @@
+{
+  "project_version": "1.0.0",
+  "phase_0_environment_ready": true,
+  "github_remote_configured": false,
+  "active_batch": 1,
+  "active_episode_id": "EP-01",
+  "auto_pause_after_each_episode": true,
+  "last_updated_utc": "2026-12-03T07:12:36Z",
+  "episodes": {
+    "EP-01": {
+      "batch": 1,
+      "series": "Series 1: AI Agents & Protocols",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-02": {
+      "batch": 1,
+      "series": "Series 1: AI Agents & Protocols",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-05": {
+      "batch": 1,
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-06": {
+      "batch": 1,
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-09": {
+      "batch": 1,
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-12": {
+      "batch": 1,
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-13": {
+      "batch": 2,
+      "series": "Series 4: System Design & Interview Essentials",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-15": {
+      "batch": 2,
+      "series": "Series 4: System Design & Interview Essentials",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-17": {
+      "batch": 2,
+      "series": "Series 5: Web & Frontend Internals",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-19": {
+      "batch": 2,
+      "series": "Series 5: Web & Frontend Internals",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-07": {
+      "batch": 2,
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-03": {
+      "batch": 3,
+      "series": "Series 1: AI Agents & Protocols",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-04": {
+      "batch": 3,
+      "series": "Series 1: AI Agents & Protocols",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-10": {
+      "batch": 3,
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-11": {
+      "batch": 3,
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-08": {
+      "batch": 3,
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-14": {
+      "batch": 4,
+      "series": "Series 4: System Design & Interview Essentials",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-16": {
+      "batch": 4,
+      "series": "Series 4: System Design & Interview Essentials",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-18": {
+      "batch": 4,
+      "series": "Series 5: Web & Frontend Internals",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    },
+    "EP-20": {
+      "batch": 4,
+      "series": "Series 5: Web & Frontend Internals",
+      "status": "PENDING",
+      "completed_steps": [],
+      "checksum_sha256": null,
+      "duration_sec": null,
+      "lufs_integrated": null,
+      "github_commit_sha": null,
+      "notes": ""
+    }
+  }
+}

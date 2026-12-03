@@ -1,0 +1,231 @@
+{
+  "version": "1.0.0",
+  "execution_order": [
+    "EP-01", "EP-02", "EP-05", "EP-06", "EP-09", "EP-12",
+    "EP-13", "EP-15", "EP-17", "EP-19", "EP-07",
+    "EP-03", "EP-04", "EP-10", "EP-11", "EP-08",
+    "EP-14", "EP-16", "EP-18", "EP-20"
+  ],
+  "episodes": {
+    "EP-01": {
+      "batch": 1,
+      "folder": "EP-01_mcp-vs-apis",
+      "series": "Series 1: AI Agents & Protocols",
+      "topic": "MCP (Model Context Protocol) vs. Traditional APIs",
+      "target_duration_sec": [70, 78],
+      "engine": "hybrid_manim_remotion",
+      "hook": "Everyone is still building fragile API wrappers for AI—MCP just made most of them obsolete.",
+      "lead_magnet_target": "mcp-starter-server/",
+      "affiliate_category": "Cloud VPS"
+    },
+    "EP-02": {
+      "batch": 1,
+      "folder": "EP-02_context-engineering",
+      "series": "Series 1: AI Agents & Protocols",
+      "topic": "Context Engineering: Why Your AI Agent Hallucinates",
+      "target_duration_sec": [68, 76],
+      "engine": "hybrid_remotion_manim",
+      "hook": "Prompt engineering isn't why your AI writes broken code—missing architecture context is.",
+      "lead_magnet_target": "context-engineering-blueprint.md",
+      "affiliate_category": "Notion Workspace"
+    },
+    "EP-05": {
+      "batch": 1,
+      "folder": "EP-05_https-isp-visibility",
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "topic": "What HTTPS Actually Hides (And What Your ISP Still Sees)",
+      "target_duration_sec": [68, 75],
+      "engine": "hybrid_manim_remotion",
+      "hook": "Everyone thinks the green padlock hides the websites you visit—it doesn't.",
+      "lead_magnet_target": "privacy-hardening-checklist.md",
+      "affiliate_category": "VPN (NordVPN / Surfshark / ExpressVPN)"
+    },
+    "EP-06": {
+      "batch": 1,
+      "folder": "EP-06_stolen-api-keys",
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "topic": "How Hackers Steal API Keys & Machine Identities in Seconds",
+      "target_duration_sec": [65, 74],
+      "engine": "remotion",
+      "hook": "Push one .env file to GitHub and automated bots will drain your cloud bill in 90 seconds.",
+      "lead_magnet_target": "pre-commit-secret-shield/",
+      "affiliate_category": "Password Manager / DevSecOps"
+    },
+    "EP-09": {
+      "batch": 1,
+      "folder": "EP-09_typescript-overtook-python",
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "topic": "Why TypeScript Overtook Python as #1 on GitHub",
+      "target_duration_sec": [66, 75],
+      "engine": "remotion",
+      "hook": "AI coding agents just made TypeScript the most important language on Earth—here is why.",
+      "lead_magnet_target": "strict-tsconfig-ai-starter.json",
+      "affiliate_category": "Playlist Funnel (TypeScript Architecture)"
+    },
+    "EP-12": {
+      "batch": 1,
+      "folder": "EP-12_deleting-microservices",
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "topic": "Why Senior Engineers Are Deleting Microservices",
+      "target_duration_sec": [70, 80],
+      "engine": "manim",
+      "hook": "You aren't Netflix—here is how microservices are secretly destroying your startup's speed.",
+      "lead_magnet_target": "modular-monolith-folder-structure.md",
+      "affiliate_category": "Cloud VPS (DigitalOcean / Linode)"
+    },
+    "EP-13": {
+      "batch": 2,
+      "folder": "EP-13_database-indexing",
+      "series": "Series 4: System Design & Interview Essentials",
+      "topic": "How Database Indexing Turns a 10-Second Query Into 1 Millisecond",
+      "target_duration_sec": [72, 82],
+      "engine": "manim",
+      "hook": "Your SQL database isn't slow—you are forcing it to read every single row like a book without an index.",
+      "lead_magnet_target": "database-indexing-cheatsheet.md",
+      "affiliate_category": "System Design Course / Email Funnel"
+    },
+    "EP-15": {
+      "batch": 2,
+      "folder": "EP-15_docker-vs-vms",
+      "series": "Series 4: System Design & Interview Essentials",
+      "topic": "Docker Containers vs. Virtual Machines in 60 Seconds",
+      "target_duration_sec": [66, 75],
+      "engine": "manim",
+      "hook": "Stop saying 'it works on my machine'—here is how Docker ships your entire environment without the bloat.",
+      "lead_magnet_target": "production-dockerfile-starter/",
+      "affiliate_category": "VPS Hosting"
+    },
+    "EP-17": {
+      "batch": 2,
+      "folder": "EP-17_rest-graphql-websockets",
+      "series": "Series 5: Web & Frontend Internals",
+      "topic": "REST vs. GraphQL vs. WebSockets: Which One Should You Use?",
+      "target_duration_sec": [72, 82],
+      "engine": "manim",
+      "hook": "Using REST APIs for a live chat app is burning your server money—here is the visual difference.",
+      "lead_magnet_target": "api-architecture-decision-tree.md",
+      "affiliate_category": "API Architecture Funnel"
+    },
+    "EP-19": {
+      "batch": 2,
+      "folder": "EP-19_200ms-after-url",
+      "series": "Series 5: Web & Frontend Internals",
+      "topic": "What Happens in the 200ms After You Type a URL",
+      "target_duration_sec": [75, 85],
+      "engine": "hybrid_manim_remotion",
+      "hook": "A single press of the Enter key triggers seven invisible internet protocols in less than a blink.",
+      "lead_magnet_target": "browser-request-lifecycle-poster.md",
+      "affiliate_category": "Playlist Funnel (How the Internet Works)"
+    },
+    "EP-07": {
+      "batch": 2,
+      "folder": "EP-07_passkeys-vs-passwords",
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "topic": "Passkeys vs. Passwords: The Math That Kills Phishing",
+      "target_duration_sec": [70, 78],
+      "engine": "hybrid_manim_remotion",
+      "hook": "Even a 30-character password can be stolen by a fake login page—here is why Passkeys can't.",
+      "lead_magnet_target": "passkey-migration-guide.md",
+      "affiliate_category": "Password Manager (1Password / Dashlane)"
+    },
+    "EP-03": {
+      "batch": 3,
+      "folder": "EP-03_multi-agent-a2a",
+      "series": "Series 1: AI Agents & Protocols",
+      "topic": "How Multi-Agent 'Digital Assembly Lines' Work (A2A)",
+      "target_duration_sec": [70, 78],
+      "engine": "hybrid_manim_remotion",
+      "hook": "One giant AI prompt fails at scale—here is how teams chain specialized agents together.",
+      "lead_magnet_target": "multi-agent-orchestrator-pattern.py",
+      "affiliate_category": "Playlist Funnel (Multi-Agent Systems)"
+    },
+    "EP-04": {
+      "batch": 3,
+      "folder": "EP-04_agent-config-files",
+      "series": "Series 1: AI Agents & Protocols",
+      "topic": "Why Repos With Agent Config Files Ship 8x Faster",
+      "target_duration_sec": [64, 72],
+      "engine": "remotion",
+      "hook": "GitHub data just proved one tiny Markdown file increases code commits by eight times.",
+      "lead_magnet_target": "AGENTS.md",
+      "affiliate_category": "GitHub Lead Magnet"
+    },
+    "EP-10": {
+      "batch": 3,
+      "folder": "EP-10_rust-memory-safety",
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "topic": "Why Rust Usage Exploded 162% (Memory Safety Visualized)",
+      "target_duration_sec": [72, 80],
+      "engine": "manim",
+      "hook": "70% of critical security bugs come from one memory mistake—watch how Rust makes it impossible.",
+      "lead_magnet_target": "rust-ownership-visual-guide.md",
+      "affiliate_category": "Systems Programming Course"
+    },
+    "EP-11": {
+      "batch": 3,
+      "folder": "EP-11_python-builds-ai",
+      "series": "Series 3: Programming Language & Architecture Wars",
+      "topic": "Why Python Builds the AI, But Rarely Ships the Product",
+      "target_duration_sec": [68, 76],
+      "engine": "manim",
+      "hook": "Python dominates AI development, so why do companies rewrite their fastest tools in C++ or Rust?",
+      "lead_magnet_target": "python-to-rust-pyo3-starter.md",
+      "affiliate_category": "Playlist Funnel (High-Performance Backend)"
+    },
+    "EP-08": {
+      "batch": 3,
+      "folder": "EP-08_ddos-rate-limiting",
+      "series": "Series 2: Cybersecurity & Hidden Internet Mechanics",
+      "topic": "How a DDoS Attack Crashes Servers (And How Rate Limiting Stops It)",
+      "target_duration_sec": [70, 78],
+      "engine": "hybrid_manim_remotion",
+      "hook": "One million fake requests just hit your server in one second—watch how four lines of logic survive it.",
+      "lead_magnet_target": "rate-limiter-middleware-pack/",
+      "affiliate_category": "Edge / Cloud Hosting (Kinsta / Vultr / DigitalOcean)"
+    },
+    "EP-14": {
+      "batch": 4,
+      "folder": "EP-14_redis-caching",
+      "series": "Series 4: System Design & Interview Essentials",
+      "topic": "How Caching (Redis) Prevents Your App From Melting",
+      "target_duration_sec": [68, 76],
+      "engine": "manim",
+      "hook": "Why does fetching data from RAM take nanoseconds while hitting your database feels like an eternity?",
+      "lead_magnet_target": "redis-caching-patterns-cheatsheet.md",
+      "affiliate_category": "Managed Cloud / Redis VPS"
+    },
+    "EP-16": {
+      "batch": 4,
+      "folder": "EP-16_load-balancers",
+      "series": "Series 4: System Design & Interview Essentials",
+      "topic": "How Load Balancers Handle 100,000 Users at Once",
+      "target_duration_sec": [68, 76],
+      "engine": "manim",
+      "hook": "What actually happens the millisecond a viral post sends 100,000 users to your server?",
+      "lead_magnet_target": "nginx-load-balancer-config.conf",
+      "affiliate_category": "Cloud VPS (DigitalOcean / Vultr)"
+    },
+    "EP-18": {
+      "batch": 4,
+      "folder": "EP-18_cookies-localstorage-jwt",
+      "series": "Series 5: Web & Frontend Internals",
+      "topic": "Cookies vs. LocalStorage vs. JWTs: Where to Store Auth Safely",
+      "target_duration_sec": [72, 80],
+      "engine": "remotion",
+      "hook": "Store your user's login token in LocalStorage and one XSS script owns their entire account.",
+      "lead_magnet_target": "secure-cookie-auth-checklist.md",
+      "affiliate_category": "Auth / Security SaaS"
+    },
+    "EP-20": {
+      "batch": 4,
+      "folder": "EP-20_css-box-flexbox-grid",
+      "series": "Series 5: Web & Frontend Internals",
+      "topic": "CSS Box Model, Flexbox & Grid: Why Layouts Break",
+      "target_duration_sec": [68, 76],
+      "engine": "remotion",
+      "hook": "If you still guess margin, padding, and position: absolute until it works, watch this 60-second fix.",
+      "lead_magnet_target": "modern-css-layout-starter.css",
+      "affiliate_category": "UI Kit / Template (ThemeSelection)"
+    }
+  }
+}

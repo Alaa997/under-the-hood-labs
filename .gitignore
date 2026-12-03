@@ -1,0 +1,45 @@
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python virtualenvs & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Manim temporary render caches
+media/Tex/
+media/texts/
+media/videos/*/partial_movie_files/
+**/media/Tex/
+**/media/texts/
+**/media/videos/*/partial_movie_files/
+
+# Node / Remotion
+node_modules/
+**/node_modules/
+engines/remotion_studio/out/
+engines/remotion_studio/.remotion/
+npm-debug.log*
+
+# Intermediate episode render artifacts (purged post-push)
+episodes/*/renders/temp_*
+episodes/*/renders/*.mov
+episodes/*/renders/*.prores
+episodes/*/renders/raw_*
+episodes/*/audio/voice_raw_chunks/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+.vscode/
+.idea/
