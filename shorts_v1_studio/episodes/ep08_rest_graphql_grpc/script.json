@@ -1,0 +1,503 @@
+{
+  "episode_id": "ep08_rest_graphql_grpc",
+  "idea": "REST vs GraphQL vs gRPC (How APIs Talk)",
+  "title": "REST vs GraphQL vs gRPC (How APIs Talk)",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "Fielding (2000) \u2014 Architectural Styles and the Design of Network-based Software Architectures (REST)",
+    "GraphQL Specification \u2014 GraphQL Foundation",
+    "gRPC & Protocol Buffers (Protobuf) over HTTP/2 Specification (RFC 9113)"
+  ],
+  "thumbnail": {
+    "badge": "EP 08 \u00b7 API DESIGN \u00b7 MICROSERVICES",
+    "headline_lines": [
+      "REST vs",
+      "GRAPHQL",
+      "vs gRPC."
+    ],
+    "accent_line_index": 2,
+    "subheadline": "HOW PRODUCTION APIS ACTUALLY TALK",
+    "top_card_text": "grpcurl orders.v1/GetOrder",
+    "bottom_card_title": "PAYLOAD & SPEED",
+    "bottom_card_line1": "JSON Text: 194 bytes",
+    "bottom_card_line2": "gRPC Protobuf: 28 bytes (7x)"
+  },
+  "custom_tags": [
+    "REST vs GraphQL vs gRPC",
+    "gRPC explained",
+    "Protobuf",
+    "GraphQL explained",
+    "API architecture",
+    "microservices",
+    "system design interview",
+    "backend engineering"
+  ],
+  "custom_hashtags": [
+    "#gRPC",
+    "#GraphQL",
+    "#RESTAPI",
+    "#SystemDesign",
+    "#Backend"
+  ],
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "REST JSON is easy to read\u2014and quietly burning half your microservice CPU on every single internal call.",
+      "caption_text": "REST JSON is easy to read\u2014and quietly burning half your microservice CPU on every single internal call.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "REST",
+        "JSON",
+        "CPU",
+        "quietly"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "rest-vs-graphql-vs-grpc",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "REST vs GraphQL vs",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "REST EXPOSED",
+        "stamp_text": "HOW REST REALLY WORKS",
+        "trigger_word": "quietly"
+      }
+    },
+    {
+      "id": "b02_rest_over_http_jso",
+      "arc": "agitation",
+      "chapter": "REST over HTTP JSON",
+      "tts_text": "Once your authenticated request lands inside your cluster, how should services exchange data?",
+      "caption_text": "Once your authenticated request lands inside your cluster, how should services exchange data?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b02_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Once",
+        "request",
+        "cluster",
+        "services"
+      ],
+      "visual_data": {
+        "header": "REST OVER HTTP JSON \u00b7 TOPOLOGY",
+        "root_title": "ONCE",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA REQUEST",
+        "children": [
+          {
+            "title": "request",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "cluster",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "services",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03_rest_over_http_jso",
+      "arc": "agitation",
+      "chapter": "REST over HTTP JSON",
+      "tts_text": "REST uses standard HTTP verbs and human-readable JSON.",
+      "caption_text": "REST uses standard HTTP verbs and human-readable JSON.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "REST",
+        "HTTP",
+        "JSON",
+        "human-readable"
+      ],
+      "visual_data": {
+        "header": "REST OVER HTTP JSON \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "REST",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "JSON",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "HTTP",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "REST -> HTTP",
+          "proc: HTTP",
+          "out: JSON"
+        ]
+      }
+    },
+    {
+      "id": "b04_graphql_lets_mobil",
+      "arc": "mechanism",
+      "chapter": "GraphQL lets mobile/web clients",
+      "tts_text": "It is universal and browser-cache friendly, but complex mobile screens often over-fetch giant payloads or fire five separate round trips.",
+      "caption_text": "It is universal and browser-cache friendly, but complex mobile screens often over-fetch giant payloads or fire five separate round trips.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "over-fetch",
+        "browser-cache",
+        "mobile",
+        "complex"
+      ],
+      "visual_data": {
+        "header": "GRAPHQL LETS MOBILE/WEB CLIENTS \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "OVER-FETCH",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "MOBILE",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "BROWSER-CACHE",
+        "info_line1": "scope: over-fetch",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "over-fetch#1",
+          "browser-ca#2",
+          "mobile#3"
+        ]
+      }
+    },
+    {
+      "id": "b05_grpc_runs_binary_p",
+      "arc": "mechanism",
+      "chapter": "gRPC runs binary Protobuf",
+      "tts_text": "Graph Q-L solves that client bottleneck: one endpoint lets the frontend ask for the exact nested fields it needs in a single request\u2014no wasted bytes.",
+      "caption_text": "GraphQL solves that client bottleneck: one endpoint lets the frontend ask for the exact nested fields it needs in a single request\u2014no wasted bytes.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "GraphQL",
+        "solves",
+        "client",
+        "nested"
+      ],
+      "visual_data": {
+        "title": "GRPC RUNS BINARY PROTOBUF",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "GRAPHQL",
+            "before": "Naive assumption: heavy GraphQL overhead",
+            "after": "Actual: lightweight GraphQL primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "SOLVES",
+            "before": "Unconstrained solves access",
+            "after": "Scoped & enforced solves boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "CLIENT",
+            "before": "Full duplication per instance",
+            "after": "Shared client with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b06_grpc_runs_binary_p",
+      "arc": "mechanism",
+      "chapter": "gRPC runs binary Protobuf",
+      "tts_text": "Now move inside your backend between two microservices. Parsing text JSON millions of times wastes massive CPU and bandwidth.",
+      "caption_text": "Now move inside your backend between two microservices. Parsing text JSON millions of times wastes massive CPU and bandwidth.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "JSON",
+        "CPU",
+        "Parsing",
+        "wastes"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "REST VS GRAPHQL VS",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "GRPC RUNS BINARY PROTOBUF",
+        "bottom_title": "JSON + CPU",
+        "pills": [
+          "1. JSON",
+          "2. CPU"
+        ]
+      }
+    },
+    {
+      "id": "b07_protobuf_shrinks_p",
+      "arc": "mechanism",
+      "chapter": "Protobuf shrinks payloads up",
+      "tts_text": "Enter G-R-P-C: it runs binary Protocol Buffers over multiplexed H-T-T-P two streams.",
+      "caption_text": "Enter gRPC: it runs binary Protocol Buffers over multiplexed HTTP/2 streams.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "HTTP/2",
+        "Buffers",
+        "Protocol",
+        "Enter"
+      ],
+      "visual_data": {
+        "header": "PROTOBUF SHRINKS PAYLOADS UP \u00b7 TOPOLOGY",
+        "root_title": "HTTP/2",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA BUFFERS",
+        "children": [
+          {
+            "title": "Buffers",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Protocol",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Enter",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b08_production_pattern",
+      "arc": "payoff",
+      "chapter": "Production pattern: REST or",
+      "tts_text": "Payloads shrink up to seven times smaller, strict dot-proto schemas catch breaking changes at compile time, and bidirectional streaming works out of the box.",
+      "caption_text": "Payloads shrink up to seven times smaller, strict dot-proto schemas catch breaking changes at compile time, and bidirectional streaming works out of the box.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "dot-proto",
+        "Payloads",
+        "shrink",
+        "strict"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 rest_vs_graphql_vs_grpc_how",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (REST vs GraphQL vs)",
+          "\u25bc Subsystem: dot-proto",
+          "\u25bc Active Primitive: Payloads"
+        ],
+        "highlight_label": "dot-proto: Payloads -> shrink",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "dot-proto",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "Payloads",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "shrink",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "PAYLOADS SHRINK UP TO SEVEN TIMES"
+      }
+    },
+    {
+      "id": "b09_production_pattern",
+      "arc": "payoff",
+      "chapter": "Production pattern: REST or",
+      "tts_text": "That is why senior architects combine them: REST or Graph Q-L for public clients, and G-R-P-C for internal microservice-to-microservice calls.",
+      "caption_text": "That is why senior architects combine them: REST or GraphQL for public clients, and gRPC for internal microservice-to-microservice calls.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "REST",
+        "microservice-to-microservice",
+        "GraphQL",
+        "senior"
+      ],
+      "visual_data": {
+        "header": "PRODUCTION PATTERN: REST OR \u00b7 TOPOLOGY",
+        "root_title": "REST",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA MICROSERVICE-T",
+        "children": [
+          {
+            "title": "microservice-to-",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "GraphQL",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "senior",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b10_test_a_live_grpc",
+      "arc": "payoff",
+      "chapter": "Test a live gRPC",
+      "tts_text": "Test G-R-P-C live from your terminal with grpcurl.",
+      "caption_text": "Test gRPC live from your terminal with grpcurl.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Test",
+        "grpcurl",
+        "terminal"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 rest_vs_graphql_vs_g",
+        "command": "grpcurl -d '{\"user_id\":42}' api.internal:443 orders.v1/GetOrder",
+        "output_lines": [
+          {
+            "text": "transport=HTTP/2  encoding=Protobuf (binary)",
+            "highlight": false
+          },
+          {
+            "text": "payload_size=28 bytes (vs 194 bytes JSON)",
+            "highlight": false
+          },
+          {
+            "text": "schema=order.proto (strictly typed contract)",
+            "highlight": true
+          },
+          {
+            "text": "latency_p99=0.8ms  [7x SMALLER]",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: TEST A LIVE GRPC"
+      }
+    },
+    {
+      "id": "b11_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Next in our series: how Redis makes those A-P-Is answer in under a millisecond\u2014because inside big tech...",
+      "caption_text": "Next in our series: how Redis makes those APIs answer in under a millisecond\u2014because inside big tech...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Next",
+        "APIs",
+        "Redis",
+        "series"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "REST vs GraphQL vs gRPC \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for REST vs GraphQL",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "video_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\renders\\ep09_how_redis_works_final.mp4",
+  "passed_all": true,
+  "checks": {
+    "resolution_ok": true,
+    "fps_ok": true,
+    "pix_fmt_ok": true,
+    "video_codec_ok": true,
+    "audio_codec_ok": true,
+    "audio_bitrate_ok": true,
+    "duration_monetizable_ok": true,
+    "loudness_target_ok": true
+  },
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "pix_fmt": "yuv420p",
+    "video_codec": "h264",
+    "video_bitrate_mbps": 4.56,
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_bitrate_kbps": 317.5,
+    "duration_sec": 74.183,
+    "integrated_lufs": -14.14,
+    "true_peak_dbtp": -1.42,
+    "loudness_range_lu": 3.0,
+    "file_size_mb": 43.27
+  },
+  "qa_frames": [
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\qa_frames\\qa_00_b01_the_hook.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\qa_frames\\qa_02_b03_disk_backed_sql_da.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\qa_frames\\qa_03_b04_redis_stores_data.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\qa_frames\\qa_04_b05_single_threaded_i.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\qa_frames\\qa_06_b07_cache_aside_patter.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\qa_frames\\qa_08_b09_measure_sub_millis.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\qa_frames\\qa_09_b10_takeaway_next_step.png"
+  ]
+}

@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.100
+Everyone puts JWTs in
+
+00:00:02.100 --> 00:00:03.560
+localStorage and calls
+
+00:00:03.560 --> 00:00:05.560
+it secure—until one tiny
+
+00:00:05.560 --> 00:00:07.440
+XSS script steals every
+
+00:00:07.440 --> 00:00:08.080
+user account.
+
+00:00:08.323 --> 00:00:09.443
+Once a request enters
+
+00:00:09.443 --> 00:00:10.323
+your Kubernetes
+
+00:00:10.323 --> 00:00:11.643
+container, how should
+
+00:00:11.643 --> 00:00:12.723
+your backend verify
+
+00:00:12.723 --> 00:00:13.263
+identity?
+
+00:00:13.713 --> 00:00:14.893
+A JSON Web Token
+
+00:00:14.893 --> 00:00:16.813
+has three Base64 parts:
+
+00:00:17.493 --> 00:00:18.033
+header, payload,
+
+00:00:18.433 --> 00:00:18.953
+and cryptographic
+
+00:00:18.953 --> 00:00:19.453
+signature.
+
+00:00:19.862 --> 00:00:20.992
+First myth:
+
+00:00:20.992 --> 00:00:22.382
+JWTs are not
+
+00:00:22.382 --> 00:00:23.782
+encrypted—anyone can
+
+00:00:23.782 --> 00:00:24.862
+decode the payload in
+
+00:00:24.862 --> 00:00:25.442
+two seconds.
+
+00:00:25.810 --> 00:00:26.610
+Second problem:
+
+00:00:27.050 --> 00:00:28.610
+storing a JWT in
+
+00:00:28.610 --> 00:00:30.110
+localStorage lets any
+
+00:00:30.110 --> 00:00:30.990
+malicious JavaScript
+
+00:00:30.990 --> 00:00:32.330
+read and steal it.
+
+00:00:32.501 --> 00:00:33.101
+Third trap:
+
+00:00:33.101 --> 00:00:34.901
+because JWTs are
+
+00:00:34.901 --> 00:00:35.381
+stateless,
+
+00:00:35.655 --> 00:00:36.855
+you cannot instantly log
+
+00:00:36.855 --> 00:00:37.775
+out a hacked user
+
+00:00:37.775 --> 00:00:38.495
+until the token
+
+00:00:38.495 --> 00:00:40.535
+expires—unless you add a
+
+00:00:40.535 --> 00:00:41.435
+server blocklist,
+
+00:00:41.675 --> 00:00:42.595
+which defeats being
+
+00:00:42.595 --> 00:00:43.095
+stateless.
+
+00:00:43.419 --> 00:00:44.379
+Compare that to classic
+
+00:00:44.379 --> 00:00:45.119
+Session Cookies:
+
+00:00:45.513 --> 00:00:46.493
+the server stores user
+
+00:00:46.493 --> 00:00:47.793
+state in Redis and
+
+00:00:47.793 --> 00:00:48.873
+sends only a random
+
+00:00:48.873 --> 00:00:50.573
+opaque ID inside an
+
+00:00:50.573 --> 00:00:52.513
+HttpOnly, Secure,
+
+00:00:52.953 --> 00:00:53.713
+SameSite cookie.
+
+00:00:54.043 --> 00:00:55.403
+JavaScript cannot touch
+
+00:00:55.403 --> 00:00:56.663
+it, and revoking a
+
+00:00:56.663 --> 00:00:58.023
+stolen session takes one
+
+00:00:58.023 --> 00:00:58.643
+millisecond.
+
+00:00:58.815 --> 00:01:00.295
+Need JWTs for
+
+00:01:00.295 --> 00:01:01.975
+microservices? Keep
+
+00:01:01.975 --> 00:01:03.135
+access tokens under
+
+00:01:03.135 --> 00:01:04.175
+fifteen minutes and
+
+00:01:04.175 --> 00:01:05.615
+store refresh tokens in
+
+00:01:05.615 --> 00:01:07.215
+HttpOnly cookies.
+
+00:01:07.639 --> 00:01:08.899
+Verify cookie security
+
+00:01:08.899 --> 00:01:10.039
+live with curl dash
+
+00:01:10.039 --> 00:01:11.359
+I. Next in our
+
+00:01:11.359 --> 00:01:12.199
+backend series:
+
+00:01:12.199 --> 00:01:13.559
+how microservices
+
+00:01:13.559 --> 00:01:15.759
+talk—REST versus GraphQL
+
+00:01:15.759 --> 00:01:17.059
+versus gRPC.
+
+00:01:17.799 --> 00:01:18.759
+Because even today...

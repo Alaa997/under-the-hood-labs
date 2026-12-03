@@ -1,0 +1,22 @@
+# Programmatic Vector Motion Graphics
+manim>=0.19.0
+
+# Video Assembly & Imaging
+moviepy>=2.1.0
+pillow>=10.4.0
+
+# Audio Engineering, Mastering & Synthesis
+numpy>=1.26.0,<2.3.0
+scipy>=1.13.0
+soundfile>=0.12.1
+pydub>=0.25.1
+librosa>=0.10.2
+
+# Local Neural TTS (Kokoro-82M ONNX) + Cloud TTS Clients
+kokoro-onnx>=0.4.4
+onnxruntime>=1.19.0
+requests>=2.32.0
+python-dotenv>=1.0.1
+
+# Word-Level Timestamp Alignment
+faster-whisper>=1.1.0

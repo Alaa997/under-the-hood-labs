@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:01.160
+Stop calling Docker
+
+00:00:01.160 --> 00:00:02.080
+containers lightweight
+
+00:00:02.080 --> 00:00:03.060
+virtual machines.
+
+00:00:03.600 --> 00:00:04.640
+They aren't VMs at
+
+00:00:04.640 --> 00:00:04.920
+all.
+
+00:00:05.091 --> 00:00:06.091
+Here is what actually
+
+00:00:06.091 --> 00:00:07.331
+runs inside your Linux
+
+00:00:07.331 --> 00:00:08.471
+kernel when you hit
+
+00:00:08.471 --> 00:00:09.131
+docker run.
+
+00:00:09.346 --> 00:00:10.466
+A virtual machine boots
+
+00:00:10.466 --> 00:00:11.466
+an entire guest
+
+00:00:11.466 --> 00:00:12.866
+operating system on top
+
+00:00:12.866 --> 00:00:14.386
+of a heavy hypervisor,
+
+00:00:14.766 --> 00:00:16.346
+eating gigabytes of RAM
+
+00:00:16.346 --> 00:00:17.646
+before your app even
+
+00:00:17.646 --> 00:00:18.006
+starts.
+
+00:00:18.454 --> 00:00:19.354
+Docker skips all of
+
+00:00:19.354 --> 00:00:20.754
+that. A container is
+
+00:00:20.754 --> 00:00:21.794
+just a normal Linux
+
+00:00:21.794 --> 00:00:23.014
+process sharing your
+
+00:00:23.014 --> 00:00:24.034
+exact host kernel.
+
+00:00:24.338 --> 00:00:24.918
+So how does a
+
+00:00:24.918 --> 00:00:26.078
+regular process think it
+
+00:00:26.078 --> 00:00:27.418
+owns an entire computer?
+
+00:00:28.158 --> 00:00:28.978
+Three Linux kernel
+
+00:00:28.978 --> 00:00:30.138
+primitives do all the
+
+00:00:30.138 --> 00:00:30.378
+magic.
+
+00:00:30.693 --> 00:00:31.633
+First, Namespaces
+
+00:00:31.633 --> 00:00:32.753
+blindfold the process.
+
+00:00:33.108 --> 00:00:34.788
+PID namespaces make your
+
+00:00:34.788 --> 00:00:35.848
+app believe it is
+
+00:00:35.848 --> 00:00:36.988
+Process ID one,
+
+00:00:37.308 --> 00:00:38.368
+while network and mount
+
+00:00:38.368 --> 00:00:39.728
+namespaces give it
+
+00:00:39.728 --> 00:00:41.008
+private interfaces and
+
+00:00:41.008 --> 00:00:41.448
+directories.
+
+00:00:41.916 --> 00:00:43.076
+Second, Control Groups,
+
+00:00:43.356 --> 00:00:43.976
+or cgroups,
+
+00:00:44.596 --> 00:00:45.656
+lock down hard limits
+
+00:00:45.656 --> 00:00:47.016
+on CPU cores and
+
+00:00:47.016 --> 00:00:48.436
+memory so one noisy
+
+00:00:48.436 --> 00:00:49.376
+container can never
+
+00:00:49.376 --> 00:00:50.096
+crash the host.
+
+00:00:50.421 --> 00:00:52.021
+Third, OverlayFS stacks
+
+00:00:52.021 --> 00:00:53.401
+shared read-only image
+
+00:00:53.401 --> 00:00:55.101
+layers underneath one
+
+00:00:55.101 --> 00:00:56.381
+tiny writable layer
+
+00:00:56.381 --> 00:00:57.461
+using copy-on-write,
+
+00:00:57.961 --> 00:00:58.981
+which is why containers
+
+00:00:58.981 --> 00:00:59.881
+boot in milliseconds.
+
+00:01:00.429 --> 00:01:01.569
+Verify it yourself with
+
+00:01:01.569 --> 00:01:02.849
+docker inspect to see
+
+00:01:02.849 --> 00:01:03.989
+the real host PID
+
+00:01:03.989 --> 00:01:05.649
+and overlay2 driver.
+
+00:01:06.022 --> 00:01:07.182
+Grab the hands-on Linux
+
+00:01:07.182 --> 00:01:08.542
+namespaces lab in our
+
+00:01:08.542 --> 00:01:09.382
+cloud engineering
+
+00:01:09.382 --> 00:01:09.942
+playlist
+
+00:01:10.322 --> 00:01:11.222
+which is why you
+
+00:01:11.222 --> 00:01:11.482
+should...

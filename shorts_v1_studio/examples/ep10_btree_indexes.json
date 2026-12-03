@@ -1,0 +1,35 @@
+{
+  "idea": "How Database B-Tree Indexes Actually Work",
+  "slug": "ep10_database_btree_indexes",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "loop_ending": true,
+  "steps": [
+    "Without an index, SQL runs an O(n) Full Table Scan across millions of rows",
+    "A B-Tree Index organizes sorted keys into balanced disk pages",
+    "Searching 100 million rows takes just 3 to 4 page hops in O(log n) time",
+    "Leaf nodes point directly to exact heap table rows on disk",
+    "The trade-off: every extra index slows down INSERT/UPDATE writes and uses RAM",
+    "Verify real Index Scan speedup live with EXPLAIN ANALYZE"
+  ],
+  "transcript": "Adding one database index makes a five-second SQL query finish in two milliseconds—so why not index every single column? When Redis misses and your query hits PostgreSQL or MySQL on disk, an unindexed table forces a Sequential Scan: the database must read millions of rows from top to bottom in O(n) time. A B-Tree Index changes everything. Think of a sorted phone book split into balanced disk pages: one Root page points to Branch pages, which point to Leaf pages holding the exact row address on disk. Because each page packs hundreds of sorted keys, searching a hundred million rows takes only three or four disk hops—O(log n) speed, cutting query time by over three hundred times. So what is the catch? Every time you INSERT, UPDATE, or DELETE a row, the database must update every single index on that table, rebalance split pages, and burn extra disk and RAM. That is why senior engineers index only hot WHERE, JOIN, and ORDER BY columns—and always check with EXPLAIN ANALYZE. You just traced a full request from DNS to disk—binge all ten episodes in our backend playlist, because every developer asks...",
+  "thumbnail": {
+    "badge": "EP 10 · SQL · B-TREE INDEXES",
+    "headline_lines": ["5 SEC ->", "2 MS SQL", "B-TREES!"],
+    "accent_line_index": 1,
+    "subheadline": "HOW DATABASE INDEXES ACTUALLY WORK",
+    "top_card_text": "EXPLAIN ANALYZE SELECT...",
+    "bottom_card_title": "O(n) vs O(log n)",
+    "bottom_card_line1": "100M Rows in Just 3-4 Hops",
+    "bottom_card_line2": "CATCH: SLOWER WRITES"
+  },
+  "tags": ["database indexing explained", "B-Tree index", "SQL optimization", "PostgreSQL EXPLAIN ANALYZE", "full table scan vs index scan", "system design", "database internals", "backend engineering"],
+  "hashtags": ["#SQL", "#Database", "#SystemDesign", "#PostgreSQL", "#SoftwareEngineering"],
+  "citations": [
+    "PostgreSQL Documentation — Index Types & B-Tree Internals",
+    "Lehman & Yao (1981) — Efficient Locking for Concurrent Operations on B-Trees",
+    "Marcus Winand — Use The Index, Luke: SQL Indexing & Tuning"
+  ]
+}

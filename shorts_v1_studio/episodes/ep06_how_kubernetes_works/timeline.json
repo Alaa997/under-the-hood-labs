@@ -1,0 +1,6312 @@
+{
+  "episode_id": "ep06_how_kubernetes_works",
+  "idea": "How Kubernetes Orchestrates Docker Containers",
+  "title": "How Kubernetes Orchestrates Docker Containers",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "Kubernetes Official Documentation \u2014 Cluster Architecture & Control Plane",
+    "CNCF Cloud Native Architecture \u2014 Declarative Reconciliation Pattern",
+    "etcd Distributed Key-Value Store (Raft Consensus)"
+  ],
+  "thumbnail": {
+    "badge": "EP 06 \u00b7 KUBERNETES \u00b7 DEVOPS",
+    "headline_lines": [
+      "WHY",
+      "K8S BEATS",
+      "MANUAL OPS."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW KUBERNETES SELF-HEALS DOCKER PODS",
+    "top_card_text": "kubectl get pods -o wide",
+    "bottom_card_title": "RECONCILIATION LOOP",
+    "bottom_card_line1": "Desired State in etcd",
+    "bottom_card_line2": "AUTO-HEAL + ZERO DOWNTIME"
+  },
+  "custom_tags": [
+    "Kubernetes explained",
+    "how Kubernetes works",
+    "Docker vs Kubernetes",
+    "Kubernetes architecture",
+    "etcd",
+    "Pods and Services",
+    "kubectl",
+    "DevOps",
+    "cloud engineering"
+  ],
+  "custom_hashtags": [
+    "#Kubernetes",
+    "#Docker",
+    "#DevOps",
+    "#CloudNative",
+    "#SystemDesign"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 70.2015,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Docker runs one container cleanly\u2014so what happens when traffic spikes ten times at three A.M. or a whole server dies?",
+      "caption_text": "Docker runs one container cleanly\u2014so what happens when traffic spikes ten times at three A.M. or a whole server dies?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "A.M",
+        "Docker",
+        "spikes",
+        "server"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-kubernetes",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How Kubernetes",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "A.M EXPOSED",
+        "stamp_text": "HOW A.M REALLY WORKS",
+        "trigger_word": "server"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 7.5869,
+      "end_sec": 7.7269,
+      "speech_duration_sec": 7.4669,
+      "duration_sec": 7.6069,
+      "words": [
+        {
+          "word": "Docker",
+          "start": 0.12,
+          "end": 0.4,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "runs",
+          "start": 0.4,
+          "end": 0.66,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "one",
+          "start": 0.66,
+          "end": 0.96,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "container",
+          "start": 0.96,
+          "end": 1.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "cleanly\u2014so",
+          "start": 1.38,
+          "end": 2.44,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "what",
+          "start": 2.44,
+          "end": 2.58,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "happens",
+          "start": 2.58,
+          "end": 2.88,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "when",
+          "start": 2.88,
+          "end": 3.1,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "traffic",
+          "start": 3.1,
+          "end": 3.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "spikes",
+          "start": 3.38,
+          "end": 3.78,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "ten",
+          "start": 3.78,
+          "end": 4.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "times",
+          "start": 4.04,
+          "end": 4.46,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "at",
+          "start": 4.46,
+          "end": 4.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "three",
+          "start": 4.6,
+          "end": 4.86,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "A.M.",
+          "start": 4.86,
+          "end": 5.82,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "or",
+          "start": 6.18,
+          "end": 6.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 6.28,
+          "end": 6.4,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "whole",
+          "start": 6.4,
+          "end": 6.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "server",
+          "start": 6.6,
+          "end": 6.94,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "dies?",
+          "start": 6.94,
+          "end": 7.3,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Docker runs one",
+          "start": 0.12,
+          "end": 0.96,
+          "words": [
+            {
+              "word": "Docker",
+              "start": 0.12,
+              "end": 0.4,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "runs",
+              "start": 0.4,
+              "end": 0.66,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "one",
+              "start": 0.66,
+              "end": 0.96,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "container cleanly\u2014so",
+          "start": 0.96,
+          "end": 2.44,
+          "words": [
+            {
+              "word": "container",
+              "start": 0.96,
+              "end": 1.38,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "cleanly\u2014so",
+              "start": 1.38,
+              "end": 2.44,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "what happens when",
+          "start": 2.44,
+          "end": 3.1,
+          "words": [
+            {
+              "word": "what",
+              "start": 2.44,
+              "end": 2.58,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "happens",
+              "start": 2.58,
+              "end": 2.88,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "when",
+              "start": 2.88,
+              "end": 3.1,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "traffic spikes ten times",
+          "start": 3.1,
+          "end": 4.46,
+          "words": [
+            {
+              "word": "traffic",
+              "start": 3.1,
+              "end": 3.38,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "spikes",
+              "start": 3.38,
+              "end": 3.78,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "ten",
+              "start": 3.78,
+              "end": 4.04,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "times",
+              "start": 4.04,
+              "end": 4.46,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "at three A.M.",
+          "start": 4.46,
+          "end": 5.82,
+          "words": [
+            {
+              "word": "at",
+              "start": 4.46,
+              "end": 4.6,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "three",
+              "start": 4.6,
+              "end": 4.86,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "A.M.",
+              "start": 4.86,
+              "end": 5.82,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "or a whole server",
+          "start": 6.18,
+          "end": 6.94,
+          "words": [
+            {
+              "word": "or",
+              "start": 6.18,
+              "end": 6.28,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "a",
+              "start": 6.28,
+              "end": 6.4,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "whole",
+              "start": 6.4,
+              "end": 6.6,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "server",
+              "start": 6.6,
+              "end": 6.94,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "dies?",
+          "start": 6.94,
+          "end": 7.3,
+          "words": [
+            {
+              "word": "dies?",
+              "start": 6.94,
+              "end": 7.3,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_docker_runs_contai",
+      "arc": "agitation",
+      "chapter": "Docker runs containers; Kubernetes",
+      "tts_text": "That is why Kubernetes exists.",
+      "caption_text": "That is why Kubernetes exists.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Kubernetes",
+        "exists"
+      ],
+      "visual_data": {
+        "header_title": "HOW KUBERNETES ORCHESTRATES \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 DOCKER RUNS CONTAINERS; KUBERNETES",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Docker runs containers; Kubernetes",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "KUBERNETES",
+            "alert": true
+          },
+          {
+            "primary": "Declarative YAML sets Desired",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "EXISTS",
+            "alert": false
+          },
+          {
+            "primary": "Control Plane Reconciliation Loop",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "KUBERNETES",
+            "alert": false
+          },
+          {
+            "primary": "Scheduler places Pods onto healthy",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "EXISTS",
+            "alert": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b02_docker_runs_contai.wav",
+      "start_sec": 7.7269,
+      "speech_end_sec": 9.4314,
+      "end_sec": 9.5714,
+      "speech_duration_sec": 1.7045,
+      "duration_sec": 1.8445,
+      "words": [
+        {
+          "word": "That",
+          "start": 7.727,
+          "end": 7.827,
+          "highlight": false,
+          "beat_id": "b02_docker_runs_contai"
+        },
+        {
+          "word": "is",
+          "start": 7.827,
+          "end": 7.907,
+          "highlight": false,
+          "beat_id": "b02_docker_runs_contai"
+        },
+        {
+          "word": "why",
+          "start": 7.907,
+          "end": 8.107,
+          "highlight": false,
+          "beat_id": "b02_docker_runs_contai"
+        },
+        {
+          "word": "Kubernetes",
+          "start": 8.107,
+          "end": 8.767,
+          "highlight": true,
+          "beat_id": "b02_docker_runs_contai"
+        },
+        {
+          "word": "exists.",
+          "start": 8.767,
+          "end": 9.127,
+          "highlight": true,
+          "beat_id": "b02_docker_runs_contai"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "That is why Kubernetes",
+          "start": 7.727,
+          "end": 8.767,
+          "words": [
+            {
+              "word": "That",
+              "start": 7.727,
+              "end": 7.827,
+              "highlight": false,
+              "beat_id": "b02_docker_runs_contai"
+            },
+            {
+              "word": "is",
+              "start": 7.827,
+              "end": 7.907,
+              "highlight": false,
+              "beat_id": "b02_docker_runs_contai"
+            },
+            {
+              "word": "why",
+              "start": 7.907,
+              "end": 8.107,
+              "highlight": false,
+              "beat_id": "b02_docker_runs_contai"
+            },
+            {
+              "word": "Kubernetes",
+              "start": 8.107,
+              "end": 8.767,
+              "highlight": true,
+              "beat_id": "b02_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "exists.",
+          "start": 8.767,
+          "end": 9.127,
+          "words": [
+            {
+              "word": "exists.",
+              "start": 8.767,
+              "end": 9.127,
+              "highlight": true,
+              "beat_id": "b02_docker_runs_contai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_docker_runs_contai",
+      "arc": "agitation",
+      "chapter": "Docker runs containers; Kubernetes",
+      "tts_text": "Instead of manually starting containers on servers, you hand Kubernetes a simple YAML file describing your Desired State\u2014say, five copies of your payments app.",
+      "caption_text": "Instead of manually starting containers on servers, you hand Kubernetes a simple YAML file describing your Desired State\u2014say, five copies of your payments app.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "YAML",
+        "Instead",
+        "Desired",
+        "Kubernetes"
+      ],
+      "visual_data": {
+        "header": "DOCKER RUNS CONTAINERS; KUBERNETES \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "YAML",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "Instead",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: Desired",
+        "after_label": "UPGRADED: Instead",
+        "badge_text": "YAML -> OPTIMIZED"
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b03_docker_runs_contai.wav",
+      "start_sec": 9.5714,
+      "speech_end_sec": 19.2108,
+      "end_sec": 19.3508,
+      "speech_duration_sec": 9.6394,
+      "duration_sec": 9.7794,
+      "words": [
+        {
+          "word": "Instead",
+          "start": 9.571,
+          "end": 9.851,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "of",
+          "start": 9.851,
+          "end": 9.991,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "manually",
+          "start": 9.991,
+          "end": 10.391,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "starting",
+          "start": 10.391,
+          "end": 10.831,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "containers",
+          "start": 10.831,
+          "end": 11.291,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "on",
+          "start": 11.291,
+          "end": 11.571,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "servers,",
+          "start": 11.571,
+          "end": 11.991,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "you",
+          "start": 12.511,
+          "end": 12.591,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "hand",
+          "start": 12.591,
+          "end": 12.831,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "Kubernetes",
+          "start": 12.831,
+          "end": 13.591,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "a",
+          "start": 13.591,
+          "end": 13.791,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "simple",
+          "start": 13.791,
+          "end": 14.151,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "YAML",
+          "start": 14.151,
+          "end": 14.591,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "file",
+          "start": 14.591,
+          "end": 14.931,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "describing",
+          "start": 14.931,
+          "end": 15.431,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "your",
+          "start": 15.431,
+          "end": 15.691,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "Desired",
+          "start": 15.691,
+          "end": 16.131,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "State\u2014say,",
+          "start": 16.131,
+          "end": 17.131,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "five",
+          "start": 17.571,
+          "end": 17.851,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "copies",
+          "start": 17.851,
+          "end": 18.231,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "of",
+          "start": 18.231,
+          "end": 18.431,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "your",
+          "start": 18.431,
+          "end": 18.551,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "payments",
+          "start": 18.551,
+          "end": 18.811,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "app.",
+          "start": 18.811,
+          "end": 19.171,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Instead of manually",
+          "start": 9.571,
+          "end": 10.391,
+          "words": [
+            {
+              "word": "Instead",
+              "start": 9.571,
+              "end": 9.851,
+              "highlight": true,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "of",
+              "start": 9.851,
+              "end": 9.991,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "manually",
+              "start": 9.991,
+              "end": 10.391,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "starting containers on",
+          "start": 10.391,
+          "end": 11.571,
+          "words": [
+            {
+              "word": "starting",
+              "start": 10.391,
+              "end": 10.831,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "containers",
+              "start": 10.831,
+              "end": 11.291,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "on",
+              "start": 11.291,
+              "end": 11.571,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "servers, you hand",
+          "start": 11.571,
+          "end": 12.831,
+          "words": [
+            {
+              "word": "servers,",
+              "start": 11.571,
+              "end": 11.991,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "you",
+              "start": 12.511,
+              "end": 12.591,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "hand",
+              "start": 12.591,
+              "end": 12.831,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "Kubernetes a simple YAML",
+          "start": 12.831,
+          "end": 14.591,
+          "words": [
+            {
+              "word": "Kubernetes",
+              "start": 12.831,
+              "end": 13.591,
+              "highlight": true,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "a",
+              "start": 13.591,
+              "end": 13.791,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "simple",
+              "start": 13.791,
+              "end": 14.151,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "YAML",
+              "start": 14.151,
+              "end": 14.591,
+              "highlight": true,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "file describing your",
+          "start": 14.591,
+          "end": 15.691,
+          "words": [
+            {
+              "word": "file",
+              "start": 14.591,
+              "end": 14.931,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "describing",
+              "start": 14.931,
+              "end": 15.431,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "your",
+              "start": 15.431,
+              "end": 15.691,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "Desired State\u2014say,",
+          "start": 15.691,
+          "end": 17.131,
+          "words": [
+            {
+              "word": "Desired",
+              "start": 15.691,
+              "end": 16.131,
+              "highlight": true,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "State\u2014say,",
+              "start": 16.131,
+              "end": 17.131,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "five copies of your",
+          "start": 17.571,
+          "end": 18.551,
+          "words": [
+            {
+              "word": "five",
+              "start": 17.571,
+              "end": 17.851,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "copies",
+              "start": 17.851,
+              "end": 18.231,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "of",
+              "start": 18.231,
+              "end": 18.431,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "your",
+              "start": 18.431,
+              "end": 18.551,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        },
+        {
+          "text": "payments app.",
+          "start": 18.551,
+          "end": 19.171,
+          "words": [
+            {
+              "word": "payments",
+              "start": 18.551,
+              "end": 18.811,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            },
+            {
+              "word": "app.",
+              "start": 18.811,
+              "end": 19.171,
+              "highlight": false,
+              "beat_id": "b03_docker_runs_contai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_declarative_yaml_s",
+      "arc": "mechanism",
+      "chapter": "Declarative YAML sets Desired",
+      "tts_text": "The Control Plane saves that goal inside etcd, its distributed database.",
+      "caption_text": "The Control Plane saves that goal inside etcd, its distributed database.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Control",
+        "Plane",
+        "database",
+        "distributed"
+      ],
+      "visual_data": {
+        "header": "DECLARATIVE YAML SETS DESIRED \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "CONTROL",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "DATABASE",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "PLANE",
+        "info_line1": "scope: Control",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "Control#1",
+          "Plane#2",
+          "database#3"
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b04_declarative_yaml_s.wav",
+      "start_sec": 19.3508,
+      "speech_end_sec": 23.76,
+      "end_sec": 23.9001,
+      "speech_duration_sec": 4.4093,
+      "duration_sec": 4.5493,
+      "words": [
+        {
+          "word": "The",
+          "start": 19.351,
+          "end": 19.491,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "Control",
+          "start": 19.491,
+          "end": 19.791,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "Plane",
+          "start": 19.791,
+          "end": 20.091,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "saves",
+          "start": 20.091,
+          "end": 20.431,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "that",
+          "start": 20.431,
+          "end": 20.731,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "goal",
+          "start": 20.731,
+          "end": 20.971,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "inside",
+          "start": 20.971,
+          "end": 21.471,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "etcd,",
+          "start": 21.471,
+          "end": 22.131,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "its",
+          "start": 22.131,
+          "end": 22.371,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "distributed",
+          "start": 22.371,
+          "end": 22.911,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "database.",
+          "start": 22.911,
+          "end": 23.451,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "The Control Plane saves",
+          "start": 19.351,
+          "end": 20.431,
+          "words": [
+            {
+              "word": "The",
+              "start": 19.351,
+              "end": 19.491,
+              "highlight": false,
+              "beat_id": "b04_declarative_yaml_s"
+            },
+            {
+              "word": "Control",
+              "start": 19.491,
+              "end": 19.791,
+              "highlight": true,
+              "beat_id": "b04_declarative_yaml_s"
+            },
+            {
+              "word": "Plane",
+              "start": 19.791,
+              "end": 20.091,
+              "highlight": true,
+              "beat_id": "b04_declarative_yaml_s"
+            },
+            {
+              "word": "saves",
+              "start": 20.091,
+              "end": 20.431,
+              "highlight": false,
+              "beat_id": "b04_declarative_yaml_s"
+            }
+          ]
+        },
+        {
+          "text": "that goal inside etcd,",
+          "start": 20.431,
+          "end": 22.131,
+          "words": [
+            {
+              "word": "that",
+              "start": 20.431,
+              "end": 20.731,
+              "highlight": false,
+              "beat_id": "b04_declarative_yaml_s"
+            },
+            {
+              "word": "goal",
+              "start": 20.731,
+              "end": 20.971,
+              "highlight": false,
+              "beat_id": "b04_declarative_yaml_s"
+            },
+            {
+              "word": "inside",
+              "start": 20.971,
+              "end": 21.471,
+              "highlight": false,
+              "beat_id": "b04_declarative_yaml_s"
+            },
+            {
+              "word": "etcd,",
+              "start": 21.471,
+              "end": 22.131,
+              "highlight": false,
+              "beat_id": "b04_declarative_yaml_s"
+            }
+          ]
+        },
+        {
+          "text": "its distributed",
+          "start": 22.131,
+          "end": 22.911,
+          "words": [
+            {
+              "word": "its",
+              "start": 22.131,
+              "end": 22.371,
+              "highlight": false,
+              "beat_id": "b04_declarative_yaml_s"
+            },
+            {
+              "word": "distributed",
+              "start": 22.371,
+              "end": 22.911,
+              "highlight": true,
+              "beat_id": "b04_declarative_yaml_s"
+            }
+          ]
+        },
+        {
+          "text": "database.",
+          "start": 22.911,
+          "end": 23.451,
+          "words": [
+            {
+              "word": "database.",
+              "start": 22.911,
+              "end": 23.451,
+              "highlight": true,
+              "beat_id": "b04_declarative_yaml_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_control_plane_reco",
+      "arc": "mechanism",
+      "chapter": "Control Plane Reconciliation Loop",
+      "tts_text": "Then a relentless Reconciliation Loop compares desired state against live reality every second.",
+      "caption_text": "Then a relentless Reconciliation Loop compares desired state against live reality every second.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Reconciliation",
+        "Loop",
+        "desired",
+        "against"
+      ],
+      "visual_data": {
+        "title": "CONTROL PLANE RECONCILIATION",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "RECONCILIATION",
+            "before": "Naive assumption: heavy Reconciliation overhead",
+            "after": "Actual: lightweight Reconciliation primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "LOOP",
+            "before": "Unconstrained Loop access",
+            "after": "Scoped & enforced Loop boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "DESIRED",
+            "before": "Full duplication per instance",
+            "after": "Shared desired with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b05_control_plane_reco.wav",
+      "start_sec": 23.9001,
+      "speech_end_sec": 29.6385,
+      "end_sec": 29.7785,
+      "speech_duration_sec": 5.7384,
+      "duration_sec": 5.8784,
+      "words": [
+        {
+          "word": "Then",
+          "start": 23.9,
+          "end": 24.08,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 24.08,
+          "end": 24.3,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "relentless",
+          "start": 24.3,
+          "end": 24.7,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "Reconciliation",
+          "start": 24.7,
+          "end": 25.62,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "Loop",
+          "start": 25.62,
+          "end": 25.96,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "compares",
+          "start": 25.96,
+          "end": 26.68,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "desired",
+          "start": 26.68,
+          "end": 27.2,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "state",
+          "start": 27.2,
+          "end": 27.56,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "against",
+          "start": 27.56,
+          "end": 27.92,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "live",
+          "start": 27.92,
+          "end": 28.28,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "reality",
+          "start": 28.28,
+          "end": 28.82,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "every",
+          "start": 28.82,
+          "end": 29.2,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "second.",
+          "start": 29.2,
+          "end": 29.46,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Then a relentless",
+          "start": 23.9,
+          "end": 24.7,
+          "words": [
+            {
+              "word": "Then",
+              "start": 23.9,
+              "end": 24.08,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "a",
+              "start": 24.08,
+              "end": 24.3,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "relentless",
+              "start": 24.3,
+              "end": 24.7,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "Reconciliation Loop",
+          "start": 24.7,
+          "end": 25.96,
+          "words": [
+            {
+              "word": "Reconciliation",
+              "start": 24.7,
+              "end": 25.62,
+              "highlight": true,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "Loop",
+              "start": 25.62,
+              "end": 25.96,
+              "highlight": true,
+              "beat_id": "b05_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "compares desired state",
+          "start": 25.96,
+          "end": 27.56,
+          "words": [
+            {
+              "word": "compares",
+              "start": 25.96,
+              "end": 26.68,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "desired",
+              "start": 26.68,
+              "end": 27.2,
+              "highlight": true,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "state",
+              "start": 27.2,
+              "end": 27.56,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "against live reality",
+          "start": 27.56,
+          "end": 28.82,
+          "words": [
+            {
+              "word": "against",
+              "start": 27.56,
+              "end": 27.92,
+              "highlight": true,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "live",
+              "start": 27.92,
+              "end": 28.28,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "reality",
+              "start": 28.28,
+              "end": 28.82,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "every second.",
+          "start": 28.82,
+          "end": 29.46,
+          "words": [
+            {
+              "word": "every",
+              "start": 28.82,
+              "end": 29.2,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            },
+            {
+              "word": "second.",
+              "start": 29.2,
+              "end": 29.46,
+              "highlight": false,
+              "beat_id": "b05_control_plane_reco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_control_plane_reco",
+      "arc": "mechanism",
+      "chapter": "Control Plane Reconciliation Loop",
+      "tts_text": "If one container crashes or a worker machine unplugs, the Scheduler immediately spins up a replacement Pod on a healthy node with free CPU and RAM.",
+      "caption_text": "If one container crashes or a worker machine unplugs, the Scheduler immediately spins up a replacement Pod on a healthy node with free CPU and RAM.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b06_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "CPU",
+        "RAM",
+        "Scheduler",
+        "worker"
+      ],
+      "visual_data": {
+        "header": "CONTROL PLANE RECONCILIATION LOOP \u00b7 TOPOLOGY",
+        "root_title": "CPU",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA RAM",
+        "children": [
+          {
+            "title": "RAM",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Scheduler",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "worker",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b06_control_plane_reco.wav",
+      "start_sec": 29.7785,
+      "speech_end_sec": 39.2494,
+      "end_sec": 39.3894,
+      "speech_duration_sec": 9.4709,
+      "duration_sec": 9.6109,
+      "words": [
+        {
+          "word": "If",
+          "start": 29.779,
+          "end": 29.879,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "one",
+          "start": 29.879,
+          "end": 30.119,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "container",
+          "start": 30.119,
+          "end": 30.559,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "crashes",
+          "start": 30.559,
+          "end": 30.998,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "or",
+          "start": 30.998,
+          "end": 31.338,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 31.338,
+          "end": 31.498,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "worker",
+          "start": 31.498,
+          "end": 31.779,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "machine",
+          "start": 31.779,
+          "end": 32.139,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "unplugs,",
+          "start": 32.139,
+          "end": 32.758,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "the",
+          "start": 33.258,
+          "end": 33.299,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "Scheduler",
+          "start": 33.299,
+          "end": 33.779,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "immediately",
+          "start": 33.779,
+          "end": 34.218,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "spins",
+          "start": 34.218,
+          "end": 34.758,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "up",
+          "start": 34.758,
+          "end": 34.979,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 34.979,
+          "end": 35.099,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "replacement",
+          "start": 35.099,
+          "end": 35.498,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "Pod",
+          "start": 35.498,
+          "end": 35.858,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "on",
+          "start": 35.858,
+          "end": 36.038,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 36.038,
+          "end": 36.178,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "healthy",
+          "start": 36.178,
+          "end": 36.398,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "node",
+          "start": 36.398,
+          "end": 36.799,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "with",
+          "start": 36.799,
+          "end": 37.258,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "free",
+          "start": 37.258,
+          "end": 37.538,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "CPU",
+          "start": 37.538,
+          "end": 38.059,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "and",
+          "start": 38.059,
+          "end": 38.579,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "RAM.",
+          "start": 38.579,
+          "end": 38.919,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "If one container crashes",
+          "start": 29.779,
+          "end": 30.998,
+          "words": [
+            {
+              "word": "If",
+              "start": 29.779,
+              "end": 29.879,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "one",
+              "start": 29.879,
+              "end": 30.119,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "container",
+              "start": 30.119,
+              "end": 30.559,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "crashes",
+              "start": 30.559,
+              "end": 30.998,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "or a worker machine",
+          "start": 30.998,
+          "end": 32.139,
+          "words": [
+            {
+              "word": "or",
+              "start": 30.998,
+              "end": 31.338,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "a",
+              "start": 31.338,
+              "end": 31.498,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "worker",
+              "start": 31.498,
+              "end": 31.779,
+              "highlight": true,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "machine",
+              "start": 31.779,
+              "end": 32.139,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "unplugs, the Scheduler",
+          "start": 32.139,
+          "end": 33.779,
+          "words": [
+            {
+              "word": "unplugs,",
+              "start": 32.139,
+              "end": 32.758,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "the",
+              "start": 33.258,
+              "end": 33.299,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "Scheduler",
+              "start": 33.299,
+              "end": 33.779,
+              "highlight": true,
+              "beat_id": "b06_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "immediately spins up a",
+          "start": 33.779,
+          "end": 35.099,
+          "words": [
+            {
+              "word": "immediately",
+              "start": 33.779,
+              "end": 34.218,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "spins",
+              "start": 34.218,
+              "end": 34.758,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "up",
+              "start": 34.758,
+              "end": 34.979,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "a",
+              "start": 34.979,
+              "end": 35.099,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "replacement Pod on a",
+          "start": 35.099,
+          "end": 36.178,
+          "words": [
+            {
+              "word": "replacement",
+              "start": 35.099,
+              "end": 35.498,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "Pod",
+              "start": 35.498,
+              "end": 35.858,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "on",
+              "start": 35.858,
+              "end": 36.038,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "a",
+              "start": 36.038,
+              "end": 36.178,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "healthy node with free",
+          "start": 36.178,
+          "end": 37.538,
+          "words": [
+            {
+              "word": "healthy",
+              "start": 36.178,
+              "end": 36.398,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "node",
+              "start": 36.398,
+              "end": 36.799,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "with",
+              "start": 36.799,
+              "end": 37.258,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "free",
+              "start": 37.258,
+              "end": 37.538,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            }
+          ]
+        },
+        {
+          "text": "CPU and RAM.",
+          "start": 37.538,
+          "end": 38.919,
+          "words": [
+            {
+              "word": "CPU",
+              "start": 37.538,
+              "end": 38.059,
+              "highlight": true,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "and",
+              "start": 38.059,
+              "end": 38.579,
+              "highlight": false,
+              "beat_id": "b06_control_plane_reco"
+            },
+            {
+              "word": "RAM.",
+              "start": 38.579,
+              "end": 38.919,
+              "highlight": true,
+              "beat_id": "b06_control_plane_reco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_scheduler_places_p",
+      "arc": "mechanism",
+      "chapter": "Scheduler places Pods onto",
+      "tts_text": "Because Pods come and go with changing IP addresses, a Kubernetes Service sits in front as an internal load balancer with one stable DNS name.",
+      "caption_text": "Because Pods come and go with changing IP addresses, a Kubernetes Service sits in front as an internal load balancer with one stable DNS name.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "IP",
+        "DNS",
+        "Service",
+        "Kubernetes"
+      ],
+      "visual_data": {
+        "header": "SCHEDULER PLACES PODS ONTO \u00b7 STACK ANATOMY",
+        "subtitle": "HOW KUBERNETES ORCHESTRATES DOCKER \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Docker runs containers; Kubernetes",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Declarative YAML sets Desired",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Control Plane Reconciliation Loop",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Scheduler places Pods onto healthy",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Kubernetes Services give unstable",
+            "highlight": false
+          }
+        ],
+        "footer": "BECAUSE PODS COME AND GO WITH"
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b07_scheduler_places_p.wav",
+      "start_sec": 39.3894,
+      "speech_end_sec": 48.4248,
+      "end_sec": 48.5648,
+      "speech_duration_sec": 9.0354,
+      "duration_sec": 9.1754,
+      "words": [
+        {
+          "word": "Because",
+          "start": 39.389,
+          "end": 39.649,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "Pods",
+          "start": 39.649,
+          "end": 40.029,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "come",
+          "start": 40.029,
+          "end": 40.309,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "and",
+          "start": 40.309,
+          "end": 40.449,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "go",
+          "start": 40.449,
+          "end": 40.649,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "with",
+          "start": 40.649,
+          "end": 40.869,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "changing",
+          "start": 40.869,
+          "end": 41.249,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "IP",
+          "start": 41.249,
+          "end": 41.729,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "addresses,",
+          "start": 41.729,
+          "end": 42.269,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "a",
+          "start": 42.829,
+          "end": 42.869,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "Kubernetes",
+          "start": 42.869,
+          "end": 43.509,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "Service",
+          "start": 43.509,
+          "end": 43.809,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "sits",
+          "start": 43.809,
+          "end": 44.109,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "in",
+          "start": 44.109,
+          "end": 44.349,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "front",
+          "start": 44.349,
+          "end": 44.569,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "as",
+          "start": 44.569,
+          "end": 44.869,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "an",
+          "start": 44.869,
+          "end": 44.989,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "internal",
+          "start": 44.989,
+          "end": 45.409,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "load",
+          "start": 45.409,
+          "end": 45.709,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "balancer",
+          "start": 45.709,
+          "end": 46.269,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "with",
+          "start": 46.269,
+          "end": 46.749,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "one",
+          "start": 46.749,
+          "end": 47.049,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "stable",
+          "start": 47.049,
+          "end": 47.509,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "DNS",
+          "start": 47.509,
+          "end": 47.989,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "name.",
+          "start": 47.989,
+          "end": 48.309,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Because Pods come and",
+          "start": 39.389,
+          "end": 40.449,
+          "words": [
+            {
+              "word": "Because",
+              "start": 39.389,
+              "end": 39.649,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "Pods",
+              "start": 39.649,
+              "end": 40.029,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "come",
+              "start": 40.029,
+              "end": 40.309,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "and",
+              "start": 40.309,
+              "end": 40.449,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            }
+          ]
+        },
+        {
+          "text": "go with changing IP",
+          "start": 40.449,
+          "end": 41.729,
+          "words": [
+            {
+              "word": "go",
+              "start": 40.449,
+              "end": 40.649,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "with",
+              "start": 40.649,
+              "end": 40.869,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "changing",
+              "start": 40.869,
+              "end": 41.249,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "IP",
+              "start": 41.249,
+              "end": 41.729,
+              "highlight": true,
+              "beat_id": "b07_scheduler_places_p"
+            }
+          ]
+        },
+        {
+          "text": "addresses, a Kubernetes",
+          "start": 41.729,
+          "end": 43.509,
+          "words": [
+            {
+              "word": "addresses,",
+              "start": 41.729,
+              "end": 42.269,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "a",
+              "start": 42.829,
+              "end": 42.869,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "Kubernetes",
+              "start": 42.869,
+              "end": 43.509,
+              "highlight": true,
+              "beat_id": "b07_scheduler_places_p"
+            }
+          ]
+        },
+        {
+          "text": "Service sits in front",
+          "start": 43.509,
+          "end": 44.569,
+          "words": [
+            {
+              "word": "Service",
+              "start": 43.509,
+              "end": 43.809,
+              "highlight": true,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "sits",
+              "start": 43.809,
+              "end": 44.109,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "in",
+              "start": 44.109,
+              "end": 44.349,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "front",
+              "start": 44.349,
+              "end": 44.569,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            }
+          ]
+        },
+        {
+          "text": "as an internal load",
+          "start": 44.569,
+          "end": 45.709,
+          "words": [
+            {
+              "word": "as",
+              "start": 44.569,
+              "end": 44.869,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "an",
+              "start": 44.869,
+              "end": 44.989,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "internal",
+              "start": 44.989,
+              "end": 45.409,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "load",
+              "start": 45.409,
+              "end": 45.709,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            }
+          ]
+        },
+        {
+          "text": "balancer with one stable",
+          "start": 45.709,
+          "end": 47.509,
+          "words": [
+            {
+              "word": "balancer",
+              "start": 45.709,
+              "end": 46.269,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "with",
+              "start": 46.269,
+              "end": 46.749,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "one",
+              "start": 46.749,
+              "end": 47.049,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "stable",
+              "start": 47.049,
+              "end": 47.509,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            }
+          ]
+        },
+        {
+          "text": "DNS name.",
+          "start": 47.509,
+          "end": 48.309,
+          "words": [
+            {
+              "word": "DNS",
+              "start": 47.509,
+              "end": 47.989,
+              "highlight": true,
+              "beat_id": "b07_scheduler_places_p"
+            },
+            {
+              "word": "name.",
+              "start": 47.989,
+              "end": 48.309,
+              "highlight": false,
+              "beat_id": "b07_scheduler_places_p"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_kubernetes_service",
+      "arc": "payoff",
+      "chapter": "Kubernetes Services give unstable",
+      "tts_text": "Zero manual SSH, zero paging engineers at midnight\u2014just automatic self-healing and zero-downtime rolling updates.",
+      "caption_text": "Zero manual SSH, zero paging engineers at midnight\u2014just automatic self-healing and zero-downtime rolling updates.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "SSH",
+        "self-healing",
+        "zero-downtime",
+        "Zero"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_kubernetes_orchestrates",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How Kubernetes Orchestrates Docker)",
+          "\u25bc Subsystem: SSH",
+          "\u25bc Active Primitive: self-healing"
+        ],
+        "highlight_label": "SSH: self-healing -> zero-downtime",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "SSH",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "self-healing",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "zero-downtime",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "ZERO MANUAL SSH, ZERO PAGING"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b08_kubernetes_service.wav",
+      "start_sec": 48.5648,
+      "speech_end_sec": 56.4592,
+      "end_sec": 56.5992,
+      "speech_duration_sec": 7.8944,
+      "duration_sec": 8.0344,
+      "words": [
+        {
+          "word": "Zero",
+          "start": 48.565,
+          "end": 48.905,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "manual",
+          "start": 48.905,
+          "end": 49.345,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "SSH,",
+          "start": 49.345,
+          "end": 49.865,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "zero",
+          "start": 50.745,
+          "end": 50.785,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "paging",
+          "start": 50.745,
+          "end": 51.185,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "engineers",
+          "start": 51.185,
+          "end": 51.705,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "at",
+          "start": 51.705,
+          "end": 51.905,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "midnight\u2014just",
+          "start": 51.905,
+          "end": 53.005,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "automatic",
+          "start": 53.005,
+          "end": 53.525,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "self-healing",
+          "start": 53.525,
+          "end": 54.345,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "and",
+          "start": 54.345,
+          "end": 54.545,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "zero-downtime",
+          "start": 54.545,
+          "end": 55.485,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "rolling",
+          "start": 55.485,
+          "end": 55.785,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "updates.",
+          "start": 55.785,
+          "end": 56.205,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Zero manual SSH,",
+          "start": 48.565,
+          "end": 49.865,
+          "words": [
+            {
+              "word": "Zero",
+              "start": 48.565,
+              "end": 48.905,
+              "highlight": true,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "manual",
+              "start": 48.905,
+              "end": 49.345,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "SSH,",
+              "start": 49.345,
+              "end": 49.865,
+              "highlight": true,
+              "beat_id": "b08_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "zero paging engineers at",
+          "start": 50.745,
+          "end": 51.905,
+          "words": [
+            {
+              "word": "zero",
+              "start": 50.745,
+              "end": 50.785,
+              "highlight": true,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "paging",
+              "start": 50.745,
+              "end": 51.185,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "engineers",
+              "start": 51.185,
+              "end": 51.705,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "at",
+              "start": 51.705,
+              "end": 51.905,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "midnight\u2014just automatic",
+          "start": 51.905,
+          "end": 53.525,
+          "words": [
+            {
+              "word": "midnight\u2014just",
+              "start": 51.905,
+              "end": 53.005,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "automatic",
+              "start": 53.005,
+              "end": 53.525,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "self-healing and",
+          "start": 53.525,
+          "end": 54.545,
+          "words": [
+            {
+              "word": "self-healing",
+              "start": 53.525,
+              "end": 54.345,
+              "highlight": true,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "and",
+              "start": 54.345,
+              "end": 54.545,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "zero-downtime rolling",
+          "start": 54.545,
+          "end": 55.785,
+          "words": [
+            {
+              "word": "zero-downtime",
+              "start": 54.545,
+              "end": 55.485,
+              "highlight": true,
+              "beat_id": "b08_kubernetes_service"
+            },
+            {
+              "word": "rolling",
+              "start": 55.485,
+              "end": 55.785,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "updates.",
+          "start": 55.785,
+          "end": 56.205,
+          "words": [
+            {
+              "word": "updates.",
+              "start": 55.785,
+              "end": 56.205,
+              "highlight": false,
+              "beat_id": "b08_kubernetes_service"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_kubernetes_service",
+      "arc": "payoff",
+      "chapter": "Kubernetes Services give unstable",
+      "tts_text": "Inspect live Pods and nodes yourself with kube-control get pods dash o wide.",
+      "caption_text": "Inspect live Pods and nodes yourself with kubectl get pods dash o wide.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Inspect",
+        "Pods",
+        "kubectl"
+      ],
+      "visual_data": {
+        "header": "KUBERNETES SERVICES GIVE UNSTABLE \u00b7 TOPOLOGY",
+        "root_title": "INSPECT",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA PODS",
+        "children": [
+          {
+            "title": "Pods",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "kubectl",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Output",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b09_kubernetes_service.wav",
+      "start_sec": 56.5992,
+      "speech_end_sec": 61.1929,
+      "end_sec": 61.3329,
+      "speech_duration_sec": 4.5937,
+      "duration_sec": 4.7337,
+      "words": [
+        {
+          "word": "Inspect",
+          "start": 56.599,
+          "end": 56.919,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "live",
+          "start": 56.919,
+          "end": 57.239,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "Pods",
+          "start": 57.239,
+          "end": 57.599,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "and",
+          "start": 57.599,
+          "end": 57.819,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "nodes",
+          "start": 57.819,
+          "end": 58.079,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "yourself",
+          "start": 58.079,
+          "end": 58.439,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "with",
+          "start": 58.439,
+          "end": 58.679,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "kubectl",
+          "start": 58.679,
+          "end": 59.379,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "get",
+          "start": 59.379,
+          "end": 59.859,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "pods",
+          "start": 59.859,
+          "end": 60.279,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "dash",
+          "start": 60.279,
+          "end": 60.579,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "o",
+          "start": 60.579,
+          "end": 60.799,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "wide.",
+          "start": 60.799,
+          "end": 61.059,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Inspect live Pods and",
+          "start": 56.599,
+          "end": 57.819,
+          "words": [
+            {
+              "word": "Inspect",
+              "start": 56.599,
+              "end": 56.919,
+              "highlight": true,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "live",
+              "start": 56.919,
+              "end": 57.239,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "Pods",
+              "start": 57.239,
+              "end": 57.599,
+              "highlight": true,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "and",
+              "start": 57.599,
+              "end": 57.819,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "nodes yourself with",
+          "start": 57.819,
+          "end": 58.679,
+          "words": [
+            {
+              "word": "nodes",
+              "start": 57.819,
+              "end": 58.079,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "yourself",
+              "start": 58.079,
+              "end": 58.439,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "with",
+              "start": 58.439,
+              "end": 58.679,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "kubectl get pods dash",
+          "start": 58.679,
+          "end": 60.579,
+          "words": [
+            {
+              "word": "kubectl",
+              "start": 58.679,
+              "end": 59.379,
+              "highlight": true,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "get",
+              "start": 59.379,
+              "end": 59.859,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "pods",
+              "start": 59.859,
+              "end": 60.279,
+              "highlight": true,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "dash",
+              "start": 60.279,
+              "end": 60.579,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            }
+          ]
+        },
+        {
+          "text": "o wide.",
+          "start": 60.579,
+          "end": 61.059,
+          "words": [
+            {
+              "word": "o",
+              "start": 60.579,
+              "end": 60.799,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            },
+            {
+              "word": "wide.",
+              "start": 60.799,
+              "end": 61.059,
+              "highlight": false,
+              "beat_id": "b09_kubernetes_service"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_verify_self_healin",
+      "arc": "payoff",
+      "chapter": "Verify self-healing live with",
+      "tts_text": "Next in our backend series: how those containers prove who you are\u2014J-W-T versus Session Cookies.",
+      "caption_text": "Next in our backend series: how those containers prove who you are\u2014JWT versus Session Cookies.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "steps_roadmap",
+      "visual_template": "steps_roadmap",
+      "sfx": "success_chime",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "JWT",
+        "Session",
+        "Cookies",
+        "Next"
+      ],
+      "visual_data": {
+        "eyebrow": "CORE ARCHITECTURE BREAKDOWN",
+        "title": "3 KEY PILLARS",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Docker runs containers; Kubernetes",
+            "sub": "Docker runs containers; Kubernetes manages clusters of ...",
+            "accent": "emerald"
+          },
+          {
+            "num": "02",
+            "title": "Declarative YAML sets Desired",
+            "sub": "Declarative YAML sets Desired State inside etcd",
+            "accent": "violet"
+          },
+          {
+            "num": "03",
+            "title": "Control Plane Reconciliation Loop",
+            "sub": "Control Plane Reconciliation Loop fixes crashed Pods au...",
+            "accent": "cyan"
+          }
+        ]
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b10_verify_self_healin.wav",
+      "start_sec": 61.3329,
+      "speech_end_sec": 67.6435,
+      "end_sec": 67.7835,
+      "speech_duration_sec": 6.3106,
+      "duration_sec": 6.4506,
+      "words": [
+        {
+          "word": "Next",
+          "start": 61.333,
+          "end": 61.553,
+          "highlight": true,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "in",
+          "start": 61.553,
+          "end": 61.713,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "our",
+          "start": 61.713,
+          "end": 61.853,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "backend",
+          "start": 61.853,
+          "end": 62.193,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "series:",
+          "start": 62.193,
+          "end": 62.653,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "how",
+          "start": 63.193,
+          "end": 63.293,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "those",
+          "start": 63.293,
+          "end": 63.553,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "containers",
+          "start": 63.553,
+          "end": 63.973,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "prove",
+          "start": 63.973,
+          "end": 64.353,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "who",
+          "start": 64.353,
+          "end": 64.613,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "you",
+          "start": 64.613,
+          "end": 64.813,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "are\u2014JWT",
+          "start": 64.813,
+          "end": 66.253,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "versus",
+          "start": 66.253,
+          "end": 66.613,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "Session",
+          "start": 66.613,
+          "end": 67.053,
+          "highlight": true,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "Cookies.",
+          "start": 67.053,
+          "end": 67.313,
+          "highlight": true,
+          "beat_id": "b10_verify_self_healin"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Next in our backend",
+          "start": 61.333,
+          "end": 62.193,
+          "words": [
+            {
+              "word": "Next",
+              "start": 61.333,
+              "end": 61.553,
+              "highlight": true,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "in",
+              "start": 61.553,
+              "end": 61.713,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "our",
+              "start": 61.713,
+              "end": 61.853,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "backend",
+              "start": 61.853,
+              "end": 62.193,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            }
+          ]
+        },
+        {
+          "text": "series: how those",
+          "start": 62.193,
+          "end": 63.553,
+          "words": [
+            {
+              "word": "series:",
+              "start": 62.193,
+              "end": 62.653,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "how",
+              "start": 63.193,
+              "end": 63.293,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "those",
+              "start": 63.293,
+              "end": 63.553,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            }
+          ]
+        },
+        {
+          "text": "containers prove who you",
+          "start": 63.553,
+          "end": 64.813,
+          "words": [
+            {
+              "word": "containers",
+              "start": 63.553,
+              "end": 63.973,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "prove",
+              "start": 63.973,
+              "end": 64.353,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "who",
+              "start": 64.353,
+              "end": 64.613,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "you",
+              "start": 64.613,
+              "end": 64.813,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            }
+          ]
+        },
+        {
+          "text": "are\u2014JWT versus Session",
+          "start": 64.813,
+          "end": 67.053,
+          "words": [
+            {
+              "word": "are\u2014JWT",
+              "start": 64.813,
+              "end": 66.253,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "versus",
+              "start": 66.253,
+              "end": 66.613,
+              "highlight": false,
+              "beat_id": "b10_verify_self_healin"
+            },
+            {
+              "word": "Session",
+              "start": 66.613,
+              "end": 67.053,
+              "highlight": true,
+              "beat_id": "b10_verify_self_healin"
+            }
+          ]
+        },
+        {
+          "text": "Cookies.",
+          "start": 67.053,
+          "end": 67.313,
+          "words": [
+            {
+              "word": "Cookies.",
+              "start": 67.053,
+              "end": 67.313,
+              "highlight": true,
+              "beat_id": "b10_verify_self_healin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Because running apps in production starts when...",
+      "caption_text": "Because running apps in production starts when...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "running",
+        "production"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How Kubernetes Orchestrates Docker \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How Kubernetes",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 10,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\beats\\b11_takeaway_next_step.wav",
+      "start_sec": 67.7835,
+      "speech_end_sec": 70.0616,
+      "end_sec": 70.2016,
+      "speech_duration_sec": 2.2781,
+      "duration_sec": 2.4181,
+      "words": [
+        {
+          "word": "Because",
+          "start": 67.784,
+          "end": 68.044,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "running",
+          "start": 68.044,
+          "end": 68.424,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "apps",
+          "start": 68.424,
+          "end": 68.743,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 68.743,
+          "end": 68.904,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "production",
+          "start": 68.904,
+          "end": 69.224,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "starts",
+          "start": 69.224,
+          "end": 69.624,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "when...",
+          "start": 69.624,
+          "end": 70.023,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Because running apps in",
+          "start": 67.784,
+          "end": 68.904,
+          "words": [
+            {
+              "word": "Because",
+              "start": 67.784,
+              "end": 68.044,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "running",
+              "start": 68.044,
+              "end": 68.424,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "apps",
+              "start": 68.424,
+              "end": 68.743,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "in",
+              "start": 68.743,
+              "end": 68.904,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "production starts",
+          "start": 68.904,
+          "end": 69.624,
+          "words": [
+            {
+              "word": "production",
+              "start": 68.904,
+              "end": 69.224,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "starts",
+              "start": 69.224,
+              "end": 69.624,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "when...",
+          "start": 69.624,
+          "end": 70.023,
+          "words": [
+            {
+              "word": "when...",
+              "start": 69.624,
+              "end": 70.023,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 4212,
+  "words": [
+    {
+      "word": "Docker",
+      "start": 0.12,
+      "end": 0.4,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "runs",
+      "start": 0.4,
+      "end": 0.66,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "one",
+      "start": 0.66,
+      "end": 0.96,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "container",
+      "start": 0.96,
+      "end": 1.38,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "cleanly\u2014so",
+      "start": 1.38,
+      "end": 2.44,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "what",
+      "start": 2.44,
+      "end": 2.58,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "happens",
+      "start": 2.58,
+      "end": 2.88,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "when",
+      "start": 2.88,
+      "end": 3.1,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "traffic",
+      "start": 3.1,
+      "end": 3.38,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "spikes",
+      "start": 3.38,
+      "end": 3.78,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "ten",
+      "start": 3.78,
+      "end": 4.04,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "times",
+      "start": 4.04,
+      "end": 4.46,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "at",
+      "start": 4.46,
+      "end": 4.6,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "three",
+      "start": 4.6,
+      "end": 4.86,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "A.M.",
+      "start": 4.86,
+      "end": 5.82,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "or",
+      "start": 6.18,
+      "end": 6.28,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "a",
+      "start": 6.28,
+      "end": 6.4,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "whole",
+      "start": 6.4,
+      "end": 6.6,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "server",
+      "start": 6.6,
+      "end": 6.94,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "dies?",
+      "start": 6.94,
+      "end": 7.3,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "That",
+      "start": 7.727,
+      "end": 7.827,
+      "highlight": false,
+      "beat_id": "b02_docker_runs_contai"
+    },
+    {
+      "word": "is",
+      "start": 7.827,
+      "end": 7.907,
+      "highlight": false,
+      "beat_id": "b02_docker_runs_contai"
+    },
+    {
+      "word": "why",
+      "start": 7.907,
+      "end": 8.107,
+      "highlight": false,
+      "beat_id": "b02_docker_runs_contai"
+    },
+    {
+      "word": "Kubernetes",
+      "start": 8.107,
+      "end": 8.767,
+      "highlight": true,
+      "beat_id": "b02_docker_runs_contai"
+    },
+    {
+      "word": "exists.",
+      "start": 8.767,
+      "end": 9.127,
+      "highlight": true,
+      "beat_id": "b02_docker_runs_contai"
+    },
+    {
+      "word": "Instead",
+      "start": 9.571,
+      "end": 9.851,
+      "highlight": true,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "of",
+      "start": 9.851,
+      "end": 9.991,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "manually",
+      "start": 9.991,
+      "end": 10.391,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "starting",
+      "start": 10.391,
+      "end": 10.831,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "containers",
+      "start": 10.831,
+      "end": 11.291,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "on",
+      "start": 11.291,
+      "end": 11.571,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "servers,",
+      "start": 11.571,
+      "end": 11.991,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "you",
+      "start": 12.511,
+      "end": 12.591,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "hand",
+      "start": 12.591,
+      "end": 12.831,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "Kubernetes",
+      "start": 12.831,
+      "end": 13.591,
+      "highlight": true,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "a",
+      "start": 13.591,
+      "end": 13.791,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "simple",
+      "start": 13.791,
+      "end": 14.151,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "YAML",
+      "start": 14.151,
+      "end": 14.591,
+      "highlight": true,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "file",
+      "start": 14.591,
+      "end": 14.931,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "describing",
+      "start": 14.931,
+      "end": 15.431,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "your",
+      "start": 15.431,
+      "end": 15.691,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "Desired",
+      "start": 15.691,
+      "end": 16.131,
+      "highlight": true,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "State\u2014say,",
+      "start": 16.131,
+      "end": 17.131,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "five",
+      "start": 17.571,
+      "end": 17.851,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "copies",
+      "start": 17.851,
+      "end": 18.231,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "of",
+      "start": 18.231,
+      "end": 18.431,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "your",
+      "start": 18.431,
+      "end": 18.551,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "payments",
+      "start": 18.551,
+      "end": 18.811,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "app.",
+      "start": 18.811,
+      "end": 19.171,
+      "highlight": false,
+      "beat_id": "b03_docker_runs_contai"
+    },
+    {
+      "word": "The",
+      "start": 19.351,
+      "end": 19.491,
+      "highlight": false,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "Control",
+      "start": 19.491,
+      "end": 19.791,
+      "highlight": true,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "Plane",
+      "start": 19.791,
+      "end": 20.091,
+      "highlight": true,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "saves",
+      "start": 20.091,
+      "end": 20.431,
+      "highlight": false,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "that",
+      "start": 20.431,
+      "end": 20.731,
+      "highlight": false,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "goal",
+      "start": 20.731,
+      "end": 20.971,
+      "highlight": false,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "inside",
+      "start": 20.971,
+      "end": 21.471,
+      "highlight": false,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "etcd,",
+      "start": 21.471,
+      "end": 22.131,
+      "highlight": false,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "its",
+      "start": 22.131,
+      "end": 22.371,
+      "highlight": false,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "distributed",
+      "start": 22.371,
+      "end": 22.911,
+      "highlight": true,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "database.",
+      "start": 22.911,
+      "end": 23.451,
+      "highlight": true,
+      "beat_id": "b04_declarative_yaml_s"
+    },
+    {
+      "word": "Then",
+      "start": 23.9,
+      "end": 24.08,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "a",
+      "start": 24.08,
+      "end": 24.3,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "relentless",
+      "start": 24.3,
+      "end": 24.7,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "Reconciliation",
+      "start": 24.7,
+      "end": 25.62,
+      "highlight": true,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "Loop",
+      "start": 25.62,
+      "end": 25.96,
+      "highlight": true,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "compares",
+      "start": 25.96,
+      "end": 26.68,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "desired",
+      "start": 26.68,
+      "end": 27.2,
+      "highlight": true,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "state",
+      "start": 27.2,
+      "end": 27.56,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "against",
+      "start": 27.56,
+      "end": 27.92,
+      "highlight": true,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "live",
+      "start": 27.92,
+      "end": 28.28,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "reality",
+      "start": 28.28,
+      "end": 28.82,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "every",
+      "start": 28.82,
+      "end": 29.2,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "second.",
+      "start": 29.2,
+      "end": 29.46,
+      "highlight": false,
+      "beat_id": "b05_control_plane_reco"
+    },
+    {
+      "word": "If",
+      "start": 29.779,
+      "end": 29.879,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "one",
+      "start": 29.879,
+      "end": 30.119,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "container",
+      "start": 30.119,
+      "end": 30.559,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "crashes",
+      "start": 30.559,
+      "end": 30.998,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "or",
+      "start": 30.998,
+      "end": 31.338,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "a",
+      "start": 31.338,
+      "end": 31.498,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "worker",
+      "start": 31.498,
+      "end": 31.779,
+      "highlight": true,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "machine",
+      "start": 31.779,
+      "end": 32.139,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "unplugs,",
+      "start": 32.139,
+      "end": 32.758,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "the",
+      "start": 33.258,
+      "end": 33.299,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "Scheduler",
+      "start": 33.299,
+      "end": 33.779,
+      "highlight": true,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "immediately",
+      "start": 33.779,
+      "end": 34.218,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "spins",
+      "start": 34.218,
+      "end": 34.758,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "up",
+      "start": 34.758,
+      "end": 34.979,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "a",
+      "start": 34.979,
+      "end": 35.099,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "replacement",
+      "start": 35.099,
+      "end": 35.498,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "Pod",
+      "start": 35.498,
+      "end": 35.858,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "on",
+      "start": 35.858,
+      "end": 36.038,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "a",
+      "start": 36.038,
+      "end": 36.178,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "healthy",
+      "start": 36.178,
+      "end": 36.398,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "node",
+      "start": 36.398,
+      "end": 36.799,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "with",
+      "start": 36.799,
+      "end": 37.258,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "free",
+      "start": 37.258,
+      "end": 37.538,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "CPU",
+      "start": 37.538,
+      "end": 38.059,
+      "highlight": true,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "and",
+      "start": 38.059,
+      "end": 38.579,
+      "highlight": false,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "RAM.",
+      "start": 38.579,
+      "end": 38.919,
+      "highlight": true,
+      "beat_id": "b06_control_plane_reco"
+    },
+    {
+      "word": "Because",
+      "start": 39.389,
+      "end": 39.649,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "Pods",
+      "start": 39.649,
+      "end": 40.029,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "come",
+      "start": 40.029,
+      "end": 40.309,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "and",
+      "start": 40.309,
+      "end": 40.449,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "go",
+      "start": 40.449,
+      "end": 40.649,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "with",
+      "start": 40.649,
+      "end": 40.869,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "changing",
+      "start": 40.869,
+      "end": 41.249,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "IP",
+      "start": 41.249,
+      "end": 41.729,
+      "highlight": true,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "addresses,",
+      "start": 41.729,
+      "end": 42.269,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "a",
+      "start": 42.829,
+      "end": 42.869,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "Kubernetes",
+      "start": 42.869,
+      "end": 43.509,
+      "highlight": true,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "Service",
+      "start": 43.509,
+      "end": 43.809,
+      "highlight": true,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "sits",
+      "start": 43.809,
+      "end": 44.109,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "in",
+      "start": 44.109,
+      "end": 44.349,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "front",
+      "start": 44.349,
+      "end": 44.569,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "as",
+      "start": 44.569,
+      "end": 44.869,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "an",
+      "start": 44.869,
+      "end": 44.989,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "internal",
+      "start": 44.989,
+      "end": 45.409,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "load",
+      "start": 45.409,
+      "end": 45.709,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "balancer",
+      "start": 45.709,
+      "end": 46.269,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "with",
+      "start": 46.269,
+      "end": 46.749,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "one",
+      "start": 46.749,
+      "end": 47.049,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "stable",
+      "start": 47.049,
+      "end": 47.509,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "DNS",
+      "start": 47.509,
+      "end": 47.989,
+      "highlight": true,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "name.",
+      "start": 47.989,
+      "end": 48.309,
+      "highlight": false,
+      "beat_id": "b07_scheduler_places_p"
+    },
+    {
+      "word": "Zero",
+      "start": 48.565,
+      "end": 48.905,
+      "highlight": true,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "manual",
+      "start": 48.905,
+      "end": 49.345,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "SSH,",
+      "start": 49.345,
+      "end": 49.865,
+      "highlight": true,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "zero",
+      "start": 50.745,
+      "end": 50.785,
+      "highlight": true,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "paging",
+      "start": 50.745,
+      "end": 51.185,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "engineers",
+      "start": 51.185,
+      "end": 51.705,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "at",
+      "start": 51.705,
+      "end": 51.905,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "midnight\u2014just",
+      "start": 51.905,
+      "end": 53.005,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "automatic",
+      "start": 53.005,
+      "end": 53.525,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "self-healing",
+      "start": 53.525,
+      "end": 54.345,
+      "highlight": true,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "and",
+      "start": 54.345,
+      "end": 54.545,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "zero-downtime",
+      "start": 54.545,
+      "end": 55.485,
+      "highlight": true,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "rolling",
+      "start": 55.485,
+      "end": 55.785,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "updates.",
+      "start": 55.785,
+      "end": 56.205,
+      "highlight": false,
+      "beat_id": "b08_kubernetes_service"
+    },
+    {
+      "word": "Inspect",
+      "start": 56.599,
+      "end": 56.919,
+      "highlight": true,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "live",
+      "start": 56.919,
+      "end": 57.239,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "Pods",
+      "start": 57.239,
+      "end": 57.599,
+      "highlight": true,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "and",
+      "start": 57.599,
+      "end": 57.819,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "nodes",
+      "start": 57.819,
+      "end": 58.079,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "yourself",
+      "start": 58.079,
+      "end": 58.439,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "with",
+      "start": 58.439,
+      "end": 58.679,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "kubectl",
+      "start": 58.679,
+      "end": 59.379,
+      "highlight": true,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "get",
+      "start": 59.379,
+      "end": 59.859,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "pods",
+      "start": 59.859,
+      "end": 60.279,
+      "highlight": true,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "dash",
+      "start": 60.279,
+      "end": 60.579,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "o",
+      "start": 60.579,
+      "end": 60.799,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "wide.",
+      "start": 60.799,
+      "end": 61.059,
+      "highlight": false,
+      "beat_id": "b09_kubernetes_service"
+    },
+    {
+      "word": "Next",
+      "start": 61.333,
+      "end": 61.553,
+      "highlight": true,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "in",
+      "start": 61.553,
+      "end": 61.713,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "our",
+      "start": 61.713,
+      "end": 61.853,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "backend",
+      "start": 61.853,
+      "end": 62.193,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "series:",
+      "start": 62.193,
+      "end": 62.653,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "how",
+      "start": 63.193,
+      "end": 63.293,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "those",
+      "start": 63.293,
+      "end": 63.553,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "containers",
+      "start": 63.553,
+      "end": 63.973,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "prove",
+      "start": 63.973,
+      "end": 64.353,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "who",
+      "start": 64.353,
+      "end": 64.613,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "you",
+      "start": 64.613,
+      "end": 64.813,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "are\u2014JWT",
+      "start": 64.813,
+      "end": 66.253,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "versus",
+      "start": 66.253,
+      "end": 66.613,
+      "highlight": false,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "Session",
+      "start": 66.613,
+      "end": 67.053,
+      "highlight": true,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "Cookies.",
+      "start": 67.053,
+      "end": 67.313,
+      "highlight": true,
+      "beat_id": "b10_verify_self_healin"
+    },
+    {
+      "word": "Because",
+      "start": 67.784,
+      "end": 68.044,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "running",
+      "start": 68.044,
+      "end": 68.424,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "apps",
+      "start": 68.424,
+      "end": 68.743,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "in",
+      "start": 68.743,
+      "end": 68.904,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "production",
+      "start": 68.904,
+      "end": 69.224,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "starts",
+      "start": 69.224,
+      "end": 69.624,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "when...",
+      "start": 69.624,
+      "end": 70.023,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Docker runs one",
+      "start": 0.12,
+      "end": 0.96,
+      "words": [
+        {
+          "word": "Docker",
+          "start": 0.12,
+          "end": 0.4,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "runs",
+          "start": 0.4,
+          "end": 0.66,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "one",
+          "start": 0.66,
+          "end": 0.96,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "container cleanly\u2014so",
+      "start": 0.96,
+      "end": 2.44,
+      "words": [
+        {
+          "word": "container",
+          "start": 0.96,
+          "end": 1.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "cleanly\u2014so",
+          "start": 1.38,
+          "end": 2.44,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "what happens when",
+      "start": 2.44,
+      "end": 3.1,
+      "words": [
+        {
+          "word": "what",
+          "start": 2.44,
+          "end": 2.58,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "happens",
+          "start": 2.58,
+          "end": 2.88,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "when",
+          "start": 2.88,
+          "end": 3.1,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "traffic spikes ten times",
+      "start": 3.1,
+      "end": 4.46,
+      "words": [
+        {
+          "word": "traffic",
+          "start": 3.1,
+          "end": 3.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "spikes",
+          "start": 3.38,
+          "end": 3.78,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "ten",
+          "start": 3.78,
+          "end": 4.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "times",
+          "start": 4.04,
+          "end": 4.46,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "at three A.M.",
+      "start": 4.46,
+      "end": 5.82,
+      "words": [
+        {
+          "word": "at",
+          "start": 4.46,
+          "end": 4.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "three",
+          "start": 4.6,
+          "end": 4.86,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "A.M.",
+          "start": 4.86,
+          "end": 5.82,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "or a whole server",
+      "start": 6.18,
+      "end": 6.94,
+      "words": [
+        {
+          "word": "or",
+          "start": 6.18,
+          "end": 6.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 6.28,
+          "end": 6.4,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "whole",
+          "start": 6.4,
+          "end": 6.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "server",
+          "start": 6.6,
+          "end": 6.94,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "dies?",
+      "start": 6.94,
+      "end": 7.3,
+      "words": [
+        {
+          "word": "dies?",
+          "start": 6.94,
+          "end": 7.3,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "That is why Kubernetes",
+      "start": 7.727,
+      "end": 8.767,
+      "words": [
+        {
+          "word": "That",
+          "start": 7.727,
+          "end": 7.827,
+          "highlight": false,
+          "beat_id": "b02_docker_runs_contai"
+        },
+        {
+          "word": "is",
+          "start": 7.827,
+          "end": 7.907,
+          "highlight": false,
+          "beat_id": "b02_docker_runs_contai"
+        },
+        {
+          "word": "why",
+          "start": 7.907,
+          "end": 8.107,
+          "highlight": false,
+          "beat_id": "b02_docker_runs_contai"
+        },
+        {
+          "word": "Kubernetes",
+          "start": 8.107,
+          "end": 8.767,
+          "highlight": true,
+          "beat_id": "b02_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "exists.",
+      "start": 8.767,
+      "end": 9.127,
+      "words": [
+        {
+          "word": "exists.",
+          "start": 8.767,
+          "end": 9.127,
+          "highlight": true,
+          "beat_id": "b02_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "Instead of manually",
+      "start": 9.571,
+      "end": 10.391,
+      "words": [
+        {
+          "word": "Instead",
+          "start": 9.571,
+          "end": 9.851,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "of",
+          "start": 9.851,
+          "end": 9.991,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "manually",
+          "start": 9.991,
+          "end": 10.391,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "starting containers on",
+      "start": 10.391,
+      "end": 11.571,
+      "words": [
+        {
+          "word": "starting",
+          "start": 10.391,
+          "end": 10.831,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "containers",
+          "start": 10.831,
+          "end": 11.291,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "on",
+          "start": 11.291,
+          "end": 11.571,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "servers, you hand",
+      "start": 11.571,
+      "end": 12.831,
+      "words": [
+        {
+          "word": "servers,",
+          "start": 11.571,
+          "end": 11.991,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "you",
+          "start": 12.511,
+          "end": 12.591,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "hand",
+          "start": 12.591,
+          "end": 12.831,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "Kubernetes a simple YAML",
+      "start": 12.831,
+      "end": 14.591,
+      "words": [
+        {
+          "word": "Kubernetes",
+          "start": 12.831,
+          "end": 13.591,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "a",
+          "start": 13.591,
+          "end": 13.791,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "simple",
+          "start": 13.791,
+          "end": 14.151,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "YAML",
+          "start": 14.151,
+          "end": 14.591,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "file describing your",
+      "start": 14.591,
+      "end": 15.691,
+      "words": [
+        {
+          "word": "file",
+          "start": 14.591,
+          "end": 14.931,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "describing",
+          "start": 14.931,
+          "end": 15.431,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "your",
+          "start": 15.431,
+          "end": 15.691,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "Desired State\u2014say,",
+      "start": 15.691,
+      "end": 17.131,
+      "words": [
+        {
+          "word": "Desired",
+          "start": 15.691,
+          "end": 16.131,
+          "highlight": true,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "State\u2014say,",
+          "start": 16.131,
+          "end": 17.131,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "five copies of your",
+      "start": 17.571,
+      "end": 18.551,
+      "words": [
+        {
+          "word": "five",
+          "start": 17.571,
+          "end": 17.851,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "copies",
+          "start": 17.851,
+          "end": 18.231,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "of",
+          "start": 18.231,
+          "end": 18.431,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "your",
+          "start": 18.431,
+          "end": 18.551,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "payments app.",
+      "start": 18.551,
+      "end": 19.171,
+      "words": [
+        {
+          "word": "payments",
+          "start": 18.551,
+          "end": 18.811,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        },
+        {
+          "word": "app.",
+          "start": 18.811,
+          "end": 19.171,
+          "highlight": false,
+          "beat_id": "b03_docker_runs_contai"
+        }
+      ]
+    },
+    {
+      "text": "The Control Plane saves",
+      "start": 19.351,
+      "end": 20.431,
+      "words": [
+        {
+          "word": "The",
+          "start": 19.351,
+          "end": 19.491,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "Control",
+          "start": 19.491,
+          "end": 19.791,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "Plane",
+          "start": 19.791,
+          "end": 20.091,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "saves",
+          "start": 20.091,
+          "end": 20.431,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        }
+      ]
+    },
+    {
+      "text": "that goal inside etcd,",
+      "start": 20.431,
+      "end": 22.131,
+      "words": [
+        {
+          "word": "that",
+          "start": 20.431,
+          "end": 20.731,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "goal",
+          "start": 20.731,
+          "end": 20.971,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "inside",
+          "start": 20.971,
+          "end": 21.471,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "etcd,",
+          "start": 21.471,
+          "end": 22.131,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        }
+      ]
+    },
+    {
+      "text": "its distributed",
+      "start": 22.131,
+      "end": 22.911,
+      "words": [
+        {
+          "word": "its",
+          "start": 22.131,
+          "end": 22.371,
+          "highlight": false,
+          "beat_id": "b04_declarative_yaml_s"
+        },
+        {
+          "word": "distributed",
+          "start": 22.371,
+          "end": 22.911,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        }
+      ]
+    },
+    {
+      "text": "database.",
+      "start": 22.911,
+      "end": 23.451,
+      "words": [
+        {
+          "word": "database.",
+          "start": 22.911,
+          "end": 23.451,
+          "highlight": true,
+          "beat_id": "b04_declarative_yaml_s"
+        }
+      ]
+    },
+    {
+      "text": "Then a relentless",
+      "start": 23.9,
+      "end": 24.7,
+      "words": [
+        {
+          "word": "Then",
+          "start": 23.9,
+          "end": 24.08,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 24.08,
+          "end": 24.3,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "relentless",
+          "start": 24.3,
+          "end": 24.7,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "Reconciliation Loop",
+      "start": 24.7,
+      "end": 25.96,
+      "words": [
+        {
+          "word": "Reconciliation",
+          "start": 24.7,
+          "end": 25.62,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "Loop",
+          "start": 25.62,
+          "end": 25.96,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "compares desired state",
+      "start": 25.96,
+      "end": 27.56,
+      "words": [
+        {
+          "word": "compares",
+          "start": 25.96,
+          "end": 26.68,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "desired",
+          "start": 26.68,
+          "end": 27.2,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "state",
+          "start": 27.2,
+          "end": 27.56,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "against live reality",
+      "start": 27.56,
+      "end": 28.82,
+      "words": [
+        {
+          "word": "against",
+          "start": 27.56,
+          "end": 27.92,
+          "highlight": true,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "live",
+          "start": 27.92,
+          "end": 28.28,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "reality",
+          "start": 28.28,
+          "end": 28.82,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "every second.",
+      "start": 28.82,
+      "end": 29.46,
+      "words": [
+        {
+          "word": "every",
+          "start": 28.82,
+          "end": 29.2,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        },
+        {
+          "word": "second.",
+          "start": 29.2,
+          "end": 29.46,
+          "highlight": false,
+          "beat_id": "b05_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "If one container crashes",
+      "start": 29.779,
+      "end": 30.998,
+      "words": [
+        {
+          "word": "If",
+          "start": 29.779,
+          "end": 29.879,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "one",
+          "start": 29.879,
+          "end": 30.119,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "container",
+          "start": 30.119,
+          "end": 30.559,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "crashes",
+          "start": 30.559,
+          "end": 30.998,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "or a worker machine",
+      "start": 30.998,
+      "end": 32.139,
+      "words": [
+        {
+          "word": "or",
+          "start": 30.998,
+          "end": 31.338,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 31.338,
+          "end": 31.498,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "worker",
+          "start": 31.498,
+          "end": 31.779,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "machine",
+          "start": 31.779,
+          "end": 32.139,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "unplugs, the Scheduler",
+      "start": 32.139,
+      "end": 33.779,
+      "words": [
+        {
+          "word": "unplugs,",
+          "start": 32.139,
+          "end": 32.758,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "the",
+          "start": 33.258,
+          "end": 33.299,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "Scheduler",
+          "start": 33.299,
+          "end": 33.779,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "immediately spins up a",
+      "start": 33.779,
+      "end": 35.099,
+      "words": [
+        {
+          "word": "immediately",
+          "start": 33.779,
+          "end": 34.218,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "spins",
+          "start": 34.218,
+          "end": 34.758,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "up",
+          "start": 34.758,
+          "end": 34.979,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 34.979,
+          "end": 35.099,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "replacement Pod on a",
+      "start": 35.099,
+      "end": 36.178,
+      "words": [
+        {
+          "word": "replacement",
+          "start": 35.099,
+          "end": 35.498,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "Pod",
+          "start": 35.498,
+          "end": 35.858,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "on",
+          "start": 35.858,
+          "end": 36.038,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "a",
+          "start": 36.038,
+          "end": 36.178,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "healthy node with free",
+      "start": 36.178,
+      "end": 37.538,
+      "words": [
+        {
+          "word": "healthy",
+          "start": 36.178,
+          "end": 36.398,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "node",
+          "start": 36.398,
+          "end": 36.799,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "with",
+          "start": 36.799,
+          "end": 37.258,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "free",
+          "start": 37.258,
+          "end": 37.538,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "CPU and RAM.",
+      "start": 37.538,
+      "end": 38.919,
+      "words": [
+        {
+          "word": "CPU",
+          "start": 37.538,
+          "end": 38.059,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "and",
+          "start": 38.059,
+          "end": 38.579,
+          "highlight": false,
+          "beat_id": "b06_control_plane_reco"
+        },
+        {
+          "word": "RAM.",
+          "start": 38.579,
+          "end": 38.919,
+          "highlight": true,
+          "beat_id": "b06_control_plane_reco"
+        }
+      ]
+    },
+    {
+      "text": "Because Pods come and",
+      "start": 39.389,
+      "end": 40.449,
+      "words": [
+        {
+          "word": "Because",
+          "start": 39.389,
+          "end": 39.649,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "Pods",
+          "start": 39.649,
+          "end": 40.029,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "come",
+          "start": 40.029,
+          "end": 40.309,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "and",
+          "start": 40.309,
+          "end": 40.449,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ]
+    },
+    {
+      "text": "go with changing IP",
+      "start": 40.449,
+      "end": 41.729,
+      "words": [
+        {
+          "word": "go",
+          "start": 40.449,
+          "end": 40.649,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "with",
+          "start": 40.649,
+          "end": 40.869,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "changing",
+          "start": 40.869,
+          "end": 41.249,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "IP",
+          "start": 41.249,
+          "end": 41.729,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ]
+    },
+    {
+      "text": "addresses, a Kubernetes",
+      "start": 41.729,
+      "end": 43.509,
+      "words": [
+        {
+          "word": "addresses,",
+          "start": 41.729,
+          "end": 42.269,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "a",
+          "start": 42.829,
+          "end": 42.869,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "Kubernetes",
+          "start": 42.869,
+          "end": 43.509,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ]
+    },
+    {
+      "text": "Service sits in front",
+      "start": 43.509,
+      "end": 44.569,
+      "words": [
+        {
+          "word": "Service",
+          "start": 43.509,
+          "end": 43.809,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "sits",
+          "start": 43.809,
+          "end": 44.109,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "in",
+          "start": 44.109,
+          "end": 44.349,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "front",
+          "start": 44.349,
+          "end": 44.569,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ]
+    },
+    {
+      "text": "as an internal load",
+      "start": 44.569,
+      "end": 45.709,
+      "words": [
+        {
+          "word": "as",
+          "start": 44.569,
+          "end": 44.869,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "an",
+          "start": 44.869,
+          "end": 44.989,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "internal",
+          "start": 44.989,
+          "end": 45.409,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "load",
+          "start": 45.409,
+          "end": 45.709,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ]
+    },
+    {
+      "text": "balancer with one stable",
+      "start": 45.709,
+      "end": 47.509,
+      "words": [
+        {
+          "word": "balancer",
+          "start": 45.709,
+          "end": 46.269,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "with",
+          "start": 46.269,
+          "end": 46.749,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "one",
+          "start": 46.749,
+          "end": 47.049,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "stable",
+          "start": 47.049,
+          "end": 47.509,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ]
+    },
+    {
+      "text": "DNS name.",
+      "start": 47.509,
+      "end": 48.309,
+      "words": [
+        {
+          "word": "DNS",
+          "start": 47.509,
+          "end": 47.989,
+          "highlight": true,
+          "beat_id": "b07_scheduler_places_p"
+        },
+        {
+          "word": "name.",
+          "start": 47.989,
+          "end": 48.309,
+          "highlight": false,
+          "beat_id": "b07_scheduler_places_p"
+        }
+      ]
+    },
+    {
+      "text": "Zero manual SSH,",
+      "start": 48.565,
+      "end": 49.865,
+      "words": [
+        {
+          "word": "Zero",
+          "start": 48.565,
+          "end": 48.905,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "manual",
+          "start": 48.905,
+          "end": 49.345,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "SSH,",
+          "start": 49.345,
+          "end": 49.865,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "zero paging engineers at",
+      "start": 50.745,
+      "end": 51.905,
+      "words": [
+        {
+          "word": "zero",
+          "start": 50.745,
+          "end": 50.785,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "paging",
+          "start": 50.745,
+          "end": 51.185,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "engineers",
+          "start": 51.185,
+          "end": 51.705,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "at",
+          "start": 51.705,
+          "end": 51.905,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "midnight\u2014just automatic",
+      "start": 51.905,
+      "end": 53.525,
+      "words": [
+        {
+          "word": "midnight\u2014just",
+          "start": 51.905,
+          "end": 53.005,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "automatic",
+          "start": 53.005,
+          "end": 53.525,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "self-healing and",
+      "start": 53.525,
+      "end": 54.545,
+      "words": [
+        {
+          "word": "self-healing",
+          "start": 53.525,
+          "end": 54.345,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "and",
+          "start": 54.345,
+          "end": 54.545,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "zero-downtime rolling",
+      "start": 54.545,
+      "end": 55.785,
+      "words": [
+        {
+          "word": "zero-downtime",
+          "start": 54.545,
+          "end": 55.485,
+          "highlight": true,
+          "beat_id": "b08_kubernetes_service"
+        },
+        {
+          "word": "rolling",
+          "start": 55.485,
+          "end": 55.785,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "updates.",
+      "start": 55.785,
+      "end": 56.205,
+      "words": [
+        {
+          "word": "updates.",
+          "start": 55.785,
+          "end": 56.205,
+          "highlight": false,
+          "beat_id": "b08_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "Inspect live Pods and",
+      "start": 56.599,
+      "end": 57.819,
+      "words": [
+        {
+          "word": "Inspect",
+          "start": 56.599,
+          "end": 56.919,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "live",
+          "start": 56.919,
+          "end": 57.239,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "Pods",
+          "start": 57.239,
+          "end": 57.599,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "and",
+          "start": 57.599,
+          "end": 57.819,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "nodes yourself with",
+      "start": 57.819,
+      "end": 58.679,
+      "words": [
+        {
+          "word": "nodes",
+          "start": 57.819,
+          "end": 58.079,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "yourself",
+          "start": 58.079,
+          "end": 58.439,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "with",
+          "start": 58.439,
+          "end": 58.679,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "kubectl get pods dash",
+      "start": 58.679,
+      "end": 60.579,
+      "words": [
+        {
+          "word": "kubectl",
+          "start": 58.679,
+          "end": 59.379,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "get",
+          "start": 59.379,
+          "end": 59.859,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "pods",
+          "start": 59.859,
+          "end": 60.279,
+          "highlight": true,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "dash",
+          "start": 60.279,
+          "end": 60.579,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "o wide.",
+      "start": 60.579,
+      "end": 61.059,
+      "words": [
+        {
+          "word": "o",
+          "start": 60.579,
+          "end": 60.799,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        },
+        {
+          "word": "wide.",
+          "start": 60.799,
+          "end": 61.059,
+          "highlight": false,
+          "beat_id": "b09_kubernetes_service"
+        }
+      ]
+    },
+    {
+      "text": "Next in our backend",
+      "start": 61.333,
+      "end": 62.193,
+      "words": [
+        {
+          "word": "Next",
+          "start": 61.333,
+          "end": 61.553,
+          "highlight": true,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "in",
+          "start": 61.553,
+          "end": 61.713,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "our",
+          "start": 61.713,
+          "end": 61.853,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "backend",
+          "start": 61.853,
+          "end": 62.193,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        }
+      ]
+    },
+    {
+      "text": "series: how those",
+      "start": 62.193,
+      "end": 63.553,
+      "words": [
+        {
+          "word": "series:",
+          "start": 62.193,
+          "end": 62.653,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "how",
+          "start": 63.193,
+          "end": 63.293,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "those",
+          "start": 63.293,
+          "end": 63.553,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        }
+      ]
+    },
+    {
+      "text": "containers prove who you",
+      "start": 63.553,
+      "end": 64.813,
+      "words": [
+        {
+          "word": "containers",
+          "start": 63.553,
+          "end": 63.973,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "prove",
+          "start": 63.973,
+          "end": 64.353,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "who",
+          "start": 64.353,
+          "end": 64.613,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "you",
+          "start": 64.613,
+          "end": 64.813,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        }
+      ]
+    },
+    {
+      "text": "are\u2014JWT versus Session",
+      "start": 64.813,
+      "end": 67.053,
+      "words": [
+        {
+          "word": "are\u2014JWT",
+          "start": 64.813,
+          "end": 66.253,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "versus",
+          "start": 66.253,
+          "end": 66.613,
+          "highlight": false,
+          "beat_id": "b10_verify_self_healin"
+        },
+        {
+          "word": "Session",
+          "start": 66.613,
+          "end": 67.053,
+          "highlight": true,
+          "beat_id": "b10_verify_self_healin"
+        }
+      ]
+    },
+    {
+      "text": "Cookies.",
+      "start": 67.053,
+      "end": 67.313,
+      "words": [
+        {
+          "word": "Cookies.",
+          "start": 67.053,
+          "end": 67.313,
+          "highlight": true,
+          "beat_id": "b10_verify_self_healin"
+        }
+      ]
+    },
+    {
+      "text": "Because running apps in",
+      "start": 67.784,
+      "end": 68.904,
+      "words": [
+        {
+          "word": "Because",
+          "start": 67.784,
+          "end": 68.044,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "running",
+          "start": 68.044,
+          "end": 68.424,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "apps",
+          "start": 68.424,
+          "end": 68.743,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 68.743,
+          "end": 68.904,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "production starts",
+      "start": 68.904,
+      "end": 69.624,
+      "words": [
+        {
+          "word": "production",
+          "start": 68.904,
+          "end": 69.224,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "starts",
+          "start": 69.224,
+          "end": 69.624,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "when...",
+      "start": 69.624,
+      "end": 70.023,
+      "words": [
+        {
+          "word": "when...",
+          "start": 69.624,
+          "end": 70.023,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.04
+}

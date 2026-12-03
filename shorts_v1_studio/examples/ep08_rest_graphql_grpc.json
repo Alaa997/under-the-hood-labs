@@ -1,0 +1,35 @@
+{
+  "idea": "REST vs GraphQL vs gRPC (How APIs Talk)",
+  "slug": "ep08_rest_graphql_grpc",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "loop_ending": true,
+  "steps": [
+    "REST over HTTP JSON: universal, cacheable, but over-fetches or needs N+1 calls",
+    "GraphQL lets mobile/web clients request exact nested fields in 1 query",
+    "gRPC runs binary Protobuf over HTTP/2 for blazing microservice speed",
+    "Protobuf shrinks payloads up to 7x with strict auto-generated schemas",
+    "Production pattern: REST or GraphQL at the edge, gRPC between internal services",
+    "Test a live gRPC call with grpcurl"
+  ],
+  "transcript": "REST JSON is easy to read—and quietly burning half your microservice CPU on every single internal call. Once your authenticated request lands inside your cluster, how should services exchange data? REST uses standard HTTP verbs and human-readable JSON. It is universal and browser-cache friendly, but complex mobile screens often over-fetch giant payloads or fire five separate round trips. GraphQL solves that client bottleneck: one endpoint lets the frontend ask for the exact nested fields it needs in a single request—no wasted bytes. Now move inside your backend between two microservices. Parsing text JSON millions of times wastes massive CPU and bandwidth. Enter gRPC: it runs binary Protocol Buffers over multiplexed HTTP/2 streams. Payloads shrink up to seven times smaller, strict dot-proto schemas catch breaking changes at compile time, and bidirectional streaming works out of the box. That is why senior architects combine them: REST or GraphQL for public clients, and gRPC for internal microservice-to-microservice calls. Test gRPC live from your terminal with grpcurl. Next in our series: how Redis makes those APIs answer in under a millisecond—because inside big tech...",
+  "thumbnail": {
+    "badge": "EP 08 · API DESIGN · MICROSERVICES",
+    "headline_lines": ["REST vs", "GRAPHQL", "vs gRPC."],
+    "accent_line_index": 2,
+    "subheadline": "HOW PRODUCTION APIS ACTUALLY TALK",
+    "top_card_text": "grpcurl orders.v1/GetOrder",
+    "bottom_card_title": "PAYLOAD & SPEED",
+    "bottom_card_line1": "JSON Text: 194 bytes",
+    "bottom_card_line2": "gRPC Protobuf: 28 bytes (7x)"
+  },
+  "tags": ["REST vs GraphQL vs gRPC", "gRPC explained", "Protobuf", "GraphQL explained", "API architecture", "microservices", "system design interview", "backend engineering"],
+  "hashtags": ["#gRPC", "#GraphQL", "#RESTAPI", "#SystemDesign", "#Backend"],
+  "citations": [
+    "Fielding (2000) — Architectural Styles and the Design of Network-based Software Architectures (REST)",
+    "GraphQL Specification — GraphQL Foundation",
+    "gRPC & Protocol Buffers (Protobuf) over HTTP/2 Specification (RFC 9113)"
+  ]
+}

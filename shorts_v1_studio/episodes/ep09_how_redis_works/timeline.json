@@ -1,0 +1,6473 @@
+{
+  "episode_id": "ep09_how_redis_works",
+  "idea": "How Redis Makes Slow Apps 100x Faster",
+  "title": "How Redis Makes Slow Apps 100x Faster",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "Redis Official Documentation \u2014 Redis Architecture, Eviction Policies & Persistence",
+    "Linux Kernel epoll(7) \u2014 I/O Event Notification Facility",
+    "Caching Strategies \u2014 Cache-Aside, Write-Through & TTL/LRU Eviction"
+  ],
+  "thumbnail": {
+    "badge": "EP 09 \u00b7 REDIS \u00b7 CACHING",
+    "headline_lines": [
+      "1 MILLION",
+      "OPS/SEC",
+      "1 THREAD!"
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW REDIS MAKES APPS 100x FASTER",
+    "top_card_text": "redis-cli --intrinsic-latency",
+    "bottom_card_title": "WHY REDIS IS SO FAST",
+    "bottom_card_line1": "RAM Storage + epoll Event Loop",
+    "bottom_card_line2": "ZERO LOCKS \u00b7 0.18ms LATENCY"
+  },
+  "custom_tags": [
+    "Redis explained",
+    "how Redis works",
+    "in-memory caching",
+    "cache aside pattern",
+    "single threaded Redis",
+    "epoll event loop",
+    "system design",
+    "backend performance"
+  ],
+  "custom_hashtags": [
+    "#Redis",
+    "#Caching",
+    "#SystemDesign",
+    "#Backend",
+    "#SoftwareEngineering"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 74.187,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Why can Redis answer a million requests a second on a single thread while your S-Q-L database chokes at ten thousand?",
+      "caption_text": "Why can Redis answer a million requests a second on a single thread while your SQL database chokes at ten thousand?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "SQL",
+        "Redis",
+        "answer",
+        "thread"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-redis-makes-slow",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How Redis Makes Slow",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "SQL EXPOSED",
+        "stamp_text": "HOW SQL REALLY WORKS",
+        "trigger_word": "thread"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 6.8988,
+      "end_sec": 7.0388,
+      "speech_duration_sec": 6.7788,
+      "duration_sec": 6.9188,
+      "words": [
+        {
+          "word": "Why",
+          "start": 0.12,
+          "end": 0.32,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "can",
+          "start": 0.32,
+          "end": 0.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "Redis",
+          "start": 0.54,
+          "end": 0.82,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "answer",
+          "start": 0.82,
+          "end": 1.22,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 1.22,
+          "end": 1.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "million",
+          "start": 1.38,
+          "end": 1.66,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "requests",
+          "start": 1.66,
+          "end": 2.32,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 2.32,
+          "end": 2.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "second",
+          "start": 2.54,
+          "end": 2.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "on",
+          "start": 2.82,
+          "end": 3.0,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 3.0,
+          "end": 3.12,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "single",
+          "start": 3.12,
+          "end": 3.36,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "thread",
+          "start": 3.36,
+          "end": 3.7,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "while",
+          "start": 3.7,
+          "end": 4.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "your",
+          "start": 4.28,
+          "end": 4.44,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "SQL",
+          "start": 4.44,
+          "end": 4.96,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "database",
+          "start": 4.96,
+          "end": 5.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "chokes",
+          "start": 5.54,
+          "end": 6.0,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "at",
+          "start": 6.0,
+          "end": 6.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "ten",
+          "start": 6.14,
+          "end": 6.34,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "thousand?",
+          "start": 6.34,
+          "end": 6.62,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Why can Redis answer",
+          "start": 0.12,
+          "end": 1.22,
+          "words": [
+            {
+              "word": "Why",
+              "start": 0.12,
+              "end": 0.32,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "can",
+              "start": 0.32,
+              "end": 0.54,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "Redis",
+              "start": 0.54,
+              "end": 0.82,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "answer",
+              "start": 0.82,
+              "end": 1.22,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "a million requests a",
+          "start": 1.22,
+          "end": 2.54,
+          "words": [
+            {
+              "word": "a",
+              "start": 1.22,
+              "end": 1.38,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "million",
+              "start": 1.38,
+              "end": 1.66,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "requests",
+              "start": 1.66,
+              "end": 2.32,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "a",
+              "start": 2.32,
+              "end": 2.54,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "second on a single",
+          "start": 2.54,
+          "end": 3.36,
+          "words": [
+            {
+              "word": "second",
+              "start": 2.54,
+              "end": 2.82,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "on",
+              "start": 2.82,
+              "end": 3.0,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "a",
+              "start": 3.0,
+              "end": 3.12,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "single",
+              "start": 3.12,
+              "end": 3.36,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "thread while your SQL",
+          "start": 3.36,
+          "end": 4.96,
+          "words": [
+            {
+              "word": "thread",
+              "start": 3.36,
+              "end": 3.7,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "while",
+              "start": 3.7,
+              "end": 4.28,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "your",
+              "start": 4.28,
+              "end": 4.44,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "SQL",
+              "start": 4.44,
+              "end": 4.96,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "database chokes at ten",
+          "start": 4.96,
+          "end": 6.34,
+          "words": [
+            {
+              "word": "database",
+              "start": 4.96,
+              "end": 5.54,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "chokes",
+              "start": 5.54,
+              "end": 6.0,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "at",
+              "start": 6.0,
+              "end": 6.14,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "ten",
+              "start": 6.14,
+              "end": 6.34,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "thousand?",
+          "start": 6.34,
+          "end": 6.62,
+          "words": [
+            {
+              "word": "thousand?",
+              "start": 6.34,
+              "end": 6.62,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_disk_backed_sql_da",
+      "arc": "agitation",
+      "chapter": "Disk-backed SQL databases",
+      "tts_text": "Even with fast G-R-P-C services, hitting disk storage on every read will melt your database during traffic spikes.",
+      "caption_text": "Even with fast gRPC services, hitting disk storage on every read will melt your database during traffic spikes.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "during",
+        "spikes",
+        "hitting",
+        "storage"
+      ],
+      "visual_data": {
+        "header_title": "HOW REDIS MAKES \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 DISK-BACKED SQL DATABASES",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Disk-backed SQL databases",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "DURING",
+            "alert": true
+          },
+          {
+            "primary": "Redis stores data directly in RAM",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "SPIKES",
+            "alert": false
+          },
+          {
+            "primary": "Single-threaded I/O Multiplexing",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "HITTING",
+            "alert": false
+          },
+          {
+            "primary": "Cache-Aside pattern: check Redis",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "STORAGE",
+            "alert": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b02_disk_backed_sql_da.wav",
+      "start_sec": 7.0388,
+      "speech_end_sec": 14.368,
+      "end_sec": 14.508,
+      "speech_duration_sec": 7.3292,
+      "duration_sec": 7.4692,
+      "words": [
+        {
+          "word": "Even",
+          "start": 7.039,
+          "end": 7.279,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "with",
+          "start": 7.279,
+          "end": 7.519,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "fast",
+          "start": 7.519,
+          "end": 7.879,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "gRPC",
+          "start": 7.879,
+          "end": 8.639,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "services,",
+          "start": 8.639,
+          "end": 9.379,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "hitting",
+          "start": 9.779,
+          "end": 10.099,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "disk",
+          "start": 10.099,
+          "end": 10.379,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "storage",
+          "start": 10.379,
+          "end": 10.819,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "on",
+          "start": 10.819,
+          "end": 11.059,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "every",
+          "start": 11.059,
+          "end": 11.399,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "read",
+          "start": 11.399,
+          "end": 11.679,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "will",
+          "start": 11.679,
+          "end": 12.099,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "melt",
+          "start": 12.099,
+          "end": 12.339,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "your",
+          "start": 12.339,
+          "end": 12.539,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "database",
+          "start": 12.539,
+          "end": 12.999,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "during",
+          "start": 12.999,
+          "end": 13.339,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "traffic",
+          "start": 13.339,
+          "end": 13.759,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "spikes.",
+          "start": 13.759,
+          "end": 14.059,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Even with fast gRPC",
+          "start": 7.039,
+          "end": 8.639,
+          "words": [
+            {
+              "word": "Even",
+              "start": 7.039,
+              "end": 7.279,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "with",
+              "start": 7.279,
+              "end": 7.519,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "fast",
+              "start": 7.519,
+              "end": 7.879,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "gRPC",
+              "start": 7.879,
+              "end": 8.639,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            }
+          ]
+        },
+        {
+          "text": "services, hitting disk",
+          "start": 8.639,
+          "end": 10.379,
+          "words": [
+            {
+              "word": "services,",
+              "start": 8.639,
+              "end": 9.379,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "hitting",
+              "start": 9.779,
+              "end": 10.099,
+              "highlight": true,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "disk",
+              "start": 10.099,
+              "end": 10.379,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            }
+          ]
+        },
+        {
+          "text": "storage on every read",
+          "start": 10.379,
+          "end": 11.679,
+          "words": [
+            {
+              "word": "storage",
+              "start": 10.379,
+              "end": 10.819,
+              "highlight": true,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "on",
+              "start": 10.819,
+              "end": 11.059,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "every",
+              "start": 11.059,
+              "end": 11.399,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "read",
+              "start": 11.399,
+              "end": 11.679,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            }
+          ]
+        },
+        {
+          "text": "will melt your database",
+          "start": 11.679,
+          "end": 12.999,
+          "words": [
+            {
+              "word": "will",
+              "start": 11.679,
+              "end": 12.099,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "melt",
+              "start": 12.099,
+              "end": 12.339,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "your",
+              "start": 12.339,
+              "end": 12.539,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "database",
+              "start": 12.539,
+              "end": 12.999,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            }
+          ]
+        },
+        {
+          "text": "during traffic spikes.",
+          "start": 12.999,
+          "end": 14.059,
+          "words": [
+            {
+              "word": "during",
+              "start": 12.999,
+              "end": 13.339,
+              "highlight": true,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "traffic",
+              "start": 13.339,
+              "end": 13.759,
+              "highlight": false,
+              "beat_id": "b02_disk_backed_sql_da"
+            },
+            {
+              "word": "spikes.",
+              "start": 13.759,
+              "end": 14.059,
+              "highlight": true,
+              "beat_id": "b02_disk_backed_sql_da"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_disk_backed_sql_da",
+      "arc": "agitation",
+      "chapter": "Disk-backed SQL databases",
+      "tts_text": "Redis fixes that with three ruthless engineering choices.",
+      "caption_text": "Redis fixes that with three ruthless engineering choices.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Redis",
+        "choices",
+        "ruthless",
+        "engineering"
+      ],
+      "visual_data": {
+        "header": "DISK-BACKED SQL DATABASES \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "Redis",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "choices",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: ruthless",
+        "after_label": "UPGRADED: choices",
+        "badge_text": "REDIS -> OPTIMIZED"
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b03_disk_backed_sql_da.wav",
+      "start_sec": 14.508,
+      "speech_end_sec": 17.4568,
+      "end_sec": 17.5968,
+      "speech_duration_sec": 2.9488,
+      "duration_sec": 3.0888,
+      "words": [
+        {
+          "word": "Redis",
+          "start": 14.508,
+          "end": 14.768,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "fixes",
+          "start": 14.768,
+          "end": 15.008,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "that",
+          "start": 15.008,
+          "end": 15.328,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "with",
+          "start": 15.328,
+          "end": 15.548,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "three",
+          "start": 15.548,
+          "end": 15.848,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "ruthless",
+          "start": 15.848,
+          "end": 16.288,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "engineering",
+          "start": 16.288,
+          "end": 16.828,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "choices.",
+          "start": 16.828,
+          "end": 17.248,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Redis fixes that with",
+          "start": 14.508,
+          "end": 15.548,
+          "words": [
+            {
+              "word": "Redis",
+              "start": 14.508,
+              "end": 14.768,
+              "highlight": true,
+              "beat_id": "b03_disk_backed_sql_da"
+            },
+            {
+              "word": "fixes",
+              "start": 14.768,
+              "end": 15.008,
+              "highlight": false,
+              "beat_id": "b03_disk_backed_sql_da"
+            },
+            {
+              "word": "that",
+              "start": 15.008,
+              "end": 15.328,
+              "highlight": false,
+              "beat_id": "b03_disk_backed_sql_da"
+            },
+            {
+              "word": "with",
+              "start": 15.328,
+              "end": 15.548,
+              "highlight": false,
+              "beat_id": "b03_disk_backed_sql_da"
+            }
+          ]
+        },
+        {
+          "text": "three ruthless",
+          "start": 15.548,
+          "end": 16.288,
+          "words": [
+            {
+              "word": "three",
+              "start": 15.548,
+              "end": 15.848,
+              "highlight": false,
+              "beat_id": "b03_disk_backed_sql_da"
+            },
+            {
+              "word": "ruthless",
+              "start": 15.848,
+              "end": 16.288,
+              "highlight": true,
+              "beat_id": "b03_disk_backed_sql_da"
+            }
+          ]
+        },
+        {
+          "text": "engineering choices.",
+          "start": 16.288,
+          "end": 17.248,
+          "words": [
+            {
+              "word": "engineering",
+              "start": 16.288,
+              "end": 16.828,
+              "highlight": true,
+              "beat_id": "b03_disk_backed_sql_da"
+            },
+            {
+              "word": "choices.",
+              "start": 16.828,
+              "end": 17.248,
+              "highlight": true,
+              "beat_id": "b03_disk_backed_sql_da"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_redis_stores_data",
+      "arc": "mechanism",
+      "chapter": "Redis stores data directly",
+      "tts_text": "First, everything lives in RAM\u2014reading memory takes nanoseconds, over a hundred times faster than SSD disk seeks.",
+      "caption_text": "First, everything lives in RAM\u2014reading memory takes nanoseconds, over a hundred times faster than SSD disk seeks.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "RAM",
+        "SSD",
+        "memory",
+        "faster"
+      ],
+      "visual_data": {
+        "header": "REDIS STORES DATA DIRECTLY \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "RAM",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "MEMORY",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "SSD",
+        "info_line1": "scope: RAM",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "RAM#1",
+          "SSD#2",
+          "memory#3"
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b04_redis_stores_data.wav",
+      "start_sec": 17.5968,
+      "speech_end_sec": 25.2698,
+      "end_sec": 25.4098,
+      "speech_duration_sec": 7.673,
+      "duration_sec": 7.813,
+      "words": [
+        {
+          "word": "First,",
+          "start": 17.597,
+          "end": 17.877,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "everything",
+          "start": 18.057,
+          "end": 18.397,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "lives",
+          "start": 18.397,
+          "end": 18.797,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "in",
+          "start": 18.797,
+          "end": 19.077,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "RAM\u2014reading",
+          "start": 19.077,
+          "end": 20.337,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "memory",
+          "start": 20.337,
+          "end": 20.757,
+          "highlight": true,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "takes",
+          "start": 20.757,
+          "end": 21.077,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "nanoseconds,",
+          "start": 21.077,
+          "end": 22.237,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "over",
+          "start": 22.237,
+          "end": 22.457,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "a",
+          "start": 22.457,
+          "end": 22.597,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "hundred",
+          "start": 22.597,
+          "end": 22.877,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "times",
+          "start": 22.877,
+          "end": 23.277,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "faster",
+          "start": 23.277,
+          "end": 23.697,
+          "highlight": true,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "than",
+          "start": 23.697,
+          "end": 23.897,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "SSD",
+          "start": 23.897,
+          "end": 24.377,
+          "highlight": true,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "disk",
+          "start": 24.377,
+          "end": 24.797,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "seeks.",
+          "start": 24.797,
+          "end": 25.037,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "First, everything lives",
+          "start": 17.597,
+          "end": 18.797,
+          "words": [
+            {
+              "word": "First,",
+              "start": 17.597,
+              "end": 17.877,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "everything",
+              "start": 18.057,
+              "end": 18.397,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "lives",
+              "start": 18.397,
+              "end": 18.797,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            }
+          ]
+        },
+        {
+          "text": "in RAM\u2014reading memory",
+          "start": 18.797,
+          "end": 20.757,
+          "words": [
+            {
+              "word": "in",
+              "start": 18.797,
+              "end": 19.077,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "RAM\u2014reading",
+              "start": 19.077,
+              "end": 20.337,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "memory",
+              "start": 20.337,
+              "end": 20.757,
+              "highlight": true,
+              "beat_id": "b04_redis_stores_data"
+            }
+          ]
+        },
+        {
+          "text": "takes nanoseconds,",
+          "start": 20.757,
+          "end": 22.237,
+          "words": [
+            {
+              "word": "takes",
+              "start": 20.757,
+              "end": 21.077,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "nanoseconds,",
+              "start": 21.077,
+              "end": 22.237,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            }
+          ]
+        },
+        {
+          "text": "over a hundred times",
+          "start": 22.237,
+          "end": 23.277,
+          "words": [
+            {
+              "word": "over",
+              "start": 22.237,
+              "end": 22.457,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "a",
+              "start": 22.457,
+              "end": 22.597,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "hundred",
+              "start": 22.597,
+              "end": 22.877,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "times",
+              "start": 22.877,
+              "end": 23.277,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            }
+          ]
+        },
+        {
+          "text": "faster than SSD disk",
+          "start": 23.277,
+          "end": 24.797,
+          "words": [
+            {
+              "word": "faster",
+              "start": 23.277,
+              "end": 23.697,
+              "highlight": true,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "than",
+              "start": 23.697,
+              "end": 23.897,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "SSD",
+              "start": 23.897,
+              "end": 24.377,
+              "highlight": true,
+              "beat_id": "b04_redis_stores_data"
+            },
+            {
+              "word": "disk",
+              "start": 24.377,
+              "end": 24.797,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            }
+          ]
+        },
+        {
+          "text": "seeks.",
+          "start": 24.797,
+          "end": 25.037,
+          "words": [
+            {
+              "word": "seeks.",
+              "start": 24.797,
+              "end": 25.037,
+              "highlight": false,
+              "beat_id": "b04_redis_stores_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_single_threaded_i",
+      "arc": "mechanism",
+      "chapter": "Single-threaded I/O Multiplexing",
+      "tts_text": "Second, Redis runs one main event-loop thread using Linux epoll I/O multiplexing.",
+      "caption_text": "Second, Redis runs one main event-loop thread using Linux epoll I/O multiplexing.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b05_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "I/O",
+        "event-loop",
+        "Redis",
+        "Linux"
+      ],
+      "visual_data": {
+        "header": "SINGLE-THREADED I/O MULTIPLEXING \u00b7 TOPOLOGY",
+        "root_title": "I/O",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA EVENT-LOOP",
+        "children": [
+          {
+            "title": "event-loop",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Redis",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Linux",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b05_single_threaded_i.wav",
+      "start_sec": 25.4098,
+      "speech_end_sec": 31.0458,
+      "end_sec": 31.1858,
+      "speech_duration_sec": 5.636,
+      "duration_sec": 5.776,
+      "words": [
+        {
+          "word": "Second,",
+          "start": 25.41,
+          "end": 25.75,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "Redis",
+          "start": 26.01,
+          "end": 26.17,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "runs",
+          "start": 26.17,
+          "end": 26.37,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "one",
+          "start": 26.37,
+          "end": 26.69,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "main",
+          "start": 26.69,
+          "end": 27.01,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "event-loop",
+          "start": 27.01,
+          "end": 27.49,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "thread",
+          "start": 27.49,
+          "end": 27.87,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "using",
+          "start": 27.87,
+          "end": 28.43,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "Linux",
+          "start": 28.43,
+          "end": 28.71,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "epoll",
+          "start": 28.71,
+          "end": 29.27,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "I/O",
+          "start": 29.27,
+          "end": 30.31,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "multiplexing.",
+          "start": 30.31,
+          "end": 31.01,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Second, Redis runs one",
+          "start": 25.41,
+          "end": 26.69,
+          "words": [
+            {
+              "word": "Second,",
+              "start": 25.41,
+              "end": 25.75,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "Redis",
+              "start": 26.01,
+              "end": 26.17,
+              "highlight": true,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "runs",
+              "start": 26.17,
+              "end": 26.37,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "one",
+              "start": 26.37,
+              "end": 26.69,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            }
+          ]
+        },
+        {
+          "text": "main event-loop thread",
+          "start": 26.69,
+          "end": 27.87,
+          "words": [
+            {
+              "word": "main",
+              "start": 26.69,
+              "end": 27.01,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "event-loop",
+              "start": 27.01,
+              "end": 27.49,
+              "highlight": true,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "thread",
+              "start": 27.49,
+              "end": 27.87,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            }
+          ]
+        },
+        {
+          "text": "using Linux epoll I/O",
+          "start": 27.87,
+          "end": 30.31,
+          "words": [
+            {
+              "word": "using",
+              "start": 27.87,
+              "end": 28.43,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "Linux",
+              "start": 28.43,
+              "end": 28.71,
+              "highlight": true,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "epoll",
+              "start": 28.71,
+              "end": 29.27,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            },
+            {
+              "word": "I/O",
+              "start": 29.27,
+              "end": 30.31,
+              "highlight": true,
+              "beat_id": "b05_single_threaded_i"
+            }
+          ]
+        },
+        {
+          "text": "multiplexing.",
+          "start": 30.31,
+          "end": 31.01,
+          "words": [
+            {
+              "word": "multiplexing.",
+              "start": 30.31,
+              "end": 31.01,
+              "highlight": false,
+              "beat_id": "b05_single_threaded_i"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_cache_aside_patter",
+      "arc": "mechanism",
+      "chapter": "Cache-Aside pattern: check Redis",
+      "tts_text": "Zero worker threads fighting over locks, zero context-switch overhead\u2014just pure in-memory hash tables, sorted sets, and streams executing atomically.",
+      "caption_text": "Zero worker threads fighting over locks, zero context-switch overhead\u2014just pure in-memory hash tables, sorted sets, and streams executing atomically.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "in-memory",
+        "context-switch",
+        "Zero",
+        "worker"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "HOW REDIS MAKES SLOW",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "CACHE-ASIDE PATTERN: CHECK REDIS",
+        "bottom_title": "IN-MEMORY + CONTEXT-SWITCH",
+        "pills": [
+          "1. in-memory",
+          "2. context-switch"
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b06_cache_aside_patter.wav",
+      "start_sec": 31.1858,
+      "speech_end_sec": 40.6886,
+      "end_sec": 40.8286,
+      "speech_duration_sec": 9.5028,
+      "duration_sec": 9.6428,
+      "words": [
+        {
+          "word": "Zero",
+          "start": 31.186,
+          "end": 31.546,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "worker",
+          "start": 31.546,
+          "end": 31.906,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "threads",
+          "start": 31.906,
+          "end": 32.306,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "fighting",
+          "start": 32.306,
+          "end": 32.646,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "over",
+          "start": 32.646,
+          "end": 32.946,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "locks,",
+          "start": 32.946,
+          "end": 33.306,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "zero",
+          "start": 33.906,
+          "end": 34.086,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "context-switch",
+          "start": 34.086,
+          "end": 34.886,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "overhead\u2014just",
+          "start": 34.886,
+          "end": 36.046,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "pure",
+          "start": 36.046,
+          "end": 36.386,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "in-memory",
+          "start": 36.386,
+          "end": 36.966,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "hash",
+          "start": 36.966,
+          "end": 37.246,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "tables,",
+          "start": 37.246,
+          "end": 37.726,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "sorted",
+          "start": 38.226,
+          "end": 38.346,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "sets,",
+          "start": 38.346,
+          "end": 38.686,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "and",
+          "start": 38.926,
+          "end": 38.966,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "streams",
+          "start": 38.946,
+          "end": 39.346,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "executing",
+          "start": 39.346,
+          "end": 39.946,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "atomically.",
+          "start": 39.946,
+          "end": 40.546,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Zero worker threads",
+          "start": 31.186,
+          "end": 32.306,
+          "words": [
+            {
+              "word": "Zero",
+              "start": 31.186,
+              "end": 31.546,
+              "highlight": true,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "worker",
+              "start": 31.546,
+              "end": 31.906,
+              "highlight": true,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "threads",
+              "start": 31.906,
+              "end": 32.306,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "fighting over locks,",
+          "start": 32.306,
+          "end": 33.306,
+          "words": [
+            {
+              "word": "fighting",
+              "start": 32.306,
+              "end": 32.646,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "over",
+              "start": 32.646,
+              "end": 32.946,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "locks,",
+              "start": 32.946,
+              "end": 33.306,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "zero context-switch",
+          "start": 33.906,
+          "end": 34.886,
+          "words": [
+            {
+              "word": "zero",
+              "start": 33.906,
+              "end": 34.086,
+              "highlight": true,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "context-switch",
+              "start": 34.086,
+              "end": 34.886,
+              "highlight": true,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "overhead\u2014just pure",
+          "start": 34.886,
+          "end": 36.386,
+          "words": [
+            {
+              "word": "overhead\u2014just",
+              "start": 34.886,
+              "end": 36.046,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "pure",
+              "start": 36.046,
+              "end": 36.386,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "in-memory hash tables,",
+          "start": 36.386,
+          "end": 37.726,
+          "words": [
+            {
+              "word": "in-memory",
+              "start": 36.386,
+              "end": 36.966,
+              "highlight": true,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "hash",
+              "start": 36.966,
+              "end": 37.246,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "tables,",
+              "start": 37.246,
+              "end": 37.726,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "sorted sets,",
+          "start": 38.226,
+          "end": 38.686,
+          "words": [
+            {
+              "word": "sorted",
+              "start": 38.226,
+              "end": 38.346,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "sets,",
+              "start": 38.346,
+              "end": 38.686,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "and streams executing",
+          "start": 38.926,
+          "end": 39.946,
+          "words": [
+            {
+              "word": "and",
+              "start": 38.926,
+              "end": 38.966,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "streams",
+              "start": 38.946,
+              "end": 39.346,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            },
+            {
+              "word": "executing",
+              "start": 39.346,
+              "end": 39.946,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "atomically.",
+          "start": 39.946,
+          "end": 40.546,
+          "words": [
+            {
+              "word": "atomically.",
+              "start": 39.946,
+              "end": 40.546,
+              "highlight": false,
+              "beat_id": "b06_cache_aside_patter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_cache_aside_patter",
+      "arc": "mechanism",
+      "chapter": "Cache-Aside pattern: check Redis",
+      "tts_text": "Third, production backends put Redis in front of S-Q-L using the Cache-Aside pattern: check Redis first; on a cache hit, reply in under one millisecond; on a miss, query the database once and store the result in Redis with a T-T-L expiration plus LRU eviction so memory never overflows.",
+      "caption_text": "Third, production backends put Redis in front of SQL using the Cache-Aside pattern: check Redis first; on a cache hit, reply in under one millisecond; on a miss, query the database once and store the result in Redis with a TTL expiration plus LRU eviction so memory never overflows.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Cache-Aside",
+        "SQL",
+        "TTL",
+        "LRU"
+      ],
+      "visual_data": {
+        "header": "CACHE-ASIDE PATTERN: CHECK REDIS \u00b7 STACK ANATOMY",
+        "subtitle": "HOW REDIS MAKES SLOW \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Disk-backed SQL databases",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Redis stores data directly in",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Single-threaded I/O Multiplexing",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Cache-Aside pattern: check Redis",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Built-in LRU eviction & rate",
+            "highlight": false
+          }
+        ],
+        "footer": "THIRD, PRODUCTION BACKENDS PUT"
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b07_cache_aside_patter.wav",
+      "start_sec": 40.8286,
+      "speech_end_sec": 59.2741,
+      "end_sec": 59.4141,
+      "speech_duration_sec": 18.4455,
+      "duration_sec": 18.5855,
+      "words": [
+        {
+          "word": "Third,",
+          "start": 40.829,
+          "end": 41.109,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "production",
+          "start": 41.669,
+          "end": 41.709,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "backends",
+          "start": 41.669,
+          "end": 42.169,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "put",
+          "start": 42.169,
+          "end": 42.409,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Redis",
+          "start": 42.409,
+          "end": 42.689,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "in",
+          "start": 42.689,
+          "end": 42.869,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "front",
+          "start": 42.869,
+          "end": 43.029,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "of",
+          "start": 43.029,
+          "end": 43.189,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "SQL",
+          "start": 43.189,
+          "end": 43.609,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "using",
+          "start": 43.609,
+          "end": 44.069,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "the",
+          "start": 44.069,
+          "end": 44.289,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Cache-Aside",
+          "start": 44.289,
+          "end": 44.809,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "pattern:",
+          "start": 44.809,
+          "end": 45.249,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "check",
+          "start": 45.709,
+          "end": 45.989,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Redis",
+          "start": 45.989,
+          "end": 46.329,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "first;",
+          "start": 46.329,
+          "end": 46.609,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "on",
+          "start": 47.189,
+          "end": 47.269,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "a",
+          "start": 47.269,
+          "end": 47.409,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "cache",
+          "start": 47.409,
+          "end": 47.609,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "hit,",
+          "start": 47.609,
+          "end": 47.909,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "reply",
+          "start": 48.269,
+          "end": 48.589,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "in",
+          "start": 48.589,
+          "end": 48.849,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "under",
+          "start": 48.849,
+          "end": 49.069,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "one",
+          "start": 49.069,
+          "end": 49.309,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "millisecond;",
+          "start": 49.309,
+          "end": 49.989,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "on",
+          "start": 50.289,
+          "end": 50.409,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "a",
+          "start": 50.409,
+          "end": 50.529,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "miss,",
+          "start": 50.529,
+          "end": 50.729,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "query",
+          "start": 51.209,
+          "end": 51.429,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "the",
+          "start": 51.429,
+          "end": 51.669,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "database",
+          "start": 51.669,
+          "end": 52.089,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "once",
+          "start": 52.089,
+          "end": 52.429,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "and",
+          "start": 52.429,
+          "end": 52.669,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "store",
+          "start": 52.669,
+          "end": 52.969,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "the",
+          "start": 52.969,
+          "end": 53.149,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "result",
+          "start": 53.149,
+          "end": 53.489,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "in",
+          "start": 53.489,
+          "end": 53.689,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Redis",
+          "start": 53.689,
+          "end": 54.049,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "with",
+          "start": 54.049,
+          "end": 54.209,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "a",
+          "start": 54.209,
+          "end": 54.369,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "TTL",
+          "start": 54.369,
+          "end": 54.809,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "expiration",
+          "start": 54.809,
+          "end": 55.589,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "plus",
+          "start": 55.589,
+          "end": 56.229,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "LRU",
+          "start": 56.229,
+          "end": 56.869,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "eviction",
+          "start": 56.869,
+          "end": 57.209,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "so",
+          "start": 57.209,
+          "end": 57.649,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "memory",
+          "start": 57.649,
+          "end": 57.929,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "never",
+          "start": 57.929,
+          "end": 58.349,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "overflows.",
+          "start": 58.349,
+          "end": 58.989,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Third, production",
+          "start": 40.829,
+          "end": 41.709,
+          "words": [
+            {
+              "word": "Third,",
+              "start": 40.829,
+              "end": 41.109,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "production",
+              "start": 41.669,
+              "end": 41.709,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "backends put Redis in",
+          "start": 41.669,
+          "end": 42.869,
+          "words": [
+            {
+              "word": "backends",
+              "start": 41.669,
+              "end": 42.169,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "put",
+              "start": 42.169,
+              "end": 42.409,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "Redis",
+              "start": 42.409,
+              "end": 42.689,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "in",
+              "start": 42.689,
+              "end": 42.869,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "front of SQL using",
+          "start": 42.869,
+          "end": 44.069,
+          "words": [
+            {
+              "word": "front",
+              "start": 42.869,
+              "end": 43.029,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "of",
+              "start": 43.029,
+              "end": 43.189,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "SQL",
+              "start": 43.189,
+              "end": 43.609,
+              "highlight": true,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "using",
+              "start": 43.609,
+              "end": 44.069,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "the Cache-Aside pattern:",
+          "start": 44.069,
+          "end": 45.249,
+          "words": [
+            {
+              "word": "the",
+              "start": 44.069,
+              "end": 44.289,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "Cache-Aside",
+              "start": 44.289,
+              "end": 44.809,
+              "highlight": true,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "pattern:",
+              "start": 44.809,
+              "end": 45.249,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "check Redis first; on",
+          "start": 45.709,
+          "end": 47.269,
+          "words": [
+            {
+              "word": "check",
+              "start": 45.709,
+              "end": 45.989,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "Redis",
+              "start": 45.989,
+              "end": 46.329,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "first;",
+              "start": 46.329,
+              "end": 46.609,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "on",
+              "start": 47.189,
+              "end": 47.269,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "a cache hit,",
+          "start": 47.269,
+          "end": 47.909,
+          "words": [
+            {
+              "word": "a",
+              "start": 47.269,
+              "end": 47.409,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "cache",
+              "start": 47.409,
+              "end": 47.609,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "hit,",
+              "start": 47.609,
+              "end": 47.909,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "reply in under one",
+          "start": 48.269,
+          "end": 49.309,
+          "words": [
+            {
+              "word": "reply",
+              "start": 48.269,
+              "end": 48.589,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "in",
+              "start": 48.589,
+              "end": 48.849,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "under",
+              "start": 48.849,
+              "end": 49.069,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "one",
+              "start": 49.069,
+              "end": 49.309,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "millisecond; on a miss,",
+          "start": 49.309,
+          "end": 50.729,
+          "words": [
+            {
+              "word": "millisecond;",
+              "start": 49.309,
+              "end": 49.989,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "on",
+              "start": 50.289,
+              "end": 50.409,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "a",
+              "start": 50.409,
+              "end": 50.529,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "miss,",
+              "start": 50.529,
+              "end": 50.729,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "query the database once",
+          "start": 51.209,
+          "end": 52.429,
+          "words": [
+            {
+              "word": "query",
+              "start": 51.209,
+              "end": 51.429,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "the",
+              "start": 51.429,
+              "end": 51.669,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "database",
+              "start": 51.669,
+              "end": 52.089,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "once",
+              "start": 52.089,
+              "end": 52.429,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "and store the result",
+          "start": 52.429,
+          "end": 53.489,
+          "words": [
+            {
+              "word": "and",
+              "start": 52.429,
+              "end": 52.669,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "store",
+              "start": 52.669,
+              "end": 52.969,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "the",
+              "start": 52.969,
+              "end": 53.149,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "result",
+              "start": 53.149,
+              "end": 53.489,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "in Redis with a",
+          "start": 53.489,
+          "end": 54.369,
+          "words": [
+            {
+              "word": "in",
+              "start": 53.489,
+              "end": 53.689,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "Redis",
+              "start": 53.689,
+              "end": 54.049,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "with",
+              "start": 54.049,
+              "end": 54.209,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "a",
+              "start": 54.209,
+              "end": 54.369,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "TTL expiration plus LRU",
+          "start": 54.369,
+          "end": 56.869,
+          "words": [
+            {
+              "word": "TTL",
+              "start": 54.369,
+              "end": 54.809,
+              "highlight": true,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "expiration",
+              "start": 54.809,
+              "end": 55.589,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "plus",
+              "start": 55.589,
+              "end": 56.229,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "LRU",
+              "start": 56.229,
+              "end": 56.869,
+              "highlight": true,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "eviction so memory never",
+          "start": 56.869,
+          "end": 58.349,
+          "words": [
+            {
+              "word": "eviction",
+              "start": 56.869,
+              "end": 57.209,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "so",
+              "start": 57.209,
+              "end": 57.649,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "memory",
+              "start": 57.649,
+              "end": 57.929,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            },
+            {
+              "word": "never",
+              "start": 57.929,
+              "end": 58.349,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        },
+        {
+          "text": "overflows.",
+          "start": 58.349,
+          "end": 58.989,
+          "words": [
+            {
+              "word": "overflows.",
+              "start": 58.349,
+              "end": 58.989,
+              "highlight": false,
+              "beat_id": "b07_cache_aside_patter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_built_in_lru_evict",
+      "arc": "payoff",
+      "chapter": "Built-in LRU eviction &",
+      "tts_text": "Measure that speed live on your server with redis-cli intrinsic latency.",
+      "caption_text": "Measure that speed live on your server with redis-cli intrinsic latency.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "redis-cli",
+        "Measure",
+        "server",
+        "latency"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_redis_makes_slow_apps_10",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How Redis Makes Slow)",
+          "\u25bc Subsystem: redis-cli",
+          "\u25bc Active Primitive: Measure"
+        ],
+        "highlight_label": "redis-cli: Measure -> server",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "redis-cli",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "Measure",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "server",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "MEASURE THAT SPEED LIVE ON YOUR"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b08_built_in_lru_evict.wav",
+      "start_sec": 59.4141,
+      "speech_end_sec": 63.4815,
+      "end_sec": 63.6215,
+      "speech_duration_sec": 4.0674,
+      "duration_sec": 4.2074,
+      "words": [
+        {
+          "word": "Measure",
+          "start": 59.414,
+          "end": 59.614,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "that",
+          "start": 59.614,
+          "end": 59.834,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "speed",
+          "start": 59.834,
+          "end": 60.154,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "live",
+          "start": 60.154,
+          "end": 60.494,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "on",
+          "start": 60.494,
+          "end": 60.694,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "your",
+          "start": 60.694,
+          "end": 60.794,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "server",
+          "start": 60.794,
+          "end": 61.154,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "with",
+          "start": 61.154,
+          "end": 61.574,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "redis-cli",
+          "start": 61.574,
+          "end": 62.214,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "intrinsic",
+          "start": 62.214,
+          "end": 62.694,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "latency.",
+          "start": 62.694,
+          "end": 63.194,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Measure that speed live",
+          "start": 59.414,
+          "end": 60.494,
+          "words": [
+            {
+              "word": "Measure",
+              "start": 59.414,
+              "end": 59.614,
+              "highlight": true,
+              "beat_id": "b08_built_in_lru_evict"
+            },
+            {
+              "word": "that",
+              "start": 59.614,
+              "end": 59.834,
+              "highlight": false,
+              "beat_id": "b08_built_in_lru_evict"
+            },
+            {
+              "word": "speed",
+              "start": 59.834,
+              "end": 60.154,
+              "highlight": false,
+              "beat_id": "b08_built_in_lru_evict"
+            },
+            {
+              "word": "live",
+              "start": 60.154,
+              "end": 60.494,
+              "highlight": false,
+              "beat_id": "b08_built_in_lru_evict"
+            }
+          ]
+        },
+        {
+          "text": "on your server with",
+          "start": 60.494,
+          "end": 61.574,
+          "words": [
+            {
+              "word": "on",
+              "start": 60.494,
+              "end": 60.694,
+              "highlight": false,
+              "beat_id": "b08_built_in_lru_evict"
+            },
+            {
+              "word": "your",
+              "start": 60.694,
+              "end": 60.794,
+              "highlight": false,
+              "beat_id": "b08_built_in_lru_evict"
+            },
+            {
+              "word": "server",
+              "start": 60.794,
+              "end": 61.154,
+              "highlight": true,
+              "beat_id": "b08_built_in_lru_evict"
+            },
+            {
+              "word": "with",
+              "start": 61.154,
+              "end": 61.574,
+              "highlight": false,
+              "beat_id": "b08_built_in_lru_evict"
+            }
+          ]
+        },
+        {
+          "text": "redis-cli intrinsic",
+          "start": 61.574,
+          "end": 62.694,
+          "words": [
+            {
+              "word": "redis-cli",
+              "start": 61.574,
+              "end": 62.214,
+              "highlight": true,
+              "beat_id": "b08_built_in_lru_evict"
+            },
+            {
+              "word": "intrinsic",
+              "start": 62.214,
+              "end": 62.694,
+              "highlight": false,
+              "beat_id": "b08_built_in_lru_evict"
+            }
+          ]
+        },
+        {
+          "text": "latency.",
+          "start": 62.694,
+          "end": 63.194,
+          "words": [
+            {
+              "word": "latency.",
+              "start": 62.694,
+              "end": 63.194,
+              "highlight": true,
+              "beat_id": "b08_built_in_lru_evict"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_measure_sub_millis",
+      "arc": "payoff",
+      "chapter": "Measure sub-millisecond Redis",
+      "tts_text": "And what happens on a cache miss when S-Q-L must touch disk? Watch Episode ten\u2014our series finale on Database B tree Indexes.",
+      "caption_text": "And what happens on a cache miss when SQL must touch disk? Watch Episode ten\u2014our series finale on Database B-Tree Indexes.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "B-Tree",
+        "SQL",
+        "Episode",
+        "Indexes"
+      ],
+      "visual_data": {
+        "header": "MEASURE SUB-MILLISECOND REDIS \u00b7 TOPOLOGY",
+        "root_title": "B-TREE",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA SQL",
+        "children": [
+          {
+            "title": "SQL",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Episode",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Indexes",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b09_measure_sub_millis.wav",
+      "start_sec": 63.6215,
+      "speech_end_sec": 71.746,
+      "end_sec": 71.886,
+      "speech_duration_sec": 8.1245,
+      "duration_sec": 8.2645,
+      "words": [
+        {
+          "word": "And",
+          "start": 63.621,
+          "end": 63.741,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "what",
+          "start": 63.741,
+          "end": 63.861,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "happens",
+          "start": 63.861,
+          "end": 64.162,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "on",
+          "start": 64.162,
+          "end": 64.361,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "a",
+          "start": 64.361,
+          "end": 64.481,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "cache",
+          "start": 64.481,
+          "end": 64.701,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "miss",
+          "start": 64.701,
+          "end": 64.962,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "when",
+          "start": 64.962,
+          "end": 65.162,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "SQL",
+          "start": 65.162,
+          "end": 65.581,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "must",
+          "start": 65.581,
+          "end": 65.981,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "touch",
+          "start": 65.981,
+          "end": 66.302,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "disk?",
+          "start": 66.302,
+          "end": 66.662,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "Watch",
+          "start": 67.322,
+          "end": 67.481,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "Episode",
+          "start": 67.481,
+          "end": 67.882,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "ten\u2014our",
+          "start": 67.882,
+          "end": 68.962,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "series",
+          "start": 68.962,
+          "end": 69.281,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "finale",
+          "start": 69.281,
+          "end": 69.681,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "on",
+          "start": 69.681,
+          "end": 70.081,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "Database",
+          "start": 70.081,
+          "end": 70.541,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "B-Tree",
+          "start": 70.541,
+          "end": 71.081,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "Indexes.",
+          "start": 71.081,
+          "end": 71.621,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "And what happens on",
+          "start": 63.621,
+          "end": 64.361,
+          "words": [
+            {
+              "word": "And",
+              "start": 63.621,
+              "end": 63.741,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "what",
+              "start": 63.741,
+              "end": 63.861,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "happens",
+              "start": 63.861,
+              "end": 64.162,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "on",
+              "start": 64.162,
+              "end": 64.361,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            }
+          ]
+        },
+        {
+          "text": "a cache miss when",
+          "start": 64.361,
+          "end": 65.162,
+          "words": [
+            {
+              "word": "a",
+              "start": 64.361,
+              "end": 64.481,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "cache",
+              "start": 64.481,
+              "end": 64.701,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "miss",
+              "start": 64.701,
+              "end": 64.962,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "when",
+              "start": 64.962,
+              "end": 65.162,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            }
+          ]
+        },
+        {
+          "text": "SQL must touch disk?",
+          "start": 65.162,
+          "end": 66.662,
+          "words": [
+            {
+              "word": "SQL",
+              "start": 65.162,
+              "end": 65.581,
+              "highlight": true,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "must",
+              "start": 65.581,
+              "end": 65.981,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "touch",
+              "start": 65.981,
+              "end": 66.302,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "disk?",
+              "start": 66.302,
+              "end": 66.662,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            }
+          ]
+        },
+        {
+          "text": "Watch Episode ten\u2014our",
+          "start": 67.322,
+          "end": 68.962,
+          "words": [
+            {
+              "word": "Watch",
+              "start": 67.322,
+              "end": 67.481,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "Episode",
+              "start": 67.481,
+              "end": 67.882,
+              "highlight": true,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "ten\u2014our",
+              "start": 67.882,
+              "end": 68.962,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            }
+          ]
+        },
+        {
+          "text": "series finale on",
+          "start": 68.962,
+          "end": 70.081,
+          "words": [
+            {
+              "word": "series",
+              "start": 68.962,
+              "end": 69.281,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "finale",
+              "start": 69.281,
+              "end": 69.681,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "on",
+              "start": 69.681,
+              "end": 70.081,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            }
+          ]
+        },
+        {
+          "text": "Database B-Tree Indexes.",
+          "start": 70.081,
+          "end": 71.621,
+          "words": [
+            {
+              "word": "Database",
+              "start": 70.081,
+              "end": 70.541,
+              "highlight": false,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "B-Tree",
+              "start": 70.541,
+              "end": 71.081,
+              "highlight": true,
+              "beat_id": "b09_measure_sub_millis"
+            },
+            {
+              "word": "Indexes.",
+              "start": 71.081,
+              "end": 71.621,
+              "highlight": true,
+              "beat_id": "b09_measure_sub_millis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Because every backend engineer wonders...",
+      "caption_text": "Because every backend engineer wonders...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "backend",
+        "wonders",
+        "engineer"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How Redis Makes Slow Apps \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How Redis Makes",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\beats\\b10_takeaway_next_step.wav",
+      "start_sec": 71.886,
+      "speech_end_sec": 74.0469,
+      "end_sec": 74.1869,
+      "speech_duration_sec": 2.1609,
+      "duration_sec": 2.3009,
+      "words": [
+        {
+          "word": "Because",
+          "start": 71.886,
+          "end": 72.106,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "every",
+          "start": 72.106,
+          "end": 72.486,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "backend",
+          "start": 72.486,
+          "end": 72.926,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "engineer",
+          "start": 72.926,
+          "end": 73.286,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "wonders...",
+          "start": 73.286,
+          "end": 74.026,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Because every backend",
+          "start": 71.886,
+          "end": 72.926,
+          "words": [
+            {
+              "word": "Because",
+              "start": 71.886,
+              "end": 72.106,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "every",
+              "start": 72.106,
+              "end": 72.486,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "backend",
+              "start": 72.486,
+              "end": 72.926,
+              "highlight": true,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "engineer wonders...",
+          "start": 72.926,
+          "end": 74.026,
+          "words": [
+            {
+              "word": "engineer",
+              "start": 72.926,
+              "end": 73.286,
+              "highlight": true,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "wonders...",
+              "start": 73.286,
+              "end": 74.026,
+              "highlight": true,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 4451,
+  "words": [
+    {
+      "word": "Why",
+      "start": 0.12,
+      "end": 0.32,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "can",
+      "start": 0.32,
+      "end": 0.54,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Redis",
+      "start": 0.54,
+      "end": 0.82,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "answer",
+      "start": 0.82,
+      "end": 1.22,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "a",
+      "start": 1.22,
+      "end": 1.38,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "million",
+      "start": 1.38,
+      "end": 1.66,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "requests",
+      "start": 1.66,
+      "end": 2.32,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "a",
+      "start": 2.32,
+      "end": 2.54,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "second",
+      "start": 2.54,
+      "end": 2.82,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "on",
+      "start": 2.82,
+      "end": 3.0,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "a",
+      "start": 3.0,
+      "end": 3.12,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "single",
+      "start": 3.12,
+      "end": 3.36,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "thread",
+      "start": 3.36,
+      "end": 3.7,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "while",
+      "start": 3.7,
+      "end": 4.28,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "your",
+      "start": 4.28,
+      "end": 4.44,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "SQL",
+      "start": 4.44,
+      "end": 4.96,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "database",
+      "start": 4.96,
+      "end": 5.54,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "chokes",
+      "start": 5.54,
+      "end": 6.0,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "at",
+      "start": 6.0,
+      "end": 6.14,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "ten",
+      "start": 6.14,
+      "end": 6.34,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "thousand?",
+      "start": 6.34,
+      "end": 6.62,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Even",
+      "start": 7.039,
+      "end": 7.279,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "with",
+      "start": 7.279,
+      "end": 7.519,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "fast",
+      "start": 7.519,
+      "end": 7.879,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "gRPC",
+      "start": 7.879,
+      "end": 8.639,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "services,",
+      "start": 8.639,
+      "end": 9.379,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "hitting",
+      "start": 9.779,
+      "end": 10.099,
+      "highlight": true,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "disk",
+      "start": 10.099,
+      "end": 10.379,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "storage",
+      "start": 10.379,
+      "end": 10.819,
+      "highlight": true,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "on",
+      "start": 10.819,
+      "end": 11.059,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "every",
+      "start": 11.059,
+      "end": 11.399,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "read",
+      "start": 11.399,
+      "end": 11.679,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "will",
+      "start": 11.679,
+      "end": 12.099,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "melt",
+      "start": 12.099,
+      "end": 12.339,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "your",
+      "start": 12.339,
+      "end": 12.539,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "database",
+      "start": 12.539,
+      "end": 12.999,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "during",
+      "start": 12.999,
+      "end": 13.339,
+      "highlight": true,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "traffic",
+      "start": 13.339,
+      "end": 13.759,
+      "highlight": false,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "spikes.",
+      "start": 13.759,
+      "end": 14.059,
+      "highlight": true,
+      "beat_id": "b02_disk_backed_sql_da"
+    },
+    {
+      "word": "Redis",
+      "start": 14.508,
+      "end": 14.768,
+      "highlight": true,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "fixes",
+      "start": 14.768,
+      "end": 15.008,
+      "highlight": false,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "that",
+      "start": 15.008,
+      "end": 15.328,
+      "highlight": false,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "with",
+      "start": 15.328,
+      "end": 15.548,
+      "highlight": false,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "three",
+      "start": 15.548,
+      "end": 15.848,
+      "highlight": false,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "ruthless",
+      "start": 15.848,
+      "end": 16.288,
+      "highlight": true,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "engineering",
+      "start": 16.288,
+      "end": 16.828,
+      "highlight": true,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "choices.",
+      "start": 16.828,
+      "end": 17.248,
+      "highlight": true,
+      "beat_id": "b03_disk_backed_sql_da"
+    },
+    {
+      "word": "First,",
+      "start": 17.597,
+      "end": 17.877,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "everything",
+      "start": 18.057,
+      "end": 18.397,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "lives",
+      "start": 18.397,
+      "end": 18.797,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "in",
+      "start": 18.797,
+      "end": 19.077,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "RAM\u2014reading",
+      "start": 19.077,
+      "end": 20.337,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "memory",
+      "start": 20.337,
+      "end": 20.757,
+      "highlight": true,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "takes",
+      "start": 20.757,
+      "end": 21.077,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "nanoseconds,",
+      "start": 21.077,
+      "end": 22.237,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "over",
+      "start": 22.237,
+      "end": 22.457,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "a",
+      "start": 22.457,
+      "end": 22.597,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "hundred",
+      "start": 22.597,
+      "end": 22.877,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "times",
+      "start": 22.877,
+      "end": 23.277,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "faster",
+      "start": 23.277,
+      "end": 23.697,
+      "highlight": true,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "than",
+      "start": 23.697,
+      "end": 23.897,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "SSD",
+      "start": 23.897,
+      "end": 24.377,
+      "highlight": true,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "disk",
+      "start": 24.377,
+      "end": 24.797,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "seeks.",
+      "start": 24.797,
+      "end": 25.037,
+      "highlight": false,
+      "beat_id": "b04_redis_stores_data"
+    },
+    {
+      "word": "Second,",
+      "start": 25.41,
+      "end": 25.75,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "Redis",
+      "start": 26.01,
+      "end": 26.17,
+      "highlight": true,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "runs",
+      "start": 26.17,
+      "end": 26.37,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "one",
+      "start": 26.37,
+      "end": 26.69,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "main",
+      "start": 26.69,
+      "end": 27.01,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "event-loop",
+      "start": 27.01,
+      "end": 27.49,
+      "highlight": true,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "thread",
+      "start": 27.49,
+      "end": 27.87,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "using",
+      "start": 27.87,
+      "end": 28.43,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "Linux",
+      "start": 28.43,
+      "end": 28.71,
+      "highlight": true,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "epoll",
+      "start": 28.71,
+      "end": 29.27,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "I/O",
+      "start": 29.27,
+      "end": 30.31,
+      "highlight": true,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "multiplexing.",
+      "start": 30.31,
+      "end": 31.01,
+      "highlight": false,
+      "beat_id": "b05_single_threaded_i"
+    },
+    {
+      "word": "Zero",
+      "start": 31.186,
+      "end": 31.546,
+      "highlight": true,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "worker",
+      "start": 31.546,
+      "end": 31.906,
+      "highlight": true,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "threads",
+      "start": 31.906,
+      "end": 32.306,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "fighting",
+      "start": 32.306,
+      "end": 32.646,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "over",
+      "start": 32.646,
+      "end": 32.946,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "locks,",
+      "start": 32.946,
+      "end": 33.306,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "zero",
+      "start": 33.906,
+      "end": 34.086,
+      "highlight": true,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "context-switch",
+      "start": 34.086,
+      "end": 34.886,
+      "highlight": true,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "overhead\u2014just",
+      "start": 34.886,
+      "end": 36.046,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "pure",
+      "start": 36.046,
+      "end": 36.386,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "in-memory",
+      "start": 36.386,
+      "end": 36.966,
+      "highlight": true,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "hash",
+      "start": 36.966,
+      "end": 37.246,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "tables,",
+      "start": 37.246,
+      "end": 37.726,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "sorted",
+      "start": 38.226,
+      "end": 38.346,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "sets,",
+      "start": 38.346,
+      "end": 38.686,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "and",
+      "start": 38.926,
+      "end": 38.966,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "streams",
+      "start": 38.946,
+      "end": 39.346,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "executing",
+      "start": 39.346,
+      "end": 39.946,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "atomically.",
+      "start": 39.946,
+      "end": 40.546,
+      "highlight": false,
+      "beat_id": "b06_cache_aside_patter"
+    },
+    {
+      "word": "Third,",
+      "start": 40.829,
+      "end": 41.109,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "production",
+      "start": 41.669,
+      "end": 41.709,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "backends",
+      "start": 41.669,
+      "end": 42.169,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "put",
+      "start": 42.169,
+      "end": 42.409,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "Redis",
+      "start": 42.409,
+      "end": 42.689,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "in",
+      "start": 42.689,
+      "end": 42.869,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "front",
+      "start": 42.869,
+      "end": 43.029,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "of",
+      "start": 43.029,
+      "end": 43.189,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "SQL",
+      "start": 43.189,
+      "end": 43.609,
+      "highlight": true,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "using",
+      "start": 43.609,
+      "end": 44.069,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "the",
+      "start": 44.069,
+      "end": 44.289,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "Cache-Aside",
+      "start": 44.289,
+      "end": 44.809,
+      "highlight": true,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "pattern:",
+      "start": 44.809,
+      "end": 45.249,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "check",
+      "start": 45.709,
+      "end": 45.989,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "Redis",
+      "start": 45.989,
+      "end": 46.329,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "first;",
+      "start": 46.329,
+      "end": 46.609,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "on",
+      "start": 47.189,
+      "end": 47.269,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "a",
+      "start": 47.269,
+      "end": 47.409,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "cache",
+      "start": 47.409,
+      "end": 47.609,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "hit,",
+      "start": 47.609,
+      "end": 47.909,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "reply",
+      "start": 48.269,
+      "end": 48.589,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "in",
+      "start": 48.589,
+      "end": 48.849,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "under",
+      "start": 48.849,
+      "end": 49.069,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "one",
+      "start": 49.069,
+      "end": 49.309,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "millisecond;",
+      "start": 49.309,
+      "end": 49.989,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "on",
+      "start": 50.289,
+      "end": 50.409,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "a",
+      "start": 50.409,
+      "end": 50.529,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "miss,",
+      "start": 50.529,
+      "end": 50.729,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "query",
+      "start": 51.209,
+      "end": 51.429,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "the",
+      "start": 51.429,
+      "end": 51.669,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "database",
+      "start": 51.669,
+      "end": 52.089,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "once",
+      "start": 52.089,
+      "end": 52.429,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "and",
+      "start": 52.429,
+      "end": 52.669,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "store",
+      "start": 52.669,
+      "end": 52.969,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "the",
+      "start": 52.969,
+      "end": 53.149,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "result",
+      "start": 53.149,
+      "end": 53.489,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "in",
+      "start": 53.489,
+      "end": 53.689,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "Redis",
+      "start": 53.689,
+      "end": 54.049,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "with",
+      "start": 54.049,
+      "end": 54.209,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "a",
+      "start": 54.209,
+      "end": 54.369,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "TTL",
+      "start": 54.369,
+      "end": 54.809,
+      "highlight": true,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "expiration",
+      "start": 54.809,
+      "end": 55.589,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "plus",
+      "start": 55.589,
+      "end": 56.229,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "LRU",
+      "start": 56.229,
+      "end": 56.869,
+      "highlight": true,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "eviction",
+      "start": 56.869,
+      "end": 57.209,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "so",
+      "start": 57.209,
+      "end": 57.649,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "memory",
+      "start": 57.649,
+      "end": 57.929,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "never",
+      "start": 57.929,
+      "end": 58.349,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "overflows.",
+      "start": 58.349,
+      "end": 58.989,
+      "highlight": false,
+      "beat_id": "b07_cache_aside_patter"
+    },
+    {
+      "word": "Measure",
+      "start": 59.414,
+      "end": 59.614,
+      "highlight": true,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "that",
+      "start": 59.614,
+      "end": 59.834,
+      "highlight": false,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "speed",
+      "start": 59.834,
+      "end": 60.154,
+      "highlight": false,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "live",
+      "start": 60.154,
+      "end": 60.494,
+      "highlight": false,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "on",
+      "start": 60.494,
+      "end": 60.694,
+      "highlight": false,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "your",
+      "start": 60.694,
+      "end": 60.794,
+      "highlight": false,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "server",
+      "start": 60.794,
+      "end": 61.154,
+      "highlight": true,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "with",
+      "start": 61.154,
+      "end": 61.574,
+      "highlight": false,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "redis-cli",
+      "start": 61.574,
+      "end": 62.214,
+      "highlight": true,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "intrinsic",
+      "start": 62.214,
+      "end": 62.694,
+      "highlight": false,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "latency.",
+      "start": 62.694,
+      "end": 63.194,
+      "highlight": true,
+      "beat_id": "b08_built_in_lru_evict"
+    },
+    {
+      "word": "And",
+      "start": 63.621,
+      "end": 63.741,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "what",
+      "start": 63.741,
+      "end": 63.861,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "happens",
+      "start": 63.861,
+      "end": 64.162,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "on",
+      "start": 64.162,
+      "end": 64.361,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "a",
+      "start": 64.361,
+      "end": 64.481,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "cache",
+      "start": 64.481,
+      "end": 64.701,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "miss",
+      "start": 64.701,
+      "end": 64.962,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "when",
+      "start": 64.962,
+      "end": 65.162,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "SQL",
+      "start": 65.162,
+      "end": 65.581,
+      "highlight": true,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "must",
+      "start": 65.581,
+      "end": 65.981,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "touch",
+      "start": 65.981,
+      "end": 66.302,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "disk?",
+      "start": 66.302,
+      "end": 66.662,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "Watch",
+      "start": 67.322,
+      "end": 67.481,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "Episode",
+      "start": 67.481,
+      "end": 67.882,
+      "highlight": true,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "ten\u2014our",
+      "start": 67.882,
+      "end": 68.962,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "series",
+      "start": 68.962,
+      "end": 69.281,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "finale",
+      "start": 69.281,
+      "end": 69.681,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "on",
+      "start": 69.681,
+      "end": 70.081,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "Database",
+      "start": 70.081,
+      "end": 70.541,
+      "highlight": false,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "B-Tree",
+      "start": 70.541,
+      "end": 71.081,
+      "highlight": true,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "Indexes.",
+      "start": 71.081,
+      "end": 71.621,
+      "highlight": true,
+      "beat_id": "b09_measure_sub_millis"
+    },
+    {
+      "word": "Because",
+      "start": 71.886,
+      "end": 72.106,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "every",
+      "start": 72.106,
+      "end": 72.486,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "backend",
+      "start": 72.486,
+      "end": 72.926,
+      "highlight": true,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "engineer",
+      "start": 72.926,
+      "end": 73.286,
+      "highlight": true,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "wonders...",
+      "start": 73.286,
+      "end": 74.026,
+      "highlight": true,
+      "beat_id": "b10_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Why can Redis answer",
+      "start": 0.12,
+      "end": 1.22,
+      "words": [
+        {
+          "word": "Why",
+          "start": 0.12,
+          "end": 0.32,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "can",
+          "start": 0.32,
+          "end": 0.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "Redis",
+          "start": 0.54,
+          "end": 0.82,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "answer",
+          "start": 0.82,
+          "end": 1.22,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "a million requests a",
+      "start": 1.22,
+      "end": 2.54,
+      "words": [
+        {
+          "word": "a",
+          "start": 1.22,
+          "end": 1.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "million",
+          "start": 1.38,
+          "end": 1.66,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "requests",
+          "start": 1.66,
+          "end": 2.32,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 2.32,
+          "end": 2.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "second on a single",
+      "start": 2.54,
+      "end": 3.36,
+      "words": [
+        {
+          "word": "second",
+          "start": 2.54,
+          "end": 2.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "on",
+          "start": 2.82,
+          "end": 3.0,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 3.0,
+          "end": 3.12,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "single",
+          "start": 3.12,
+          "end": 3.36,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "thread while your SQL",
+      "start": 3.36,
+      "end": 4.96,
+      "words": [
+        {
+          "word": "thread",
+          "start": 3.36,
+          "end": 3.7,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "while",
+          "start": 3.7,
+          "end": 4.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "your",
+          "start": 4.28,
+          "end": 4.44,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "SQL",
+          "start": 4.44,
+          "end": 4.96,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "database chokes at ten",
+      "start": 4.96,
+      "end": 6.34,
+      "words": [
+        {
+          "word": "database",
+          "start": 4.96,
+          "end": 5.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "chokes",
+          "start": 5.54,
+          "end": 6.0,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "at",
+          "start": 6.0,
+          "end": 6.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "ten",
+          "start": 6.14,
+          "end": 6.34,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "thousand?",
+      "start": 6.34,
+      "end": 6.62,
+      "words": [
+        {
+          "word": "thousand?",
+          "start": 6.34,
+          "end": 6.62,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "Even with fast gRPC",
+      "start": 7.039,
+      "end": 8.639,
+      "words": [
+        {
+          "word": "Even",
+          "start": 7.039,
+          "end": 7.279,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "with",
+          "start": 7.279,
+          "end": 7.519,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "fast",
+          "start": 7.519,
+          "end": 7.879,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "gRPC",
+          "start": 7.879,
+          "end": 8.639,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "services, hitting disk",
+      "start": 8.639,
+      "end": 10.379,
+      "words": [
+        {
+          "word": "services,",
+          "start": 8.639,
+          "end": 9.379,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "hitting",
+          "start": 9.779,
+          "end": 10.099,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "disk",
+          "start": 10.099,
+          "end": 10.379,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "storage on every read",
+      "start": 10.379,
+      "end": 11.679,
+      "words": [
+        {
+          "word": "storage",
+          "start": 10.379,
+          "end": 10.819,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "on",
+          "start": 10.819,
+          "end": 11.059,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "every",
+          "start": 11.059,
+          "end": 11.399,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "read",
+          "start": 11.399,
+          "end": 11.679,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "will melt your database",
+      "start": 11.679,
+      "end": 12.999,
+      "words": [
+        {
+          "word": "will",
+          "start": 11.679,
+          "end": 12.099,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "melt",
+          "start": 12.099,
+          "end": 12.339,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "your",
+          "start": 12.339,
+          "end": 12.539,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "database",
+          "start": 12.539,
+          "end": 12.999,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "during traffic spikes.",
+      "start": 12.999,
+      "end": 14.059,
+      "words": [
+        {
+          "word": "during",
+          "start": 12.999,
+          "end": 13.339,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "traffic",
+          "start": 13.339,
+          "end": 13.759,
+          "highlight": false,
+          "beat_id": "b02_disk_backed_sql_da"
+        },
+        {
+          "word": "spikes.",
+          "start": 13.759,
+          "end": 14.059,
+          "highlight": true,
+          "beat_id": "b02_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "Redis fixes that with",
+      "start": 14.508,
+      "end": 15.548,
+      "words": [
+        {
+          "word": "Redis",
+          "start": 14.508,
+          "end": 14.768,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "fixes",
+          "start": 14.768,
+          "end": 15.008,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "that",
+          "start": 15.008,
+          "end": 15.328,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "with",
+          "start": 15.328,
+          "end": 15.548,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "three ruthless",
+      "start": 15.548,
+      "end": 16.288,
+      "words": [
+        {
+          "word": "three",
+          "start": 15.548,
+          "end": 15.848,
+          "highlight": false,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "ruthless",
+          "start": 15.848,
+          "end": 16.288,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "engineering choices.",
+      "start": 16.288,
+      "end": 17.248,
+      "words": [
+        {
+          "word": "engineering",
+          "start": 16.288,
+          "end": 16.828,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        },
+        {
+          "word": "choices.",
+          "start": 16.828,
+          "end": 17.248,
+          "highlight": true,
+          "beat_id": "b03_disk_backed_sql_da"
+        }
+      ]
+    },
+    {
+      "text": "First, everything lives",
+      "start": 17.597,
+      "end": 18.797,
+      "words": [
+        {
+          "word": "First,",
+          "start": 17.597,
+          "end": 17.877,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "everything",
+          "start": 18.057,
+          "end": 18.397,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "lives",
+          "start": 18.397,
+          "end": 18.797,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        }
+      ]
+    },
+    {
+      "text": "in RAM\u2014reading memory",
+      "start": 18.797,
+      "end": 20.757,
+      "words": [
+        {
+          "word": "in",
+          "start": 18.797,
+          "end": 19.077,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "RAM\u2014reading",
+          "start": 19.077,
+          "end": 20.337,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "memory",
+          "start": 20.337,
+          "end": 20.757,
+          "highlight": true,
+          "beat_id": "b04_redis_stores_data"
+        }
+      ]
+    },
+    {
+      "text": "takes nanoseconds,",
+      "start": 20.757,
+      "end": 22.237,
+      "words": [
+        {
+          "word": "takes",
+          "start": 20.757,
+          "end": 21.077,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "nanoseconds,",
+          "start": 21.077,
+          "end": 22.237,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        }
+      ]
+    },
+    {
+      "text": "over a hundred times",
+      "start": 22.237,
+      "end": 23.277,
+      "words": [
+        {
+          "word": "over",
+          "start": 22.237,
+          "end": 22.457,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "a",
+          "start": 22.457,
+          "end": 22.597,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "hundred",
+          "start": 22.597,
+          "end": 22.877,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "times",
+          "start": 22.877,
+          "end": 23.277,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        }
+      ]
+    },
+    {
+      "text": "faster than SSD disk",
+      "start": 23.277,
+      "end": 24.797,
+      "words": [
+        {
+          "word": "faster",
+          "start": 23.277,
+          "end": 23.697,
+          "highlight": true,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "than",
+          "start": 23.697,
+          "end": 23.897,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "SSD",
+          "start": 23.897,
+          "end": 24.377,
+          "highlight": true,
+          "beat_id": "b04_redis_stores_data"
+        },
+        {
+          "word": "disk",
+          "start": 24.377,
+          "end": 24.797,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        }
+      ]
+    },
+    {
+      "text": "seeks.",
+      "start": 24.797,
+      "end": 25.037,
+      "words": [
+        {
+          "word": "seeks.",
+          "start": 24.797,
+          "end": 25.037,
+          "highlight": false,
+          "beat_id": "b04_redis_stores_data"
+        }
+      ]
+    },
+    {
+      "text": "Second, Redis runs one",
+      "start": 25.41,
+      "end": 26.69,
+      "words": [
+        {
+          "word": "Second,",
+          "start": 25.41,
+          "end": 25.75,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "Redis",
+          "start": 26.01,
+          "end": 26.17,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "runs",
+          "start": 26.17,
+          "end": 26.37,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "one",
+          "start": 26.37,
+          "end": 26.69,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        }
+      ]
+    },
+    {
+      "text": "main event-loop thread",
+      "start": 26.69,
+      "end": 27.87,
+      "words": [
+        {
+          "word": "main",
+          "start": 26.69,
+          "end": 27.01,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "event-loop",
+          "start": 27.01,
+          "end": 27.49,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "thread",
+          "start": 27.49,
+          "end": 27.87,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        }
+      ]
+    },
+    {
+      "text": "using Linux epoll I/O",
+      "start": 27.87,
+      "end": 30.31,
+      "words": [
+        {
+          "word": "using",
+          "start": 27.87,
+          "end": 28.43,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "Linux",
+          "start": 28.43,
+          "end": 28.71,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "epoll",
+          "start": 28.71,
+          "end": 29.27,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        },
+        {
+          "word": "I/O",
+          "start": 29.27,
+          "end": 30.31,
+          "highlight": true,
+          "beat_id": "b05_single_threaded_i"
+        }
+      ]
+    },
+    {
+      "text": "multiplexing.",
+      "start": 30.31,
+      "end": 31.01,
+      "words": [
+        {
+          "word": "multiplexing.",
+          "start": 30.31,
+          "end": 31.01,
+          "highlight": false,
+          "beat_id": "b05_single_threaded_i"
+        }
+      ]
+    },
+    {
+      "text": "Zero worker threads",
+      "start": 31.186,
+      "end": 32.306,
+      "words": [
+        {
+          "word": "Zero",
+          "start": 31.186,
+          "end": 31.546,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "worker",
+          "start": 31.546,
+          "end": 31.906,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "threads",
+          "start": 31.906,
+          "end": 32.306,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "fighting over locks,",
+      "start": 32.306,
+      "end": 33.306,
+      "words": [
+        {
+          "word": "fighting",
+          "start": 32.306,
+          "end": 32.646,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "over",
+          "start": 32.646,
+          "end": 32.946,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "locks,",
+          "start": 32.946,
+          "end": 33.306,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "zero context-switch",
+      "start": 33.906,
+      "end": 34.886,
+      "words": [
+        {
+          "word": "zero",
+          "start": 33.906,
+          "end": 34.086,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "context-switch",
+          "start": 34.086,
+          "end": 34.886,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "overhead\u2014just pure",
+      "start": 34.886,
+      "end": 36.386,
+      "words": [
+        {
+          "word": "overhead\u2014just",
+          "start": 34.886,
+          "end": 36.046,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "pure",
+          "start": 36.046,
+          "end": 36.386,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "in-memory hash tables,",
+      "start": 36.386,
+      "end": 37.726,
+      "words": [
+        {
+          "word": "in-memory",
+          "start": 36.386,
+          "end": 36.966,
+          "highlight": true,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "hash",
+          "start": 36.966,
+          "end": 37.246,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "tables,",
+          "start": 37.246,
+          "end": 37.726,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "sorted sets,",
+      "start": 38.226,
+      "end": 38.686,
+      "words": [
+        {
+          "word": "sorted",
+          "start": 38.226,
+          "end": 38.346,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "sets,",
+          "start": 38.346,
+          "end": 38.686,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "and streams executing",
+      "start": 38.926,
+      "end": 39.946,
+      "words": [
+        {
+          "word": "and",
+          "start": 38.926,
+          "end": 38.966,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "streams",
+          "start": 38.946,
+          "end": 39.346,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        },
+        {
+          "word": "executing",
+          "start": 39.346,
+          "end": 39.946,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "atomically.",
+      "start": 39.946,
+      "end": 40.546,
+      "words": [
+        {
+          "word": "atomically.",
+          "start": 39.946,
+          "end": 40.546,
+          "highlight": false,
+          "beat_id": "b06_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "Third, production",
+      "start": 40.829,
+      "end": 41.709,
+      "words": [
+        {
+          "word": "Third,",
+          "start": 40.829,
+          "end": 41.109,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "production",
+          "start": 41.669,
+          "end": 41.709,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "backends put Redis in",
+      "start": 41.669,
+      "end": 42.869,
+      "words": [
+        {
+          "word": "backends",
+          "start": 41.669,
+          "end": 42.169,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "put",
+          "start": 42.169,
+          "end": 42.409,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Redis",
+          "start": 42.409,
+          "end": 42.689,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "in",
+          "start": 42.689,
+          "end": 42.869,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "front of SQL using",
+      "start": 42.869,
+      "end": 44.069,
+      "words": [
+        {
+          "word": "front",
+          "start": 42.869,
+          "end": 43.029,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "of",
+          "start": 43.029,
+          "end": 43.189,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "SQL",
+          "start": 43.189,
+          "end": 43.609,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "using",
+          "start": 43.609,
+          "end": 44.069,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "the Cache-Aside pattern:",
+      "start": 44.069,
+      "end": 45.249,
+      "words": [
+        {
+          "word": "the",
+          "start": 44.069,
+          "end": 44.289,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Cache-Aside",
+          "start": 44.289,
+          "end": 44.809,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "pattern:",
+          "start": 44.809,
+          "end": 45.249,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "check Redis first; on",
+      "start": 45.709,
+      "end": 47.269,
+      "words": [
+        {
+          "word": "check",
+          "start": 45.709,
+          "end": 45.989,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Redis",
+          "start": 45.989,
+          "end": 46.329,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "first;",
+          "start": 46.329,
+          "end": 46.609,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "on",
+          "start": 47.189,
+          "end": 47.269,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "a cache hit,",
+      "start": 47.269,
+      "end": 47.909,
+      "words": [
+        {
+          "word": "a",
+          "start": 47.269,
+          "end": 47.409,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "cache",
+          "start": 47.409,
+          "end": 47.609,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "hit,",
+          "start": 47.609,
+          "end": 47.909,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "reply in under one",
+      "start": 48.269,
+      "end": 49.309,
+      "words": [
+        {
+          "word": "reply",
+          "start": 48.269,
+          "end": 48.589,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "in",
+          "start": 48.589,
+          "end": 48.849,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "under",
+          "start": 48.849,
+          "end": 49.069,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "one",
+          "start": 49.069,
+          "end": 49.309,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "millisecond; on a miss,",
+      "start": 49.309,
+      "end": 50.729,
+      "words": [
+        {
+          "word": "millisecond;",
+          "start": 49.309,
+          "end": 49.989,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "on",
+          "start": 50.289,
+          "end": 50.409,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "a",
+          "start": 50.409,
+          "end": 50.529,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "miss,",
+          "start": 50.529,
+          "end": 50.729,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "query the database once",
+      "start": 51.209,
+      "end": 52.429,
+      "words": [
+        {
+          "word": "query",
+          "start": 51.209,
+          "end": 51.429,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "the",
+          "start": 51.429,
+          "end": 51.669,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "database",
+          "start": 51.669,
+          "end": 52.089,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "once",
+          "start": 52.089,
+          "end": 52.429,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "and store the result",
+      "start": 52.429,
+      "end": 53.489,
+      "words": [
+        {
+          "word": "and",
+          "start": 52.429,
+          "end": 52.669,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "store",
+          "start": 52.669,
+          "end": 52.969,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "the",
+          "start": 52.969,
+          "end": 53.149,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "result",
+          "start": 53.149,
+          "end": 53.489,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "in Redis with a",
+      "start": 53.489,
+      "end": 54.369,
+      "words": [
+        {
+          "word": "in",
+          "start": 53.489,
+          "end": 53.689,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "Redis",
+          "start": 53.689,
+          "end": 54.049,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "with",
+          "start": 54.049,
+          "end": 54.209,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "a",
+          "start": 54.209,
+          "end": 54.369,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "TTL expiration plus LRU",
+      "start": 54.369,
+      "end": 56.869,
+      "words": [
+        {
+          "word": "TTL",
+          "start": 54.369,
+          "end": 54.809,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "expiration",
+          "start": 54.809,
+          "end": 55.589,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "plus",
+          "start": 55.589,
+          "end": 56.229,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "LRU",
+          "start": 56.229,
+          "end": 56.869,
+          "highlight": true,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "eviction so memory never",
+      "start": 56.869,
+      "end": 58.349,
+      "words": [
+        {
+          "word": "eviction",
+          "start": 56.869,
+          "end": 57.209,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "so",
+          "start": 57.209,
+          "end": 57.649,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "memory",
+          "start": 57.649,
+          "end": 57.929,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        },
+        {
+          "word": "never",
+          "start": 57.929,
+          "end": 58.349,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "overflows.",
+      "start": 58.349,
+      "end": 58.989,
+      "words": [
+        {
+          "word": "overflows.",
+          "start": 58.349,
+          "end": 58.989,
+          "highlight": false,
+          "beat_id": "b07_cache_aside_patter"
+        }
+      ]
+    },
+    {
+      "text": "Measure that speed live",
+      "start": 59.414,
+      "end": 60.494,
+      "words": [
+        {
+          "word": "Measure",
+          "start": 59.414,
+          "end": 59.614,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "that",
+          "start": 59.614,
+          "end": 59.834,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "speed",
+          "start": 59.834,
+          "end": 60.154,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "live",
+          "start": 60.154,
+          "end": 60.494,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        }
+      ]
+    },
+    {
+      "text": "on your server with",
+      "start": 60.494,
+      "end": 61.574,
+      "words": [
+        {
+          "word": "on",
+          "start": 60.494,
+          "end": 60.694,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "your",
+          "start": 60.694,
+          "end": 60.794,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "server",
+          "start": 60.794,
+          "end": 61.154,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "with",
+          "start": 61.154,
+          "end": 61.574,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        }
+      ]
+    },
+    {
+      "text": "redis-cli intrinsic",
+      "start": 61.574,
+      "end": 62.694,
+      "words": [
+        {
+          "word": "redis-cli",
+          "start": 61.574,
+          "end": 62.214,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        },
+        {
+          "word": "intrinsic",
+          "start": 62.214,
+          "end": 62.694,
+          "highlight": false,
+          "beat_id": "b08_built_in_lru_evict"
+        }
+      ]
+    },
+    {
+      "text": "latency.",
+      "start": 62.694,
+      "end": 63.194,
+      "words": [
+        {
+          "word": "latency.",
+          "start": 62.694,
+          "end": 63.194,
+          "highlight": true,
+          "beat_id": "b08_built_in_lru_evict"
+        }
+      ]
+    },
+    {
+      "text": "And what happens on",
+      "start": 63.621,
+      "end": 64.361,
+      "words": [
+        {
+          "word": "And",
+          "start": 63.621,
+          "end": 63.741,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "what",
+          "start": 63.741,
+          "end": 63.861,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "happens",
+          "start": 63.861,
+          "end": 64.162,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "on",
+          "start": 64.162,
+          "end": 64.361,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        }
+      ]
+    },
+    {
+      "text": "a cache miss when",
+      "start": 64.361,
+      "end": 65.162,
+      "words": [
+        {
+          "word": "a",
+          "start": 64.361,
+          "end": 64.481,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "cache",
+          "start": 64.481,
+          "end": 64.701,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "miss",
+          "start": 64.701,
+          "end": 64.962,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "when",
+          "start": 64.962,
+          "end": 65.162,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        }
+      ]
+    },
+    {
+      "text": "SQL must touch disk?",
+      "start": 65.162,
+      "end": 66.662,
+      "words": [
+        {
+          "word": "SQL",
+          "start": 65.162,
+          "end": 65.581,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "must",
+          "start": 65.581,
+          "end": 65.981,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "touch",
+          "start": 65.981,
+          "end": 66.302,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "disk?",
+          "start": 66.302,
+          "end": 66.662,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        }
+      ]
+    },
+    {
+      "text": "Watch Episode ten\u2014our",
+      "start": 67.322,
+      "end": 68.962,
+      "words": [
+        {
+          "word": "Watch",
+          "start": 67.322,
+          "end": 67.481,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "Episode",
+          "start": 67.481,
+          "end": 67.882,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "ten\u2014our",
+          "start": 67.882,
+          "end": 68.962,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        }
+      ]
+    },
+    {
+      "text": "series finale on",
+      "start": 68.962,
+      "end": 70.081,
+      "words": [
+        {
+          "word": "series",
+          "start": 68.962,
+          "end": 69.281,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "finale",
+          "start": 69.281,
+          "end": 69.681,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "on",
+          "start": 69.681,
+          "end": 70.081,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        }
+      ]
+    },
+    {
+      "text": "Database B-Tree Indexes.",
+      "start": 70.081,
+      "end": 71.621,
+      "words": [
+        {
+          "word": "Database",
+          "start": 70.081,
+          "end": 70.541,
+          "highlight": false,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "B-Tree",
+          "start": 70.541,
+          "end": 71.081,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        },
+        {
+          "word": "Indexes.",
+          "start": 71.081,
+          "end": 71.621,
+          "highlight": true,
+          "beat_id": "b09_measure_sub_millis"
+        }
+      ]
+    },
+    {
+      "text": "Because every backend",
+      "start": 71.886,
+      "end": 72.926,
+      "words": [
+        {
+          "word": "Because",
+          "start": 71.886,
+          "end": 72.106,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "every",
+          "start": 72.106,
+          "end": 72.486,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "backend",
+          "start": 72.486,
+          "end": 72.926,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "engineer wonders...",
+      "start": 72.926,
+      "end": 74.026,
+      "words": [
+        {
+          "word": "engineer",
+          "start": 72.926,
+          "end": 73.286,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "wonders...",
+          "start": 73.286,
+          "end": 74.026,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.14
+}

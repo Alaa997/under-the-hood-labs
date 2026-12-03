@@ -1,0 +1,20 @@
+{
+  "idea": "How Docker Containers Actually Work (Not Lightweight VMs)",
+  "slug": "ep02_how_docker_containers_work",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.22,
+  "loop_ending": true,
+  "steps": [
+    "Myth: Docker containers are tiny virtual machines",
+    "Containers share the host Linux kernel directly with zero hypervisor",
+    "Linux Namespaces isolate PID, network, and mount visibility per container",
+    "Control Groups (cgroups v2) enforce strict CPU and RAM ceilings",
+    "OverlayFS stacks read-only image layers under a copy-on-write top layer",
+    "Verify live with docker inspect showing host PID and overlay2 driver"
+  ],
+  "transcript": "Stop calling Docker containers lightweight virtual machines. They aren't VMs at all. Here is what actually runs inside your Linux kernel when you hit docker run. A virtual machine boots an entire guest operating system on top of a heavy hypervisor, eating gigabytes of RAM before your app even starts. Docker skips all of that. A container is just a normal Linux process sharing your exact host kernel. So how does a regular process think it owns an entire computer? Three Linux kernel primitives do all the magic. First, Namespaces blindfold the process. PID namespaces make your app believe it is Process ID one, while network and mount namespaces give it private interfaces and directories. Second, Control Groups, or cgroups, lock down hard limits on CPU cores and memory so one noisy container can never crash the host. Third, OverlayFS stacks shared read-only image layers underneath one tiny writable layer using copy-on-write, which is why containers boot in milliseconds. Verify it yourself with docker inspect to see the real host PID and overlay2 driver. Grab the hands-on Linux namespaces lab in our cloud engineering playlist — which is why you should...",
+  "tags": ["Docker explained", "how Docker works", "Docker vs VM", "Linux namespaces", "cgroups", "OverlayFS", "Linux containers", "DevOps", "system design", "backend engineering"],
+  "hashtags": ["#Docker", "#Linux", "#DevOps", "#Containers", "#SystemDesign"]
+}

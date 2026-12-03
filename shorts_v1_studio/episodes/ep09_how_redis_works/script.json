@@ -1,0 +1,471 @@
+{
+  "episode_id": "ep09_how_redis_works",
+  "idea": "How Redis Makes Slow Apps 100x Faster",
+  "title": "How Redis Makes Slow Apps 100x Faster",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "Redis Official Documentation \u2014 Redis Architecture, Eviction Policies & Persistence",
+    "Linux Kernel epoll(7) \u2014 I/O Event Notification Facility",
+    "Caching Strategies \u2014 Cache-Aside, Write-Through & TTL/LRU Eviction"
+  ],
+  "thumbnail": {
+    "badge": "EP 09 \u00b7 REDIS \u00b7 CACHING",
+    "headline_lines": [
+      "1 MILLION",
+      "OPS/SEC",
+      "1 THREAD!"
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW REDIS MAKES APPS 100x FASTER",
+    "top_card_text": "redis-cli --intrinsic-latency",
+    "bottom_card_title": "WHY REDIS IS SO FAST",
+    "bottom_card_line1": "RAM Storage + epoll Event Loop",
+    "bottom_card_line2": "ZERO LOCKS \u00b7 0.18ms LATENCY"
+  },
+  "custom_tags": [
+    "Redis explained",
+    "how Redis works",
+    "in-memory caching",
+    "cache aside pattern",
+    "single threaded Redis",
+    "epoll event loop",
+    "system design",
+    "backend performance"
+  ],
+  "custom_hashtags": [
+    "#Redis",
+    "#Caching",
+    "#SystemDesign",
+    "#Backend",
+    "#SoftwareEngineering"
+  ],
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Why can Redis answer a million requests a second on a single thread while your S-Q-L database chokes at ten thousand?",
+      "caption_text": "Why can Redis answer a million requests a second on a single thread while your SQL database chokes at ten thousand?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "SQL",
+        "Redis",
+        "answer",
+        "thread"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-redis-makes-slow",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How Redis Makes Slow",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "SQL EXPOSED",
+        "stamp_text": "HOW SQL REALLY WORKS",
+        "trigger_word": "thread"
+      }
+    },
+    {
+      "id": "b02_disk_backed_sql_da",
+      "arc": "agitation",
+      "chapter": "Disk-backed SQL databases",
+      "tts_text": "Even with fast G-R-P-C services, hitting disk storage on every read will melt your database during traffic spikes.",
+      "caption_text": "Even with fast gRPC services, hitting disk storage on every read will melt your database during traffic spikes.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "during",
+        "spikes",
+        "hitting",
+        "storage"
+      ],
+      "visual_data": {
+        "header_title": "HOW REDIS MAKES \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 DISK-BACKED SQL DATABASES",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Disk-backed SQL databases",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "DURING",
+            "alert": true
+          },
+          {
+            "primary": "Redis stores data directly in RAM",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "SPIKES",
+            "alert": false
+          },
+          {
+            "primary": "Single-threaded I/O Multiplexing",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "HITTING",
+            "alert": false
+          },
+          {
+            "primary": "Cache-Aside pattern: check Redis",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "STORAGE",
+            "alert": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03_disk_backed_sql_da",
+      "arc": "agitation",
+      "chapter": "Disk-backed SQL databases",
+      "tts_text": "Redis fixes that with three ruthless engineering choices.",
+      "caption_text": "Redis fixes that with three ruthless engineering choices.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Redis",
+        "choices",
+        "ruthless",
+        "engineering"
+      ],
+      "visual_data": {
+        "header": "DISK-BACKED SQL DATABASES \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "Redis",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "choices",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: ruthless",
+        "after_label": "UPGRADED: choices",
+        "badge_text": "REDIS -> OPTIMIZED"
+      }
+    },
+    {
+      "id": "b04_redis_stores_data",
+      "arc": "mechanism",
+      "chapter": "Redis stores data directly",
+      "tts_text": "First, everything lives in RAM\u2014reading memory takes nanoseconds, over a hundred times faster than SSD disk seeks.",
+      "caption_text": "First, everything lives in RAM\u2014reading memory takes nanoseconds, over a hundred times faster than SSD disk seeks.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "RAM",
+        "SSD",
+        "memory",
+        "faster"
+      ],
+      "visual_data": {
+        "header": "REDIS STORES DATA DIRECTLY \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "RAM",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "MEMORY",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "SSD",
+        "info_line1": "scope: RAM",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "RAM#1",
+          "SSD#2",
+          "memory#3"
+        ]
+      }
+    },
+    {
+      "id": "b05_single_threaded_i",
+      "arc": "mechanism",
+      "chapter": "Single-threaded I/O Multiplexing",
+      "tts_text": "Second, Redis runs one main event-loop thread using Linux epoll I/O multiplexing.",
+      "caption_text": "Second, Redis runs one main event-loop thread using Linux epoll I/O multiplexing.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b05_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "I/O",
+        "event-loop",
+        "Redis",
+        "Linux"
+      ],
+      "visual_data": {
+        "header": "SINGLE-THREADED I/O MULTIPLEXING \u00b7 TOPOLOGY",
+        "root_title": "I/O",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA EVENT-LOOP",
+        "children": [
+          {
+            "title": "event-loop",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Redis",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Linux",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b06_cache_aside_patter",
+      "arc": "mechanism",
+      "chapter": "Cache-Aside pattern: check Redis",
+      "tts_text": "Zero worker threads fighting over locks, zero context-switch overhead\u2014just pure in-memory hash tables, sorted sets, and streams executing atomically.",
+      "caption_text": "Zero worker threads fighting over locks, zero context-switch overhead\u2014just pure in-memory hash tables, sorted sets, and streams executing atomically.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "in-memory",
+        "context-switch",
+        "Zero",
+        "worker"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "HOW REDIS MAKES SLOW",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "CACHE-ASIDE PATTERN: CHECK REDIS",
+        "bottom_title": "IN-MEMORY + CONTEXT-SWITCH",
+        "pills": [
+          "1. in-memory",
+          "2. context-switch"
+        ]
+      }
+    },
+    {
+      "id": "b07_cache_aside_patter",
+      "arc": "mechanism",
+      "chapter": "Cache-Aside pattern: check Redis",
+      "tts_text": "Third, production backends put Redis in front of S-Q-L using the Cache-Aside pattern: check Redis first; on a cache hit, reply in under one millisecond; on a miss, query the database once and store the result in Redis with a T-T-L expiration plus LRU eviction so memory never overflows.",
+      "caption_text": "Third, production backends put Redis in front of SQL using the Cache-Aside pattern: check Redis first; on a cache hit, reply in under one millisecond; on a miss, query the database once and store the result in Redis with a TTL expiration plus LRU eviction so memory never overflows.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Cache-Aside",
+        "SQL",
+        "TTL",
+        "LRU"
+      ],
+      "visual_data": {
+        "header": "CACHE-ASIDE PATTERN: CHECK REDIS \u00b7 STACK ANATOMY",
+        "subtitle": "HOW REDIS MAKES SLOW \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Disk-backed SQL databases",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Redis stores data directly in",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Single-threaded I/O Multiplexing",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Cache-Aside pattern: check Redis",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Built-in LRU eviction & rate",
+            "highlight": false
+          }
+        ],
+        "footer": "THIRD, PRODUCTION BACKENDS PUT"
+      }
+    },
+    {
+      "id": "b08_built_in_lru_evict",
+      "arc": "payoff",
+      "chapter": "Built-in LRU eviction &",
+      "tts_text": "Measure that speed live on your server with redis-cli intrinsic latency.",
+      "caption_text": "Measure that speed live on your server with redis-cli intrinsic latency.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "redis-cli",
+        "Measure",
+        "server",
+        "latency"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_redis_makes_slow_apps_10",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How Redis Makes Slow)",
+          "\u25bc Subsystem: redis-cli",
+          "\u25bc Active Primitive: Measure"
+        ],
+        "highlight_label": "redis-cli: Measure -> server",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "redis-cli",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "Measure",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "server",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "MEASURE THAT SPEED LIVE ON YOUR"
+      }
+    },
+    {
+      "id": "b09_measure_sub_millis",
+      "arc": "payoff",
+      "chapter": "Measure sub-millisecond Redis",
+      "tts_text": "And what happens on a cache miss when S-Q-L must touch disk? Watch Episode ten\u2014our series finale on Database B tree Indexes.",
+      "caption_text": "And what happens on a cache miss when SQL must touch disk? Watch Episode ten\u2014our series finale on Database B-Tree Indexes.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "B-Tree",
+        "SQL",
+        "Episode",
+        "Indexes"
+      ],
+      "visual_data": {
+        "header": "MEASURE SUB-MILLISECOND REDIS \u00b7 TOPOLOGY",
+        "root_title": "B-TREE",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA SQL",
+        "children": [
+          {
+            "title": "SQL",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Episode",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Indexes",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b10_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Because every backend engineer wonders...",
+      "caption_text": "Because every backend engineer wonders...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "backend",
+        "wonders",
+        "engineer"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How Redis Makes Slow Apps \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How Redis Makes",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      }
+    }
+  ]
+}

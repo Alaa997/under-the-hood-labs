@@ -1,0 +1,243 @@
+1
+00:00:00,120 --> 00:00:01,400
+REST JSON is easy
+
+2
+00:00:01,400 --> 00:00:02,920
+to read—and quietly
+
+3
+00:00:02,920 --> 00:00:03,900
+burning half your
+
+4
+00:00:03,900 --> 00:00:05,540
+microservice CPU on
+
+5
+00:00:05,540 --> 00:00:06,680
+every single internal
+
+6
+00:00:06,680 --> 00:00:07,040
+call.
+
+7
+00:00:07,274 --> 00:00:08,314
+Once your authenticated
+
+8
+00:00:08,314 --> 00:00:09,714
+request lands inside
+
+9
+00:00:09,714 --> 00:00:10,274
+your cluster,
+
+10
+00:00:10,774 --> 00:00:11,594
+how should services
+
+11
+00:00:11,594 --> 00:00:12,534
+exchange data?
+
+12
+00:00:12,833 --> 00:00:14,373
+REST uses standard HTTP
+
+13
+00:00:14,373 --> 00:00:16,153
+verbs and human-readable
+
+14
+00:00:16,153 --> 00:00:16,533
+JSON.
+
+15
+00:00:17,058 --> 00:00:18,078
+It is universal and
+
+16
+00:00:18,078 --> 00:00:19,218
+browser-cache friendly,
+
+17
+00:00:19,698 --> 00:00:20,718
+but complex mobile
+
+18
+00:00:20,718 --> 00:00:22,158
+screens often over-fetch
+
+19
+00:00:22,158 --> 00:00:23,938
+giant payloads or fire
+
+20
+00:00:23,938 --> 00:00:24,998
+five separate round
+
+21
+00:00:24,998 --> 00:00:25,258
+trips.
+
+22
+00:00:25,666 --> 00:00:26,906
+GraphQL solves that
+
+23
+00:00:26,906 --> 00:00:28,317
+client bottleneck:
+
+24
+00:00:28,317 --> 00:00:29,526
+one endpoint lets the
+
+25
+00:00:29,526 --> 00:00:30,586
+frontend ask for the
+
+26
+00:00:30,586 --> 00:00:32,226
+exact nested fields it
+
+27
+00:00:32,226 --> 00:00:33,146
+needs in a single
+
+28
+00:00:33,146 --> 00:00:35,086
+request—no wasted bytes.
+
+29
+00:00:35,499 --> 00:00:36,559
+Now move inside your
+
+30
+00:00:36,559 --> 00:00:37,659
+backend between two
+
+31
+00:00:37,659 --> 00:00:39,559
+microservices. Parsing
+
+32
+00:00:39,559 --> 00:00:41,199
+text JSON millions of
+
+33
+00:00:41,199 --> 00:00:43,139
+times wastes massive CPU
+
+34
+00:00:43,139 --> 00:00:43,799
+and bandwidth.
+
+35
+00:00:44,164 --> 00:00:45,224
+Enter gRPC:
+
+36
+00:00:45,864 --> 00:00:47,264
+it runs binary Protocol
+
+37
+00:00:47,264 --> 00:00:48,804
+Buffers over multiplexed
+
+38
+00:00:48,804 --> 00:00:50,064
+HTTP/2 streams.
+
+39
+00:00:50,526 --> 00:00:51,646
+Payloads shrink up to
+
+40
+00:00:51,646 --> 00:00:52,907
+seven times smaller,
+
+41
+00:00:53,447 --> 00:00:54,786
+strict dot-proto schemas
+
+42
+00:00:54,786 --> 00:00:55,926
+catch breaking changes
+
+43
+00:00:55,926 --> 00:00:57,007
+at compile time,
+
+44
+00:00:57,326 --> 00:00:58,246
+and bidirectional
+
+45
+00:00:58,246 --> 00:00:59,286
+streaming works out of
+
+46
+00:00:59,286 --> 00:00:59,627
+the box.
+
+47
+00:01:00,036 --> 00:01:00,856
+That is why senior
+
+48
+00:01:00,856 --> 00:01:02,296
+architects combine them:
+
+49
+00:01:02,776 --> 00:01:04,216
+REST or GraphQL for
+
+50
+00:01:04,216 --> 00:01:05,056
+public clients,
+
+51
+00:01:05,556 --> 00:01:07,196
+and gRPC for internal
+
+52
+00:01:07,196 --> 00:01:08,856
+microservice-to-microservice
+
+53
+00:01:08,856 --> 00:01:09,196
+calls.
+
+54
+00:01:09,591 --> 00:01:11,411
+Test gRPC live from
+
+55
+00:01:11,411 --> 00:01:12,211
+your terminal with
+
+56
+00:01:12,211 --> 00:01:12,971
+grpcurl.
+
+57
+00:01:13,271 --> 00:01:14,151
+Next in our series:
+
+58
+00:01:14,671 --> 00:01:15,611
+how Redis makes those
+
+59
+00:01:15,611 --> 00:01:17,111
+APIs answer in under
+
+60
+00:01:17,111 --> 00:01:18,311
+a millisecond—because
+
+61
+00:01:18,311 --> 00:01:19,571
+inside big tech...

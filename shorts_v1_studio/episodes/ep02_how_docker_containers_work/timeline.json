@@ -1,0 +1,6820 @@
+{
+  "episode_id": "ep02_how_docker_containers_work",
+  "idea": "How Docker Containers Actually Work (Not Lightweight VMs)",
+  "title": "How Docker Containers Actually Work (Not Lightweight VMs)",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "Linux Kernel Documentation \u2014 Namespaces (pid_namespaces, net_namespaces, mount_namespaces)",
+    "Linux Kernel Documentation \u2014 Control Groups v2 (cgroups-v2)",
+    "OCI Runtime Specification \u2014 Open Container Initiative (opencontainers/runtime-spec)",
+    "Linux Overlay Filesystem (OverlayFS) Kernel Specification"
+  ],
+  "thumbnail": {
+    "badge": "DOCKER \u00b7 CONTAINERS",
+    "headline_lines": [
+      "DOCKER",
+      "NOT VMS!",
+      "EXPLAINED."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "UNDER THE HOOD \u00b7 HOW DOCKER CONTAINERS",
+    "top_card_text": "sys://how-docker-containers",
+    "bottom_card_title": "ARCHITECTURE PROOF",
+    "bottom_card_line1": "Docker containers are tiny",
+    "bottom_card_line2": "Containers share the host"
+  },
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 71.6309,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Stop calling Docker containers lightweight virtual machines. They aren't VMs at all.",
+      "caption_text": "Stop calling Docker containers lightweight virtual machines. They aren't VMs at all.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Docker",
+        "Stop",
+        "calling",
+        "virtual"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-docker-containers-actu",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How Docker Containers Ac",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "DOCKER EXPOSED",
+        "stamp_text": "HOW DOCKER ACTUALLY WORKS",
+        "trigger_word": "virtual"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 4.9506,
+      "end_sec": 5.0906,
+      "speech_duration_sec": 4.8306,
+      "duration_sec": 4.9706,
+      "words": [
+        {
+          "word": "Stop",
+          "start": 0.12,
+          "end": 0.38,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "calling",
+          "start": 0.38,
+          "end": 0.78,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "Docker",
+          "start": 0.78,
+          "end": 1.16,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "containers",
+          "start": 1.16,
+          "end": 1.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "lightweight",
+          "start": 1.56,
+          "end": 2.08,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "virtual",
+          "start": 2.08,
+          "end": 2.58,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "machines.",
+          "start": 2.58,
+          "end": 3.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "They",
+          "start": 3.6,
+          "end": 3.68,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "aren't",
+          "start": 3.68,
+          "end": 3.98,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "VMs",
+          "start": 3.98,
+          "end": 4.42,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "at",
+          "start": 4.42,
+          "end": 4.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "all.",
+          "start": 4.64,
+          "end": 4.92,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Stop calling Docker",
+          "start": 0.12,
+          "end": 1.16,
+          "words": [
+            {
+              "word": "Stop",
+              "start": 0.12,
+              "end": 0.38,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "calling",
+              "start": 0.38,
+              "end": 0.78,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "Docker",
+              "start": 0.78,
+              "end": 1.16,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "containers lightweight",
+          "start": 1.16,
+          "end": 2.08,
+          "words": [
+            {
+              "word": "containers",
+              "start": 1.16,
+              "end": 1.56,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "lightweight",
+              "start": 1.56,
+              "end": 2.08,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "virtual machines.",
+          "start": 2.08,
+          "end": 3.06,
+          "words": [
+            {
+              "word": "virtual",
+              "start": 2.08,
+              "end": 2.58,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "machines.",
+              "start": 2.58,
+              "end": 3.06,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "They aren't VMs at",
+          "start": 3.6,
+          "end": 4.64,
+          "words": [
+            {
+              "word": "They",
+              "start": 3.6,
+              "end": 3.68,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "aren't",
+              "start": 3.68,
+              "end": 3.98,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "VMs",
+              "start": 3.98,
+              "end": 4.42,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "at",
+              "start": 4.42,
+              "end": 4.64,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "all.",
+          "start": 4.64,
+          "end": 4.92,
+          "words": [
+            {
+              "word": "all.",
+              "start": 4.64,
+              "end": 4.92,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_docker_containers",
+      "arc": "agitation",
+      "chapter": "Docker containers are tiny",
+      "tts_text": "Here is what actually runs inside your Linux kernel when you hit docker run.",
+      "caption_text": "Here is what actually runs inside your Linux kernel when you hit docker run.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Linux",
+        "kernel",
+        "docker"
+      ],
+      "visual_data": {
+        "header_title": "HOW DOCKER CONTAINERS \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 DOCKER CONTAINERS ARE TINY",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Docker containers are tiny virtual machines",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "LINUX",
+            "alert": true
+          },
+          {
+            "primary": "Containers share the host Linux kernel",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "KERNEL",
+            "alert": false
+          },
+          {
+            "primary": "Linux Namespaces isolate PID, network, and",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "DOCKER",
+            "alert": false
+          },
+          {
+            "primary": "Control Groups (cgroups v2) enforce strict",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "LINUX",
+            "alert": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b02_docker_containers.wav",
+      "start_sec": 5.0906,
+      "speech_end_sec": 9.2059,
+      "end_sec": 9.3459,
+      "speech_duration_sec": 4.1153,
+      "duration_sec": 4.2553,
+      "words": [
+        {
+          "word": "Here",
+          "start": 5.091,
+          "end": 5.291,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "is",
+          "start": 5.291,
+          "end": 5.491,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "what",
+          "start": 5.491,
+          "end": 5.631,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "actually",
+          "start": 5.631,
+          "end": 6.091,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "runs",
+          "start": 6.091,
+          "end": 6.431,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "inside",
+          "start": 6.431,
+          "end": 6.911,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "your",
+          "start": 6.911,
+          "end": 7.111,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "Linux",
+          "start": 7.111,
+          "end": 7.331,
+          "highlight": true,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "kernel",
+          "start": 7.331,
+          "end": 7.731,
+          "highlight": true,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "when",
+          "start": 7.731,
+          "end": 8.191,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "you",
+          "start": 8.191,
+          "end": 8.311,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "hit",
+          "start": 8.311,
+          "end": 8.471,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "docker",
+          "start": 8.471,
+          "end": 8.811,
+          "highlight": true,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "run.",
+          "start": 8.811,
+          "end": 9.131,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Here is what actually",
+          "start": 5.091,
+          "end": 6.091,
+          "words": [
+            {
+              "word": "Here",
+              "start": 5.091,
+              "end": 5.291,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "is",
+              "start": 5.291,
+              "end": 5.491,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "what",
+              "start": 5.491,
+              "end": 5.631,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "actually",
+              "start": 5.631,
+              "end": 6.091,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "runs inside your Linux",
+          "start": 6.091,
+          "end": 7.331,
+          "words": [
+            {
+              "word": "runs",
+              "start": 6.091,
+              "end": 6.431,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "inside",
+              "start": 6.431,
+              "end": 6.911,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "your",
+              "start": 6.911,
+              "end": 7.111,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "Linux",
+              "start": 7.111,
+              "end": 7.331,
+              "highlight": true,
+              "beat_id": "b02_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "kernel when you hit",
+          "start": 7.331,
+          "end": 8.471,
+          "words": [
+            {
+              "word": "kernel",
+              "start": 7.331,
+              "end": 7.731,
+              "highlight": true,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "when",
+              "start": 7.731,
+              "end": 8.191,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "you",
+              "start": 8.191,
+              "end": 8.311,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "hit",
+              "start": 8.311,
+              "end": 8.471,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "docker run.",
+          "start": 8.471,
+          "end": 9.131,
+          "words": [
+            {
+              "word": "docker",
+              "start": 8.471,
+              "end": 8.811,
+              "highlight": true,
+              "beat_id": "b02_docker_containers"
+            },
+            {
+              "word": "run.",
+              "start": 8.811,
+              "end": 9.131,
+              "highlight": false,
+              "beat_id": "b02_docker_containers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_docker_containers",
+      "arc": "agitation",
+      "chapter": "Docker containers are tiny",
+      "tts_text": "A virtual machine boots an entire guest operating system on top of a heavy hypervisor, eating gigabytes of RAM before your app even starts.",
+      "caption_text": "A virtual machine boots an entire guest operating system on top of a heavy hypervisor, eating gigabytes of RAM before your app even starts.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "RAM",
+        "entire",
+        "system",
+        "eating"
+      ],
+      "visual_data": {
+        "header": "DOCKER CONTAINERS ARE TINY \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "RAM",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "SYSTEM",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "ENTIRE",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "RAM -> entire",
+          "proc: entire",
+          "out: system"
+        ]
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b03_docker_containers.wav",
+      "start_sec": 9.3459,
+      "speech_end_sec": 18.3138,
+      "end_sec": 18.4538,
+      "speech_duration_sec": 8.9679,
+      "duration_sec": 9.1079,
+      "words": [
+        {
+          "word": "A",
+          "start": 9.346,
+          "end": 9.506,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "virtual",
+          "start": 9.506,
+          "end": 9.786,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "machine",
+          "start": 9.786,
+          "end": 10.166,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "boots",
+          "start": 10.166,
+          "end": 10.466,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "an",
+          "start": 10.466,
+          "end": 10.686,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "entire",
+          "start": 10.686,
+          "end": 11.186,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "guest",
+          "start": 11.186,
+          "end": 11.466,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "operating",
+          "start": 11.466,
+          "end": 11.926,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "system",
+          "start": 11.926,
+          "end": 12.346,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "on",
+          "start": 12.346,
+          "end": 12.606,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "top",
+          "start": 12.606,
+          "end": 12.866,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "of",
+          "start": 12.866,
+          "end": 13.306,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "a",
+          "start": 13.306,
+          "end": 13.406,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "heavy",
+          "start": 13.406,
+          "end": 13.626,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "hypervisor,",
+          "start": 13.626,
+          "end": 14.386,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "eating",
+          "start": 14.766,
+          "end": 15.086,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "gigabytes",
+          "start": 15.086,
+          "end": 15.686,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "of",
+          "start": 15.686,
+          "end": 15.906,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "RAM",
+          "start": 15.906,
+          "end": 16.346,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "before",
+          "start": 16.346,
+          "end": 16.926,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "your",
+          "start": 16.926,
+          "end": 17.066,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "app",
+          "start": 17.066,
+          "end": 17.326,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "even",
+          "start": 17.326,
+          "end": 17.646,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "starts.",
+          "start": 17.646,
+          "end": 18.006,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "A virtual machine boots",
+          "start": 9.346,
+          "end": 10.466,
+          "words": [
+            {
+              "word": "A",
+              "start": 9.346,
+              "end": 9.506,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "virtual",
+              "start": 9.506,
+              "end": 9.786,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "machine",
+              "start": 9.786,
+              "end": 10.166,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "boots",
+              "start": 10.166,
+              "end": 10.466,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "an entire guest",
+          "start": 10.466,
+          "end": 11.466,
+          "words": [
+            {
+              "word": "an",
+              "start": 10.466,
+              "end": 10.686,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "entire",
+              "start": 10.686,
+              "end": 11.186,
+              "highlight": true,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "guest",
+              "start": 11.186,
+              "end": 11.466,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "operating system on top",
+          "start": 11.466,
+          "end": 12.866,
+          "words": [
+            {
+              "word": "operating",
+              "start": 11.466,
+              "end": 11.926,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "system",
+              "start": 11.926,
+              "end": 12.346,
+              "highlight": true,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "on",
+              "start": 12.346,
+              "end": 12.606,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "top",
+              "start": 12.606,
+              "end": 12.866,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "of a heavy hypervisor,",
+          "start": 12.866,
+          "end": 14.386,
+          "words": [
+            {
+              "word": "of",
+              "start": 12.866,
+              "end": 13.306,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "a",
+              "start": 13.306,
+              "end": 13.406,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "heavy",
+              "start": 13.406,
+              "end": 13.626,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "hypervisor,",
+              "start": 13.626,
+              "end": 14.386,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "eating gigabytes of RAM",
+          "start": 14.766,
+          "end": 16.346,
+          "words": [
+            {
+              "word": "eating",
+              "start": 14.766,
+              "end": 15.086,
+              "highlight": true,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "gigabytes",
+              "start": 15.086,
+              "end": 15.686,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "of",
+              "start": 15.686,
+              "end": 15.906,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "RAM",
+              "start": 15.906,
+              "end": 16.346,
+              "highlight": true,
+              "beat_id": "b03_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "before your app even",
+          "start": 16.346,
+          "end": 17.646,
+          "words": [
+            {
+              "word": "before",
+              "start": 16.346,
+              "end": 16.926,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "your",
+              "start": 16.926,
+              "end": 17.066,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "app",
+              "start": 17.066,
+              "end": 17.326,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            },
+            {
+              "word": "even",
+              "start": 17.326,
+              "end": 17.646,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            }
+          ]
+        },
+        {
+          "text": "starts.",
+          "start": 17.646,
+          "end": 18.006,
+          "words": [
+            {
+              "word": "starts.",
+              "start": 17.646,
+              "end": 18.006,
+              "highlight": false,
+              "beat_id": "b03_docker_containers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_containers_share_t",
+      "arc": "mechanism",
+      "chapter": "Containers share the host",
+      "tts_text": "Docker skips all of that. A container is just a normal Linux process sharing your exact host kernel.",
+      "caption_text": "Docker skips all of that. A container is just a normal Linux process sharing your exact host kernel.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Docker",
+        "Linux",
+        "normal",
+        "kernel"
+      ],
+      "visual_data": {
+        "header": "CONTAINERS SHARE THE HOST \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "DOCKER",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "NORMAL",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "LINUX",
+        "info_line1": "scope: Docker",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "Docker#1",
+          "Linux#2",
+          "normal#3"
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b04_containers_share_t.wav",
+      "start_sec": 18.4538,
+      "speech_end_sec": 24.1977,
+      "end_sec": 24.3377,
+      "speech_duration_sec": 5.7439,
+      "duration_sec": 5.8839,
+      "words": [
+        {
+          "word": "Docker",
+          "start": 18.454,
+          "end": 18.694,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "skips",
+          "start": 18.694,
+          "end": 19.034,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "all",
+          "start": 19.034,
+          "end": 19.234,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "of",
+          "start": 19.234,
+          "end": 19.354,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "that.",
+          "start": 19.354,
+          "end": 19.714,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "A",
+          "start": 20.014,
+          "end": 20.094,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "container",
+          "start": 20.094,
+          "end": 20.434,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "is",
+          "start": 20.434,
+          "end": 20.754,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "just",
+          "start": 20.754,
+          "end": 20.954,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "a",
+          "start": 20.954,
+          "end": 21.154,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "normal",
+          "start": 21.154,
+          "end": 21.514,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "Linux",
+          "start": 21.514,
+          "end": 21.794,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "process",
+          "start": 21.794,
+          "end": 22.354,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "sharing",
+          "start": 22.354,
+          "end": 22.774,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "your",
+          "start": 22.774,
+          "end": 23.014,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "exact",
+          "start": 23.014,
+          "end": 23.394,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "host",
+          "start": 23.394,
+          "end": 23.734,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "kernel.",
+          "start": 23.734,
+          "end": 24.034,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Docker skips all of",
+          "start": 18.454,
+          "end": 19.354,
+          "words": [
+            {
+              "word": "Docker",
+              "start": 18.454,
+              "end": 18.694,
+              "highlight": true,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "skips",
+              "start": 18.694,
+              "end": 19.034,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "all",
+              "start": 19.034,
+              "end": 19.234,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "of",
+              "start": 19.234,
+              "end": 19.354,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            }
+          ]
+        },
+        {
+          "text": "that. A container is",
+          "start": 19.354,
+          "end": 20.754,
+          "words": [
+            {
+              "word": "that.",
+              "start": 19.354,
+              "end": 19.714,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "A",
+              "start": 20.014,
+              "end": 20.094,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "container",
+              "start": 20.094,
+              "end": 20.434,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "is",
+              "start": 20.434,
+              "end": 20.754,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            }
+          ]
+        },
+        {
+          "text": "just a normal Linux",
+          "start": 20.754,
+          "end": 21.794,
+          "words": [
+            {
+              "word": "just",
+              "start": 20.754,
+              "end": 20.954,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "a",
+              "start": 20.954,
+              "end": 21.154,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "normal",
+              "start": 21.154,
+              "end": 21.514,
+              "highlight": true,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "Linux",
+              "start": 21.514,
+              "end": 21.794,
+              "highlight": true,
+              "beat_id": "b04_containers_share_t"
+            }
+          ]
+        },
+        {
+          "text": "process sharing your",
+          "start": 21.794,
+          "end": 23.014,
+          "words": [
+            {
+              "word": "process",
+              "start": 21.794,
+              "end": 22.354,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "sharing",
+              "start": 22.354,
+              "end": 22.774,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "your",
+              "start": 22.774,
+              "end": 23.014,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            }
+          ]
+        },
+        {
+          "text": "exact host kernel.",
+          "start": 23.014,
+          "end": 24.034,
+          "words": [
+            {
+              "word": "exact",
+              "start": 23.014,
+              "end": 23.394,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "host",
+              "start": 23.394,
+              "end": 23.734,
+              "highlight": false,
+              "beat_id": "b04_containers_share_t"
+            },
+            {
+              "word": "kernel.",
+              "start": 23.734,
+              "end": 24.034,
+              "highlight": true,
+              "beat_id": "b04_containers_share_t"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_linux_namespaces_i",
+      "arc": "mechanism",
+      "chapter": "Linux Namespaces isolate PID",
+      "tts_text": "So how does a regular process think it owns an entire computer? Three Linux kernel primitives do all the magic.",
+      "caption_text": "So how does a regular process think it owns an entire computer? Three Linux kernel primitives do all the magic.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Linux",
+        "entire",
+        "kernel",
+        "regular"
+      ],
+      "visual_data": {
+        "title": "LINUX NAMESPACES ISOLATE PID",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "LINUX",
+            "before": "Naive assumption: heavy Linux overhead",
+            "after": "Actual: lightweight Linux primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "ENTIRE",
+            "before": "Unconstrained entire access",
+            "after": "Scoped & enforced entire boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "KERNEL",
+            "before": "Full duplication per instance",
+            "after": "Shared kernel with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b05_linux_namespaces_i.wav",
+      "start_sec": 24.3377,
+      "speech_end_sec": 30.5526,
+      "end_sec": 30.6926,
+      "speech_duration_sec": 6.2149,
+      "duration_sec": 6.3549,
+      "words": [
+        {
+          "word": "So",
+          "start": 24.338,
+          "end": 24.478,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "how",
+          "start": 24.478,
+          "end": 24.638,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "does",
+          "start": 24.638,
+          "end": 24.778,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "a",
+          "start": 24.778,
+          "end": 24.918,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "regular",
+          "start": 24.918,
+          "end": 25.238,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "process",
+          "start": 25.238,
+          "end": 25.698,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "think",
+          "start": 25.698,
+          "end": 25.958,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "it",
+          "start": 25.958,
+          "end": 26.078,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "owns",
+          "start": 26.078,
+          "end": 26.318,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "an",
+          "start": 26.318,
+          "end": 26.518,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "entire",
+          "start": 26.518,
+          "end": 26.958,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "computer?",
+          "start": 26.958,
+          "end": 27.418,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "Three",
+          "start": 28.158,
+          "end": 28.298,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "Linux",
+          "start": 28.298,
+          "end": 28.638,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "kernel",
+          "start": 28.638,
+          "end": 28.978,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "primitives",
+          "start": 28.978,
+          "end": 29.498,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "do",
+          "start": 29.498,
+          "end": 29.758,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "all",
+          "start": 29.758,
+          "end": 30.018,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "the",
+          "start": 30.018,
+          "end": 30.138,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "magic.",
+          "start": 30.138,
+          "end": 30.378,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "So how does a",
+          "start": 24.338,
+          "end": 24.918,
+          "words": [
+            {
+              "word": "So",
+              "start": 24.338,
+              "end": 24.478,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "how",
+              "start": 24.478,
+              "end": 24.638,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "does",
+              "start": 24.638,
+              "end": 24.778,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "a",
+              "start": 24.778,
+              "end": 24.918,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            }
+          ]
+        },
+        {
+          "text": "regular process think it",
+          "start": 24.918,
+          "end": 26.078,
+          "words": [
+            {
+              "word": "regular",
+              "start": 24.918,
+              "end": 25.238,
+              "highlight": true,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "process",
+              "start": 25.238,
+              "end": 25.698,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "think",
+              "start": 25.698,
+              "end": 25.958,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "it",
+              "start": 25.958,
+              "end": 26.078,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            }
+          ]
+        },
+        {
+          "text": "owns an entire computer?",
+          "start": 26.078,
+          "end": 27.418,
+          "words": [
+            {
+              "word": "owns",
+              "start": 26.078,
+              "end": 26.318,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "an",
+              "start": 26.318,
+              "end": 26.518,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "entire",
+              "start": 26.518,
+              "end": 26.958,
+              "highlight": true,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "computer?",
+              "start": 26.958,
+              "end": 27.418,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            }
+          ]
+        },
+        {
+          "text": "Three Linux kernel",
+          "start": 28.158,
+          "end": 28.978,
+          "words": [
+            {
+              "word": "Three",
+              "start": 28.158,
+              "end": 28.298,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "Linux",
+              "start": 28.298,
+              "end": 28.638,
+              "highlight": true,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "kernel",
+              "start": 28.638,
+              "end": 28.978,
+              "highlight": true,
+              "beat_id": "b05_linux_namespaces_i"
+            }
+          ]
+        },
+        {
+          "text": "primitives do all the",
+          "start": 28.978,
+          "end": 30.138,
+          "words": [
+            {
+              "word": "primitives",
+              "start": 28.978,
+              "end": 29.498,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "do",
+              "start": 29.498,
+              "end": 29.758,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "all",
+              "start": 29.758,
+              "end": 30.018,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            },
+            {
+              "word": "the",
+              "start": 30.018,
+              "end": 30.138,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            }
+          ]
+        },
+        {
+          "text": "magic.",
+          "start": 30.138,
+          "end": 30.378,
+          "words": [
+            {
+              "word": "magic.",
+              "start": 30.138,
+              "end": 30.378,
+              "highlight": false,
+              "beat_id": "b05_linux_namespaces_i"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_linux_namespaces_i",
+      "arc": "mechanism",
+      "chapter": "Linux Namespaces isolate PID",
+      "tts_text": "First, Namespaces blindfold the process.",
+      "caption_text": "First, Namespaces blindfold the process.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Namespaces",
+        "process",
+        "blindfold"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "HOW DOCKER CONTAINERS ACTUALLY",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "LINUX NAMESPACES ISOLATE PID",
+        "bottom_title": "NAMESPACES + PROCESS",
+        "pills": [
+          "1. Namespaces",
+          "2. process"
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b06_linux_namespaces_i.wav",
+      "start_sec": 30.6926,
+      "speech_end_sec": 32.9677,
+      "end_sec": 33.1077,
+      "speech_duration_sec": 2.2751,
+      "duration_sec": 2.4151,
+      "words": [
+        {
+          "word": "First,",
+          "start": 30.693,
+          "end": 30.993,
+          "highlight": false,
+          "beat_id": "b06_linux_namespaces_i"
+        },
+        {
+          "word": "Namespaces",
+          "start": 31.153,
+          "end": 31.633,
+          "highlight": true,
+          "beat_id": "b06_linux_namespaces_i"
+        },
+        {
+          "word": "blindfold",
+          "start": 31.633,
+          "end": 32.233,
+          "highlight": true,
+          "beat_id": "b06_linux_namespaces_i"
+        },
+        {
+          "word": "the",
+          "start": 32.233,
+          "end": 32.413,
+          "highlight": false,
+          "beat_id": "b06_linux_namespaces_i"
+        },
+        {
+          "word": "process.",
+          "start": 32.413,
+          "end": 32.753,
+          "highlight": true,
+          "beat_id": "b06_linux_namespaces_i"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "First, Namespaces",
+          "start": 30.693,
+          "end": 31.633,
+          "words": [
+            {
+              "word": "First,",
+              "start": 30.693,
+              "end": 30.993,
+              "highlight": false,
+              "beat_id": "b06_linux_namespaces_i"
+            },
+            {
+              "word": "Namespaces",
+              "start": 31.153,
+              "end": 31.633,
+              "highlight": true,
+              "beat_id": "b06_linux_namespaces_i"
+            }
+          ]
+        },
+        {
+          "text": "blindfold the process.",
+          "start": 31.633,
+          "end": 32.753,
+          "words": [
+            {
+              "word": "blindfold",
+              "start": 31.633,
+              "end": 32.233,
+              "highlight": true,
+              "beat_id": "b06_linux_namespaces_i"
+            },
+            {
+              "word": "the",
+              "start": 32.233,
+              "end": 32.413,
+              "highlight": false,
+              "beat_id": "b06_linux_namespaces_i"
+            },
+            {
+              "word": "process.",
+              "start": 32.413,
+              "end": 32.753,
+              "highlight": true,
+              "beat_id": "b06_linux_namespaces_i"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_control_groups_cgr",
+      "arc": "mechanism",
+      "chapter": "Control Groups (cgroups v2)",
+      "tts_text": "P-I-D namespaces make your app believe it is Process ID one, while network and mount namespaces give it private interfaces and directories.",
+      "caption_text": "PID namespaces make your app believe it is Process ID one, while network and mount namespaces give it private interfaces and directories.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "ID",
+        "PID",
+        "Process",
+        "believe"
+      ],
+      "visual_data": {
+        "header": "CONTROL GROUPS (CGROUPS V2) \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "ID",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "PROCESS",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "PID",
+        "info_line1": "scope: ID",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "ID#1",
+          "PID#2",
+          "Process#3"
+        ]
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b07_control_groups_cgr.wav",
+      "start_sec": 33.1077,
+      "speech_end_sec": 41.7757,
+      "end_sec": 41.9157,
+      "speech_duration_sec": 8.668,
+      "duration_sec": 8.808,
+      "words": [
+        {
+          "word": "PID",
+          "start": 33.108,
+          "end": 33.668,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "namespaces",
+          "start": 33.668,
+          "end": 34.268,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "make",
+          "start": 34.268,
+          "end": 34.588,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "your",
+          "start": 34.588,
+          "end": 34.788,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "app",
+          "start": 34.788,
+          "end": 35.048,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "believe",
+          "start": 35.048,
+          "end": 35.408,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "it",
+          "start": 35.408,
+          "end": 35.628,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "is",
+          "start": 35.628,
+          "end": 35.848,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "Process",
+          "start": 35.848,
+          "end": 36.168,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "ID",
+          "start": 36.168,
+          "end": 36.548,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "one,",
+          "start": 36.548,
+          "end": 36.988,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "while",
+          "start": 37.308,
+          "end": 37.568,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "network",
+          "start": 37.568,
+          "end": 37.928,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "and",
+          "start": 37.928,
+          "end": 38.148,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "mount",
+          "start": 38.148,
+          "end": 38.368,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "namespaces",
+          "start": 38.368,
+          "end": 39.028,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "give",
+          "start": 39.028,
+          "end": 39.568,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "it",
+          "start": 39.568,
+          "end": 39.728,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "private",
+          "start": 39.728,
+          "end": 40.028,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "interfaces",
+          "start": 40.028,
+          "end": 40.648,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "and",
+          "start": 40.648,
+          "end": 41.008,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "directories.",
+          "start": 41.008,
+          "end": 41.448,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "PID namespaces make your",
+          "start": 33.108,
+          "end": 34.788,
+          "words": [
+            {
+              "word": "PID",
+              "start": 33.108,
+              "end": 33.668,
+              "highlight": true,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "namespaces",
+              "start": 33.668,
+              "end": 34.268,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "make",
+              "start": 34.268,
+              "end": 34.588,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "your",
+              "start": 34.588,
+              "end": 34.788,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            }
+          ]
+        },
+        {
+          "text": "app believe it is",
+          "start": 34.788,
+          "end": 35.848,
+          "words": [
+            {
+              "word": "app",
+              "start": 34.788,
+              "end": 35.048,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "believe",
+              "start": 35.048,
+              "end": 35.408,
+              "highlight": true,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "it",
+              "start": 35.408,
+              "end": 35.628,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "is",
+              "start": 35.628,
+              "end": 35.848,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            }
+          ]
+        },
+        {
+          "text": "Process ID one,",
+          "start": 35.848,
+          "end": 36.988,
+          "words": [
+            {
+              "word": "Process",
+              "start": 35.848,
+              "end": 36.168,
+              "highlight": true,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "ID",
+              "start": 36.168,
+              "end": 36.548,
+              "highlight": true,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "one,",
+              "start": 36.548,
+              "end": 36.988,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            }
+          ]
+        },
+        {
+          "text": "while network and mount",
+          "start": 37.308,
+          "end": 38.368,
+          "words": [
+            {
+              "word": "while",
+              "start": 37.308,
+              "end": 37.568,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "network",
+              "start": 37.568,
+              "end": 37.928,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "and",
+              "start": 37.928,
+              "end": 38.148,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "mount",
+              "start": 38.148,
+              "end": 38.368,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            }
+          ]
+        },
+        {
+          "text": "namespaces give it",
+          "start": 38.368,
+          "end": 39.728,
+          "words": [
+            {
+              "word": "namespaces",
+              "start": 38.368,
+              "end": 39.028,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "give",
+              "start": 39.028,
+              "end": 39.568,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "it",
+              "start": 39.568,
+              "end": 39.728,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            }
+          ]
+        },
+        {
+          "text": "private interfaces and",
+          "start": 39.728,
+          "end": 41.008,
+          "words": [
+            {
+              "word": "private",
+              "start": 39.728,
+              "end": 40.028,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "interfaces",
+              "start": 40.028,
+              "end": 40.648,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            },
+            {
+              "word": "and",
+              "start": 40.648,
+              "end": 41.008,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            }
+          ]
+        },
+        {
+          "text": "directories.",
+          "start": 41.008,
+          "end": 41.448,
+          "words": [
+            {
+              "word": "directories.",
+              "start": 41.008,
+              "end": 41.448,
+              "highlight": false,
+              "beat_id": "b07_control_groups_cgr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_overlayfs_stacks_r",
+      "arc": "payoff",
+      "chapter": "OverlayFS stacks read-only image",
+      "tts_text": "Second, Control Groups, or C-groups, lock down hard limits on CPU cores and memory so one noisy container can never crash the host.",
+      "caption_text": "Second, Control Groups, or cgroups, lock down hard limits on CPU cores and memory so one noisy container can never crash the host.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "CPU",
+        "Groups",
+        "Control",
+        "limits"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_docker_containers_actual",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How Docker Containers Actually)",
+          "\u25bc Subsystem: CPU",
+          "\u25bc Active Primitive: Groups"
+        ],
+        "highlight_label": "CPU: Groups -> Control",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "CPU",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "Groups",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "Control",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "SECOND, CONTROL GROUPS, OR CGROUPS, LOCK DOWN HARD LIMITS"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b08_overlayfs_stacks_r.wav",
+      "start_sec": 41.9157,
+      "speech_end_sec": 50.2813,
+      "end_sec": 50.4213,
+      "speech_duration_sec": 8.3656,
+      "duration_sec": 8.5056,
+      "words": [
+        {
+          "word": "Second,",
+          "start": 41.916,
+          "end": 42.216,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "Control",
+          "start": 42.736,
+          "end": 42.776,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "Groups,",
+          "start": 42.736,
+          "end": 43.076,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "or",
+          "start": 43.356,
+          "end": 43.396,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "cgroups,",
+          "start": 43.376,
+          "end": 43.976,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "lock",
+          "start": 44.596,
+          "end": 44.676,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "down",
+          "start": 44.676,
+          "end": 44.976,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "hard",
+          "start": 44.976,
+          "end": 45.336,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "limits",
+          "start": 45.336,
+          "end": 45.656,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "on",
+          "start": 45.656,
+          "end": 45.916,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "CPU",
+          "start": 45.916,
+          "end": 46.336,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "cores",
+          "start": 46.336,
+          "end": 46.796,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "and",
+          "start": 46.796,
+          "end": 47.016,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "memory",
+          "start": 47.016,
+          "end": 47.336,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "so",
+          "start": 47.336,
+          "end": 47.856,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "one",
+          "start": 47.856,
+          "end": 48.116,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "noisy",
+          "start": 48.116,
+          "end": 48.436,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "container",
+          "start": 48.436,
+          "end": 48.876,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "can",
+          "start": 48.876,
+          "end": 49.136,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "never",
+          "start": 49.136,
+          "end": 49.376,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "crash",
+          "start": 49.376,
+          "end": 49.696,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "the",
+          "start": 49.696,
+          "end": 49.896,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "host.",
+          "start": 49.896,
+          "end": 50.096,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Second, Control Groups,",
+          "start": 41.916,
+          "end": 43.076,
+          "words": [
+            {
+              "word": "Second,",
+              "start": 41.916,
+              "end": 42.216,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "Control",
+              "start": 42.736,
+              "end": 42.776,
+              "highlight": true,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "Groups,",
+              "start": 42.736,
+              "end": 43.076,
+              "highlight": true,
+              "beat_id": "b08_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "or cgroups,",
+          "start": 43.356,
+          "end": 43.976,
+          "words": [
+            {
+              "word": "or",
+              "start": 43.356,
+              "end": 43.396,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "cgroups,",
+              "start": 43.376,
+              "end": 43.976,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "lock down hard limits",
+          "start": 44.596,
+          "end": 45.656,
+          "words": [
+            {
+              "word": "lock",
+              "start": 44.596,
+              "end": 44.676,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "down",
+              "start": 44.676,
+              "end": 44.976,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "hard",
+              "start": 44.976,
+              "end": 45.336,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "limits",
+              "start": 45.336,
+              "end": 45.656,
+              "highlight": true,
+              "beat_id": "b08_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "on CPU cores and",
+          "start": 45.656,
+          "end": 47.016,
+          "words": [
+            {
+              "word": "on",
+              "start": 45.656,
+              "end": 45.916,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "CPU",
+              "start": 45.916,
+              "end": 46.336,
+              "highlight": true,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "cores",
+              "start": 46.336,
+              "end": 46.796,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "and",
+              "start": 46.796,
+              "end": 47.016,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "memory so one noisy",
+          "start": 47.016,
+          "end": 48.436,
+          "words": [
+            {
+              "word": "memory",
+              "start": 47.016,
+              "end": 47.336,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "so",
+              "start": 47.336,
+              "end": 47.856,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "one",
+              "start": 47.856,
+              "end": 48.116,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "noisy",
+              "start": 48.116,
+              "end": 48.436,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "container can never",
+          "start": 48.436,
+          "end": 49.376,
+          "words": [
+            {
+              "word": "container",
+              "start": 48.436,
+              "end": 48.876,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "can",
+              "start": 48.876,
+              "end": 49.136,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "never",
+              "start": 49.136,
+              "end": 49.376,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "crash the host.",
+          "start": 49.376,
+          "end": 50.096,
+          "words": [
+            {
+              "word": "crash",
+              "start": 49.376,
+              "end": 49.696,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "the",
+              "start": 49.696,
+              "end": 49.896,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            },
+            {
+              "word": "host.",
+              "start": 49.896,
+              "end": 50.096,
+              "highlight": false,
+              "beat_id": "b08_overlayfs_stacks_r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_overlayfs_stacks_r",
+      "arc": "payoff",
+      "chapter": "OverlayFS stacks read-only image",
+      "tts_text": "Third, Overlay F-S stacks shared read-only image layers underneath one tiny writable layer using copy-on-write, which is why containers boot in milliseconds.",
+      "caption_text": "Third, OverlayFS stacks shared read-only image layers underneath one tiny writable layer using copy-on-write, which is why containers boot in milliseconds.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "read-only",
+        "copy-on-write",
+        "OverlayFS",
+        "stacks"
+      ],
+      "visual_data": {
+        "header": "OVERLAYFS STACKS READ-ONLY IMAGE \u00b7 STACK ANATOMY",
+        "subtitle": "HOW DOCKER CONTAINERS ACTUALLY \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Docker containers are tiny virtual",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Containers share the host Linux",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Linux Namespaces isolate PID, network",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Control Groups (cgroups v2) enforce",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "OverlayFS stacks read-only image layers",
+            "highlight": false
+          }
+        ],
+        "footer": "THIRD, OVERLAYFS STACKS SHARED READ-ONLY IMAGE LAYERS UNDERNEATH"
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b09_overlayfs_stacks_r.wav",
+      "start_sec": 50.4213,
+      "speech_end_sec": 60.2889,
+      "end_sec": 60.4289,
+      "speech_duration_sec": 9.8676,
+      "duration_sec": 10.0076,
+      "words": [
+        {
+          "word": "Third,",
+          "start": 50.421,
+          "end": 50.761,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "OverlayFS",
+          "start": 51.041,
+          "end": 51.681,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "stacks",
+          "start": 51.681,
+          "end": 52.021,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "shared",
+          "start": 52.021,
+          "end": 52.401,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "read-only",
+          "start": 52.401,
+          "end": 53.041,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "image",
+          "start": 53.041,
+          "end": 53.401,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "layers",
+          "start": 53.401,
+          "end": 53.841,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "underneath",
+          "start": 53.841,
+          "end": 54.541,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "one",
+          "start": 54.541,
+          "end": 55.101,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "tiny",
+          "start": 55.101,
+          "end": 55.541,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "writable",
+          "start": 55.541,
+          "end": 56.081,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "layer",
+          "start": 56.081,
+          "end": 56.381,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "using",
+          "start": 56.381,
+          "end": 56.761,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "copy-on-write,",
+          "start": 56.761,
+          "end": 57.461,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "which",
+          "start": 57.961,
+          "end": 58.141,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "is",
+          "start": 58.141,
+          "end": 58.261,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "why",
+          "start": 58.261,
+          "end": 58.541,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "containers",
+          "start": 58.541,
+          "end": 58.981,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "boot",
+          "start": 58.981,
+          "end": 59.321,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "in",
+          "start": 59.321,
+          "end": 59.561,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "milliseconds.",
+          "start": 59.561,
+          "end": 59.881,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Third, OverlayFS stacks",
+          "start": 50.421,
+          "end": 52.021,
+          "words": [
+            {
+              "word": "Third,",
+              "start": 50.421,
+              "end": 50.761,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "OverlayFS",
+              "start": 51.041,
+              "end": 51.681,
+              "highlight": true,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "stacks",
+              "start": 51.681,
+              "end": 52.021,
+              "highlight": true,
+              "beat_id": "b09_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "shared read-only image",
+          "start": 52.021,
+          "end": 53.401,
+          "words": [
+            {
+              "word": "shared",
+              "start": 52.021,
+              "end": 52.401,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "read-only",
+              "start": 52.401,
+              "end": 53.041,
+              "highlight": true,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "image",
+              "start": 53.041,
+              "end": 53.401,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "layers underneath one",
+          "start": 53.401,
+          "end": 55.101,
+          "words": [
+            {
+              "word": "layers",
+              "start": 53.401,
+              "end": 53.841,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "underneath",
+              "start": 53.841,
+              "end": 54.541,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "one",
+              "start": 54.541,
+              "end": 55.101,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "tiny writable layer",
+          "start": 55.101,
+          "end": 56.381,
+          "words": [
+            {
+              "word": "tiny",
+              "start": 55.101,
+              "end": 55.541,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "writable",
+              "start": 55.541,
+              "end": 56.081,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "layer",
+              "start": 56.081,
+              "end": 56.381,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "using copy-on-write,",
+          "start": 56.381,
+          "end": 57.461,
+          "words": [
+            {
+              "word": "using",
+              "start": 56.381,
+              "end": 56.761,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "copy-on-write,",
+              "start": 56.761,
+              "end": 57.461,
+              "highlight": true,
+              "beat_id": "b09_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "which is why containers",
+          "start": 57.961,
+          "end": 58.981,
+          "words": [
+            {
+              "word": "which",
+              "start": 57.961,
+              "end": 58.141,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "is",
+              "start": 58.141,
+              "end": 58.261,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "why",
+              "start": 58.261,
+              "end": 58.541,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "containers",
+              "start": 58.541,
+              "end": 58.981,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            }
+          ]
+        },
+        {
+          "text": "boot in milliseconds.",
+          "start": 58.981,
+          "end": 59.881,
+          "words": [
+            {
+              "word": "boot",
+              "start": 58.981,
+              "end": 59.321,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "in",
+              "start": 59.321,
+              "end": 59.561,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            },
+            {
+              "word": "milliseconds.",
+              "start": 59.561,
+              "end": 59.881,
+              "highlight": false,
+              "beat_id": "b09_overlayfs_stacks_r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_verify_live_with_d",
+      "arc": "payoff",
+      "chapter": "Verify live with docker",
+      "tts_text": "Verify it yourself with docker inspect to see the real host P-I-D and overlay2 driver.",
+      "caption_text": "Verify it yourself with docker inspect to see the real host PID and overlay2 driver.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "PID",
+        "overlay2",
+        "Verify",
+        "docker"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 how_docker_container",
+        "command": "docker inspect --format '{{.State.Pid}} {{.GraphDriver.Name}}' web-app",
+        "output_lines": [
+          {
+            "text": "host_pid=14892  container_pid=1",
+            "highlight": false
+          },
+          {
+            "text": "driver=overlay2  (copy-on-write)",
+            "highlight": false
+          },
+          {
+            "text": "cgroup_v2=/sys/fs/cgroup/docker/web-app",
+            "highlight": true
+          },
+          {
+            "text": "vm_hypervisor=NONE (shared host Linux kernel)",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: VERIFY LIVE WITH DOCKER"
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b10_verify_live_with_d.wav",
+      "start_sec": 60.4289,
+      "speech_end_sec": 65.8824,
+      "end_sec": 66.0224,
+      "speech_duration_sec": 5.4535,
+      "duration_sec": 5.5935,
+      "words": [
+        {
+          "word": "Verify",
+          "start": 60.429,
+          "end": 60.749,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "it",
+          "start": 60.749,
+          "end": 61.009,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "yourself",
+          "start": 61.009,
+          "end": 61.329,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "with",
+          "start": 61.329,
+          "end": 61.569,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "docker",
+          "start": 61.569,
+          "end": 61.889,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "inspect",
+          "start": 61.889,
+          "end": 62.289,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "to",
+          "start": 62.289,
+          "end": 62.689,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "see",
+          "start": 62.689,
+          "end": 62.849,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "the",
+          "start": 62.849,
+          "end": 62.989,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "real",
+          "start": 62.989,
+          "end": 63.209,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "host",
+          "start": 63.209,
+          "end": 63.549,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "PID",
+          "start": 63.549,
+          "end": 63.989,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "and",
+          "start": 63.989,
+          "end": 64.669,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "overlay2",
+          "start": 64.669,
+          "end": 65.389,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "driver.",
+          "start": 65.389,
+          "end": 65.649,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Verify it yourself with",
+          "start": 60.429,
+          "end": 61.569,
+          "words": [
+            {
+              "word": "Verify",
+              "start": 60.429,
+              "end": 60.749,
+              "highlight": true,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "it",
+              "start": 60.749,
+              "end": 61.009,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "yourself",
+              "start": 61.009,
+              "end": 61.329,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "with",
+              "start": 61.329,
+              "end": 61.569,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            }
+          ]
+        },
+        {
+          "text": "docker inspect to see",
+          "start": 61.569,
+          "end": 62.849,
+          "words": [
+            {
+              "word": "docker",
+              "start": 61.569,
+              "end": 61.889,
+              "highlight": true,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "inspect",
+              "start": 61.889,
+              "end": 62.289,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "to",
+              "start": 62.289,
+              "end": 62.689,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "see",
+              "start": 62.689,
+              "end": 62.849,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            }
+          ]
+        },
+        {
+          "text": "the real host PID",
+          "start": 62.849,
+          "end": 63.989,
+          "words": [
+            {
+              "word": "the",
+              "start": 62.849,
+              "end": 62.989,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "real",
+              "start": 62.989,
+              "end": 63.209,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "host",
+              "start": 63.209,
+              "end": 63.549,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "PID",
+              "start": 63.549,
+              "end": 63.989,
+              "highlight": true,
+              "beat_id": "b10_verify_live_with_d"
+            }
+          ]
+        },
+        {
+          "text": "and overlay2 driver.",
+          "start": 63.989,
+          "end": 65.649,
+          "words": [
+            {
+              "word": "and",
+              "start": 63.989,
+              "end": 64.669,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "overlay2",
+              "start": 64.669,
+              "end": 65.389,
+              "highlight": true,
+              "beat_id": "b10_verify_live_with_d"
+            },
+            {
+              "word": "driver.",
+              "start": 65.389,
+              "end": 65.649,
+              "highlight": false,
+              "beat_id": "b10_verify_live_with_d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Grab the hands-on Linux namespaces lab in our cloud engineering playlist \u2014 which is why you should...",
+      "caption_text": "Grab the hands-on Linux namespaces lab in our cloud engineering playlist \u2014 which is why you should...",
+      "pause_after_sec": 0.12,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "hands-on",
+        "Grab",
+        "Linux",
+        "playlist"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How Docker Containers Actually Work (Not \u2014 Full Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How Docker Containers Actually",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: Cloud & Systems Engineering: Novice to Architect"
+        ],
+        "playlist_label": "CLOUD & SYSTEMS ENGINEERING:",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 10,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\beats\\b11_takeaway_next_step.wav",
+      "start_sec": 66.0224,
+      "speech_end_sec": 71.5109,
+      "end_sec": 71.6309,
+      "speech_duration_sec": 5.4885,
+      "duration_sec": 5.6085,
+      "words": [
+        {
+          "word": "Grab",
+          "start": 66.022,
+          "end": 66.222,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "the",
+          "start": 66.222,
+          "end": 66.402,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "hands-on",
+          "start": 66.402,
+          "end": 66.882,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Linux",
+          "start": 66.882,
+          "end": 67.182,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "namespaces",
+          "start": 67.182,
+          "end": 67.842,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "lab",
+          "start": 67.842,
+          "end": 68.222,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 68.222,
+          "end": 68.402,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 68.402,
+          "end": 68.542,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "cloud",
+          "start": 68.542,
+          "end": 68.882,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "engineering",
+          "start": 68.882,
+          "end": 69.382,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "playlist",
+          "start": 69.382,
+          "end": 69.942,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "\u2014",
+          "start": 69.942,
+          "end": 70.322,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "which",
+          "start": 70.322,
+          "end": 70.622,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "is",
+          "start": 70.622,
+          "end": 70.782,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "why",
+          "start": 70.782,
+          "end": 71.002,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "you",
+          "start": 71.002,
+          "end": 71.222,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "should...",
+          "start": 71.222,
+          "end": 71.482,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Grab the hands-on Linux",
+          "start": 66.022,
+          "end": 67.182,
+          "words": [
+            {
+              "word": "Grab",
+              "start": 66.022,
+              "end": 66.222,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "the",
+              "start": 66.222,
+              "end": 66.402,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "hands-on",
+              "start": 66.402,
+              "end": 66.882,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "Linux",
+              "start": 66.882,
+              "end": 67.182,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "namespaces lab in our",
+          "start": 67.182,
+          "end": 68.542,
+          "words": [
+            {
+              "word": "namespaces",
+              "start": 67.182,
+              "end": 67.842,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "lab",
+              "start": 67.842,
+              "end": 68.222,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "in",
+              "start": 68.222,
+              "end": 68.402,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "our",
+              "start": 68.402,
+              "end": 68.542,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "cloud engineering",
+          "start": 68.542,
+          "end": 69.382,
+          "words": [
+            {
+              "word": "cloud",
+              "start": 68.542,
+              "end": 68.882,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "engineering",
+              "start": 68.882,
+              "end": 69.382,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "playlist",
+          "start": 69.382,
+          "end": 69.942,
+          "words": [
+            {
+              "word": "playlist",
+              "start": 69.382,
+              "end": 69.942,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "which is why you",
+          "start": 70.322,
+          "end": 71.222,
+          "words": [
+            {
+              "word": "which",
+              "start": 70.322,
+              "end": 70.622,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "is",
+              "start": 70.622,
+              "end": 70.782,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "why",
+              "start": 70.782,
+              "end": 71.002,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "you",
+              "start": 71.002,
+              "end": 71.222,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "should...",
+          "start": 71.222,
+          "end": 71.482,
+          "words": [
+            {
+              "word": "should...",
+              "start": 71.222,
+              "end": 71.482,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 4298,
+  "words": [
+    {
+      "word": "Stop",
+      "start": 0.12,
+      "end": 0.38,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "calling",
+      "start": 0.38,
+      "end": 0.78,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Docker",
+      "start": 0.78,
+      "end": 1.16,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "containers",
+      "start": 1.16,
+      "end": 1.56,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "lightweight",
+      "start": 1.56,
+      "end": 2.08,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "virtual",
+      "start": 2.08,
+      "end": 2.58,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "machines.",
+      "start": 2.58,
+      "end": 3.06,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "They",
+      "start": 3.6,
+      "end": 3.68,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "aren't",
+      "start": 3.68,
+      "end": 3.98,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "VMs",
+      "start": 3.98,
+      "end": 4.42,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "at",
+      "start": 4.42,
+      "end": 4.64,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "all.",
+      "start": 4.64,
+      "end": 4.92,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Here",
+      "start": 5.091,
+      "end": 5.291,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "is",
+      "start": 5.291,
+      "end": 5.491,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "what",
+      "start": 5.491,
+      "end": 5.631,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "actually",
+      "start": 5.631,
+      "end": 6.091,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "runs",
+      "start": 6.091,
+      "end": 6.431,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "inside",
+      "start": 6.431,
+      "end": 6.911,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "your",
+      "start": 6.911,
+      "end": 7.111,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "Linux",
+      "start": 7.111,
+      "end": 7.331,
+      "highlight": true,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "kernel",
+      "start": 7.331,
+      "end": 7.731,
+      "highlight": true,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "when",
+      "start": 7.731,
+      "end": 8.191,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "you",
+      "start": 8.191,
+      "end": 8.311,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "hit",
+      "start": 8.311,
+      "end": 8.471,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "docker",
+      "start": 8.471,
+      "end": 8.811,
+      "highlight": true,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "run.",
+      "start": 8.811,
+      "end": 9.131,
+      "highlight": false,
+      "beat_id": "b02_docker_containers"
+    },
+    {
+      "word": "A",
+      "start": 9.346,
+      "end": 9.506,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "virtual",
+      "start": 9.506,
+      "end": 9.786,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "machine",
+      "start": 9.786,
+      "end": 10.166,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "boots",
+      "start": 10.166,
+      "end": 10.466,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "an",
+      "start": 10.466,
+      "end": 10.686,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "entire",
+      "start": 10.686,
+      "end": 11.186,
+      "highlight": true,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "guest",
+      "start": 11.186,
+      "end": 11.466,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "operating",
+      "start": 11.466,
+      "end": 11.926,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "system",
+      "start": 11.926,
+      "end": 12.346,
+      "highlight": true,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "on",
+      "start": 12.346,
+      "end": 12.606,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "top",
+      "start": 12.606,
+      "end": 12.866,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "of",
+      "start": 12.866,
+      "end": 13.306,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "a",
+      "start": 13.306,
+      "end": 13.406,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "heavy",
+      "start": 13.406,
+      "end": 13.626,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "hypervisor,",
+      "start": 13.626,
+      "end": 14.386,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "eating",
+      "start": 14.766,
+      "end": 15.086,
+      "highlight": true,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "gigabytes",
+      "start": 15.086,
+      "end": 15.686,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "of",
+      "start": 15.686,
+      "end": 15.906,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "RAM",
+      "start": 15.906,
+      "end": 16.346,
+      "highlight": true,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "before",
+      "start": 16.346,
+      "end": 16.926,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "your",
+      "start": 16.926,
+      "end": 17.066,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "app",
+      "start": 17.066,
+      "end": 17.326,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "even",
+      "start": 17.326,
+      "end": 17.646,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "starts.",
+      "start": 17.646,
+      "end": 18.006,
+      "highlight": false,
+      "beat_id": "b03_docker_containers"
+    },
+    {
+      "word": "Docker",
+      "start": 18.454,
+      "end": 18.694,
+      "highlight": true,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "skips",
+      "start": 18.694,
+      "end": 19.034,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "all",
+      "start": 19.034,
+      "end": 19.234,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "of",
+      "start": 19.234,
+      "end": 19.354,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "that.",
+      "start": 19.354,
+      "end": 19.714,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "A",
+      "start": 20.014,
+      "end": 20.094,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "container",
+      "start": 20.094,
+      "end": 20.434,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "is",
+      "start": 20.434,
+      "end": 20.754,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "just",
+      "start": 20.754,
+      "end": 20.954,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "a",
+      "start": 20.954,
+      "end": 21.154,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "normal",
+      "start": 21.154,
+      "end": 21.514,
+      "highlight": true,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "Linux",
+      "start": 21.514,
+      "end": 21.794,
+      "highlight": true,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "process",
+      "start": 21.794,
+      "end": 22.354,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "sharing",
+      "start": 22.354,
+      "end": 22.774,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "your",
+      "start": 22.774,
+      "end": 23.014,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "exact",
+      "start": 23.014,
+      "end": 23.394,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "host",
+      "start": 23.394,
+      "end": 23.734,
+      "highlight": false,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "kernel.",
+      "start": 23.734,
+      "end": 24.034,
+      "highlight": true,
+      "beat_id": "b04_containers_share_t"
+    },
+    {
+      "word": "So",
+      "start": 24.338,
+      "end": 24.478,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "how",
+      "start": 24.478,
+      "end": 24.638,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "does",
+      "start": 24.638,
+      "end": 24.778,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "a",
+      "start": 24.778,
+      "end": 24.918,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "regular",
+      "start": 24.918,
+      "end": 25.238,
+      "highlight": true,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "process",
+      "start": 25.238,
+      "end": 25.698,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "think",
+      "start": 25.698,
+      "end": 25.958,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "it",
+      "start": 25.958,
+      "end": 26.078,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "owns",
+      "start": 26.078,
+      "end": 26.318,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "an",
+      "start": 26.318,
+      "end": 26.518,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "entire",
+      "start": 26.518,
+      "end": 26.958,
+      "highlight": true,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "computer?",
+      "start": 26.958,
+      "end": 27.418,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "Three",
+      "start": 28.158,
+      "end": 28.298,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "Linux",
+      "start": 28.298,
+      "end": 28.638,
+      "highlight": true,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "kernel",
+      "start": 28.638,
+      "end": 28.978,
+      "highlight": true,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "primitives",
+      "start": 28.978,
+      "end": 29.498,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "do",
+      "start": 29.498,
+      "end": 29.758,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "all",
+      "start": 29.758,
+      "end": 30.018,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "the",
+      "start": 30.018,
+      "end": 30.138,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "magic.",
+      "start": 30.138,
+      "end": 30.378,
+      "highlight": false,
+      "beat_id": "b05_linux_namespaces_i"
+    },
+    {
+      "word": "First,",
+      "start": 30.693,
+      "end": 30.993,
+      "highlight": false,
+      "beat_id": "b06_linux_namespaces_i"
+    },
+    {
+      "word": "Namespaces",
+      "start": 31.153,
+      "end": 31.633,
+      "highlight": true,
+      "beat_id": "b06_linux_namespaces_i"
+    },
+    {
+      "word": "blindfold",
+      "start": 31.633,
+      "end": 32.233,
+      "highlight": true,
+      "beat_id": "b06_linux_namespaces_i"
+    },
+    {
+      "word": "the",
+      "start": 32.233,
+      "end": 32.413,
+      "highlight": false,
+      "beat_id": "b06_linux_namespaces_i"
+    },
+    {
+      "word": "process.",
+      "start": 32.413,
+      "end": 32.753,
+      "highlight": true,
+      "beat_id": "b06_linux_namespaces_i"
+    },
+    {
+      "word": "PID",
+      "start": 33.108,
+      "end": 33.668,
+      "highlight": true,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "namespaces",
+      "start": 33.668,
+      "end": 34.268,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "make",
+      "start": 34.268,
+      "end": 34.588,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "your",
+      "start": 34.588,
+      "end": 34.788,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "app",
+      "start": 34.788,
+      "end": 35.048,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "believe",
+      "start": 35.048,
+      "end": 35.408,
+      "highlight": true,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "it",
+      "start": 35.408,
+      "end": 35.628,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "is",
+      "start": 35.628,
+      "end": 35.848,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "Process",
+      "start": 35.848,
+      "end": 36.168,
+      "highlight": true,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "ID",
+      "start": 36.168,
+      "end": 36.548,
+      "highlight": true,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "one,",
+      "start": 36.548,
+      "end": 36.988,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "while",
+      "start": 37.308,
+      "end": 37.568,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "network",
+      "start": 37.568,
+      "end": 37.928,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "and",
+      "start": 37.928,
+      "end": 38.148,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "mount",
+      "start": 38.148,
+      "end": 38.368,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "namespaces",
+      "start": 38.368,
+      "end": 39.028,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "give",
+      "start": 39.028,
+      "end": 39.568,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "it",
+      "start": 39.568,
+      "end": 39.728,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "private",
+      "start": 39.728,
+      "end": 40.028,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "interfaces",
+      "start": 40.028,
+      "end": 40.648,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "and",
+      "start": 40.648,
+      "end": 41.008,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "directories.",
+      "start": 41.008,
+      "end": 41.448,
+      "highlight": false,
+      "beat_id": "b07_control_groups_cgr"
+    },
+    {
+      "word": "Second,",
+      "start": 41.916,
+      "end": 42.216,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "Control",
+      "start": 42.736,
+      "end": 42.776,
+      "highlight": true,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "Groups,",
+      "start": 42.736,
+      "end": 43.076,
+      "highlight": true,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "or",
+      "start": 43.356,
+      "end": 43.396,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "cgroups,",
+      "start": 43.376,
+      "end": 43.976,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "lock",
+      "start": 44.596,
+      "end": 44.676,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "down",
+      "start": 44.676,
+      "end": 44.976,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "hard",
+      "start": 44.976,
+      "end": 45.336,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "limits",
+      "start": 45.336,
+      "end": 45.656,
+      "highlight": true,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "on",
+      "start": 45.656,
+      "end": 45.916,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "CPU",
+      "start": 45.916,
+      "end": 46.336,
+      "highlight": true,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "cores",
+      "start": 46.336,
+      "end": 46.796,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "and",
+      "start": 46.796,
+      "end": 47.016,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "memory",
+      "start": 47.016,
+      "end": 47.336,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "so",
+      "start": 47.336,
+      "end": 47.856,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "one",
+      "start": 47.856,
+      "end": 48.116,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "noisy",
+      "start": 48.116,
+      "end": 48.436,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "container",
+      "start": 48.436,
+      "end": 48.876,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "can",
+      "start": 48.876,
+      "end": 49.136,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "never",
+      "start": 49.136,
+      "end": 49.376,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "crash",
+      "start": 49.376,
+      "end": 49.696,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "the",
+      "start": 49.696,
+      "end": 49.896,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "host.",
+      "start": 49.896,
+      "end": 50.096,
+      "highlight": false,
+      "beat_id": "b08_overlayfs_stacks_r"
+    },
+    {
+      "word": "Third,",
+      "start": 50.421,
+      "end": 50.761,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "OverlayFS",
+      "start": 51.041,
+      "end": 51.681,
+      "highlight": true,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "stacks",
+      "start": 51.681,
+      "end": 52.021,
+      "highlight": true,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "shared",
+      "start": 52.021,
+      "end": 52.401,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "read-only",
+      "start": 52.401,
+      "end": 53.041,
+      "highlight": true,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "image",
+      "start": 53.041,
+      "end": 53.401,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "layers",
+      "start": 53.401,
+      "end": 53.841,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "underneath",
+      "start": 53.841,
+      "end": 54.541,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "one",
+      "start": 54.541,
+      "end": 55.101,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "tiny",
+      "start": 55.101,
+      "end": 55.541,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "writable",
+      "start": 55.541,
+      "end": 56.081,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "layer",
+      "start": 56.081,
+      "end": 56.381,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "using",
+      "start": 56.381,
+      "end": 56.761,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "copy-on-write,",
+      "start": 56.761,
+      "end": 57.461,
+      "highlight": true,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "which",
+      "start": 57.961,
+      "end": 58.141,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "is",
+      "start": 58.141,
+      "end": 58.261,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "why",
+      "start": 58.261,
+      "end": 58.541,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "containers",
+      "start": 58.541,
+      "end": 58.981,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "boot",
+      "start": 58.981,
+      "end": 59.321,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "in",
+      "start": 59.321,
+      "end": 59.561,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "milliseconds.",
+      "start": 59.561,
+      "end": 59.881,
+      "highlight": false,
+      "beat_id": "b09_overlayfs_stacks_r"
+    },
+    {
+      "word": "Verify",
+      "start": 60.429,
+      "end": 60.749,
+      "highlight": true,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "it",
+      "start": 60.749,
+      "end": 61.009,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "yourself",
+      "start": 61.009,
+      "end": 61.329,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "with",
+      "start": 61.329,
+      "end": 61.569,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "docker",
+      "start": 61.569,
+      "end": 61.889,
+      "highlight": true,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "inspect",
+      "start": 61.889,
+      "end": 62.289,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "to",
+      "start": 62.289,
+      "end": 62.689,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "see",
+      "start": 62.689,
+      "end": 62.849,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "the",
+      "start": 62.849,
+      "end": 62.989,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "real",
+      "start": 62.989,
+      "end": 63.209,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "host",
+      "start": 63.209,
+      "end": 63.549,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "PID",
+      "start": 63.549,
+      "end": 63.989,
+      "highlight": true,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "and",
+      "start": 63.989,
+      "end": 64.669,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "overlay2",
+      "start": 64.669,
+      "end": 65.389,
+      "highlight": true,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "driver.",
+      "start": 65.389,
+      "end": 65.649,
+      "highlight": false,
+      "beat_id": "b10_verify_live_with_d"
+    },
+    {
+      "word": "Grab",
+      "start": 66.022,
+      "end": 66.222,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "the",
+      "start": 66.222,
+      "end": 66.402,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "hands-on",
+      "start": 66.402,
+      "end": 66.882,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "Linux",
+      "start": 66.882,
+      "end": 67.182,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "namespaces",
+      "start": 67.182,
+      "end": 67.842,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "lab",
+      "start": 67.842,
+      "end": 68.222,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "in",
+      "start": 68.222,
+      "end": 68.402,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "our",
+      "start": 68.402,
+      "end": 68.542,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "cloud",
+      "start": 68.542,
+      "end": 68.882,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "engineering",
+      "start": 68.882,
+      "end": 69.382,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "playlist",
+      "start": 69.382,
+      "end": 69.942,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "\u2014",
+      "start": 69.942,
+      "end": 70.322,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "which",
+      "start": 70.322,
+      "end": 70.622,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "is",
+      "start": 70.622,
+      "end": 70.782,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "why",
+      "start": 70.782,
+      "end": 71.002,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "you",
+      "start": 71.002,
+      "end": 71.222,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "should...",
+      "start": 71.222,
+      "end": 71.482,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Stop calling Docker",
+      "start": 0.12,
+      "end": 1.16,
+      "words": [
+        {
+          "word": "Stop",
+          "start": 0.12,
+          "end": 0.38,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "calling",
+          "start": 0.38,
+          "end": 0.78,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "Docker",
+          "start": 0.78,
+          "end": 1.16,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "containers lightweight",
+      "start": 1.16,
+      "end": 2.08,
+      "words": [
+        {
+          "word": "containers",
+          "start": 1.16,
+          "end": 1.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "lightweight",
+          "start": 1.56,
+          "end": 2.08,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "virtual machines.",
+      "start": 2.08,
+      "end": 3.06,
+      "words": [
+        {
+          "word": "virtual",
+          "start": 2.08,
+          "end": 2.58,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "machines.",
+          "start": 2.58,
+          "end": 3.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "They aren't VMs at",
+      "start": 3.6,
+      "end": 4.64,
+      "words": [
+        {
+          "word": "They",
+          "start": 3.6,
+          "end": 3.68,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "aren't",
+          "start": 3.68,
+          "end": 3.98,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "VMs",
+          "start": 3.98,
+          "end": 4.42,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "at",
+          "start": 4.42,
+          "end": 4.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "all.",
+      "start": 4.64,
+      "end": 4.92,
+      "words": [
+        {
+          "word": "all.",
+          "start": 4.64,
+          "end": 4.92,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "Here is what actually",
+      "start": 5.091,
+      "end": 6.091,
+      "words": [
+        {
+          "word": "Here",
+          "start": 5.091,
+          "end": 5.291,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "is",
+          "start": 5.291,
+          "end": 5.491,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "what",
+          "start": 5.491,
+          "end": 5.631,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "actually",
+          "start": 5.631,
+          "end": 6.091,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "runs inside your Linux",
+      "start": 6.091,
+      "end": 7.331,
+      "words": [
+        {
+          "word": "runs",
+          "start": 6.091,
+          "end": 6.431,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "inside",
+          "start": 6.431,
+          "end": 6.911,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "your",
+          "start": 6.911,
+          "end": 7.111,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "Linux",
+          "start": 7.111,
+          "end": 7.331,
+          "highlight": true,
+          "beat_id": "b02_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "kernel when you hit",
+      "start": 7.331,
+      "end": 8.471,
+      "words": [
+        {
+          "word": "kernel",
+          "start": 7.331,
+          "end": 7.731,
+          "highlight": true,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "when",
+          "start": 7.731,
+          "end": 8.191,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "you",
+          "start": 8.191,
+          "end": 8.311,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "hit",
+          "start": 8.311,
+          "end": 8.471,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "docker run.",
+      "start": 8.471,
+      "end": 9.131,
+      "words": [
+        {
+          "word": "docker",
+          "start": 8.471,
+          "end": 8.811,
+          "highlight": true,
+          "beat_id": "b02_docker_containers"
+        },
+        {
+          "word": "run.",
+          "start": 8.811,
+          "end": 9.131,
+          "highlight": false,
+          "beat_id": "b02_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "A virtual machine boots",
+      "start": 9.346,
+      "end": 10.466,
+      "words": [
+        {
+          "word": "A",
+          "start": 9.346,
+          "end": 9.506,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "virtual",
+          "start": 9.506,
+          "end": 9.786,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "machine",
+          "start": 9.786,
+          "end": 10.166,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "boots",
+          "start": 10.166,
+          "end": 10.466,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "an entire guest",
+      "start": 10.466,
+      "end": 11.466,
+      "words": [
+        {
+          "word": "an",
+          "start": 10.466,
+          "end": 10.686,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "entire",
+          "start": 10.686,
+          "end": 11.186,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "guest",
+          "start": 11.186,
+          "end": 11.466,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "operating system on top",
+      "start": 11.466,
+      "end": 12.866,
+      "words": [
+        {
+          "word": "operating",
+          "start": 11.466,
+          "end": 11.926,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "system",
+          "start": 11.926,
+          "end": 12.346,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "on",
+          "start": 12.346,
+          "end": 12.606,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "top",
+          "start": 12.606,
+          "end": 12.866,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "of a heavy hypervisor,",
+      "start": 12.866,
+      "end": 14.386,
+      "words": [
+        {
+          "word": "of",
+          "start": 12.866,
+          "end": 13.306,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "a",
+          "start": 13.306,
+          "end": 13.406,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "heavy",
+          "start": 13.406,
+          "end": 13.626,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "hypervisor,",
+          "start": 13.626,
+          "end": 14.386,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "eating gigabytes of RAM",
+      "start": 14.766,
+      "end": 16.346,
+      "words": [
+        {
+          "word": "eating",
+          "start": 14.766,
+          "end": 15.086,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "gigabytes",
+          "start": 15.086,
+          "end": 15.686,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "of",
+          "start": 15.686,
+          "end": 15.906,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "RAM",
+          "start": 15.906,
+          "end": 16.346,
+          "highlight": true,
+          "beat_id": "b03_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "before your app even",
+      "start": 16.346,
+      "end": 17.646,
+      "words": [
+        {
+          "word": "before",
+          "start": 16.346,
+          "end": 16.926,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "your",
+          "start": 16.926,
+          "end": 17.066,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "app",
+          "start": 17.066,
+          "end": 17.326,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        },
+        {
+          "word": "even",
+          "start": 17.326,
+          "end": 17.646,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "starts.",
+      "start": 17.646,
+      "end": 18.006,
+      "words": [
+        {
+          "word": "starts.",
+          "start": 17.646,
+          "end": 18.006,
+          "highlight": false,
+          "beat_id": "b03_docker_containers"
+        }
+      ]
+    },
+    {
+      "text": "Docker skips all of",
+      "start": 18.454,
+      "end": 19.354,
+      "words": [
+        {
+          "word": "Docker",
+          "start": 18.454,
+          "end": 18.694,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "skips",
+          "start": 18.694,
+          "end": 19.034,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "all",
+          "start": 19.034,
+          "end": 19.234,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "of",
+          "start": 19.234,
+          "end": 19.354,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        }
+      ]
+    },
+    {
+      "text": "that. A container is",
+      "start": 19.354,
+      "end": 20.754,
+      "words": [
+        {
+          "word": "that.",
+          "start": 19.354,
+          "end": 19.714,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "A",
+          "start": 20.014,
+          "end": 20.094,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "container",
+          "start": 20.094,
+          "end": 20.434,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "is",
+          "start": 20.434,
+          "end": 20.754,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        }
+      ]
+    },
+    {
+      "text": "just a normal Linux",
+      "start": 20.754,
+      "end": 21.794,
+      "words": [
+        {
+          "word": "just",
+          "start": 20.754,
+          "end": 20.954,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "a",
+          "start": 20.954,
+          "end": 21.154,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "normal",
+          "start": 21.154,
+          "end": 21.514,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "Linux",
+          "start": 21.514,
+          "end": 21.794,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        }
+      ]
+    },
+    {
+      "text": "process sharing your",
+      "start": 21.794,
+      "end": 23.014,
+      "words": [
+        {
+          "word": "process",
+          "start": 21.794,
+          "end": 22.354,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "sharing",
+          "start": 22.354,
+          "end": 22.774,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "your",
+          "start": 22.774,
+          "end": 23.014,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        }
+      ]
+    },
+    {
+      "text": "exact host kernel.",
+      "start": 23.014,
+      "end": 24.034,
+      "words": [
+        {
+          "word": "exact",
+          "start": 23.014,
+          "end": 23.394,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "host",
+          "start": 23.394,
+          "end": 23.734,
+          "highlight": false,
+          "beat_id": "b04_containers_share_t"
+        },
+        {
+          "word": "kernel.",
+          "start": 23.734,
+          "end": 24.034,
+          "highlight": true,
+          "beat_id": "b04_containers_share_t"
+        }
+      ]
+    },
+    {
+      "text": "So how does a",
+      "start": 24.338,
+      "end": 24.918,
+      "words": [
+        {
+          "word": "So",
+          "start": 24.338,
+          "end": 24.478,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "how",
+          "start": 24.478,
+          "end": 24.638,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "does",
+          "start": 24.638,
+          "end": 24.778,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "a",
+          "start": 24.778,
+          "end": 24.918,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "regular process think it",
+      "start": 24.918,
+      "end": 26.078,
+      "words": [
+        {
+          "word": "regular",
+          "start": 24.918,
+          "end": 25.238,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "process",
+          "start": 25.238,
+          "end": 25.698,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "think",
+          "start": 25.698,
+          "end": 25.958,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "it",
+          "start": 25.958,
+          "end": 26.078,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "owns an entire computer?",
+      "start": 26.078,
+      "end": 27.418,
+      "words": [
+        {
+          "word": "owns",
+          "start": 26.078,
+          "end": 26.318,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "an",
+          "start": 26.318,
+          "end": 26.518,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "entire",
+          "start": 26.518,
+          "end": 26.958,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "computer?",
+          "start": 26.958,
+          "end": 27.418,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "Three Linux kernel",
+      "start": 28.158,
+      "end": 28.978,
+      "words": [
+        {
+          "word": "Three",
+          "start": 28.158,
+          "end": 28.298,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "Linux",
+          "start": 28.298,
+          "end": 28.638,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "kernel",
+          "start": 28.638,
+          "end": 28.978,
+          "highlight": true,
+          "beat_id": "b05_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "primitives do all the",
+      "start": 28.978,
+      "end": 30.138,
+      "words": [
+        {
+          "word": "primitives",
+          "start": 28.978,
+          "end": 29.498,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "do",
+          "start": 29.498,
+          "end": 29.758,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "all",
+          "start": 29.758,
+          "end": 30.018,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        },
+        {
+          "word": "the",
+          "start": 30.018,
+          "end": 30.138,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "magic.",
+      "start": 30.138,
+      "end": 30.378,
+      "words": [
+        {
+          "word": "magic.",
+          "start": 30.138,
+          "end": 30.378,
+          "highlight": false,
+          "beat_id": "b05_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "First, Namespaces",
+      "start": 30.693,
+      "end": 31.633,
+      "words": [
+        {
+          "word": "First,",
+          "start": 30.693,
+          "end": 30.993,
+          "highlight": false,
+          "beat_id": "b06_linux_namespaces_i"
+        },
+        {
+          "word": "Namespaces",
+          "start": 31.153,
+          "end": 31.633,
+          "highlight": true,
+          "beat_id": "b06_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "blindfold the process.",
+      "start": 31.633,
+      "end": 32.753,
+      "words": [
+        {
+          "word": "blindfold",
+          "start": 31.633,
+          "end": 32.233,
+          "highlight": true,
+          "beat_id": "b06_linux_namespaces_i"
+        },
+        {
+          "word": "the",
+          "start": 32.233,
+          "end": 32.413,
+          "highlight": false,
+          "beat_id": "b06_linux_namespaces_i"
+        },
+        {
+          "word": "process.",
+          "start": 32.413,
+          "end": 32.753,
+          "highlight": true,
+          "beat_id": "b06_linux_namespaces_i"
+        }
+      ]
+    },
+    {
+      "text": "PID namespaces make your",
+      "start": 33.108,
+      "end": 34.788,
+      "words": [
+        {
+          "word": "PID",
+          "start": 33.108,
+          "end": 33.668,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "namespaces",
+          "start": 33.668,
+          "end": 34.268,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "make",
+          "start": 34.268,
+          "end": 34.588,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "your",
+          "start": 34.588,
+          "end": 34.788,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ]
+    },
+    {
+      "text": "app believe it is",
+      "start": 34.788,
+      "end": 35.848,
+      "words": [
+        {
+          "word": "app",
+          "start": 34.788,
+          "end": 35.048,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "believe",
+          "start": 35.048,
+          "end": 35.408,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "it",
+          "start": 35.408,
+          "end": 35.628,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "is",
+          "start": 35.628,
+          "end": 35.848,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ]
+    },
+    {
+      "text": "Process ID one,",
+      "start": 35.848,
+      "end": 36.988,
+      "words": [
+        {
+          "word": "Process",
+          "start": 35.848,
+          "end": 36.168,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "ID",
+          "start": 36.168,
+          "end": 36.548,
+          "highlight": true,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "one,",
+          "start": 36.548,
+          "end": 36.988,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ]
+    },
+    {
+      "text": "while network and mount",
+      "start": 37.308,
+      "end": 38.368,
+      "words": [
+        {
+          "word": "while",
+          "start": 37.308,
+          "end": 37.568,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "network",
+          "start": 37.568,
+          "end": 37.928,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "and",
+          "start": 37.928,
+          "end": 38.148,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "mount",
+          "start": 38.148,
+          "end": 38.368,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ]
+    },
+    {
+      "text": "namespaces give it",
+      "start": 38.368,
+      "end": 39.728,
+      "words": [
+        {
+          "word": "namespaces",
+          "start": 38.368,
+          "end": 39.028,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "give",
+          "start": 39.028,
+          "end": 39.568,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "it",
+          "start": 39.568,
+          "end": 39.728,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ]
+    },
+    {
+      "text": "private interfaces and",
+      "start": 39.728,
+      "end": 41.008,
+      "words": [
+        {
+          "word": "private",
+          "start": 39.728,
+          "end": 40.028,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "interfaces",
+          "start": 40.028,
+          "end": 40.648,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        },
+        {
+          "word": "and",
+          "start": 40.648,
+          "end": 41.008,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ]
+    },
+    {
+      "text": "directories.",
+      "start": 41.008,
+      "end": 41.448,
+      "words": [
+        {
+          "word": "directories.",
+          "start": 41.008,
+          "end": 41.448,
+          "highlight": false,
+          "beat_id": "b07_control_groups_cgr"
+        }
+      ]
+    },
+    {
+      "text": "Second, Control Groups,",
+      "start": 41.916,
+      "end": 43.076,
+      "words": [
+        {
+          "word": "Second,",
+          "start": 41.916,
+          "end": 42.216,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "Control",
+          "start": 42.736,
+          "end": 42.776,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "Groups,",
+          "start": 42.736,
+          "end": 43.076,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "or cgroups,",
+      "start": 43.356,
+      "end": 43.976,
+      "words": [
+        {
+          "word": "or",
+          "start": 43.356,
+          "end": 43.396,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "cgroups,",
+          "start": 43.376,
+          "end": 43.976,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "lock down hard limits",
+      "start": 44.596,
+      "end": 45.656,
+      "words": [
+        {
+          "word": "lock",
+          "start": 44.596,
+          "end": 44.676,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "down",
+          "start": 44.676,
+          "end": 44.976,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "hard",
+          "start": 44.976,
+          "end": 45.336,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "limits",
+          "start": 45.336,
+          "end": 45.656,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "on CPU cores and",
+      "start": 45.656,
+      "end": 47.016,
+      "words": [
+        {
+          "word": "on",
+          "start": 45.656,
+          "end": 45.916,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "CPU",
+          "start": 45.916,
+          "end": 46.336,
+          "highlight": true,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "cores",
+          "start": 46.336,
+          "end": 46.796,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "and",
+          "start": 46.796,
+          "end": 47.016,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "memory so one noisy",
+      "start": 47.016,
+      "end": 48.436,
+      "words": [
+        {
+          "word": "memory",
+          "start": 47.016,
+          "end": 47.336,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "so",
+          "start": 47.336,
+          "end": 47.856,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "one",
+          "start": 47.856,
+          "end": 48.116,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "noisy",
+          "start": 48.116,
+          "end": 48.436,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "container can never",
+      "start": 48.436,
+      "end": 49.376,
+      "words": [
+        {
+          "word": "container",
+          "start": 48.436,
+          "end": 48.876,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "can",
+          "start": 48.876,
+          "end": 49.136,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "never",
+          "start": 49.136,
+          "end": 49.376,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "crash the host.",
+      "start": 49.376,
+      "end": 50.096,
+      "words": [
+        {
+          "word": "crash",
+          "start": 49.376,
+          "end": 49.696,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "the",
+          "start": 49.696,
+          "end": 49.896,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        },
+        {
+          "word": "host.",
+          "start": 49.896,
+          "end": 50.096,
+          "highlight": false,
+          "beat_id": "b08_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "Third, OverlayFS stacks",
+      "start": 50.421,
+      "end": 52.021,
+      "words": [
+        {
+          "word": "Third,",
+          "start": 50.421,
+          "end": 50.761,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "OverlayFS",
+          "start": 51.041,
+          "end": 51.681,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "stacks",
+          "start": 51.681,
+          "end": 52.021,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "shared read-only image",
+      "start": 52.021,
+      "end": 53.401,
+      "words": [
+        {
+          "word": "shared",
+          "start": 52.021,
+          "end": 52.401,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "read-only",
+          "start": 52.401,
+          "end": 53.041,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "image",
+          "start": 53.041,
+          "end": 53.401,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "layers underneath one",
+      "start": 53.401,
+      "end": 55.101,
+      "words": [
+        {
+          "word": "layers",
+          "start": 53.401,
+          "end": 53.841,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "underneath",
+          "start": 53.841,
+          "end": 54.541,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "one",
+          "start": 54.541,
+          "end": 55.101,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "tiny writable layer",
+      "start": 55.101,
+      "end": 56.381,
+      "words": [
+        {
+          "word": "tiny",
+          "start": 55.101,
+          "end": 55.541,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "writable",
+          "start": 55.541,
+          "end": 56.081,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "layer",
+          "start": 56.081,
+          "end": 56.381,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "using copy-on-write,",
+      "start": 56.381,
+      "end": 57.461,
+      "words": [
+        {
+          "word": "using",
+          "start": 56.381,
+          "end": 56.761,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "copy-on-write,",
+          "start": 56.761,
+          "end": 57.461,
+          "highlight": true,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "which is why containers",
+      "start": 57.961,
+      "end": 58.981,
+      "words": [
+        {
+          "word": "which",
+          "start": 57.961,
+          "end": 58.141,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "is",
+          "start": 58.141,
+          "end": 58.261,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "why",
+          "start": 58.261,
+          "end": 58.541,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "containers",
+          "start": 58.541,
+          "end": 58.981,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "boot in milliseconds.",
+      "start": 58.981,
+      "end": 59.881,
+      "words": [
+        {
+          "word": "boot",
+          "start": 58.981,
+          "end": 59.321,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "in",
+          "start": 59.321,
+          "end": 59.561,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        },
+        {
+          "word": "milliseconds.",
+          "start": 59.561,
+          "end": 59.881,
+          "highlight": false,
+          "beat_id": "b09_overlayfs_stacks_r"
+        }
+      ]
+    },
+    {
+      "text": "Verify it yourself with",
+      "start": 60.429,
+      "end": 61.569,
+      "words": [
+        {
+          "word": "Verify",
+          "start": 60.429,
+          "end": 60.749,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "it",
+          "start": 60.749,
+          "end": 61.009,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "yourself",
+          "start": 61.009,
+          "end": 61.329,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "with",
+          "start": 61.329,
+          "end": 61.569,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        }
+      ]
+    },
+    {
+      "text": "docker inspect to see",
+      "start": 61.569,
+      "end": 62.849,
+      "words": [
+        {
+          "word": "docker",
+          "start": 61.569,
+          "end": 61.889,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "inspect",
+          "start": 61.889,
+          "end": 62.289,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "to",
+          "start": 62.289,
+          "end": 62.689,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "see",
+          "start": 62.689,
+          "end": 62.849,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        }
+      ]
+    },
+    {
+      "text": "the real host PID",
+      "start": 62.849,
+      "end": 63.989,
+      "words": [
+        {
+          "word": "the",
+          "start": 62.849,
+          "end": 62.989,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "real",
+          "start": 62.989,
+          "end": 63.209,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "host",
+          "start": 63.209,
+          "end": 63.549,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "PID",
+          "start": 63.549,
+          "end": 63.989,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        }
+      ]
+    },
+    {
+      "text": "and overlay2 driver.",
+      "start": 63.989,
+      "end": 65.649,
+      "words": [
+        {
+          "word": "and",
+          "start": 63.989,
+          "end": 64.669,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "overlay2",
+          "start": 64.669,
+          "end": 65.389,
+          "highlight": true,
+          "beat_id": "b10_verify_live_with_d"
+        },
+        {
+          "word": "driver.",
+          "start": 65.389,
+          "end": 65.649,
+          "highlight": false,
+          "beat_id": "b10_verify_live_with_d"
+        }
+      ]
+    },
+    {
+      "text": "Grab the hands-on Linux",
+      "start": 66.022,
+      "end": 67.182,
+      "words": [
+        {
+          "word": "Grab",
+          "start": 66.022,
+          "end": 66.222,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "the",
+          "start": 66.222,
+          "end": 66.402,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "hands-on",
+          "start": 66.402,
+          "end": 66.882,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Linux",
+          "start": 66.882,
+          "end": 67.182,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "namespaces lab in our",
+      "start": 67.182,
+      "end": 68.542,
+      "words": [
+        {
+          "word": "namespaces",
+          "start": 67.182,
+          "end": 67.842,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "lab",
+          "start": 67.842,
+          "end": 68.222,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 68.222,
+          "end": 68.402,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 68.402,
+          "end": 68.542,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "cloud engineering",
+      "start": 68.542,
+      "end": 69.382,
+      "words": [
+        {
+          "word": "cloud",
+          "start": 68.542,
+          "end": 68.882,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "engineering",
+          "start": 68.882,
+          "end": 69.382,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "playlist",
+      "start": 69.382,
+      "end": 69.942,
+      "words": [
+        {
+          "word": "playlist",
+          "start": 69.382,
+          "end": 69.942,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "which is why you",
+      "start": 70.322,
+      "end": 71.222,
+      "words": [
+        {
+          "word": "which",
+          "start": 70.322,
+          "end": 70.622,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "is",
+          "start": 70.622,
+          "end": 70.782,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "why",
+          "start": 70.782,
+          "end": 71.002,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "you",
+          "start": 71.002,
+          "end": 71.222,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "should...",
+      "start": 71.222,
+      "end": 71.482,
+      "words": [
+        {
+          "word": "should...",
+          "start": 71.222,
+          "end": 71.482,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.2,
+  "custom_tags": [
+    "Docker explained",
+    "how Docker works",
+    "Docker vs VM",
+    "Linux namespaces",
+    "cgroups",
+    "OverlayFS",
+    "Linux containers",
+    "DevOps",
+    "system design",
+    "backend engineering"
+  ],
+  "custom_hashtags": [
+    "#Docker",
+    "#Linux",
+    "#DevOps",
+    "#Containers",
+    "#SystemDesign"
+  ]
+}

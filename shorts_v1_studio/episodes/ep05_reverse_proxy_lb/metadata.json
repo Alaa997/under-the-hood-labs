@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep05_reverse_proxy_lb",
+  "idea": "Reverse Proxy vs Load Balancer (Nginx & Edge)",
+  "format": "short_9x16",
+  "duration_sec": 66.2685,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "Reverse Proxy vs Load Balancer (Nginx & Edge)",
+    "Reverse Proxy vs Load Balancer (Nginx & Edge) \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand Reverse Proxy vs Load Balancer (Nginx & Edge) (Visual Breakdown)",
+    "Reverse Proxy vs Load Balancer (Nginx & Edge) Explained Visually in 66 Seconds",
+    "Stop Guessing Reverse Proxy vs Load Balancer (Nginx & Edge): The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "Reverse Proxy vs Load Balancer (Nginx & Edge)",
+  "description": "Your browser almost never talks directly to your backend server. Here is what intercepts every single HTTP and QUIC request first.\n\nIn this visual architecture breakdown of Reverse Proxy vs Load Balancer (Nginx & Edge), we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:04 \u2014 Forward Proxy hides the\n00:14 \u2014 Reverse Proxy handles TLS\n00:29 \u2014 Load Balancer distributes traffic\n00:32 \u2014 Layer 4 vs Layer\n00:40 \u2014 Health checks automatically cut\n00:55 \u2014 Inspect live edge proxy\n00:59 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for Reverse Proxy vs Load Balancer (Nginx & Edge): [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\u2022 Verify live in your terminal: `curl -sI https://app.example.com | grep -iE 'server|x-upstream|via'`\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 NGINX Official Documentation \u2014 HTTP Load Balancing & Reverse Proxy\n\u2022 RFC 9110 \u2014 HTTP Semantics (Intermediaries, Proxies & Gateways)\n\u2022 Envoy Proxy Architecture \u2014 L4/L7 Filter Chains & Active Health Checking\n\n#SystemDesign #Nginx #Backend #DevOps #WebDev",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:04",
+      "start_sec": 3.72,
+      "title": "Forward Proxy hides the"
+    },
+    {
+      "timestamp": "00:14",
+      "start_sec": 13.8,
+      "title": "Reverse Proxy handles TLS"
+    },
+    {
+      "timestamp": "00:29",
+      "start_sec": 28.9,
+      "title": "Load Balancer distributes traffic"
+    },
+    {
+      "timestamp": "00:32",
+      "start_sec": 31.64,
+      "title": "Layer 4 vs Layer"
+    },
+    {
+      "timestamp": "00:40",
+      "start_sec": 39.9,
+      "title": "Health checks automatically cut"
+    },
+    {
+      "timestamp": "00:55",
+      "start_sec": 55.39,
+      "title": "Inspect live edge proxy"
+    },
+    {
+      "timestamp": "00:59",
+      "start_sec": 59.04,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "Nginx explained",
+    "TLS termination",
+    "system design interview",
+    "backend architecture",
+    "Cloudflare edge",
+    "DevOps",
+    "almost",
+    "server",
+    "browser",
+    "backend",
+    "HTTP",
+    "QUIC",
+    "request",
+    "intercepts",
+    "Forward",
+    "VPNs"
+  ],
+  "hashtags": [
+    "#SystemDesign",
+    "#Nginx",
+    "#Backend",
+    "#DevOps",
+    "#WebDev"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for Reverse Proxy vs Load Balancer (Nginx & Edge)"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\renders\\ep05_reverse_proxy_lb_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\renders\\ep05_reverse_proxy_lb_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\timeline.json"
+  },
+  "technical_citations": [
+    "NGINX Official Documentation \u2014 HTTP Load Balancing & Reverse Proxy",
+    "RFC 9110 \u2014 HTTP Semantics (Intermediaries, Proxies & Gateways)",
+    "Envoy Proxy Architecture \u2014 L4/L7 Filter Chains & Active Health Checking"
+  ]
+}

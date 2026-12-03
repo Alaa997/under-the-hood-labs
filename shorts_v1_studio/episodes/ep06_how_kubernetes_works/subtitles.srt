@@ -1,0 +1,231 @@
+1
+00:00:00,120 --> 00:00:00,960
+Docker runs one
+
+2
+00:00:00,960 --> 00:00:02,440
+container cleanly—so
+
+3
+00:00:02,440 --> 00:00:03,100
+what happens when
+
+4
+00:00:03,100 --> 00:00:04,460
+traffic spikes ten times
+
+5
+00:00:04,460 --> 00:00:05,820
+at three A.M.
+
+6
+00:00:06,180 --> 00:00:06,940
+or a whole server
+
+7
+00:00:06,940 --> 00:00:07,300
+dies?
+
+8
+00:00:07,727 --> 00:00:08,767
+That is why Kubernetes
+
+9
+00:00:08,767 --> 00:00:09,127
+exists.
+
+10
+00:00:09,571 --> 00:00:10,391
+Instead of manually
+
+11
+00:00:10,391 --> 00:00:11,571
+starting containers on
+
+12
+00:00:11,571 --> 00:00:12,831
+servers, you hand
+
+13
+00:00:12,831 --> 00:00:14,591
+Kubernetes a simple YAML
+
+14
+00:00:14,591 --> 00:00:15,691
+file describing your
+
+15
+00:00:15,691 --> 00:00:17,131
+Desired State—say,
+
+16
+00:00:17,571 --> 00:00:18,551
+five copies of your
+
+17
+00:00:18,551 --> 00:00:19,171
+payments app.
+
+18
+00:00:19,351 --> 00:00:20,431
+The Control Plane saves
+
+19
+00:00:20,431 --> 00:00:22,131
+that goal inside etcd,
+
+20
+00:00:22,131 --> 00:00:22,911
+its distributed
+
+21
+00:00:22,911 --> 00:00:23,451
+database.
+
+22
+00:00:23,900 --> 00:00:24,700
+Then a relentless
+
+23
+00:00:24,700 --> 00:00:25,960
+Reconciliation Loop
+
+24
+00:00:25,960 --> 00:00:27,560
+compares desired state
+
+25
+00:00:27,560 --> 00:00:28,820
+against live reality
+
+26
+00:00:28,820 --> 00:00:29,460
+every second.
+
+27
+00:00:29,779 --> 00:00:30,998
+If one container crashes
+
+28
+00:00:30,998 --> 00:00:32,139
+or a worker machine
+
+29
+00:00:32,139 --> 00:00:33,779
+unplugs, the Scheduler
+
+30
+00:00:33,779 --> 00:00:35,099
+immediately spins up a
+
+31
+00:00:35,099 --> 00:00:36,178
+replacement Pod on a
+
+32
+00:00:36,178 --> 00:00:37,538
+healthy node with free
+
+33
+00:00:37,538 --> 00:00:38,919
+CPU and RAM.
+
+34
+00:00:39,389 --> 00:00:40,449
+Because Pods come and
+
+35
+00:00:40,449 --> 00:00:41,729
+go with changing IP
+
+36
+00:00:41,729 --> 00:00:43,509
+addresses, a Kubernetes
+
+37
+00:00:43,509 --> 00:00:44,569
+Service sits in front
+
+38
+00:00:44,569 --> 00:00:45,709
+as an internal load
+
+39
+00:00:45,709 --> 00:00:47,509
+balancer with one stable
+
+40
+00:00:47,509 --> 00:00:48,309
+DNS name.
+
+41
+00:00:48,565 --> 00:00:49,865
+Zero manual SSH,
+
+42
+00:00:50,745 --> 00:00:51,905
+zero paging engineers at
+
+43
+00:00:51,905 --> 00:00:53,525
+midnight—just automatic
+
+44
+00:00:53,525 --> 00:00:54,545
+self-healing and
+
+45
+00:00:54,545 --> 00:00:55,785
+zero-downtime rolling
+
+46
+00:00:55,785 --> 00:00:56,205
+updates.
+
+47
+00:00:56,599 --> 00:00:57,819
+Inspect live Pods and
+
+48
+00:00:57,819 --> 00:00:58,679
+nodes yourself with
+
+49
+00:00:58,679 --> 00:01:00,579
+kubectl get pods dash
+
+50
+00:01:00,579 --> 00:01:01,059
+o wide.
+
+51
+00:01:01,333 --> 00:01:02,193
+Next in our backend
+
+52
+00:01:02,193 --> 00:01:03,553
+series: how those
+
+53
+00:01:03,553 --> 00:01:04,813
+containers prove who you
+
+54
+00:01:04,813 --> 00:01:07,053
+are—JWT versus Session
+
+55
+00:01:07,053 --> 00:01:07,313
+Cookies.
+
+56
+00:01:07,784 --> 00:01:08,904
+Because running apps in
+
+57
+00:01:08,904 --> 00:01:09,624
+production starts
+
+58
+00:01:09,624 --> 00:01:10,023
+when...

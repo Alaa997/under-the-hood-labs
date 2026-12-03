@@ -1,0 +1,107 @@
+{
+  "episode_id": "ep02_how_docker_containers_work",
+  "idea": "How Docker Containers Actually Work (Not Lightweight VMs)",
+  "format": "short_9x16",
+  "duration_sec": 71.6309,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "How Docker Containers Actually Work (Not Lightweight VMs)",
+    "How Docker Containers Actually Work (Not Lightweight VMs) \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand How Docker Containers Actually Work (Not Lightweight VMs) (Visual Breakdown)",
+    "How Docker Containers Actually Work (Not Lightweight VMs) Explained Visually in 72 Seconds",
+    "Stop Guessing How Docker Containers Actually Work (Not Lightweight VMs): The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "How Docker Containers Actually Work (Not Lightweight VMs)",
+  "description": "Stop calling Docker containers lightweight virtual machines. They aren't VMs at all. Here is what actually runs inside your Linux kernel when you hit docker run.\n\nIn this visual architecture breakdown of How Docker Containers Actually Work (Not Lightweight VMs), we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:05 \u2014 Docker containers are tiny\n00:18 \u2014 Containers share the host\n00:24 \u2014 Linux Namespaces isolate PID\n00:33 \u2014 Control Groups (cgroups v2)\n00:42 \u2014 OverlayFS stacks read-only image\n01:00 \u2014 Verify live with docker\n01:06 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for How Docker Containers Actually Work (Not Lightweight VMs): [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\u2022 Verify live in your terminal: `docker inspect --format '{{.State.Pid}} {{.GraphDriver.Name}}' web-app`\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 Linux Kernel Documentation \u2014 Namespaces (pid_namespaces, net_namespaces, mount_namespaces)\n\u2022 Linux Kernel Documentation \u2014 Control Groups v2 (cgroups-v2)\n\u2022 OCI Runtime Specification \u2014 Open Container Initiative (opencontainers/runtime-spec)\n\u2022 Linux Overlay Filesystem (OverlayFS) Kernel Specification\n\n#Docker #Linux #DevOps #Containers #SystemDesign",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:05",
+      "start_sec": 5.09,
+      "title": "Docker containers are tiny"
+    },
+    {
+      "timestamp": "00:18",
+      "start_sec": 18.45,
+      "title": "Containers share the host"
+    },
+    {
+      "timestamp": "00:24",
+      "start_sec": 24.34,
+      "title": "Linux Namespaces isolate PID"
+    },
+    {
+      "timestamp": "00:33",
+      "start_sec": 33.11,
+      "title": "Control Groups (cgroups v2)"
+    },
+    {
+      "timestamp": "00:42",
+      "start_sec": 41.92,
+      "title": "OverlayFS stacks read-only image"
+    },
+    {
+      "timestamp": "01:00",
+      "start_sec": 60.43,
+      "title": "Verify live with docker"
+    },
+    {
+      "timestamp": "01:06",
+      "start_sec": 66.02,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "Docker explained",
+    "how Docker works",
+    "Docker vs VM",
+    "Linux namespaces",
+    "cgroups",
+    "OverlayFS",
+    "Linux containers",
+    "DevOps",
+    "system design",
+    "backend engineering",
+    "Docker",
+    "Linux",
+    "kernel",
+    "RAM",
+    "Namespaces",
+    "process"
+  ],
+  "hashtags": [
+    "#Docker",
+    "#Linux",
+    "#DevOps",
+    "#Containers",
+    "#SystemDesign"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for How Docker Containers Actually Work (Not Lightweight VMs)"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\renders\\ep02_how_docker_containers_work_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\renders\\ep02_how_docker_containers_work_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep02_how_docker_containers_work\\timeline.json"
+  },
+  "technical_citations": [
+    "Linux Kernel Documentation \u2014 Namespaces (pid_namespaces, net_namespaces, mount_namespaces)",
+    "Linux Kernel Documentation \u2014 Control Groups v2 (cgroups-v2)",
+    "OCI Runtime Specification \u2014 Open Container Initiative (opencontainers/runtime-spec)",
+    "Linux Overlay Filesystem (OverlayFS) Kernel Specification"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "video_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\renders\\ep05_reverse_proxy_lb_final.mp4",
+  "passed_all": true,
+  "checks": {
+    "resolution_ok": true,
+    "fps_ok": true,
+    "pix_fmt_ok": true,
+    "video_codec_ok": true,
+    "audio_codec_ok": true,
+    "audio_bitrate_ok": true,
+    "duration_monetizable_ok": true,
+    "loudness_target_ok": true
+  },
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "pix_fmt": "yuv420p",
+    "video_codec": "h264",
+    "video_bitrate_mbps": 4.69,
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_bitrate_kbps": 317.0,
+    "duration_sec": 66.267,
+    "integrated_lufs": -14.31,
+    "true_peak_dbtp": -1.42,
+    "loudness_range_lu": 3.9,
+    "file_size_mb": 39.69
+  },
+  "qa_frames": [
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\qa_frames\\qa_00_b01_the_hook.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\qa_frames\\qa_02_b03_forward_proxy_hide.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\qa_frames\\qa_03_b04_reverse_proxy_hand.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\qa_frames\\qa_04_b05_reverse_proxy_hand.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\qa_frames\\qa_06_b07_layer_4_vs_layer.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\qa_frames\\qa_08_b09_health_checks_auto.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\qa_frames\\qa_11_b12_takeaway_next_step.png"
+  ]
+}

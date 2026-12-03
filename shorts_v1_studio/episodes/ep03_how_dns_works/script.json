@@ -1,0 +1,556 @@
+{
+  "episode_id": "ep03_how_dns_works",
+  "idea": "How DNS Actually Works (URL to IP in Milliseconds)",
+  "title": "How DNS Actually Works (URL to IP in Milliseconds)",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "RFC 1034 & RFC 1035 \u2014 Domain Names: Concepts, Facilities & Implementation",
+    "RFC 8484 \u2014 DNS Queries over HTTPS (DoH)",
+    "IANA Root Zone Database & 13 Root Server Identifiers"
+  ],
+  "thumbnail": {
+    "badge": "EP 03 \u00b7 DNS \u00b7 NETWORKING",
+    "headline_lines": [
+      "DNS IN",
+      "30 MS!",
+      "4 SERVERS."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW URL BECOMES IP BEFORE HTTPS",
+    "top_card_text": "dig +trace api.github.com",
+    "bottom_card_title": "4-HOP DNS CHAIN",
+    "bottom_card_line1": "Root -> .com TLD -> Auth NS",
+    "bottom_card_line2": "IP CACHED FOR TTL"
+  },
+  "custom_tags": [
+    "DNS explained",
+    "how DNS works",
+    "DNS resolution",
+    "Root server",
+    "TLD nameserver",
+    "TTL caching",
+    "dig trace",
+    "networking fundamentals",
+    "system design",
+    "backend engineering"
+  ],
+  "custom_hashtags": [
+    "#DNS",
+    "#Networking",
+    "#SystemDesign",
+    "#Backend",
+    "#SoftwareEngineering"
+  ],
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Before your browser even starts an HTTPS handshake, it plays a hidden four-server game of telephone in under thirty milliseconds.",
+      "caption_text": "Before your browser even starts an HTTPS handshake, it plays a hidden four-server game of telephone in under thirty milliseconds.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTPS",
+        "four-server",
+        "hidden",
+        "thirty"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-dns-actually-works",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How DNS Actually Works",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "HTTPS EXPOSED",
+        "stamp_text": "HOW HTTPS REALLY WORKS",
+        "trigger_word": "thirty"
+      }
+    },
+    {
+      "id": "b02_browser_os_cache",
+      "arc": "agitation",
+      "chapter": "Browser & OS cache",
+      "tts_text": "Here is how DNS turns a website name into a real IP address.",
+      "caption_text": "Here is how DNS turns a website name into a real IP address.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "IP",
+        "DNS",
+        "website",
+        "address"
+      ],
+      "visual_data": {
+        "header_title": "HOW DNS ACTUALLY \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 BROWSER & OS CACHE",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Browser & OS cache check before",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "IP",
+            "alert": true
+          },
+          {
+            "primary": "Recursive Resolver plays a",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "DNS",
+            "alert": false
+          },
+          {
+            "primary": "Root Server points to the TLD",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "WEBSITE",
+            "alert": false
+          },
+          {
+            "primary": "Authoritative Nameserver returns",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "ADDRESS",
+            "alert": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03_browser_os_cache",
+      "arc": "agitation",
+      "chapter": "Browser & OS cache",
+      "tts_text": "First, your browser checks its local memory cache, then your operating system cache.",
+      "caption_text": "First, your browser checks its local memory cache, then your operating system cache.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "checks",
+        "memory",
+        "system",
+        "browser"
+      ],
+      "visual_data": {
+        "header": "BROWSER & OS CACHE \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "CHECKS",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "SYSTEM",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "MEMORY",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "checks -> memory",
+          "proc: memory",
+          "out: system"
+        ]
+      }
+    },
+    {
+      "id": "b04_recursive_resolver",
+      "arc": "agitation",
+      "chapter": "Recursive Resolver plays a",
+      "tts_text": "If both miss, the query jumps to a Recursive Resolver like Cloudflare one point one point one point one.",
+      "caption_text": "If both miss, the query jumps to a Recursive Resolver like Cloudflare one point one point one point one.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Resolver",
+        "Recursive",
+        "Cloudflare"
+      ],
+      "visual_data": {
+        "header": "RECURSIVE RESOLVER PLAYS A \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "RESOLVER",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "CLOUDFLARE",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "RECURSIVE",
+        "info_line1": "scope: Resolver",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "Resolver#1",
+          "Recursive#2",
+          "Cloudflare#3"
+        ]
+      }
+    },
+    {
+      "id": "b05_recursive_resolver",
+      "arc": "mechanism",
+      "chapter": "Recursive Resolver plays a",
+      "tts_text": "That resolver starts at the top: one of thirteen Root Server clusters worldwide.",
+      "caption_text": "That resolver starts at the top: one of thirteen Root Server clusters worldwide.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b05_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Server",
+        "Root",
+        "resolver",
+        "thirteen"
+      ],
+      "visual_data": {
+        "header": "RECURSIVE RESOLVER PLAYS A \u00b7 TOPOLOGY",
+        "root_title": "SERVER",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA ROOT",
+        "children": [
+          {
+            "title": "Root",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "resolver",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "thirteen",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b06_root_server_points",
+      "arc": "mechanism",
+      "chapter": "Root Server points to",
+      "tts_text": "The Root Server doesn't know the IP, so it points to the dot-com Top-Level Domain server.",
+      "caption_text": "The Root Server doesn't know the IP, so it points to the dot-com Top-Level Domain server.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Top-Level",
+        "IP",
+        "dot-com",
+        "Server"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "HOW DNS ACTUALLY WORKS",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "ROOT SERVER POINTS TO",
+        "bottom_title": "TOP-LEVEL + IP",
+        "pills": [
+          "1. Top-Level",
+          "2. IP"
+        ]
+      }
+    },
+    {
+      "id": "b07_authoritative_name",
+      "arc": "mechanism",
+      "chapter": "Authoritative Nameserver returns",
+      "tts_text": "Next, the dot-com server replies with the website's Authoritative Nameserver\u2014the final source of truth.",
+      "caption_text": "Next, the dot-com server replies with the website's Authoritative Nameserver\u2014the final source of truth.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "dot-com",
+        "Nameserver",
+        "Authoritative",
+        "Next"
+      ],
+      "visual_data": {
+        "header": "AUTHORITATIVE NAMESERVER RETURNS \u00b7 STACK ANATOMY",
+        "subtitle": "HOW DNS ACTUALLY WORKS \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Browser & OS cache check",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Recursive Resolver plays a",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Root Server points to the",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Authoritative Nameserver returns",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "TTL caching saves milliseconds",
+            "highlight": false
+          }
+        ],
+        "footer": "NEXT, THE DOT-COM SERVER REPLIES"
+      }
+    },
+    {
+      "id": "b08_authoritative_name",
+      "arc": "mechanism",
+      "chapter": "Authoritative Nameserver returns",
+      "tts_text": "That server hands back the exact A record IP address plus a Time-to-Live counter called T-T-L.",
+      "caption_text": "That server hands back the exact A record IP address plus a Time-to-Live counter called TTL.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Time-to-Live",
+        "IP",
+        "TTL",
+        "server"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_dns_actually_works_url_t",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How DNS Actually Works)",
+          "\u25bc Subsystem: Time-to-Live",
+          "\u25bc Active Primitive: IP"
+        ],
+        "highlight_label": "Time-to-Live: IP -> TTL",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "Time-to-Live",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "IP",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "TTL",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "THAT SERVER HANDS BACK THE EXACT A"
+      }
+    },
+    {
+      "id": "b09_ttl_caching_saves",
+      "arc": "payoff",
+      "chapter": "TTL caching saves milliseconds",
+      "tts_text": "Your resolver caches that answer for the full T-T-L window,",
+      "caption_text": "Your resolver caches that answer for the full TTL window,",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "TTL",
+        "caches",
+        "answer",
+        "window"
+      ],
+      "visual_data": {
+        "header": "TTL CACHING SAVES MILLISECONDS \u00b7 TOPOLOGY",
+        "root_title": "TTL",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA CACHES",
+        "children": [
+          {
+            "title": "caches",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "answer",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "window",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b10_ttl_caching_saves",
+      "arc": "payoff",
+      "chapter": "TTL caching saves milliseconds",
+      "tts_text": "so the next million requests skip the whole trip and jump straight into TCP and HTTPS.",
+      "caption_text": "so the next million requests skip the whole trip and jump straight into TCP and HTTPS.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "steps_roadmap",
+      "visual_template": "steps_roadmap",
+      "sfx": "success_chime",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "HTTPS",
+        "TCP",
+        "million",
+        "requests"
+      ],
+      "visual_data": {
+        "eyebrow": "CORE ARCHITECTURE BREAKDOWN",
+        "title": "3 KEY PILLARS",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Browser & OS cache check",
+            "sub": "Browser & OS cache check before touching the network",
+            "accent": "emerald"
+          },
+          {
+            "num": "02",
+            "title": "Recursive Resolver plays a",
+            "sub": "Recursive Resolver plays a 4-server relay game",
+            "accent": "violet"
+          },
+          {
+            "num": "03",
+            "title": "Root Server points to the",
+            "sub": "Root Server points to the TLD (.com) Nameserver",
+            "accent": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b11_verify_the_live_ch",
+      "arc": "payoff",
+      "chapter": "Verify the live chain",
+      "tts_text": "Watch all four hops live on your own machine with dig plus trace.",
+      "caption_text": "Watch all four hops live on your own machine with dig plus trace.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b11_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Watch",
+        "machine"
+      ],
+      "visual_data": {
+        "header": "VERIFY THE LIVE CHAIN \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "Watch",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "machine",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: Kernel",
+        "after_label": "UPGRADED: machine",
+        "badge_text": "WATCH -> OPTIMIZED"
+      }
+    },
+    {
+      "id": "b12_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Follow our backend architecture playlist for Episode four on TCP versus Quick\u2014because every single time you hit enter...",
+      "caption_text": "Follow our backend architecture playlist for Episode four on TCP versus QUIC\u2014because every single time you hit enter...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "QUIC",
+        "TCP",
+        "Follow",
+        "Episode"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How DNS Actually Works \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How DNS Actually",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      }
+    }
+  ]
+}

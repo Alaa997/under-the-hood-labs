@@ -1,0 +1,6566 @@
+{
+  "episode_id": "ep03_how_dns_works",
+  "idea": "How DNS Actually Works (URL to IP in Milliseconds)",
+  "title": "How DNS Actually Works (URL to IP in Milliseconds)",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "RFC 1034 & RFC 1035 \u2014 Domain Names: Concepts, Facilities & Implementation",
+    "RFC 8484 \u2014 DNS Queries over HTTPS (DoH)",
+    "IANA Root Zone Database & 13 Root Server Identifiers"
+  ],
+  "thumbnail": {
+    "badge": "EP 03 \u00b7 DNS \u00b7 NETWORKING",
+    "headline_lines": [
+      "DNS IN",
+      "30 MS!",
+      "4 SERVERS."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW URL BECOMES IP BEFORE HTTPS",
+    "top_card_text": "dig +trace api.github.com",
+    "bottom_card_title": "4-HOP DNS CHAIN",
+    "bottom_card_line1": "Root -> .com TLD -> Auth NS",
+    "bottom_card_line2": "IP CACHED FOR TTL"
+  },
+  "custom_tags": [
+    "DNS explained",
+    "how DNS works",
+    "DNS resolution",
+    "Root server",
+    "TLD nameserver",
+    "TTL caching",
+    "dig trace",
+    "networking fundamentals",
+    "system design",
+    "backend engineering"
+  ],
+  "custom_hashtags": [
+    "#DNS",
+    "#Networking",
+    "#SystemDesign",
+    "#Backend",
+    "#SoftwareEngineering"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 64.9234,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Before your browser even starts an HTTPS handshake, it plays a hidden four-server game of telephone in under thirty milliseconds.",
+      "caption_text": "Before your browser even starts an HTTPS handshake, it plays a hidden four-server game of telephone in under thirty milliseconds.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTPS",
+        "four-server",
+        "hidden",
+        "thirty"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-dns-actually-works",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How DNS Actually Works",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "HTTPS EXPOSED",
+        "stamp_text": "HOW HTTPS REALLY WORKS",
+        "trigger_word": "thirty"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 7.8955,
+      "end_sec": 8.0355,
+      "speech_duration_sec": 7.7755,
+      "duration_sec": 7.9155,
+      "words": [
+        {
+          "word": "Before",
+          "start": 0.12,
+          "end": 0.36,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "your",
+          "start": 0.36,
+          "end": 0.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "browser",
+          "start": 0.56,
+          "end": 0.96,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "even",
+          "start": 0.96,
+          "end": 1.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "starts",
+          "start": 1.28,
+          "end": 1.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "an",
+          "start": 1.64,
+          "end": 1.86,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "HTTPS",
+          "start": 1.86,
+          "end": 2.58,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "handshake,",
+          "start": 2.58,
+          "end": 3.46,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "it",
+          "start": 3.96,
+          "end": 4.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "plays",
+          "start": 4.06,
+          "end": 4.26,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 4.26,
+          "end": 4.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "hidden",
+          "start": 4.5,
+          "end": 4.72,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "four-server",
+          "start": 4.72,
+          "end": 5.36,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "game",
+          "start": 5.36,
+          "end": 5.66,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "of",
+          "start": 5.66,
+          "end": 5.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "telephone",
+          "start": 5.82,
+          "end": 6.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "in",
+          "start": 6.28,
+          "end": 6.52,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "under",
+          "start": 6.52,
+          "end": 6.7,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "thirty",
+          "start": 6.7,
+          "end": 7.1,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "milliseconds.",
+          "start": 7.1,
+          "end": 7.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Before your browser even",
+          "start": 0.12,
+          "end": 1.28,
+          "words": [
+            {
+              "word": "Before",
+              "start": 0.12,
+              "end": 0.36,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "your",
+              "start": 0.36,
+              "end": 0.56,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "browser",
+              "start": 0.56,
+              "end": 0.96,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "even",
+              "start": 0.96,
+              "end": 1.28,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "starts an HTTPS",
+          "start": 1.28,
+          "end": 2.58,
+          "words": [
+            {
+              "word": "starts",
+              "start": 1.28,
+              "end": 1.64,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "an",
+              "start": 1.64,
+              "end": 1.86,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "HTTPS",
+              "start": 1.86,
+              "end": 2.58,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "handshake, it plays a",
+          "start": 2.58,
+          "end": 4.5,
+          "words": [
+            {
+              "word": "handshake,",
+              "start": 2.58,
+              "end": 3.46,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "it",
+              "start": 3.96,
+              "end": 4.06,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "plays",
+              "start": 4.06,
+              "end": 4.26,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "a",
+              "start": 4.26,
+              "end": 4.5,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "hidden four-server game",
+          "start": 4.5,
+          "end": 5.66,
+          "words": [
+            {
+              "word": "hidden",
+              "start": 4.5,
+              "end": 4.72,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "four-server",
+              "start": 4.72,
+              "end": 5.36,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "game",
+              "start": 5.36,
+              "end": 5.66,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "of telephone in under",
+          "start": 5.66,
+          "end": 6.7,
+          "words": [
+            {
+              "word": "of",
+              "start": 5.66,
+              "end": 5.82,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "telephone",
+              "start": 5.82,
+              "end": 6.28,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "in",
+              "start": 6.28,
+              "end": 6.52,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "under",
+              "start": 6.52,
+              "end": 6.7,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "thirty milliseconds.",
+          "start": 6.7,
+          "end": 7.5,
+          "words": [
+            {
+              "word": "thirty",
+              "start": 6.7,
+              "end": 7.1,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "milliseconds.",
+              "start": 7.1,
+              "end": 7.5,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_browser_os_cache",
+      "arc": "agitation",
+      "chapter": "Browser & OS cache",
+      "tts_text": "Here is how DNS turns a website name into a real IP address.",
+      "caption_text": "Here is how DNS turns a website name into a real IP address.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "IP",
+        "DNS",
+        "website",
+        "address"
+      ],
+      "visual_data": {
+        "header_title": "HOW DNS ACTUALLY \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 BROWSER & OS CACHE",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Browser & OS cache check before",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "IP",
+            "alert": true
+          },
+          {
+            "primary": "Recursive Resolver plays a",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "DNS",
+            "alert": false
+          },
+          {
+            "primary": "Root Server points to the TLD",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "WEBSITE",
+            "alert": false
+          },
+          {
+            "primary": "Authoritative Nameserver returns",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "ADDRESS",
+            "alert": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b02_browser_os_cache.wav",
+      "start_sec": 8.0355,
+      "speech_end_sec": 11.9238,
+      "end_sec": 12.0638,
+      "speech_duration_sec": 3.8883,
+      "duration_sec": 4.0283,
+      "words": [
+        {
+          "word": "Here",
+          "start": 8.036,
+          "end": 8.155,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "is",
+          "start": 8.155,
+          "end": 8.296,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "how",
+          "start": 8.296,
+          "end": 8.436,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "DNS",
+          "start": 8.436,
+          "end": 8.876,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "turns",
+          "start": 8.876,
+          "end": 9.296,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "a",
+          "start": 9.296,
+          "end": 9.476,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "website",
+          "start": 9.476,
+          "end": 9.816,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "name",
+          "start": 9.816,
+          "end": 10.096,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "into",
+          "start": 10.096,
+          "end": 10.456,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "a",
+          "start": 10.456,
+          "end": 10.655,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "real",
+          "start": 10.655,
+          "end": 10.896,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "IP",
+          "start": 10.896,
+          "end": 11.376,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "address.",
+          "start": 11.376,
+          "end": 11.696,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Here is how DNS",
+          "start": 8.036,
+          "end": 8.876,
+          "words": [
+            {
+              "word": "Here",
+              "start": 8.036,
+              "end": 8.155,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "is",
+              "start": 8.155,
+              "end": 8.296,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "how",
+              "start": 8.296,
+              "end": 8.436,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "DNS",
+              "start": 8.436,
+              "end": 8.876,
+              "highlight": true,
+              "beat_id": "b02_browser_os_cache"
+            }
+          ]
+        },
+        {
+          "text": "turns a website name",
+          "start": 8.876,
+          "end": 10.096,
+          "words": [
+            {
+              "word": "turns",
+              "start": 8.876,
+              "end": 9.296,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "a",
+              "start": 9.296,
+              "end": 9.476,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "website",
+              "start": 9.476,
+              "end": 9.816,
+              "highlight": true,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "name",
+              "start": 9.816,
+              "end": 10.096,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            }
+          ]
+        },
+        {
+          "text": "into a real IP",
+          "start": 10.096,
+          "end": 11.376,
+          "words": [
+            {
+              "word": "into",
+              "start": 10.096,
+              "end": 10.456,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "a",
+              "start": 10.456,
+              "end": 10.655,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "real",
+              "start": 10.655,
+              "end": 10.896,
+              "highlight": false,
+              "beat_id": "b02_browser_os_cache"
+            },
+            {
+              "word": "IP",
+              "start": 10.896,
+              "end": 11.376,
+              "highlight": true,
+              "beat_id": "b02_browser_os_cache"
+            }
+          ]
+        },
+        {
+          "text": "address.",
+          "start": 11.376,
+          "end": 11.696,
+          "words": [
+            {
+              "word": "address.",
+              "start": 11.376,
+              "end": 11.696,
+              "highlight": true,
+              "beat_id": "b02_browser_os_cache"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_browser_os_cache",
+      "arc": "agitation",
+      "chapter": "Browser & OS cache",
+      "tts_text": "First, your browser checks its local memory cache, then your operating system cache.",
+      "caption_text": "First, your browser checks its local memory cache, then your operating system cache.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "checks",
+        "memory",
+        "system",
+        "browser"
+      ],
+      "visual_data": {
+        "header": "BROWSER & OS CACHE \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "CHECKS",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "SYSTEM",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "MEMORY",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "checks -> memory",
+          "proc: memory",
+          "out: system"
+        ]
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b03_browser_os_cache.wav",
+      "start_sec": 12.0638,
+      "speech_end_sec": 16.6677,
+      "end_sec": 16.8077,
+      "speech_duration_sec": 4.6039,
+      "duration_sec": 4.7439,
+      "words": [
+        {
+          "word": "First,",
+          "start": 12.064,
+          "end": 12.364,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "your",
+          "start": 12.524,
+          "end": 12.624,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "browser",
+          "start": 12.624,
+          "end": 12.944,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "checks",
+          "start": 12.944,
+          "end": 13.284,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "its",
+          "start": 13.284,
+          "end": 13.504,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "local",
+          "start": 13.504,
+          "end": 13.804,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "memory",
+          "start": 13.804,
+          "end": 14.164,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "cache,",
+          "start": 14.164,
+          "end": 14.624,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "then",
+          "start": 14.924,
+          "end": 15.124,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "your",
+          "start": 15.124,
+          "end": 15.304,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "operating",
+          "start": 15.304,
+          "end": 15.724,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "system",
+          "start": 15.724,
+          "end": 16.144,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "cache.",
+          "start": 16.144,
+          "end": 16.444,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "First, your browser",
+          "start": 12.064,
+          "end": 12.944,
+          "words": [
+            {
+              "word": "First,",
+              "start": 12.064,
+              "end": 12.364,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "your",
+              "start": 12.524,
+              "end": 12.624,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "browser",
+              "start": 12.624,
+              "end": 12.944,
+              "highlight": true,
+              "beat_id": "b03_browser_os_cache"
+            }
+          ]
+        },
+        {
+          "text": "checks its local memory",
+          "start": 12.944,
+          "end": 14.164,
+          "words": [
+            {
+              "word": "checks",
+              "start": 12.944,
+              "end": 13.284,
+              "highlight": true,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "its",
+              "start": 13.284,
+              "end": 13.504,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "local",
+              "start": 13.504,
+              "end": 13.804,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "memory",
+              "start": 13.804,
+              "end": 14.164,
+              "highlight": true,
+              "beat_id": "b03_browser_os_cache"
+            }
+          ]
+        },
+        {
+          "text": "cache, then your",
+          "start": 14.164,
+          "end": 15.304,
+          "words": [
+            {
+              "word": "cache,",
+              "start": 14.164,
+              "end": 14.624,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "then",
+              "start": 14.924,
+              "end": 15.124,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "your",
+              "start": 15.124,
+              "end": 15.304,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            }
+          ]
+        },
+        {
+          "text": "operating system cache.",
+          "start": 15.304,
+          "end": 16.444,
+          "words": [
+            {
+              "word": "operating",
+              "start": 15.304,
+              "end": 15.724,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "system",
+              "start": 15.724,
+              "end": 16.144,
+              "highlight": true,
+              "beat_id": "b03_browser_os_cache"
+            },
+            {
+              "word": "cache.",
+              "start": 16.144,
+              "end": 16.444,
+              "highlight": false,
+              "beat_id": "b03_browser_os_cache"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_recursive_resolver",
+      "arc": "agitation",
+      "chapter": "Recursive Resolver plays a",
+      "tts_text": "If both miss, the query jumps to a Recursive Resolver like Cloudflare one point one point one point one.",
+      "caption_text": "If both miss, the query jumps to a Recursive Resolver like Cloudflare one point one point one point one.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Resolver",
+        "Recursive",
+        "Cloudflare"
+      ],
+      "visual_data": {
+        "header": "RECURSIVE RESOLVER PLAYS A \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "RESOLVER",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "CLOUDFLARE",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "RECURSIVE",
+        "info_line1": "scope: Resolver",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "Resolver#1",
+          "Recursive#2",
+          "Cloudflare#3"
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b04_recursive_resolver.wav",
+      "start_sec": 16.8077,
+      "speech_end_sec": 22.8962,
+      "end_sec": 23.0362,
+      "speech_duration_sec": 6.0885,
+      "duration_sec": 6.2285,
+      "words": [
+        {
+          "word": "If",
+          "start": 16.808,
+          "end": 16.928,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "both",
+          "start": 16.928,
+          "end": 17.128,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "miss,",
+          "start": 17.128,
+          "end": 17.448,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "the",
+          "start": 17.888,
+          "end": 17.968,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "query",
+          "start": 17.968,
+          "end": 18.188,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "jumps",
+          "start": 18.188,
+          "end": 18.568,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "to",
+          "start": 18.568,
+          "end": 18.828,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "a",
+          "start": 18.828,
+          "end": 18.928,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "Recursive",
+          "start": 18.928,
+          "end": 19.368,
+          "highlight": true,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "Resolver",
+          "start": 19.368,
+          "end": 19.888,
+          "highlight": true,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "like",
+          "start": 19.888,
+          "end": 20.168,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "Cloudflare",
+          "start": 20.168,
+          "end": 20.848,
+          "highlight": true,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one",
+          "start": 20.848,
+          "end": 21.168,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "point",
+          "start": 21.168,
+          "end": 21.448,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one",
+          "start": 21.448,
+          "end": 21.748,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "point",
+          "start": 21.748,
+          "end": 22.028,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one",
+          "start": 22.028,
+          "end": 22.268,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "point",
+          "start": 22.268,
+          "end": 22.548,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one.",
+          "start": 22.548,
+          "end": 22.808,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "If both miss,",
+          "start": 16.808,
+          "end": 17.448,
+          "words": [
+            {
+              "word": "If",
+              "start": 16.808,
+              "end": 16.928,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "both",
+              "start": 16.928,
+              "end": 17.128,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "miss,",
+              "start": 17.128,
+              "end": 17.448,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "the query jumps to",
+          "start": 17.888,
+          "end": 18.828,
+          "words": [
+            {
+              "word": "the",
+              "start": 17.888,
+              "end": 17.968,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "query",
+              "start": 17.968,
+              "end": 18.188,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "jumps",
+              "start": 18.188,
+              "end": 18.568,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "to",
+              "start": 18.568,
+              "end": 18.828,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "a Recursive Resolver",
+          "start": 18.828,
+          "end": 19.888,
+          "words": [
+            {
+              "word": "a",
+              "start": 18.828,
+              "end": 18.928,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "Recursive",
+              "start": 18.928,
+              "end": 19.368,
+              "highlight": true,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "Resolver",
+              "start": 19.368,
+              "end": 19.888,
+              "highlight": true,
+              "beat_id": "b04_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "like Cloudflare one",
+          "start": 19.888,
+          "end": 21.168,
+          "words": [
+            {
+              "word": "like",
+              "start": 19.888,
+              "end": 20.168,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "Cloudflare",
+              "start": 20.168,
+              "end": 20.848,
+              "highlight": true,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "one",
+              "start": 20.848,
+              "end": 21.168,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "point one point one",
+          "start": 21.168,
+          "end": 22.268,
+          "words": [
+            {
+              "word": "point",
+              "start": 21.168,
+              "end": 21.448,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "one",
+              "start": 21.448,
+              "end": 21.748,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "point",
+              "start": 21.748,
+              "end": 22.028,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "one",
+              "start": 22.028,
+              "end": 22.268,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "point one.",
+          "start": 22.268,
+          "end": 22.808,
+          "words": [
+            {
+              "word": "point",
+              "start": 22.268,
+              "end": 22.548,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            },
+            {
+              "word": "one.",
+              "start": 22.548,
+              "end": 22.808,
+              "highlight": false,
+              "beat_id": "b04_recursive_resolver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_recursive_resolver",
+      "arc": "mechanism",
+      "chapter": "Recursive Resolver plays a",
+      "tts_text": "That resolver starts at the top: one of thirteen Root Server clusters worldwide.",
+      "caption_text": "That resolver starts at the top: one of thirteen Root Server clusters worldwide.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b05_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Server",
+        "Root",
+        "resolver",
+        "thirteen"
+      ],
+      "visual_data": {
+        "header": "RECURSIVE RESOLVER PLAYS A \u00b7 TOPOLOGY",
+        "root_title": "SERVER",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA ROOT",
+        "children": [
+          {
+            "title": "Root",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "resolver",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "thirteen",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b05_recursive_resolver.wav",
+      "start_sec": 23.0362,
+      "speech_end_sec": 27.451,
+      "end_sec": 27.591,
+      "speech_duration_sec": 4.4148,
+      "duration_sec": 4.5548,
+      "words": [
+        {
+          "word": "That",
+          "start": 23.036,
+          "end": 23.176,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "resolver",
+          "start": 23.176,
+          "end": 23.656,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "starts",
+          "start": 23.656,
+          "end": 23.936,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "at",
+          "start": 23.936,
+          "end": 24.136,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "the",
+          "start": 24.136,
+          "end": 24.276,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "top:",
+          "start": 24.276,
+          "end": 24.536,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "one",
+          "start": 25.016,
+          "end": 25.076,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "of",
+          "start": 25.076,
+          "end": 25.236,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "thirteen",
+          "start": 25.236,
+          "end": 25.636,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "Root",
+          "start": 25.636,
+          "end": 25.896,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "Server",
+          "start": 25.896,
+          "end": 26.256,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "clusters",
+          "start": 26.256,
+          "end": 26.636,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "worldwide.",
+          "start": 26.636,
+          "end": 27.156,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "That resolver starts at",
+          "start": 23.036,
+          "end": 24.136,
+          "words": [
+            {
+              "word": "That",
+              "start": 23.036,
+              "end": 23.176,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "resolver",
+              "start": 23.176,
+              "end": 23.656,
+              "highlight": true,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "starts",
+              "start": 23.656,
+              "end": 23.936,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "at",
+              "start": 23.936,
+              "end": 24.136,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "the top:",
+          "start": 24.136,
+          "end": 24.536,
+          "words": [
+            {
+              "word": "the",
+              "start": 24.136,
+              "end": 24.276,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "top:",
+              "start": 24.276,
+              "end": 24.536,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "one of thirteen Root",
+          "start": 25.016,
+          "end": 25.896,
+          "words": [
+            {
+              "word": "one",
+              "start": 25.016,
+              "end": 25.076,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "of",
+              "start": 25.076,
+              "end": 25.236,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "thirteen",
+              "start": 25.236,
+              "end": 25.636,
+              "highlight": true,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "Root",
+              "start": 25.636,
+              "end": 25.896,
+              "highlight": true,
+              "beat_id": "b05_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "Server clusters",
+          "start": 25.896,
+          "end": 26.636,
+          "words": [
+            {
+              "word": "Server",
+              "start": 25.896,
+              "end": 26.256,
+              "highlight": true,
+              "beat_id": "b05_recursive_resolver"
+            },
+            {
+              "word": "clusters",
+              "start": 26.256,
+              "end": 26.636,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            }
+          ]
+        },
+        {
+          "text": "worldwide.",
+          "start": 26.636,
+          "end": 27.156,
+          "words": [
+            {
+              "word": "worldwide.",
+              "start": 26.636,
+              "end": 27.156,
+              "highlight": false,
+              "beat_id": "b05_recursive_resolver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_root_server_points",
+      "arc": "mechanism",
+      "chapter": "Root Server points to",
+      "tts_text": "The Root Server doesn't know the IP, so it points to the dot-com Top-Level Domain server.",
+      "caption_text": "The Root Server doesn't know the IP, so it points to the dot-com Top-Level Domain server.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Top-Level",
+        "IP",
+        "dot-com",
+        "Server"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "HOW DNS ACTUALLY WORKS",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "ROOT SERVER POINTS TO",
+        "bottom_title": "TOP-LEVEL + IP",
+        "pills": [
+          "1. Top-Level",
+          "2. IP"
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b06_root_server_points.wav",
+      "start_sec": 27.591,
+      "speech_end_sec": 32.588,
+      "end_sec": 32.728,
+      "speech_duration_sec": 4.997,
+      "duration_sec": 5.137,
+      "words": [
+        {
+          "word": "The",
+          "start": 27.591,
+          "end": 27.711,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "Root",
+          "start": 27.711,
+          "end": 27.831,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "Server",
+          "start": 27.831,
+          "end": 28.151,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "doesn't",
+          "start": 28.151,
+          "end": 28.551,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "know",
+          "start": 28.551,
+          "end": 28.711,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "the",
+          "start": 28.711,
+          "end": 28.871,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "IP,",
+          "start": 28.871,
+          "end": 29.311,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "so",
+          "start": 29.671,
+          "end": 29.911,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "it",
+          "start": 29.911,
+          "end": 30.051,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "points",
+          "start": 30.051,
+          "end": 30.231,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "to",
+          "start": 30.231,
+          "end": 30.451,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "the",
+          "start": 30.451,
+          "end": 30.571,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "dot-com",
+          "start": 30.571,
+          "end": 31.068,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "Top-Level",
+          "start": 31.068,
+          "end": 31.731,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "Domain",
+          "start": 31.731,
+          "end": 32.011,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "server.",
+          "start": 32.011,
+          "end": 32.371,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "The Root Server doesn't",
+          "start": 27.591,
+          "end": 28.551,
+          "words": [
+            {
+              "word": "The",
+              "start": 27.591,
+              "end": 27.711,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "Root",
+              "start": 27.711,
+              "end": 27.831,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "Server",
+              "start": 27.831,
+              "end": 28.151,
+              "highlight": true,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "doesn't",
+              "start": 28.151,
+              "end": 28.551,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            }
+          ]
+        },
+        {
+          "text": "know the IP,",
+          "start": 28.551,
+          "end": 29.311,
+          "words": [
+            {
+              "word": "know",
+              "start": 28.551,
+              "end": 28.711,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "the",
+              "start": 28.711,
+              "end": 28.871,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "IP,",
+              "start": 28.871,
+              "end": 29.311,
+              "highlight": true,
+              "beat_id": "b06_root_server_points"
+            }
+          ]
+        },
+        {
+          "text": "so it points to",
+          "start": 29.671,
+          "end": 30.451,
+          "words": [
+            {
+              "word": "so",
+              "start": 29.671,
+              "end": 29.911,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "it",
+              "start": 29.911,
+              "end": 30.051,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "points",
+              "start": 30.051,
+              "end": 30.231,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "to",
+              "start": 30.231,
+              "end": 30.451,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            }
+          ]
+        },
+        {
+          "text": "the dot-com Top-Level",
+          "start": 30.451,
+          "end": 31.731,
+          "words": [
+            {
+              "word": "the",
+              "start": 30.451,
+              "end": 30.571,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "dot-com",
+              "start": 30.571,
+              "end": 31.068,
+              "highlight": true,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "Top-Level",
+              "start": 31.068,
+              "end": 31.731,
+              "highlight": true,
+              "beat_id": "b06_root_server_points"
+            }
+          ]
+        },
+        {
+          "text": "Domain server.",
+          "start": 31.731,
+          "end": 32.371,
+          "words": [
+            {
+              "word": "Domain",
+              "start": 31.731,
+              "end": 32.011,
+              "highlight": false,
+              "beat_id": "b06_root_server_points"
+            },
+            {
+              "word": "server.",
+              "start": 32.011,
+              "end": 32.371,
+              "highlight": true,
+              "beat_id": "b06_root_server_points"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_authoritative_name",
+      "arc": "mechanism",
+      "chapter": "Authoritative Nameserver returns",
+      "tts_text": "Next, the dot-com server replies with the website's Authoritative Nameserver\u2014the final source of truth.",
+      "caption_text": "Next, the dot-com server replies with the website's Authoritative Nameserver\u2014the final source of truth.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "dot-com",
+        "Nameserver",
+        "Authoritative",
+        "Next"
+      ],
+      "visual_data": {
+        "header": "AUTHORITATIVE NAMESERVER RETURNS \u00b7 STACK ANATOMY",
+        "subtitle": "HOW DNS ACTUALLY WORKS \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Browser & OS cache check",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Recursive Resolver plays a",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Root Server points to the",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Authoritative Nameserver returns",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "TTL caching saves milliseconds",
+            "highlight": false
+          }
+        ],
+        "footer": "NEXT, THE DOT-COM SERVER REPLIES"
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b07_authoritative_name.wav",
+      "start_sec": 32.728,
+      "speech_end_sec": 38.4587,
+      "end_sec": 38.5987,
+      "speech_duration_sec": 5.7307,
+      "duration_sec": 5.8707,
+      "words": [
+        {
+          "word": "Next,",
+          "start": 32.728,
+          "end": 33.028,
+          "highlight": true,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "the",
+          "start": 33.168,
+          "end": 33.248,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "dot-com",
+          "start": 33.248,
+          "end": 33.728,
+          "highlight": true,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "server",
+          "start": 33.728,
+          "end": 34.068,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "replies",
+          "start": 34.068,
+          "end": 34.568,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "with",
+          "start": 34.568,
+          "end": 34.848,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "the",
+          "start": 34.848,
+          "end": 34.988,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "website's",
+          "start": 34.988,
+          "end": 35.508,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "Authoritative",
+          "start": 35.508,
+          "end": 36.108,
+          "highlight": true,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "Nameserver\u2014the",
+          "start": 36.108,
+          "end": 37.268,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "final",
+          "start": 37.268,
+          "end": 37.588,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "source",
+          "start": 37.588,
+          "end": 37.888,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "of",
+          "start": 37.888,
+          "end": 38.128,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "truth.",
+          "start": 38.128,
+          "end": 38.348,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Next, the dot-com server",
+          "start": 32.728,
+          "end": 34.068,
+          "words": [
+            {
+              "word": "Next,",
+              "start": 32.728,
+              "end": 33.028,
+              "highlight": true,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "the",
+              "start": 33.168,
+              "end": 33.248,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "dot-com",
+              "start": 33.248,
+              "end": 33.728,
+              "highlight": true,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "server",
+              "start": 33.728,
+              "end": 34.068,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "replies with the",
+          "start": 34.068,
+          "end": 34.988,
+          "words": [
+            {
+              "word": "replies",
+              "start": 34.068,
+              "end": 34.568,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "with",
+              "start": 34.568,
+              "end": 34.848,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "the",
+              "start": 34.848,
+              "end": 34.988,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "website's Authoritative",
+          "start": 34.988,
+          "end": 36.108,
+          "words": [
+            {
+              "word": "website's",
+              "start": 34.988,
+              "end": 35.508,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "Authoritative",
+              "start": 35.508,
+              "end": 36.108,
+              "highlight": true,
+              "beat_id": "b07_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "Nameserver\u2014the final",
+          "start": 36.108,
+          "end": 37.588,
+          "words": [
+            {
+              "word": "Nameserver\u2014the",
+              "start": 36.108,
+              "end": 37.268,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "final",
+              "start": 37.268,
+              "end": 37.588,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "source of truth.",
+          "start": 37.588,
+          "end": 38.348,
+          "words": [
+            {
+              "word": "source",
+              "start": 37.588,
+              "end": 37.888,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "of",
+              "start": 37.888,
+              "end": 38.128,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            },
+            {
+              "word": "truth.",
+              "start": 38.128,
+              "end": 38.348,
+              "highlight": false,
+              "beat_id": "b07_authoritative_name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_authoritative_name",
+      "arc": "mechanism",
+      "chapter": "Authoritative Nameserver returns",
+      "tts_text": "That server hands back the exact A record IP address plus a Time-to-Live counter called T-T-L.",
+      "caption_text": "That server hands back the exact A record IP address plus a Time-to-Live counter called TTL.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Time-to-Live",
+        "IP",
+        "TTL",
+        "server"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_dns_actually_works_url_t",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How DNS Actually Works)",
+          "\u25bc Subsystem: Time-to-Live",
+          "\u25bc Active Primitive: IP"
+        ],
+        "highlight_label": "Time-to-Live: IP -> TTL",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "Time-to-Live",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "IP",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "TTL",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "THAT SERVER HANDS BACK THE EXACT A"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b08_authoritative_name.wav",
+      "start_sec": 38.5987,
+      "speech_end_sec": 44.3135,
+      "end_sec": 44.4535,
+      "speech_duration_sec": 5.7148,
+      "duration_sec": 5.8548,
+      "words": [
+        {
+          "word": "That",
+          "start": 38.599,
+          "end": 38.739,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "server",
+          "start": 38.739,
+          "end": 38.979,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "hands",
+          "start": 38.979,
+          "end": 39.319,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "back",
+          "start": 39.319,
+          "end": 39.579,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "the",
+          "start": 39.579,
+          "end": 39.779,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "exact",
+          "start": 39.779,
+          "end": 40.159,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "A",
+          "start": 40.159,
+          "end": 40.459,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "record",
+          "start": 40.459,
+          "end": 40.639,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "IP",
+          "start": 40.639,
+          "end": 41.119,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "address",
+          "start": 41.119,
+          "end": 41.519,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "plus",
+          "start": 41.519,
+          "end": 42.079,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "a",
+          "start": 42.079,
+          "end": 42.279,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "Time-to-Live",
+          "start": 42.279,
+          "end": 42.759,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "counter",
+          "start": 42.759,
+          "end": 43.179,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "called",
+          "start": 43.179,
+          "end": 43.519,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "TTL.",
+          "start": 43.519,
+          "end": 43.859,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "That server hands back",
+          "start": 38.599,
+          "end": 39.579,
+          "words": [
+            {
+              "word": "That",
+              "start": 38.599,
+              "end": 38.739,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "server",
+              "start": 38.739,
+              "end": 38.979,
+              "highlight": true,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "hands",
+              "start": 38.979,
+              "end": 39.319,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "back",
+              "start": 39.319,
+              "end": 39.579,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "the exact A record",
+          "start": 39.579,
+          "end": 40.639,
+          "words": [
+            {
+              "word": "the",
+              "start": 39.579,
+              "end": 39.779,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "exact",
+              "start": 39.779,
+              "end": 40.159,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "A",
+              "start": 40.159,
+              "end": 40.459,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "record",
+              "start": 40.459,
+              "end": 40.639,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "IP address plus a",
+          "start": 40.639,
+          "end": 42.279,
+          "words": [
+            {
+              "word": "IP",
+              "start": 40.639,
+              "end": 41.119,
+              "highlight": true,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "address",
+              "start": 41.119,
+              "end": 41.519,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "plus",
+              "start": 41.519,
+              "end": 42.079,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "a",
+              "start": 42.079,
+              "end": 42.279,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "Time-to-Live counter",
+          "start": 42.279,
+          "end": 43.179,
+          "words": [
+            {
+              "word": "Time-to-Live",
+              "start": 42.279,
+              "end": 42.759,
+              "highlight": true,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "counter",
+              "start": 42.759,
+              "end": 43.179,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            }
+          ]
+        },
+        {
+          "text": "called TTL.",
+          "start": 43.179,
+          "end": 43.859,
+          "words": [
+            {
+              "word": "called",
+              "start": 43.179,
+              "end": 43.519,
+              "highlight": false,
+              "beat_id": "b08_authoritative_name"
+            },
+            {
+              "word": "TTL.",
+              "start": 43.519,
+              "end": 43.859,
+              "highlight": true,
+              "beat_id": "b08_authoritative_name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_ttl_caching_saves",
+      "arc": "payoff",
+      "chapter": "TTL caching saves milliseconds",
+      "tts_text": "Your resolver caches that answer for the full T-T-L window,",
+      "caption_text": "Your resolver caches that answer for the full TTL window,",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "TTL",
+        "caches",
+        "answer",
+        "window"
+      ],
+      "visual_data": {
+        "header": "TTL CACHING SAVES MILLISECONDS \u00b7 TOPOLOGY",
+        "root_title": "TTL",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA CACHES",
+        "children": [
+          {
+            "title": "caches",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "answer",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "window",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b09_ttl_caching_saves.wav",
+      "start_sec": 44.4535,
+      "speech_end_sec": 47.4577,
+      "end_sec": 47.5977,
+      "speech_duration_sec": 3.0042,
+      "duration_sec": 3.1442,
+      "words": [
+        {
+          "word": "Your",
+          "start": 44.453,
+          "end": 44.593,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "resolver",
+          "start": 44.593,
+          "end": 44.993,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "caches",
+          "start": 44.993,
+          "end": 45.334,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "that",
+          "start": 45.334,
+          "end": 45.573,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "answer",
+          "start": 45.573,
+          "end": 45.813,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "for",
+          "start": 45.813,
+          "end": 46.073,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "the",
+          "start": 46.073,
+          "end": 46.173,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "full",
+          "start": 46.173,
+          "end": 46.373,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "TTL",
+          "start": 46.373,
+          "end": 46.853,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "window,",
+          "start": 46.853,
+          "end": 47.293,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Your resolver caches",
+          "start": 44.453,
+          "end": 45.334,
+          "words": [
+            {
+              "word": "Your",
+              "start": 44.453,
+              "end": 44.593,
+              "highlight": false,
+              "beat_id": "b09_ttl_caching_saves"
+            },
+            {
+              "word": "resolver",
+              "start": 44.593,
+              "end": 44.993,
+              "highlight": false,
+              "beat_id": "b09_ttl_caching_saves"
+            },
+            {
+              "word": "caches",
+              "start": 44.993,
+              "end": 45.334,
+              "highlight": true,
+              "beat_id": "b09_ttl_caching_saves"
+            }
+          ]
+        },
+        {
+          "text": "that answer for the",
+          "start": 45.334,
+          "end": 46.173,
+          "words": [
+            {
+              "word": "that",
+              "start": 45.334,
+              "end": 45.573,
+              "highlight": false,
+              "beat_id": "b09_ttl_caching_saves"
+            },
+            {
+              "word": "answer",
+              "start": 45.573,
+              "end": 45.813,
+              "highlight": true,
+              "beat_id": "b09_ttl_caching_saves"
+            },
+            {
+              "word": "for",
+              "start": 45.813,
+              "end": 46.073,
+              "highlight": false,
+              "beat_id": "b09_ttl_caching_saves"
+            },
+            {
+              "word": "the",
+              "start": 46.073,
+              "end": 46.173,
+              "highlight": false,
+              "beat_id": "b09_ttl_caching_saves"
+            }
+          ]
+        },
+        {
+          "text": "full TTL window,",
+          "start": 46.173,
+          "end": 47.293,
+          "words": [
+            {
+              "word": "full",
+              "start": 46.173,
+              "end": 46.373,
+              "highlight": false,
+              "beat_id": "b09_ttl_caching_saves"
+            },
+            {
+              "word": "TTL",
+              "start": 46.373,
+              "end": 46.853,
+              "highlight": true,
+              "beat_id": "b09_ttl_caching_saves"
+            },
+            {
+              "word": "window,",
+              "start": 46.853,
+              "end": 47.293,
+              "highlight": true,
+              "beat_id": "b09_ttl_caching_saves"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_ttl_caching_saves",
+      "arc": "payoff",
+      "chapter": "TTL caching saves milliseconds",
+      "tts_text": "so the next million requests skip the whole trip and jump straight into TCP and HTTPS.",
+      "caption_text": "so the next million requests skip the whole trip and jump straight into TCP and HTTPS.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "steps_roadmap",
+      "visual_template": "steps_roadmap",
+      "sfx": "success_chime",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "HTTPS",
+        "TCP",
+        "million",
+        "requests"
+      ],
+      "visual_data": {
+        "eyebrow": "CORE ARCHITECTURE BREAKDOWN",
+        "title": "3 KEY PILLARS",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Browser & OS cache check",
+            "sub": "Browser & OS cache check before touching the network",
+            "accent": "emerald"
+          },
+          {
+            "num": "02",
+            "title": "Recursive Resolver plays a",
+            "sub": "Recursive Resolver plays a 4-server relay game",
+            "accent": "violet"
+          },
+          {
+            "num": "03",
+            "title": "Root Server points to the",
+            "sub": "Root Server points to the TLD (.com) Nameserver",
+            "accent": "cyan"
+          }
+        ]
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b10_ttl_caching_saves.wav",
+      "start_sec": 47.5977,
+      "speech_end_sec": 53.394,
+      "end_sec": 53.534,
+      "speech_duration_sec": 5.7963,
+      "duration_sec": 5.9363,
+      "words": [
+        {
+          "word": "so",
+          "start": 47.598,
+          "end": 47.718,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "the",
+          "start": 47.718,
+          "end": 47.838,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "next",
+          "start": 47.838,
+          "end": 48.038,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "million",
+          "start": 48.038,
+          "end": 48.338,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "requests",
+          "start": 48.338,
+          "end": 48.798,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "skip",
+          "start": 48.798,
+          "end": 49.118,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "the",
+          "start": 49.118,
+          "end": 49.258,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "whole",
+          "start": 49.258,
+          "end": 49.478,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "trip",
+          "start": 49.478,
+          "end": 49.818,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "and",
+          "start": 49.818,
+          "end": 50.258,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "jump",
+          "start": 50.258,
+          "end": 50.498,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "straight",
+          "start": 50.498,
+          "end": 50.878,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "into",
+          "start": 50.878,
+          "end": 51.138,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "TCP",
+          "start": 51.138,
+          "end": 51.618,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "and",
+          "start": 51.618,
+          "end": 52.238,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "HTTPS.",
+          "start": 52.238,
+          "end": 52.798,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "so the next million",
+          "start": 47.598,
+          "end": 48.338,
+          "words": [
+            {
+              "word": "so",
+              "start": 47.598,
+              "end": 47.718,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "the",
+              "start": 47.718,
+              "end": 47.838,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "next",
+              "start": 47.838,
+              "end": 48.038,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "million",
+              "start": 48.038,
+              "end": 48.338,
+              "highlight": true,
+              "beat_id": "b10_ttl_caching_saves"
+            }
+          ]
+        },
+        {
+          "text": "requests skip the whole",
+          "start": 48.338,
+          "end": 49.478,
+          "words": [
+            {
+              "word": "requests",
+              "start": 48.338,
+              "end": 48.798,
+              "highlight": true,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "skip",
+              "start": 48.798,
+              "end": 49.118,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "the",
+              "start": 49.118,
+              "end": 49.258,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "whole",
+              "start": 49.258,
+              "end": 49.478,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            }
+          ]
+        },
+        {
+          "text": "trip and jump straight",
+          "start": 49.478,
+          "end": 50.878,
+          "words": [
+            {
+              "word": "trip",
+              "start": 49.478,
+              "end": 49.818,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "and",
+              "start": 49.818,
+              "end": 50.258,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "jump",
+              "start": 50.258,
+              "end": 50.498,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "straight",
+              "start": 50.498,
+              "end": 50.878,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            }
+          ]
+        },
+        {
+          "text": "into TCP and HTTPS.",
+          "start": 50.878,
+          "end": 52.798,
+          "words": [
+            {
+              "word": "into",
+              "start": 50.878,
+              "end": 51.138,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "TCP",
+              "start": 51.138,
+              "end": 51.618,
+              "highlight": true,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "and",
+              "start": 51.618,
+              "end": 52.238,
+              "highlight": false,
+              "beat_id": "b10_ttl_caching_saves"
+            },
+            {
+              "word": "HTTPS.",
+              "start": 52.238,
+              "end": 52.798,
+              "highlight": true,
+              "beat_id": "b10_ttl_caching_saves"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11_verify_the_live_ch",
+      "arc": "payoff",
+      "chapter": "Verify the live chain",
+      "tts_text": "Watch all four hops live on your own machine with dig plus trace.",
+      "caption_text": "Watch all four hops live on your own machine with dig plus trace.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b11_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Watch",
+        "machine"
+      ],
+      "visual_data": {
+        "header": "VERIFY THE LIVE CHAIN \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "Watch",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "machine",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: Kernel",
+        "after_label": "UPGRADED: machine",
+        "badge_text": "WATCH -> OPTIMIZED"
+      },
+      "index": 10,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b11_verify_the_live_ch.wav",
+      "start_sec": 53.534,
+      "speech_end_sec": 57.0968,
+      "end_sec": 57.2368,
+      "speech_duration_sec": 3.5628,
+      "duration_sec": 3.7028,
+      "words": [
+        {
+          "word": "Watch",
+          "start": 53.534,
+          "end": 53.754,
+          "highlight": true,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "all",
+          "start": 53.754,
+          "end": 54.014,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "four",
+          "start": 54.014,
+          "end": 54.274,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "hops",
+          "start": 54.274,
+          "end": 54.534,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "live",
+          "start": 54.534,
+          "end": 54.814,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "on",
+          "start": 54.814,
+          "end": 55.014,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "your",
+          "start": 55.014,
+          "end": 55.114,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "own",
+          "start": 55.114,
+          "end": 55.274,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "machine",
+          "start": 55.274,
+          "end": 55.634,
+          "highlight": true,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "with",
+          "start": 55.634,
+          "end": 56.094,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "dig",
+          "start": 56.094,
+          "end": 56.274,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "plus",
+          "start": 56.274,
+          "end": 56.554,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "trace.",
+          "start": 56.554,
+          "end": 56.874,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Watch all four hops",
+          "start": 53.534,
+          "end": 54.534,
+          "words": [
+            {
+              "word": "Watch",
+              "start": 53.534,
+              "end": 53.754,
+              "highlight": true,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "all",
+              "start": 53.754,
+              "end": 54.014,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "four",
+              "start": 54.014,
+              "end": 54.274,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "hops",
+              "start": 54.274,
+              "end": 54.534,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            }
+          ]
+        },
+        {
+          "text": "live on your own",
+          "start": 54.534,
+          "end": 55.274,
+          "words": [
+            {
+              "word": "live",
+              "start": 54.534,
+              "end": 54.814,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "on",
+              "start": 54.814,
+              "end": 55.014,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "your",
+              "start": 55.014,
+              "end": 55.114,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "own",
+              "start": 55.114,
+              "end": 55.274,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            }
+          ]
+        },
+        {
+          "text": "machine with dig plus",
+          "start": 55.274,
+          "end": 56.554,
+          "words": [
+            {
+              "word": "machine",
+              "start": 55.274,
+              "end": 55.634,
+              "highlight": true,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "with",
+              "start": 55.634,
+              "end": 56.094,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "dig",
+              "start": 56.094,
+              "end": 56.274,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            },
+            {
+              "word": "plus",
+              "start": 56.274,
+              "end": 56.554,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            }
+          ]
+        },
+        {
+          "text": "trace.",
+          "start": 56.554,
+          "end": 56.874,
+          "words": [
+            {
+              "word": "trace.",
+              "start": 56.554,
+              "end": 56.874,
+              "highlight": false,
+              "beat_id": "b11_verify_the_live_ch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Follow our backend architecture playlist for Episode four on TCP versus Quick\u2014because every single time you hit enter...",
+      "caption_text": "Follow our backend architecture playlist for Episode four on TCP versus QUIC\u2014because every single time you hit enter...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "QUIC",
+        "TCP",
+        "Follow",
+        "Episode"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How DNS Actually Works \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How DNS Actually",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 11,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\beats\\b12_takeaway_next_step.wav",
+      "start_sec": 57.2368,
+      "speech_end_sec": 64.7834,
+      "end_sec": 64.9234,
+      "speech_duration_sec": 7.5466,
+      "duration_sec": 7.6866,
+      "words": [
+        {
+          "word": "Follow",
+          "start": 57.237,
+          "end": 57.517,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 57.517,
+          "end": 57.777,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "backend",
+          "start": 57.777,
+          "end": 58.157,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "architecture",
+          "start": 58.157,
+          "end": 58.797,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "playlist",
+          "start": 58.797,
+          "end": 59.257,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "for",
+          "start": 59.257,
+          "end": 59.597,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "Episode",
+          "start": 59.597,
+          "end": 59.937,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "four",
+          "start": 59.937,
+          "end": 60.377,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "on",
+          "start": 60.377,
+          "end": 60.857,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "TCP",
+          "start": 60.857,
+          "end": 61.337,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "versus",
+          "start": 61.337,
+          "end": 61.857,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "QUIC\u2014because",
+          "start": 61.857,
+          "end": 62.957,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "every",
+          "start": 62.957,
+          "end": 63.317,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "single",
+          "start": 63.317,
+          "end": 63.637,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "time",
+          "start": 63.637,
+          "end": 64.017,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "you",
+          "start": 64.017,
+          "end": 64.217,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "hit",
+          "start": 64.217,
+          "end": 64.377,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "enter...",
+          "start": 64.377,
+          "end": 64.757,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Follow our backend",
+          "start": 57.237,
+          "end": 58.157,
+          "words": [
+            {
+              "word": "Follow",
+              "start": 57.237,
+              "end": 57.517,
+              "highlight": true,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "our",
+              "start": 57.517,
+              "end": 57.777,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "backend",
+              "start": 57.777,
+              "end": 58.157,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "architecture playlist",
+          "start": 58.157,
+          "end": 59.257,
+          "words": [
+            {
+              "word": "architecture",
+              "start": 58.157,
+              "end": 58.797,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "playlist",
+              "start": 58.797,
+              "end": 59.257,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "for Episode four on",
+          "start": 59.257,
+          "end": 60.857,
+          "words": [
+            {
+              "word": "for",
+              "start": 59.257,
+              "end": 59.597,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "Episode",
+              "start": 59.597,
+              "end": 59.937,
+              "highlight": true,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "four",
+              "start": 59.937,
+              "end": 60.377,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "on",
+              "start": 60.377,
+              "end": 60.857,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "TCP versus QUIC\u2014because",
+          "start": 60.857,
+          "end": 62.957,
+          "words": [
+            {
+              "word": "TCP",
+              "start": 60.857,
+              "end": 61.337,
+              "highlight": true,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "versus",
+              "start": 61.337,
+              "end": 61.857,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "QUIC\u2014because",
+              "start": 61.857,
+              "end": 62.957,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "every single time you",
+          "start": 62.957,
+          "end": 64.217,
+          "words": [
+            {
+              "word": "every",
+              "start": 62.957,
+              "end": 63.317,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "single",
+              "start": 63.317,
+              "end": 63.637,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "time",
+              "start": 63.637,
+              "end": 64.017,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "you",
+              "start": 64.017,
+              "end": 64.217,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "hit enter...",
+          "start": 64.217,
+          "end": 64.757,
+          "words": [
+            {
+              "word": "hit",
+              "start": 64.217,
+              "end": 64.377,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "enter...",
+              "start": 64.377,
+              "end": 64.757,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 3895,
+  "words": [
+    {
+      "word": "Before",
+      "start": 0.12,
+      "end": 0.36,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "your",
+      "start": 0.36,
+      "end": 0.56,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "browser",
+      "start": 0.56,
+      "end": 0.96,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "even",
+      "start": 0.96,
+      "end": 1.28,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "starts",
+      "start": 1.28,
+      "end": 1.64,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "an",
+      "start": 1.64,
+      "end": 1.86,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "HTTPS",
+      "start": 1.86,
+      "end": 2.58,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "handshake,",
+      "start": 2.58,
+      "end": 3.46,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "it",
+      "start": 3.96,
+      "end": 4.06,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "plays",
+      "start": 4.06,
+      "end": 4.26,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "a",
+      "start": 4.26,
+      "end": 4.5,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "hidden",
+      "start": 4.5,
+      "end": 4.72,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "four-server",
+      "start": 4.72,
+      "end": 5.36,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "game",
+      "start": 5.36,
+      "end": 5.66,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "of",
+      "start": 5.66,
+      "end": 5.82,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "telephone",
+      "start": 5.82,
+      "end": 6.28,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "in",
+      "start": 6.28,
+      "end": 6.52,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "under",
+      "start": 6.52,
+      "end": 6.7,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "thirty",
+      "start": 6.7,
+      "end": 7.1,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "milliseconds.",
+      "start": 7.1,
+      "end": 7.5,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Here",
+      "start": 8.036,
+      "end": 8.155,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "is",
+      "start": 8.155,
+      "end": 8.296,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "how",
+      "start": 8.296,
+      "end": 8.436,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "DNS",
+      "start": 8.436,
+      "end": 8.876,
+      "highlight": true,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "turns",
+      "start": 8.876,
+      "end": 9.296,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "a",
+      "start": 9.296,
+      "end": 9.476,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "website",
+      "start": 9.476,
+      "end": 9.816,
+      "highlight": true,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "name",
+      "start": 9.816,
+      "end": 10.096,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "into",
+      "start": 10.096,
+      "end": 10.456,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "a",
+      "start": 10.456,
+      "end": 10.655,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "real",
+      "start": 10.655,
+      "end": 10.896,
+      "highlight": false,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "IP",
+      "start": 10.896,
+      "end": 11.376,
+      "highlight": true,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "address.",
+      "start": 11.376,
+      "end": 11.696,
+      "highlight": true,
+      "beat_id": "b02_browser_os_cache"
+    },
+    {
+      "word": "First,",
+      "start": 12.064,
+      "end": 12.364,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "your",
+      "start": 12.524,
+      "end": 12.624,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "browser",
+      "start": 12.624,
+      "end": 12.944,
+      "highlight": true,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "checks",
+      "start": 12.944,
+      "end": 13.284,
+      "highlight": true,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "its",
+      "start": 13.284,
+      "end": 13.504,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "local",
+      "start": 13.504,
+      "end": 13.804,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "memory",
+      "start": 13.804,
+      "end": 14.164,
+      "highlight": true,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "cache,",
+      "start": 14.164,
+      "end": 14.624,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "then",
+      "start": 14.924,
+      "end": 15.124,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "your",
+      "start": 15.124,
+      "end": 15.304,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "operating",
+      "start": 15.304,
+      "end": 15.724,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "system",
+      "start": 15.724,
+      "end": 16.144,
+      "highlight": true,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "cache.",
+      "start": 16.144,
+      "end": 16.444,
+      "highlight": false,
+      "beat_id": "b03_browser_os_cache"
+    },
+    {
+      "word": "If",
+      "start": 16.808,
+      "end": 16.928,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "both",
+      "start": 16.928,
+      "end": 17.128,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "miss,",
+      "start": 17.128,
+      "end": 17.448,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "the",
+      "start": 17.888,
+      "end": 17.968,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "query",
+      "start": 17.968,
+      "end": 18.188,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "jumps",
+      "start": 18.188,
+      "end": 18.568,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "to",
+      "start": 18.568,
+      "end": 18.828,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "a",
+      "start": 18.828,
+      "end": 18.928,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "Recursive",
+      "start": 18.928,
+      "end": 19.368,
+      "highlight": true,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "Resolver",
+      "start": 19.368,
+      "end": 19.888,
+      "highlight": true,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "like",
+      "start": 19.888,
+      "end": 20.168,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "Cloudflare",
+      "start": 20.168,
+      "end": 20.848,
+      "highlight": true,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "one",
+      "start": 20.848,
+      "end": 21.168,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "point",
+      "start": 21.168,
+      "end": 21.448,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "one",
+      "start": 21.448,
+      "end": 21.748,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "point",
+      "start": 21.748,
+      "end": 22.028,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "one",
+      "start": 22.028,
+      "end": 22.268,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "point",
+      "start": 22.268,
+      "end": 22.548,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "one.",
+      "start": 22.548,
+      "end": 22.808,
+      "highlight": false,
+      "beat_id": "b04_recursive_resolver"
+    },
+    {
+      "word": "That",
+      "start": 23.036,
+      "end": 23.176,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "resolver",
+      "start": 23.176,
+      "end": 23.656,
+      "highlight": true,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "starts",
+      "start": 23.656,
+      "end": 23.936,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "at",
+      "start": 23.936,
+      "end": 24.136,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "the",
+      "start": 24.136,
+      "end": 24.276,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "top:",
+      "start": 24.276,
+      "end": 24.536,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "one",
+      "start": 25.016,
+      "end": 25.076,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "of",
+      "start": 25.076,
+      "end": 25.236,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "thirteen",
+      "start": 25.236,
+      "end": 25.636,
+      "highlight": true,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "Root",
+      "start": 25.636,
+      "end": 25.896,
+      "highlight": true,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "Server",
+      "start": 25.896,
+      "end": 26.256,
+      "highlight": true,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "clusters",
+      "start": 26.256,
+      "end": 26.636,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "worldwide.",
+      "start": 26.636,
+      "end": 27.156,
+      "highlight": false,
+      "beat_id": "b05_recursive_resolver"
+    },
+    {
+      "word": "The",
+      "start": 27.591,
+      "end": 27.711,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "Root",
+      "start": 27.711,
+      "end": 27.831,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "Server",
+      "start": 27.831,
+      "end": 28.151,
+      "highlight": true,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "doesn't",
+      "start": 28.151,
+      "end": 28.551,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "know",
+      "start": 28.551,
+      "end": 28.711,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "the",
+      "start": 28.711,
+      "end": 28.871,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "IP,",
+      "start": 28.871,
+      "end": 29.311,
+      "highlight": true,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "so",
+      "start": 29.671,
+      "end": 29.911,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "it",
+      "start": 29.911,
+      "end": 30.051,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "points",
+      "start": 30.051,
+      "end": 30.231,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "to",
+      "start": 30.231,
+      "end": 30.451,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "the",
+      "start": 30.451,
+      "end": 30.571,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "dot-com",
+      "start": 30.571,
+      "end": 31.068,
+      "highlight": true,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "Top-Level",
+      "start": 31.068,
+      "end": 31.731,
+      "highlight": true,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "Domain",
+      "start": 31.731,
+      "end": 32.011,
+      "highlight": false,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "server.",
+      "start": 32.011,
+      "end": 32.371,
+      "highlight": true,
+      "beat_id": "b06_root_server_points"
+    },
+    {
+      "word": "Next,",
+      "start": 32.728,
+      "end": 33.028,
+      "highlight": true,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "the",
+      "start": 33.168,
+      "end": 33.248,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "dot-com",
+      "start": 33.248,
+      "end": 33.728,
+      "highlight": true,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "server",
+      "start": 33.728,
+      "end": 34.068,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "replies",
+      "start": 34.068,
+      "end": 34.568,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "with",
+      "start": 34.568,
+      "end": 34.848,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "the",
+      "start": 34.848,
+      "end": 34.988,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "website's",
+      "start": 34.988,
+      "end": 35.508,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "Authoritative",
+      "start": 35.508,
+      "end": 36.108,
+      "highlight": true,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "Nameserver\u2014the",
+      "start": 36.108,
+      "end": 37.268,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "final",
+      "start": 37.268,
+      "end": 37.588,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "source",
+      "start": 37.588,
+      "end": 37.888,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "of",
+      "start": 37.888,
+      "end": 38.128,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "truth.",
+      "start": 38.128,
+      "end": 38.348,
+      "highlight": false,
+      "beat_id": "b07_authoritative_name"
+    },
+    {
+      "word": "That",
+      "start": 38.599,
+      "end": 38.739,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "server",
+      "start": 38.739,
+      "end": 38.979,
+      "highlight": true,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "hands",
+      "start": 38.979,
+      "end": 39.319,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "back",
+      "start": 39.319,
+      "end": 39.579,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "the",
+      "start": 39.579,
+      "end": 39.779,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "exact",
+      "start": 39.779,
+      "end": 40.159,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "A",
+      "start": 40.159,
+      "end": 40.459,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "record",
+      "start": 40.459,
+      "end": 40.639,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "IP",
+      "start": 40.639,
+      "end": 41.119,
+      "highlight": true,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "address",
+      "start": 41.119,
+      "end": 41.519,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "plus",
+      "start": 41.519,
+      "end": 42.079,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "a",
+      "start": 42.079,
+      "end": 42.279,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "Time-to-Live",
+      "start": 42.279,
+      "end": 42.759,
+      "highlight": true,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "counter",
+      "start": 42.759,
+      "end": 43.179,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "called",
+      "start": 43.179,
+      "end": 43.519,
+      "highlight": false,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "TTL.",
+      "start": 43.519,
+      "end": 43.859,
+      "highlight": true,
+      "beat_id": "b08_authoritative_name"
+    },
+    {
+      "word": "Your",
+      "start": 44.453,
+      "end": 44.593,
+      "highlight": false,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "resolver",
+      "start": 44.593,
+      "end": 44.993,
+      "highlight": false,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "caches",
+      "start": 44.993,
+      "end": 45.334,
+      "highlight": true,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "that",
+      "start": 45.334,
+      "end": 45.573,
+      "highlight": false,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "answer",
+      "start": 45.573,
+      "end": 45.813,
+      "highlight": true,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "for",
+      "start": 45.813,
+      "end": 46.073,
+      "highlight": false,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "the",
+      "start": 46.073,
+      "end": 46.173,
+      "highlight": false,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "full",
+      "start": 46.173,
+      "end": 46.373,
+      "highlight": false,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "TTL",
+      "start": 46.373,
+      "end": 46.853,
+      "highlight": true,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "window,",
+      "start": 46.853,
+      "end": 47.293,
+      "highlight": true,
+      "beat_id": "b09_ttl_caching_saves"
+    },
+    {
+      "word": "so",
+      "start": 47.598,
+      "end": 47.718,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "the",
+      "start": 47.718,
+      "end": 47.838,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "next",
+      "start": 47.838,
+      "end": 48.038,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "million",
+      "start": 48.038,
+      "end": 48.338,
+      "highlight": true,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "requests",
+      "start": 48.338,
+      "end": 48.798,
+      "highlight": true,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "skip",
+      "start": 48.798,
+      "end": 49.118,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "the",
+      "start": 49.118,
+      "end": 49.258,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "whole",
+      "start": 49.258,
+      "end": 49.478,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "trip",
+      "start": 49.478,
+      "end": 49.818,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "and",
+      "start": 49.818,
+      "end": 50.258,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "jump",
+      "start": 50.258,
+      "end": 50.498,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "straight",
+      "start": 50.498,
+      "end": 50.878,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "into",
+      "start": 50.878,
+      "end": 51.138,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "TCP",
+      "start": 51.138,
+      "end": 51.618,
+      "highlight": true,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "and",
+      "start": 51.618,
+      "end": 52.238,
+      "highlight": false,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "HTTPS.",
+      "start": 52.238,
+      "end": 52.798,
+      "highlight": true,
+      "beat_id": "b10_ttl_caching_saves"
+    },
+    {
+      "word": "Watch",
+      "start": 53.534,
+      "end": 53.754,
+      "highlight": true,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "all",
+      "start": 53.754,
+      "end": 54.014,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "four",
+      "start": 54.014,
+      "end": 54.274,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "hops",
+      "start": 54.274,
+      "end": 54.534,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "live",
+      "start": 54.534,
+      "end": 54.814,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "on",
+      "start": 54.814,
+      "end": 55.014,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "your",
+      "start": 55.014,
+      "end": 55.114,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "own",
+      "start": 55.114,
+      "end": 55.274,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "machine",
+      "start": 55.274,
+      "end": 55.634,
+      "highlight": true,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "with",
+      "start": 55.634,
+      "end": 56.094,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "dig",
+      "start": 56.094,
+      "end": 56.274,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "plus",
+      "start": 56.274,
+      "end": 56.554,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "trace.",
+      "start": 56.554,
+      "end": 56.874,
+      "highlight": false,
+      "beat_id": "b11_verify_the_live_ch"
+    },
+    {
+      "word": "Follow",
+      "start": 57.237,
+      "end": 57.517,
+      "highlight": true,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "our",
+      "start": 57.517,
+      "end": 57.777,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "backend",
+      "start": 57.777,
+      "end": 58.157,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "architecture",
+      "start": 58.157,
+      "end": 58.797,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "playlist",
+      "start": 58.797,
+      "end": 59.257,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "for",
+      "start": 59.257,
+      "end": 59.597,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "Episode",
+      "start": 59.597,
+      "end": 59.937,
+      "highlight": true,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "four",
+      "start": 59.937,
+      "end": 60.377,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "on",
+      "start": 60.377,
+      "end": 60.857,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "TCP",
+      "start": 60.857,
+      "end": 61.337,
+      "highlight": true,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "versus",
+      "start": 61.337,
+      "end": 61.857,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "QUIC\u2014because",
+      "start": 61.857,
+      "end": 62.957,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "every",
+      "start": 62.957,
+      "end": 63.317,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "single",
+      "start": 63.317,
+      "end": 63.637,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "time",
+      "start": 63.637,
+      "end": 64.017,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "you",
+      "start": 64.017,
+      "end": 64.217,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "hit",
+      "start": 64.217,
+      "end": 64.377,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "enter...",
+      "start": 64.377,
+      "end": 64.757,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Before your browser even",
+      "start": 0.12,
+      "end": 1.28,
+      "words": [
+        {
+          "word": "Before",
+          "start": 0.12,
+          "end": 0.36,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "your",
+          "start": 0.36,
+          "end": 0.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "browser",
+          "start": 0.56,
+          "end": 0.96,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "even",
+          "start": 0.96,
+          "end": 1.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "starts an HTTPS",
+      "start": 1.28,
+      "end": 2.58,
+      "words": [
+        {
+          "word": "starts",
+          "start": 1.28,
+          "end": 1.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "an",
+          "start": 1.64,
+          "end": 1.86,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "HTTPS",
+          "start": 1.86,
+          "end": 2.58,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "handshake, it plays a",
+      "start": 2.58,
+      "end": 4.5,
+      "words": [
+        {
+          "word": "handshake,",
+          "start": 2.58,
+          "end": 3.46,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "it",
+          "start": 3.96,
+          "end": 4.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "plays",
+          "start": 4.06,
+          "end": 4.26,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 4.26,
+          "end": 4.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "hidden four-server game",
+      "start": 4.5,
+      "end": 5.66,
+      "words": [
+        {
+          "word": "hidden",
+          "start": 4.5,
+          "end": 4.72,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "four-server",
+          "start": 4.72,
+          "end": 5.36,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "game",
+          "start": 5.36,
+          "end": 5.66,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "of telephone in under",
+      "start": 5.66,
+      "end": 6.7,
+      "words": [
+        {
+          "word": "of",
+          "start": 5.66,
+          "end": 5.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "telephone",
+          "start": 5.82,
+          "end": 6.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "in",
+          "start": 6.28,
+          "end": 6.52,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "under",
+          "start": 6.52,
+          "end": 6.7,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "thirty milliseconds.",
+      "start": 6.7,
+      "end": 7.5,
+      "words": [
+        {
+          "word": "thirty",
+          "start": 6.7,
+          "end": 7.1,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "milliseconds.",
+          "start": 7.1,
+          "end": 7.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "Here is how DNS",
+      "start": 8.036,
+      "end": 8.876,
+      "words": [
+        {
+          "word": "Here",
+          "start": 8.036,
+          "end": 8.155,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "is",
+          "start": 8.155,
+          "end": 8.296,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "how",
+          "start": 8.296,
+          "end": 8.436,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "DNS",
+          "start": 8.436,
+          "end": 8.876,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "turns a website name",
+      "start": 8.876,
+      "end": 10.096,
+      "words": [
+        {
+          "word": "turns",
+          "start": 8.876,
+          "end": 9.296,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "a",
+          "start": 9.296,
+          "end": 9.476,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "website",
+          "start": 9.476,
+          "end": 9.816,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "name",
+          "start": 9.816,
+          "end": 10.096,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "into a real IP",
+      "start": 10.096,
+      "end": 11.376,
+      "words": [
+        {
+          "word": "into",
+          "start": 10.096,
+          "end": 10.456,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "a",
+          "start": 10.456,
+          "end": 10.655,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "real",
+          "start": 10.655,
+          "end": 10.896,
+          "highlight": false,
+          "beat_id": "b02_browser_os_cache"
+        },
+        {
+          "word": "IP",
+          "start": 10.896,
+          "end": 11.376,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "address.",
+      "start": 11.376,
+      "end": 11.696,
+      "words": [
+        {
+          "word": "address.",
+          "start": 11.376,
+          "end": 11.696,
+          "highlight": true,
+          "beat_id": "b02_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "First, your browser",
+      "start": 12.064,
+      "end": 12.944,
+      "words": [
+        {
+          "word": "First,",
+          "start": 12.064,
+          "end": 12.364,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "your",
+          "start": 12.524,
+          "end": 12.624,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "browser",
+          "start": 12.624,
+          "end": 12.944,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "checks its local memory",
+      "start": 12.944,
+      "end": 14.164,
+      "words": [
+        {
+          "word": "checks",
+          "start": 12.944,
+          "end": 13.284,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "its",
+          "start": 13.284,
+          "end": 13.504,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "local",
+          "start": 13.504,
+          "end": 13.804,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "memory",
+          "start": 13.804,
+          "end": 14.164,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "cache, then your",
+      "start": 14.164,
+      "end": 15.304,
+      "words": [
+        {
+          "word": "cache,",
+          "start": 14.164,
+          "end": 14.624,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "then",
+          "start": 14.924,
+          "end": 15.124,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "your",
+          "start": 15.124,
+          "end": 15.304,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "operating system cache.",
+      "start": 15.304,
+      "end": 16.444,
+      "words": [
+        {
+          "word": "operating",
+          "start": 15.304,
+          "end": 15.724,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "system",
+          "start": 15.724,
+          "end": 16.144,
+          "highlight": true,
+          "beat_id": "b03_browser_os_cache"
+        },
+        {
+          "word": "cache.",
+          "start": 16.144,
+          "end": 16.444,
+          "highlight": false,
+          "beat_id": "b03_browser_os_cache"
+        }
+      ]
+    },
+    {
+      "text": "If both miss,",
+      "start": 16.808,
+      "end": 17.448,
+      "words": [
+        {
+          "word": "If",
+          "start": 16.808,
+          "end": 16.928,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "both",
+          "start": 16.928,
+          "end": 17.128,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "miss,",
+          "start": 17.128,
+          "end": 17.448,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "the query jumps to",
+      "start": 17.888,
+      "end": 18.828,
+      "words": [
+        {
+          "word": "the",
+          "start": 17.888,
+          "end": 17.968,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "query",
+          "start": 17.968,
+          "end": 18.188,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "jumps",
+          "start": 18.188,
+          "end": 18.568,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "to",
+          "start": 18.568,
+          "end": 18.828,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "a Recursive Resolver",
+      "start": 18.828,
+      "end": 19.888,
+      "words": [
+        {
+          "word": "a",
+          "start": 18.828,
+          "end": 18.928,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "Recursive",
+          "start": 18.928,
+          "end": 19.368,
+          "highlight": true,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "Resolver",
+          "start": 19.368,
+          "end": 19.888,
+          "highlight": true,
+          "beat_id": "b04_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "like Cloudflare one",
+      "start": 19.888,
+      "end": 21.168,
+      "words": [
+        {
+          "word": "like",
+          "start": 19.888,
+          "end": 20.168,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "Cloudflare",
+          "start": 20.168,
+          "end": 20.848,
+          "highlight": true,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one",
+          "start": 20.848,
+          "end": 21.168,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "point one point one",
+      "start": 21.168,
+      "end": 22.268,
+      "words": [
+        {
+          "word": "point",
+          "start": 21.168,
+          "end": 21.448,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one",
+          "start": 21.448,
+          "end": 21.748,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "point",
+          "start": 21.748,
+          "end": 22.028,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one",
+          "start": 22.028,
+          "end": 22.268,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "point one.",
+      "start": 22.268,
+      "end": 22.808,
+      "words": [
+        {
+          "word": "point",
+          "start": 22.268,
+          "end": 22.548,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        },
+        {
+          "word": "one.",
+          "start": 22.548,
+          "end": 22.808,
+          "highlight": false,
+          "beat_id": "b04_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "That resolver starts at",
+      "start": 23.036,
+      "end": 24.136,
+      "words": [
+        {
+          "word": "That",
+          "start": 23.036,
+          "end": 23.176,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "resolver",
+          "start": 23.176,
+          "end": 23.656,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "starts",
+          "start": 23.656,
+          "end": 23.936,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "at",
+          "start": 23.936,
+          "end": 24.136,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "the top:",
+      "start": 24.136,
+      "end": 24.536,
+      "words": [
+        {
+          "word": "the",
+          "start": 24.136,
+          "end": 24.276,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "top:",
+          "start": 24.276,
+          "end": 24.536,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "one of thirteen Root",
+      "start": 25.016,
+      "end": 25.896,
+      "words": [
+        {
+          "word": "one",
+          "start": 25.016,
+          "end": 25.076,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "of",
+          "start": 25.076,
+          "end": 25.236,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "thirteen",
+          "start": 25.236,
+          "end": 25.636,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "Root",
+          "start": 25.636,
+          "end": 25.896,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "Server clusters",
+      "start": 25.896,
+      "end": 26.636,
+      "words": [
+        {
+          "word": "Server",
+          "start": 25.896,
+          "end": 26.256,
+          "highlight": true,
+          "beat_id": "b05_recursive_resolver"
+        },
+        {
+          "word": "clusters",
+          "start": 26.256,
+          "end": 26.636,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "worldwide.",
+      "start": 26.636,
+      "end": 27.156,
+      "words": [
+        {
+          "word": "worldwide.",
+          "start": 26.636,
+          "end": 27.156,
+          "highlight": false,
+          "beat_id": "b05_recursive_resolver"
+        }
+      ]
+    },
+    {
+      "text": "The Root Server doesn't",
+      "start": 27.591,
+      "end": 28.551,
+      "words": [
+        {
+          "word": "The",
+          "start": 27.591,
+          "end": 27.711,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "Root",
+          "start": 27.711,
+          "end": 27.831,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "Server",
+          "start": 27.831,
+          "end": 28.151,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "doesn't",
+          "start": 28.151,
+          "end": 28.551,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        }
+      ]
+    },
+    {
+      "text": "know the IP,",
+      "start": 28.551,
+      "end": 29.311,
+      "words": [
+        {
+          "word": "know",
+          "start": 28.551,
+          "end": 28.711,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "the",
+          "start": 28.711,
+          "end": 28.871,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "IP,",
+          "start": 28.871,
+          "end": 29.311,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        }
+      ]
+    },
+    {
+      "text": "so it points to",
+      "start": 29.671,
+      "end": 30.451,
+      "words": [
+        {
+          "word": "so",
+          "start": 29.671,
+          "end": 29.911,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "it",
+          "start": 29.911,
+          "end": 30.051,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "points",
+          "start": 30.051,
+          "end": 30.231,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "to",
+          "start": 30.231,
+          "end": 30.451,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        }
+      ]
+    },
+    {
+      "text": "the dot-com Top-Level",
+      "start": 30.451,
+      "end": 31.731,
+      "words": [
+        {
+          "word": "the",
+          "start": 30.451,
+          "end": 30.571,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "dot-com",
+          "start": 30.571,
+          "end": 31.068,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "Top-Level",
+          "start": 31.068,
+          "end": 31.731,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        }
+      ]
+    },
+    {
+      "text": "Domain server.",
+      "start": 31.731,
+      "end": 32.371,
+      "words": [
+        {
+          "word": "Domain",
+          "start": 31.731,
+          "end": 32.011,
+          "highlight": false,
+          "beat_id": "b06_root_server_points"
+        },
+        {
+          "word": "server.",
+          "start": 32.011,
+          "end": 32.371,
+          "highlight": true,
+          "beat_id": "b06_root_server_points"
+        }
+      ]
+    },
+    {
+      "text": "Next, the dot-com server",
+      "start": 32.728,
+      "end": 34.068,
+      "words": [
+        {
+          "word": "Next,",
+          "start": 32.728,
+          "end": 33.028,
+          "highlight": true,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "the",
+          "start": 33.168,
+          "end": 33.248,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "dot-com",
+          "start": 33.248,
+          "end": 33.728,
+          "highlight": true,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "server",
+          "start": 33.728,
+          "end": 34.068,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "replies with the",
+      "start": 34.068,
+      "end": 34.988,
+      "words": [
+        {
+          "word": "replies",
+          "start": 34.068,
+          "end": 34.568,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "with",
+          "start": 34.568,
+          "end": 34.848,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "the",
+          "start": 34.848,
+          "end": 34.988,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "website's Authoritative",
+      "start": 34.988,
+      "end": 36.108,
+      "words": [
+        {
+          "word": "website's",
+          "start": 34.988,
+          "end": 35.508,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "Authoritative",
+          "start": 35.508,
+          "end": 36.108,
+          "highlight": true,
+          "beat_id": "b07_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "Nameserver\u2014the final",
+      "start": 36.108,
+      "end": 37.588,
+      "words": [
+        {
+          "word": "Nameserver\u2014the",
+          "start": 36.108,
+          "end": 37.268,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "final",
+          "start": 37.268,
+          "end": 37.588,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "source of truth.",
+      "start": 37.588,
+      "end": 38.348,
+      "words": [
+        {
+          "word": "source",
+          "start": 37.588,
+          "end": 37.888,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "of",
+          "start": 37.888,
+          "end": 38.128,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        },
+        {
+          "word": "truth.",
+          "start": 38.128,
+          "end": 38.348,
+          "highlight": false,
+          "beat_id": "b07_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "That server hands back",
+      "start": 38.599,
+      "end": 39.579,
+      "words": [
+        {
+          "word": "That",
+          "start": 38.599,
+          "end": 38.739,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "server",
+          "start": 38.739,
+          "end": 38.979,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "hands",
+          "start": 38.979,
+          "end": 39.319,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "back",
+          "start": 39.319,
+          "end": 39.579,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "the exact A record",
+      "start": 39.579,
+      "end": 40.639,
+      "words": [
+        {
+          "word": "the",
+          "start": 39.579,
+          "end": 39.779,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "exact",
+          "start": 39.779,
+          "end": 40.159,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "A",
+          "start": 40.159,
+          "end": 40.459,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "record",
+          "start": 40.459,
+          "end": 40.639,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "IP address plus a",
+      "start": 40.639,
+      "end": 42.279,
+      "words": [
+        {
+          "word": "IP",
+          "start": 40.639,
+          "end": 41.119,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "address",
+          "start": 41.119,
+          "end": 41.519,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "plus",
+          "start": 41.519,
+          "end": 42.079,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "a",
+          "start": 42.079,
+          "end": 42.279,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "Time-to-Live counter",
+      "start": 42.279,
+      "end": 43.179,
+      "words": [
+        {
+          "word": "Time-to-Live",
+          "start": 42.279,
+          "end": 42.759,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "counter",
+          "start": 42.759,
+          "end": 43.179,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "called TTL.",
+      "start": 43.179,
+      "end": 43.859,
+      "words": [
+        {
+          "word": "called",
+          "start": 43.179,
+          "end": 43.519,
+          "highlight": false,
+          "beat_id": "b08_authoritative_name"
+        },
+        {
+          "word": "TTL.",
+          "start": 43.519,
+          "end": 43.859,
+          "highlight": true,
+          "beat_id": "b08_authoritative_name"
+        }
+      ]
+    },
+    {
+      "text": "Your resolver caches",
+      "start": 44.453,
+      "end": 45.334,
+      "words": [
+        {
+          "word": "Your",
+          "start": 44.453,
+          "end": 44.593,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "resolver",
+          "start": 44.593,
+          "end": 44.993,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "caches",
+          "start": 44.993,
+          "end": 45.334,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        }
+      ]
+    },
+    {
+      "text": "that answer for the",
+      "start": 45.334,
+      "end": 46.173,
+      "words": [
+        {
+          "word": "that",
+          "start": 45.334,
+          "end": 45.573,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "answer",
+          "start": 45.573,
+          "end": 45.813,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "for",
+          "start": 45.813,
+          "end": 46.073,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "the",
+          "start": 46.073,
+          "end": 46.173,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        }
+      ]
+    },
+    {
+      "text": "full TTL window,",
+      "start": 46.173,
+      "end": 47.293,
+      "words": [
+        {
+          "word": "full",
+          "start": 46.173,
+          "end": 46.373,
+          "highlight": false,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "TTL",
+          "start": 46.373,
+          "end": 46.853,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        },
+        {
+          "word": "window,",
+          "start": 46.853,
+          "end": 47.293,
+          "highlight": true,
+          "beat_id": "b09_ttl_caching_saves"
+        }
+      ]
+    },
+    {
+      "text": "so the next million",
+      "start": 47.598,
+      "end": 48.338,
+      "words": [
+        {
+          "word": "so",
+          "start": 47.598,
+          "end": 47.718,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "the",
+          "start": 47.718,
+          "end": 47.838,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "next",
+          "start": 47.838,
+          "end": 48.038,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "million",
+          "start": 48.038,
+          "end": 48.338,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        }
+      ]
+    },
+    {
+      "text": "requests skip the whole",
+      "start": 48.338,
+      "end": 49.478,
+      "words": [
+        {
+          "word": "requests",
+          "start": 48.338,
+          "end": 48.798,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "skip",
+          "start": 48.798,
+          "end": 49.118,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "the",
+          "start": 49.118,
+          "end": 49.258,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "whole",
+          "start": 49.258,
+          "end": 49.478,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        }
+      ]
+    },
+    {
+      "text": "trip and jump straight",
+      "start": 49.478,
+      "end": 50.878,
+      "words": [
+        {
+          "word": "trip",
+          "start": 49.478,
+          "end": 49.818,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "and",
+          "start": 49.818,
+          "end": 50.258,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "jump",
+          "start": 50.258,
+          "end": 50.498,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "straight",
+          "start": 50.498,
+          "end": 50.878,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        }
+      ]
+    },
+    {
+      "text": "into TCP and HTTPS.",
+      "start": 50.878,
+      "end": 52.798,
+      "words": [
+        {
+          "word": "into",
+          "start": 50.878,
+          "end": 51.138,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "TCP",
+          "start": 51.138,
+          "end": 51.618,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "and",
+          "start": 51.618,
+          "end": 52.238,
+          "highlight": false,
+          "beat_id": "b10_ttl_caching_saves"
+        },
+        {
+          "word": "HTTPS.",
+          "start": 52.238,
+          "end": 52.798,
+          "highlight": true,
+          "beat_id": "b10_ttl_caching_saves"
+        }
+      ]
+    },
+    {
+      "text": "Watch all four hops",
+      "start": 53.534,
+      "end": 54.534,
+      "words": [
+        {
+          "word": "Watch",
+          "start": 53.534,
+          "end": 53.754,
+          "highlight": true,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "all",
+          "start": 53.754,
+          "end": 54.014,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "four",
+          "start": 54.014,
+          "end": 54.274,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "hops",
+          "start": 54.274,
+          "end": 54.534,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        }
+      ]
+    },
+    {
+      "text": "live on your own",
+      "start": 54.534,
+      "end": 55.274,
+      "words": [
+        {
+          "word": "live",
+          "start": 54.534,
+          "end": 54.814,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "on",
+          "start": 54.814,
+          "end": 55.014,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "your",
+          "start": 55.014,
+          "end": 55.114,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "own",
+          "start": 55.114,
+          "end": 55.274,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        }
+      ]
+    },
+    {
+      "text": "machine with dig plus",
+      "start": 55.274,
+      "end": 56.554,
+      "words": [
+        {
+          "word": "machine",
+          "start": 55.274,
+          "end": 55.634,
+          "highlight": true,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "with",
+          "start": 55.634,
+          "end": 56.094,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "dig",
+          "start": 56.094,
+          "end": 56.274,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        },
+        {
+          "word": "plus",
+          "start": 56.274,
+          "end": 56.554,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        }
+      ]
+    },
+    {
+      "text": "trace.",
+      "start": 56.554,
+      "end": 56.874,
+      "words": [
+        {
+          "word": "trace.",
+          "start": 56.554,
+          "end": 56.874,
+          "highlight": false,
+          "beat_id": "b11_verify_the_live_ch"
+        }
+      ]
+    },
+    {
+      "text": "Follow our backend",
+      "start": 57.237,
+      "end": 58.157,
+      "words": [
+        {
+          "word": "Follow",
+          "start": 57.237,
+          "end": 57.517,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 57.517,
+          "end": 57.777,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "backend",
+          "start": 57.777,
+          "end": 58.157,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "architecture playlist",
+      "start": 58.157,
+      "end": 59.257,
+      "words": [
+        {
+          "word": "architecture",
+          "start": 58.157,
+          "end": 58.797,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "playlist",
+          "start": 58.797,
+          "end": 59.257,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "for Episode four on",
+      "start": 59.257,
+      "end": 60.857,
+      "words": [
+        {
+          "word": "for",
+          "start": 59.257,
+          "end": 59.597,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "Episode",
+          "start": 59.597,
+          "end": 59.937,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "four",
+          "start": 59.937,
+          "end": 60.377,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "on",
+          "start": 60.377,
+          "end": 60.857,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "TCP versus QUIC\u2014because",
+      "start": 60.857,
+      "end": 62.957,
+      "words": [
+        {
+          "word": "TCP",
+          "start": 60.857,
+          "end": 61.337,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "versus",
+          "start": 61.337,
+          "end": 61.857,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "QUIC\u2014because",
+          "start": 61.857,
+          "end": 62.957,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "every single time you",
+      "start": 62.957,
+      "end": 64.217,
+      "words": [
+        {
+          "word": "every",
+          "start": 62.957,
+          "end": 63.317,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "single",
+          "start": 63.317,
+          "end": 63.637,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "time",
+          "start": 63.637,
+          "end": 64.017,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "you",
+          "start": 64.017,
+          "end": 64.217,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "hit enter...",
+      "start": 64.217,
+      "end": 64.757,
+      "words": [
+        {
+          "word": "hit",
+          "start": 64.217,
+          "end": 64.377,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "enter...",
+          "start": 64.377,
+          "end": 64.757,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.3
+}

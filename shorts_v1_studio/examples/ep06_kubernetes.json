@@ -1,0 +1,35 @@
+{
+  "idea": "How Kubernetes Orchestrates Docker Containers",
+  "slug": "ep06_how_kubernetes_works",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "loop_ending": true,
+  "steps": [
+    "Docker runs containers; Kubernetes manages clusters of machines",
+    "Declarative YAML sets Desired State inside etcd",
+    "Control Plane Reconciliation Loop fixes crashed Pods automatically",
+    "Scheduler places Pods onto healthy Worker Nodes with free CPU/RAM",
+    "Kubernetes Services give unstable Pod IPs one stable load-balanced DNS",
+    "Verify self-healing live with kubectl get pods"
+  ],
+  "transcript": "Docker runs one container cleanly—so what happens when traffic spikes ten times at three A.M. or a whole server dies? That is why Kubernetes exists. Instead of manually starting containers on servers, you hand Kubernetes a simple YAML file describing your Desired State—say, five copies of your payments app. The Control Plane saves that goal inside etcd, its distributed database. Then a relentless Reconciliation Loop compares desired state against live reality every second. If one container crashes or a worker machine unplugs, the Scheduler immediately spins up a replacement Pod on a healthy node with free CPU and RAM. Because Pods come and go with changing IP addresses, a Kubernetes Service sits in front as an internal load balancer with one stable DNS name. Zero manual SSH, zero paging engineers at midnight—just automatic self-healing and zero-downtime rolling updates. Inspect live Pods and nodes yourself with kubectl get pods dash o wide. Next in our backend series: how those containers prove who you are—JWT versus Session Cookies. Because running apps in production starts when...",
+  "thumbnail": {
+    "badge": "EP 06 · KUBERNETES · DEVOPS",
+    "headline_lines": ["WHY", "K8S BEATS", "MANUAL OPS."],
+    "accent_line_index": 1,
+    "subheadline": "HOW KUBERNETES SELF-HEALS DOCKER PODS",
+    "top_card_text": "kubectl get pods -o wide",
+    "bottom_card_title": "RECONCILIATION LOOP",
+    "bottom_card_line1": "Desired State in etcd",
+    "bottom_card_line2": "AUTO-HEAL + ZERO DOWNTIME"
+  },
+  "tags": ["Kubernetes explained", "how Kubernetes works", "Docker vs Kubernetes", "Kubernetes architecture", "etcd", "Pods and Services", "kubectl", "DevOps", "cloud engineering"],
+  "hashtags": ["#Kubernetes", "#Docker", "#DevOps", "#CloudNative", "#SystemDesign"],
+  "citations": [
+    "Kubernetes Official Documentation — Cluster Architecture & Control Plane",
+    "CNCF Cloud Native Architecture — Declarative Reconciliation Pattern",
+    "etcd Distributed Key-Value Store (Raft Consensus)"
+  ]
+}

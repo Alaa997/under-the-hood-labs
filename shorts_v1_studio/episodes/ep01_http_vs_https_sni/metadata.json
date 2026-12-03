@@ -1,0 +1,131 @@
+{
+  "episode_id": "ep01_http_vs_https_sni",
+  "format": "short_9x16",
+  "duration_sec": 87.6125,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "transformative_originality": "First-principles technical script, bespoke Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "HTTPS Doesn't Hide Your Websites (What Your ISP Actually Sees)",
+    "Why Your ISP Still Sees Every Site You Visit on HTTPS (SNI & ECH)",
+    "HTTP vs HTTPS: The Two Cleartext Leaks Nobody Talks About",
+    "The Green Padlock Lies: How TLS SNI Exposes Your Domains (+ The Fix)",
+    "Stop Trusting HTTPS Alone \u2014 Fix DNS & SNI Leaks in 60 Seconds"
+  ],
+  "selected_title": "HTTPS Doesn't Hide Your Websites (What Your ISP Actually Sees)",
+  "description": "Most developers believe HTTPS completely hides the websites they visit from their ISP or Wi-Fi router. In reality, while TLS 1.3 encrypts your URL path, cookies, auth tokens, and payload, two pre-encryption mechanisms still broadcast every target domain name in plaintext: classic UDP Port 53 DNS and the TLS ClientHello Server Name Indication (SNI) extension.\n\nIn this breakdown, we trace the exact wire packets for HTTP vs. HTTPS, inspect a real TLS ClientHello SNI field, explain why multi-tenant cloud CDNs rely on SNI, and walk through the two modern protocol upgrades that close both leaks: DNS over HTTPS (DoH) and TLS 1.3 Encrypted Client Hello (ECH).\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The HTTPS Myth\n00:07 \u2014 Plain HTTP Exposure\n00:14 \u2014 What TLS 1.3 Protects\n00:26 \u2014 The Two Cleartext Leaks\n00:29 \u2014 Leak 1: Plaintext DNS\n00:36 \u2014 Leak 2: TLS SNI\n00:48 \u2014 Why SNI Exists\n00:55 \u2014 The Modern Fix\n00:57 \u2014 Upgrade 1: DNS over HTTPS\n01:03 \u2014 Upgrade 2: Encrypted Client Hello\n01:10 \u2014 How ECH Seals SNI\n01:17 \u2014 Verify It Live\n01:22 \u2014 Next Step & Full Lab\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Wireshark Packet Capture Lab & TLS 1.3 / ECH Architecture Cheat Sheet: [GitHub Repo Link]\n\u2022 Full Deep-Dive Playlist (Novice \u2192 Intermediate \u2192 Architect): Network Engineering & Security Series\n\u2022 Verify ECH live: curl --ech hard https://crypto.cloudflare.com/cdn-cgi/trace\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 RFC 8446 \u2014 The Transport Layer Security (TLS) Protocol Version 1.3\n\u2022 RFC 6066 \u2014 Transport Layer Security (TLS) Extensions: Server Name Indication (SNI)\n\u2022 RFC 8484 \u2014 DNS Queries over HTTPS (DoH)\n\u2022 RFC 9460 \u2014 Service Binding and Parameter Specification via the DNS (HTTPS RR)\n\u2022 draft-ietf-tls-esni \u2014 TLS Encrypted Client Hello (ECH)\n\n#HTTPS #TLS13 #NetworkSecurity #CyberSecurity #SoftwareEngineering #DevOps #WebSecurity #DNS #ECH",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The HTTPS Myth"
+    },
+    {
+      "timestamp": "00:07",
+      "start_sec": 7.15,
+      "title": "Plain HTTP Exposure"
+    },
+    {
+      "timestamp": "00:14",
+      "start_sec": 14.0,
+      "title": "What TLS 1.3 Protects"
+    },
+    {
+      "timestamp": "00:26",
+      "start_sec": 25.68,
+      "title": "The Two Cleartext Leaks"
+    },
+    {
+      "timestamp": "00:29",
+      "start_sec": 28.59,
+      "title": "Leak 1: Plaintext DNS"
+    },
+    {
+      "timestamp": "00:36",
+      "start_sec": 35.7,
+      "title": "Leak 2: TLS SNI"
+    },
+    {
+      "timestamp": "00:48",
+      "start_sec": 48.06,
+      "title": "Why SNI Exists"
+    },
+    {
+      "timestamp": "00:55",
+      "start_sec": 54.74,
+      "title": "The Modern Fix"
+    },
+    {
+      "timestamp": "00:57",
+      "start_sec": 57.31,
+      "title": "Upgrade 1: DNS over HTTPS"
+    },
+    {
+      "timestamp": "01:03",
+      "start_sec": 62.68,
+      "title": "Upgrade 2: Encrypted Client Hello"
+    },
+    {
+      "timestamp": "01:10",
+      "start_sec": 70.22,
+      "title": "How ECH Seals SNI"
+    },
+    {
+      "timestamp": "01:17",
+      "start_sec": 76.76,
+      "title": "Verify It Live"
+    },
+    {
+      "timestamp": "01:22",
+      "start_sec": 82.44,
+      "title": "Next Step & Full Lab"
+    }
+  ],
+  "tags": [
+    "HTTP vs HTTPS",
+    "HTTPS explained",
+    "TLS 1.3",
+    "Server Name Indication",
+    "TLS SNI leak",
+    "Encrypted Client Hello",
+    "TLS ECH",
+    "DNS over HTTPS",
+    "DoH",
+    "what can my ISP see",
+    "ClientHello packet",
+    "Wireshark HTTPS",
+    "network engineering",
+    "cybersecurity fundamentals",
+    "software architecture",
+    "backend engineering"
+  ],
+  "hashtags": [
+    "#HTTPS",
+    "#TLS13",
+    "#CyberSecurity",
+    "#SoftwareEngineering",
+    "#Networking"
+  ],
+  "playlist": {
+    "name": "Network Engineering & Security: Novice to Architect",
+    "tier": "Novice -> Intermediate",
+    "companion_long_form_bridge": "Ep 01 Long-Form Deep-Dive: Inside TLS 1.3 Handshakes, X.509 PKI, Wireshark Captures & ECH Deployment (35 min)"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\renders\\ep01_http_vs_https_sni_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\renders\\ep01_http_vs_https_sni_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\timeline.json"
+  },
+  "technical_citations": [
+    "RFC 8446 \u2014 The Transport Layer Security (TLS) Protocol Version 1.3",
+    "RFC 6066 \u2014 Transport Layer Security (TLS) Extensions: Server Name Indication (SNI)",
+    "RFC 8484 \u2014 DNS Queries over HTTPS (DoH)",
+    "RFC 9460 \u2014 Service Binding and Parameter Specification via the DNS (HTTPS RR)",
+    "draft-ietf-tls-esni \u2014 TLS Encrypted Client Hello (ECH)"
+  ]
+}

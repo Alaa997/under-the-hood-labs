@@ -1,0 +1,39 @@
+{
+  "video_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\renders\\ep03_how_dns_works_final.mp4",
+  "passed_all": true,
+  "checks": {
+    "resolution_ok": true,
+    "fps_ok": true,
+    "pix_fmt_ok": true,
+    "video_codec_ok": true,
+    "audio_codec_ok": true,
+    "audio_bitrate_ok": true,
+    "duration_monetizable_ok": true,
+    "loudness_target_ok": true
+  },
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "pix_fmt": "yuv420p",
+    "video_codec": "h264",
+    "video_bitrate_mbps": 4.82,
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_bitrate_kbps": 317.1,
+    "duration_sec": 64.917,
+    "integrated_lufs": -14.28,
+    "true_peak_dbtp": -1.14,
+    "loudness_range_lu": 2.8,
+    "file_size_mb": 39.87
+  },
+  "qa_frames": [
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\qa_frames\\qa_00_b01_the_hook.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\qa_frames\\qa_02_b03_browser_os_cache.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\qa_frames\\qa_03_b04_recursive_resolver.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\qa_frames\\qa_04_b05_recursive_resolver.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\qa_frames\\qa_06_b07_authoritative_name.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\qa_frames\\qa_08_b09_ttl_caching_saves.png",
+    "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\qa_frames\\qa_11_b12_takeaway_next_step.png"
+  ]
+}

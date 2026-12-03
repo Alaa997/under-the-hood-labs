@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep10_database_btree_indexes",
+  "idea": "How Database B-Tree Indexes Actually Work",
+  "format": "short_9x16",
+  "duration_sec": 73.0715,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "How Database B-Tree Indexes Actually Work",
+    "How Database B-Tree Indexes Actually Work \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand How Database B-Tree Indexes Actually Work (Visual Breakdown)",
+    "How Database B-Tree Indexes Actually Work Explained Visually in 73 Seconds",
+    "Stop Guessing How Database B-Tree Indexes Actually Work: The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "How Database B-Tree Indexes Actually Work",
+  "description": "Adding one database index makes a five-second SQL query finish in two milliseconds\u2014so why not index every single column? When Redis misses and your query hits PostgreSQL or MySQL on disk, an unindexed table forces a Sequential Scan:\n\nIn this visual architecture breakdown of How Database B-Tree Indexes Actually Work, we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:08 \u2014 Without an index, SQL\n00:21 \u2014 A B-Tree Index organizes\n00:23 \u2014 Searching 100 million rows\n00:34 \u2014 Leaf nodes point directly\n00:47 \u2014 The trade-off: every extra\n00:58 \u2014 Verify real Index Scan\n01:05 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for How Database B-Tree Indexes Actually Work: [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\u2022 Verify live in your terminal: `EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE email = 'dev@io';`\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 PostgreSQL Documentation \u2014 Index Types & B-Tree Internals\n\u2022 Lehman & Yao (1981) \u2014 Efficient Locking for Concurrent Operations on B-Trees\n\u2022 Marcus Winand \u2014 Use The Index, Luke: SQL Indexing & Tuning\n\n#SQL #Database #SystemDesign #PostgreSQL #SoftwareEngineering",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:08",
+      "start_sec": 8.15,
+      "title": "Without an index, SQL"
+    },
+    {
+      "timestamp": "00:21",
+      "start_sec": 21.19,
+      "title": "A B-Tree Index organizes"
+    },
+    {
+      "timestamp": "00:23",
+      "start_sec": 23.2,
+      "title": "Searching 100 million rows"
+    },
+    {
+      "timestamp": "00:34",
+      "start_sec": 33.53,
+      "title": "Leaf nodes point directly"
+    },
+    {
+      "timestamp": "00:47",
+      "start_sec": 46.83,
+      "title": "The trade-off: every extra"
+    },
+    {
+      "timestamp": "00:58",
+      "start_sec": 57.56,
+      "title": "Verify real Index Scan"
+    },
+    {
+      "timestamp": "01:05",
+      "start_sec": 65.05,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "database indexing explained",
+    "B-Tree index",
+    "SQL optimization",
+    "PostgreSQL EXPLAIN ANALYZE",
+    "system design",
+    "database internals",
+    "backend engineering",
+    "SQL",
+    "five-second",
+    "Adding",
+    "finish",
+    "PostgreSQL",
+    "Sequential",
+    "Scan",
+    "Redis",
+    "bottom"
+  ],
+  "hashtags": [
+    "#SQL",
+    "#Database",
+    "#SystemDesign",
+    "#PostgreSQL",
+    "#SoftwareEngineering"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for How Database B-Tree Indexes Actually Work"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\renders\\ep10_database_btree_indexes_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\renders\\ep10_database_btree_indexes_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\timeline.json"
+  },
+  "technical_citations": [
+    "PostgreSQL Documentation \u2014 Index Types & B-Tree Internals",
+    "Lehman & Yao (1981) \u2014 Efficient Locking for Concurrent Operations on B-Trees",
+    "Marcus Winand \u2014 Use The Index, Luke: SQL Indexing & Tuning"
+  ]
+}

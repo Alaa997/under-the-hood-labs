@@ -1,0 +1,514 @@
+{
+  "episode_id": "ep04_tcp_udp_quic",
+  "idea": "TCP vs UDP & Why HTTP/3 Uses QUIC",
+  "title": "TCP vs UDP & Why HTTP/3 Uses QUIC",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "RFC 9000 \u2014 QUIC: A UDP-Based Multiplexed and Secure Transport",
+    "RFC 9114 \u2014 HTTP/3 Specification",
+    "RFC 9293 \u2014 Transmission Control Protocol (TCP)"
+  ],
+  "thumbnail": {
+    "badge": "EP 04 \u00b7 TCP \u00b7 UDP \u00b7 HTTP/3",
+    "headline_lines": [
+      "WHY WEB",
+      "DROPPED",
+      "TCP."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "TCP vs UDP & QUIC (HTTP/3) EXPLAINED",
+    "top_card_text": "curl --http3 cloudflare.com",
+    "bottom_card_title": "QUIC OVER UDP :443",
+    "bottom_card_line1": "1-RTT TLS + Zero HOL Block",
+    "bottom_card_line2": "SURVIVES WI-FI -> 5G"
+  },
+  "custom_tags": [
+    "TCP vs UDP",
+    "HTTP/3 explained",
+    "QUIC protocol",
+    "Head of line blocking",
+    "TLS 1.3",
+    "network engineering",
+    "system design",
+    "backend engineering",
+    "web performance"
+  ],
+  "custom_hashtags": [
+    "#HTTP3",
+    "#QUIC",
+    "#Networking",
+    "#SystemDesign",
+    "#SoftwareEngineering"
+  ],
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Everyone learns that TCP is reliable and UDP is fast\u2014so why did the modern web replace TCP with UDP for H-T-T-P three?",
+      "caption_text": "Everyone learns that TCP is reliable and UDP is fast\u2014so why did the modern web replace TCP with UDP for HTTP/3?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTP/3",
+        "TCP",
+        "UDP",
+        "Everyone"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "tcp-vs-udp-why-http-3",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "TCP vs UDP &",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "HTTP/3 EXPOSED",
+        "stamp_text": "HOW HTTP/3 REALLY WORKS",
+        "trigger_word": "Everyone"
+      }
+    },
+    {
+      "id": "b02_tcp_3_way_handshak",
+      "arc": "agitation",
+      "chapter": "TCP 3-way handshake +",
+      "tts_text": "Once DNS hands back an IP, classic HTTPS over TCP needs a three-way handshake plus a separate TLS handshake before sending one byte of data.",
+      "caption_text": "Once DNS hands back an IP, classic HTTPS over TCP needs a three-way handshake plus a separate TLS handshake before sending one byte of data.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTPS",
+        "IP",
+        "DNS",
+        "TCP"
+      ],
+      "visual_data": {
+        "header_title": "TCP VS UDP \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 TCP 3-WAY HANDSHAKE +",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "TCP 3-way handshake + TLS adds",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "HTTPS",
+            "alert": true
+          },
+          {
+            "primary": "TCP Head-of-Line Blocking stalls",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "IP",
+            "alert": false
+          },
+          {
+            "primary": "UDP fires fast packets with zero",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "DNS",
+            "alert": false
+          },
+          {
+            "primary": "QUIC rebuilds reliability + TLS",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "TCP",
+            "alert": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03_tcp_3_way_handshak",
+      "arc": "agitation",
+      "chapter": "TCP 3-way handshake +",
+      "tts_text": "Worse, TCP suffers from Head-of-Line Blocking: if a single packet drops on weak mobile signal,",
+      "caption_text": "Worse, TCP suffers from Head-of-Line Blocking: if a single packet drops on weak mobile signal,",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Head-of-Line",
+        "TCP",
+        "Blocking",
+        "Worse"
+      ],
+      "visual_data": {
+        "header": "TCP 3-WAY HANDSHAKE + \u00b7 STACK ANATOMY",
+        "subtitle": "TCP VS UDP & \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "TCP 3-way handshake + TLS",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 02",
+            "val": "TCP Head-of-Line Blocking stalls",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "UDP fires fast packets with",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 04",
+            "val": "QUIC rebuilds reliability + TLS",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Independent streams & Connection",
+            "highlight": false
+          }
+        ],
+        "footer": "WORSE, TCP SUFFERS FROM"
+      }
+    },
+    {
+      "id": "b04_tcp_head_of_line_b",
+      "arc": "mechanism",
+      "chapter": "TCP Head-of-Line Blocking stalls",
+      "tts_text": "every other image and script stalls in line waiting for one retransmit.",
+      "caption_text": "every other image and script stalls in line waiting for one retransmit.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "script",
+        "stalls",
+        "waiting",
+        "retransmit"
+      ],
+      "visual_data": {
+        "header": "TCP HEAD-OF-LINE BLOCKING STALLS \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "SCRIPT",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "WAITING",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "STALLS",
+        "info_line1": "scope: script",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "script#1",
+          "stalls#2",
+          "waiting#3"
+        ]
+      }
+    },
+    {
+      "id": "b05_udp_fires_fast_pac",
+      "arc": "mechanism",
+      "chapter": "UDP fires fast packets",
+      "tts_text": "Raw UDP skips that queue, but drops packets with zero guarantees.",
+      "caption_text": "Raw UDP skips that queue, but drops packets with zero guarantees.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "UDP",
+        "packets",
+        "guarantees"
+      ],
+      "visual_data": {
+        "title": "UDP FIRES FAST PACKETS",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "UDP",
+            "before": "Naive assumption: heavy UDP overhead",
+            "after": "Actual: lightweight UDP primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "PACKETS",
+            "before": "Unconstrained packets access",
+            "after": "Scoped & enforced packets boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "GUARANTEES",
+            "before": "Full duplication per instance",
+            "after": "Shared guarantees with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b06_udp_fires_fast_pac",
+      "arc": "mechanism",
+      "chapter": "UDP fires fast packets",
+      "tts_text": "Enter Quick, the transport protocol powering H-T-T-P three.",
+      "caption_text": "Enter QUIC, the transport protocol powering HTTP/3.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "HTTP/3",
+        "QUIC",
+        "Enter",
+        "protocol"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "TCP VS UDP &",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "UDP FIRES FAST PACKETS",
+        "bottom_title": "HTTP/3 + QUIC",
+        "pills": [
+          "1. HTTP/3",
+          "2. QUIC"
+        ]
+      }
+    },
+    {
+      "id": "b07_quic_rebuilds_reli",
+      "arc": "mechanism",
+      "chapter": "QUIC rebuilds reliability +",
+      "tts_text": "Quick runs over UDP port four forty-three, merging transport setup and TLS one point three into a single one-round-trip handshake.",
+      "caption_text": "QUIC runs over UDP port four forty-three, merging transport setup and TLS one point three into a single one-round-trip handshake.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "QUIC",
+        "UDP",
+        "TLS",
+        "forty-three"
+      ],
+      "visual_data": {
+        "header": "QUIC REBUILDS RELIABILITY + \u00b7 STACK ANATOMY",
+        "subtitle": "TCP VS UDP & \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "TCP 3-way handshake + TLS",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "TCP Head-of-Line Blocking stalls",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "UDP fires fast packets with",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "QUIC rebuilds reliability + TLS",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Independent streams & Connection",
+            "highlight": false
+          }
+        ],
+        "footer": "QUIC RUNS OVER UDP PORT FOUR"
+      }
+    },
+    {
+      "id": "b08_independent_stream",
+      "arc": "payoff",
+      "chapter": "Independent streams & Connection",
+      "tts_text": "Every HTTP stream moves independently, so one lost packet never freezes the rest of your page.",
+      "caption_text": "Every HTTP stream moves independently, so one lost packet never freezes the rest of your page.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "HTTP",
+        "stream",
+        "packet",
+        "freezes"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 tcp_vs_udp_why_http_3_uses_q",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (TCP vs UDP &)",
+          "\u25bc Subsystem: HTTP",
+          "\u25bc Active Primitive: stream"
+        ],
+        "highlight_label": "HTTP: stream -> packet",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "HTTP",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "stream",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "packet",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "EVERY HTTP STREAM MOVES"
+      }
+    },
+    {
+      "id": "b09_independent_stream",
+      "arc": "payoff",
+      "chapter": "Independent streams & Connection",
+      "tts_text": "Even better, Quick tracks connections with a Connection ID instead of your IP address\u2014so switching from Wi-Fi to 5G never drops your call.",
+      "caption_text": "Even better, QUIC tracks connections with a Connection ID instead of your IP address\u2014so switching from Wi-Fi to 5G never drops your call.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "5G",
+        "QUIC",
+        "Wi-Fi",
+        "ID"
+      ],
+      "visual_data": {
+        "header": "INDEPENDENT STREAMS & CONNECTION \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "5G",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "QUIC",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: Wi-Fi",
+        "after_label": "UPGRADED: QUIC",
+        "badge_text": "5G -> OPTIMIZED"
+      }
+    },
+    {
+      "id": "b10_verify_live_http_3",
+      "arc": "payoff",
+      "chapter": "Verify live HTTP/3 QUIC",
+      "tts_text": "Verify H-T-T-P three live in your terminal with curl dash dash http3.",
+      "caption_text": "Verify HTTP/3 live in your terminal with curl dash dash http3.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "HTTP/3",
+        "http3",
+        "Verify",
+        "terminal"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 tcp_vs_udp_why_http",
+        "command": "curl --http3 -sI -w 'proto=%{http_version} tls=%{time_appconnect}s\\n' https://cloudflare.com",
+        "output_lines": [
+          {
+            "text": "HTTP/3 200  (QUIC over UDP :443)",
+            "highlight": false
+          },
+          {
+            "text": "handshake=1-RTT  (0-RTT on resume)",
+            "highlight": false
+          },
+          {
+            "text": "streams=MULTIPLEXED  (zero head-of-line blocking)",
+            "highlight": true
+          },
+          {
+            "text": "proto=3  tls=0.038s  [2.4x FASTER]",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: VERIFY LIVE HTTP/3 QUIC"
+      }
+    },
+    {
+      "id": "b11_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Next up in our backend series: what catches these packets first\u2014Reverse Proxies versus Load Balancers. Because in every system design interview...",
+      "caption_text": "Next up in our backend series: what catches these packets first\u2014Reverse Proxies versus Load Balancers. Because in every system design interview...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Reverse",
+        "Proxies",
+        "Balancers",
+        "Next"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "TCP vs UDP & Why \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for TCP vs UDP",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      }
+    }
+  ]
+}

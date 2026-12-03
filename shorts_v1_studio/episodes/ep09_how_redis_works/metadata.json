@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep09_how_redis_works",
+  "idea": "How Redis Makes Slow Apps 100x Faster",
+  "format": "short_9x16",
+  "duration_sec": 74.187,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "How Redis Makes Slow Apps 100x Faster",
+    "How Redis Makes Slow Apps 100x Faster \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand How Redis Makes Slow Apps 100x Faster (Visual Breakdown)",
+    "How Redis Makes Slow Apps 100x Faster Explained Visually in 74 Seconds",
+    "Stop Guessing How Redis Makes Slow Apps 100x Faster: The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "How Redis Makes Slow Apps 100x Faster",
+  "description": "Why can Redis answer a million requests a second on a single thread while your SQL database chokes at ten thousand? Even with fast gRPC services, hitting disk storage on every read will melt your database during traffic spikes.\n\nIn this visual architecture breakdown of How Redis Makes Slow Apps 100x Faster, we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:07 \u2014 Disk-backed SQL databases\n00:18 \u2014 Redis stores data directly\n00:25 \u2014 Single-threaded I/O Multiplexing\n00:31 \u2014 Cache-Aside pattern: check Redis\n00:59 \u2014 Built-in LRU eviction &\n01:04 \u2014 Measure sub-millisecond Redis\n01:12 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for How Redis Makes Slow Apps 100x Faster: [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 Redis Official Documentation \u2014 Redis Architecture, Eviction Policies & Persistence\n\u2022 Linux Kernel epoll(7) \u2014 I/O Event Notification Facility\n\u2022 Caching Strategies \u2014 Cache-Aside, Write-Through & TTL/LRU Eviction\n\n#Redis #Caching #SystemDesign #Backend #SoftwareEngineering",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:07",
+      "start_sec": 7.04,
+      "title": "Disk-backed SQL databases"
+    },
+    {
+      "timestamp": "00:18",
+      "start_sec": 17.6,
+      "title": "Redis stores data directly"
+    },
+    {
+      "timestamp": "00:25",
+      "start_sec": 25.41,
+      "title": "Single-threaded I/O Multiplexing"
+    },
+    {
+      "timestamp": "00:31",
+      "start_sec": 31.19,
+      "title": "Cache-Aside pattern: check Redis"
+    },
+    {
+      "timestamp": "00:59",
+      "start_sec": 59.41,
+      "title": "Built-in LRU eviction &"
+    },
+    {
+      "timestamp": "01:04",
+      "start_sec": 63.62,
+      "title": "Measure sub-millisecond Redis"
+    },
+    {
+      "timestamp": "01:12",
+      "start_sec": 71.89,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "Redis explained",
+    "how Redis works",
+    "in-memory caching",
+    "cache aside pattern",
+    "single threaded Redis",
+    "epoll event loop",
+    "system design",
+    "backend performance",
+    "SQL",
+    "Redis",
+    "answer",
+    "thread",
+    "during",
+    "spikes",
+    "hitting",
+    "storage"
+  ],
+  "hashtags": [
+    "#Redis",
+    "#Caching",
+    "#SystemDesign",
+    "#Backend",
+    "#SoftwareEngineering"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for How Redis Makes Slow Apps 100x Faster"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\renders\\ep09_how_redis_works_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\renders\\ep09_how_redis_works_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep09_how_redis_works\\timeline.json"
+  },
+  "technical_citations": [
+    "Redis Official Documentation \u2014 Redis Architecture, Eviction Policies & Persistence",
+    "Linux Kernel epoll(7) \u2014 I/O Event Notification Facility",
+    "Caching Strategies \u2014 Cache-Aside, Write-Through & TTL/LRU Eviction"
+  ]
+}

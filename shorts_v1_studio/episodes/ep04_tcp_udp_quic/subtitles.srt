@@ -1,0 +1,235 @@
+1
+00:00:00,120 --> 00:00:01,580
+Everyone learns that TCP
+
+2
+00:00:01,580 --> 00:00:03,500
+is reliable and UDP
+
+3
+00:00:03,500 --> 00:00:05,240
+is fast—so why did
+
+4
+00:00:05,240 --> 00:00:06,320
+the modern web replace
+
+5
+00:00:06,320 --> 00:00:08,420
+TCP with UDP for
+
+6
+00:00:08,420 --> 00:00:09,540
+HTTP/3?
+
+7
+00:00:09,799 --> 00:00:11,119
+Once DNS hands back
+
+8
+00:00:11,119 --> 00:00:11,779
+an IP,
+
+9
+00:00:12,459 --> 00:00:14,479
+classic HTTPS over TCP
+
+10
+00:00:14,479 --> 00:00:15,839
+needs a three-way
+
+11
+00:00:15,839 --> 00:00:17,039
+handshake plus a
+
+12
+00:00:17,039 --> 00:00:18,539
+separate TLS handshake
+
+13
+00:00:18,539 --> 00:00:19,999
+before sending one byte
+
+14
+00:00:19,999 --> 00:00:20,379
+of data.
+
+15
+00:00:20,689 --> 00:00:22,509
+Worse, TCP suffers from
+
+16
+00:00:22,509 --> 00:00:23,489
+Head-of-Line Blocking:
+
+17
+00:00:23,489 --> 00:00:24,809
+if a single packet
+
+18
+00:00:24,809 --> 00:00:26,069
+drops on weak mobile
+
+19
+00:00:26,069 --> 00:00:26,429
+signal,
+
+20
+00:00:26,770 --> 00:00:27,930
+every other image and
+
+21
+00:00:27,930 --> 00:00:29,050
+script stalls in line
+
+22
+00:00:29,050 --> 00:00:30,170
+waiting for one
+
+23
+00:00:30,170 --> 00:00:30,870
+retransmit.
+
+24
+00:00:31,042 --> 00:00:32,302
+Raw UDP skips that
+
+25
+00:00:32,302 --> 00:00:33,682
+queue, but drops packets
+
+26
+00:00:33,682 --> 00:00:34,842
+with zero guarantees.
+
+27
+00:00:35,339 --> 00:00:35,839
+Enter QUIC,
+
+28
+00:00:36,099 --> 00:00:37,179
+the transport protocol
+
+29
+00:00:37,179 --> 00:00:38,779
+powering HTTP/3.
+
+30
+00:00:39,033 --> 00:00:40,293
+QUIC runs over UDP
+
+31
+00:00:40,293 --> 00:00:41,673
+port four forty-three,
+
+32
+00:00:42,153 --> 00:00:43,353
+merging transport setup
+
+33
+00:00:43,353 --> 00:00:44,853
+and TLS one point
+
+34
+00:00:44,853 --> 00:00:46,213
+three into a single
+
+35
+00:00:46,213 --> 00:00:47,013
+one-round-trip
+
+36
+00:00:47,013 --> 00:00:47,413
+handshake.
+
+37
+00:00:47,841 --> 00:00:49,721
+Every HTTP stream moves
+
+38
+00:00:49,721 --> 00:00:51,281
+independently, so one
+
+39
+00:00:51,281 --> 00:00:52,301
+lost packet never
+
+40
+00:00:52,301 --> 00:00:53,341
+freezes the rest of
+
+41
+00:00:53,341 --> 00:00:53,681
+your page.
+
+42
+00:00:54,142 --> 00:00:54,722
+Even better,
+
+43
+00:00:55,122 --> 00:00:55,902
+QUIC tracks connections
+
+44
+00:00:55,902 --> 00:00:57,162
+with a Connection ID
+
+45
+00:00:57,162 --> 00:00:58,462
+instead of your IP
+
+46
+00:00:58,462 --> 00:00:59,802
+address—so switching
+
+47
+00:00:59,802 --> 00:01:01,422
+from Wi-Fi to 5G
+
+48
+00:01:01,422 --> 00:01:02,602
+never drops your call.
+
+49
+00:01:02,889 --> 00:01:05,129
+Verify HTTP/3 live in
+
+50
+00:01:05,129 --> 00:01:06,289
+your terminal with curl
+
+51
+00:01:06,289 --> 00:01:08,129
+dash dash http3.
+
+52
+00:01:08,357 --> 00:01:09,017
+Next up in our
+
+53
+00:01:09,017 --> 00:01:09,797
+backend series:
+
+54
+00:01:10,317 --> 00:01:11,197
+what catches these
+
+55
+00:01:11,197 --> 00:01:12,817
+packets first—Reverse
+
+56
+00:01:12,817 --> 00:01:13,977
+Proxies versus Load
+
+57
+00:01:13,977 --> 00:01:15,477
+Balancers. Because in
+
+58
+00:01:15,477 --> 00:01:16,597
+every system design
+
+59
+00:01:16,597 --> 00:01:17,177
+interview...

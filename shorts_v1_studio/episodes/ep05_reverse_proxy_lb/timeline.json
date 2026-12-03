@@ -1,0 +1,6254 @@
+{
+  "episode_id": "ep05_reverse_proxy_lb",
+  "idea": "Reverse Proxy vs Load Balancer (Nginx & Edge)",
+  "title": "Reverse Proxy vs Load Balancer (Nginx & Edge)",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "NGINX Official Documentation \u2014 HTTP Load Balancing & Reverse Proxy",
+    "RFC 9110 \u2014 HTTP Semantics (Intermediaries, Proxies & Gateways)",
+    "Envoy Proxy Architecture \u2014 L4/L7 Filter Chains & Active Health Checking"
+  ],
+  "thumbnail": {
+    "badge": "EP 05 \u00b7 NGINX \u00b7 SYSTEM DESIGN",
+    "headline_lines": [
+      "REVERSE",
+      "PROXY vs",
+      "LOAD BAL."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "WHAT INTERCEPTS EVERY REQUEST FIRST",
+    "top_card_text": "server: nginx/1.27 (edge)",
+    "bottom_card_title": "L4 vs L7 ROUTING",
+    "bottom_card_line1": "TLS Offload + Hidden IPs",
+    "bottom_card_line2": "AUTO HEALTH CHECKS"
+  },
+  "custom_tags": [
+    "reverse proxy vs load balancer",
+    "Nginx explained",
+    "Layer 4 vs Layer 7",
+    "TLS termination",
+    "system design interview",
+    "backend architecture",
+    "Cloudflare edge",
+    "DevOps"
+  ],
+  "custom_hashtags": [
+    "#SystemDesign",
+    "#Nginx",
+    "#Backend",
+    "#DevOps",
+    "#WebDev"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 66.2685,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Your browser almost never talks directly to your backend server.",
+      "caption_text": "Your browser almost never talks directly to your backend server.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "almost",
+        "server",
+        "browser",
+        "backend"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "reverse-proxy-vs-load",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "Reverse Proxy vs Load",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "ALMOST EXPOSED",
+        "stamp_text": "HOW ALMOST REALLY WORKS",
+        "trigger_word": "backend"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 3.5758,
+      "end_sec": 3.7158,
+      "speech_duration_sec": 3.4558,
+      "duration_sec": 3.5958,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.12,
+          "end": 0.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "browser",
+          "start": 0.28,
+          "end": 0.64,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "almost",
+          "start": 0.64,
+          "end": 1.04,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "never",
+          "start": 1.04,
+          "end": 1.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "talks",
+          "start": 1.54,
+          "end": 1.88,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "directly",
+          "start": 1.88,
+          "end": 2.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "to",
+          "start": 2.28,
+          "end": 2.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "your",
+          "start": 2.56,
+          "end": 2.72,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "backend",
+          "start": 2.72,
+          "end": 3.0,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "server.",
+          "start": 3.0,
+          "end": 3.38,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Your browser almost",
+          "start": 0.12,
+          "end": 1.04,
+          "words": [
+            {
+              "word": "Your",
+              "start": 0.12,
+              "end": 0.28,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "browser",
+              "start": 0.28,
+              "end": 0.64,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "almost",
+              "start": 0.64,
+              "end": 1.04,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "never talks directly to",
+          "start": 1.04,
+          "end": 2.56,
+          "words": [
+            {
+              "word": "never",
+              "start": 1.04,
+              "end": 1.54,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "talks",
+              "start": 1.54,
+              "end": 1.88,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "directly",
+              "start": 1.88,
+              "end": 2.28,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "to",
+              "start": 2.28,
+              "end": 2.56,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "your backend server.",
+          "start": 2.56,
+          "end": 3.38,
+          "words": [
+            {
+              "word": "your",
+              "start": 2.56,
+              "end": 2.72,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "backend",
+              "start": 2.72,
+              "end": 3.0,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "server.",
+              "start": 3.0,
+              "end": 3.38,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_forward_proxy_hide",
+      "arc": "agitation",
+      "chapter": "Forward Proxy hides the",
+      "tts_text": "Here is what intercepts every single HTTP and Quick request first.",
+      "caption_text": "Here is what intercepts every single HTTP and QUIC request first.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTP",
+        "QUIC",
+        "request",
+        "intercepts"
+      ],
+      "visual_data": {
+        "header_title": "REVERSE PROXY VS \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 FORWARD PROXY HIDES THE",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Forward Proxy hides the client;",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "HTTP",
+            "alert": true
+          },
+          {
+            "primary": "Reverse Proxy handles TLS",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "QUIC",
+            "alert": false
+          },
+          {
+            "primary": "Load Balancer distributes traffic",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "REQUEST",
+            "alert": false
+          },
+          {
+            "primary": "Layer 4 vs Layer 7 smart",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "INTERCEPTS",
+            "alert": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b02_forward_proxy_hide.wav",
+      "start_sec": 3.7158,
+      "speech_end_sec": 7.8849,
+      "end_sec": 8.0249,
+      "speech_duration_sec": 4.1691,
+      "duration_sec": 4.3091,
+      "words": [
+        {
+          "word": "Here",
+          "start": 3.716,
+          "end": 3.916,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "is",
+          "start": 3.916,
+          "end": 4.076,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "what",
+          "start": 4.076,
+          "end": 4.256,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "intercepts",
+          "start": 4.256,
+          "end": 4.856,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "every",
+          "start": 4.856,
+          "end": 5.056,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "single",
+          "start": 5.056,
+          "end": 5.436,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "HTTP",
+          "start": 5.436,
+          "end": 6.096,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "and",
+          "start": 6.096,
+          "end": 6.736,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "QUIC",
+          "start": 6.736,
+          "end": 6.956,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "request",
+          "start": 6.956,
+          "end": 7.296,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "first.",
+          "start": 7.296,
+          "end": 7.656,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Here is what intercepts",
+          "start": 3.716,
+          "end": 4.856,
+          "words": [
+            {
+              "word": "Here",
+              "start": 3.716,
+              "end": 3.916,
+              "highlight": false,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "is",
+              "start": 3.916,
+              "end": 4.076,
+              "highlight": false,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "what",
+              "start": 4.076,
+              "end": 4.256,
+              "highlight": false,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "intercepts",
+              "start": 4.256,
+              "end": 4.856,
+              "highlight": true,
+              "beat_id": "b02_forward_proxy_hide"
+            }
+          ]
+        },
+        {
+          "text": "every single HTTP and",
+          "start": 4.856,
+          "end": 6.736,
+          "words": [
+            {
+              "word": "every",
+              "start": 4.856,
+              "end": 5.056,
+              "highlight": false,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "single",
+              "start": 5.056,
+              "end": 5.436,
+              "highlight": false,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "HTTP",
+              "start": 5.436,
+              "end": 6.096,
+              "highlight": true,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "and",
+              "start": 6.096,
+              "end": 6.736,
+              "highlight": false,
+              "beat_id": "b02_forward_proxy_hide"
+            }
+          ]
+        },
+        {
+          "text": "QUIC request first.",
+          "start": 6.736,
+          "end": 7.656,
+          "words": [
+            {
+              "word": "QUIC",
+              "start": 6.736,
+              "end": 6.956,
+              "highlight": true,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "request",
+              "start": 6.956,
+              "end": 7.296,
+              "highlight": true,
+              "beat_id": "b02_forward_proxy_hide"
+            },
+            {
+              "word": "first.",
+              "start": 7.296,
+              "end": 7.656,
+              "highlight": false,
+              "beat_id": "b02_forward_proxy_hide"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_forward_proxy_hide",
+      "arc": "agitation",
+      "chapter": "Forward Proxy hides the",
+      "tts_text": "A Forward Proxy sits in front of users to hide the client\u2014think VPNs or office firewalls.",
+      "caption_text": "A Forward Proxy sits in front of users to hide the client\u2014think VPNs or office firewalls.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Forward",
+        "VPNs",
+        "Proxy",
+        "client"
+      ],
+      "visual_data": {
+        "header": "FORWARD PROXY HIDES THE \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "FORWARD",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "PROXY",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "VPNS",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "Forward -> VPNs",
+          "proc: VPNs",
+          "out: Proxy"
+        ]
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b03_forward_proxy_hide.wav",
+      "start_sec": 8.0249,
+      "speech_end_sec": 13.66,
+      "end_sec": 13.8,
+      "speech_duration_sec": 5.6351,
+      "duration_sec": 5.7751,
+      "words": [
+        {
+          "word": "A",
+          "start": 8.025,
+          "end": 8.145,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "Forward",
+          "start": 8.145,
+          "end": 8.525,
+          "highlight": true,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "Proxy",
+          "start": 8.525,
+          "end": 8.905,
+          "highlight": true,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "sits",
+          "start": 8.905,
+          "end": 9.205,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "in",
+          "start": 9.205,
+          "end": 9.465,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "front",
+          "start": 9.465,
+          "end": 9.585,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "of",
+          "start": 9.585,
+          "end": 9.765,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "users",
+          "start": 9.765,
+          "end": 9.945,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "to",
+          "start": 9.945,
+          "end": 10.245,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "hide",
+          "start": 10.245,
+          "end": 10.445,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "the",
+          "start": 10.445,
+          "end": 10.625,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "client\u2014think",
+          "start": 10.625,
+          "end": 11.585,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "VPNs",
+          "start": 11.585,
+          "end": 12.365,
+          "highlight": true,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "or",
+          "start": 12.365,
+          "end": 12.525,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "office",
+          "start": 12.525,
+          "end": 12.905,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "firewalls.",
+          "start": 12.905,
+          "end": 13.445,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "A Forward Proxy sits",
+          "start": 8.025,
+          "end": 9.205,
+          "words": [
+            {
+              "word": "A",
+              "start": 8.025,
+              "end": 8.145,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "Forward",
+              "start": 8.145,
+              "end": 8.525,
+              "highlight": true,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "Proxy",
+              "start": 8.525,
+              "end": 8.905,
+              "highlight": true,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "sits",
+              "start": 8.905,
+              "end": 9.205,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            }
+          ]
+        },
+        {
+          "text": "in front of users",
+          "start": 9.205,
+          "end": 9.945,
+          "words": [
+            {
+              "word": "in",
+              "start": 9.205,
+              "end": 9.465,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "front",
+              "start": 9.465,
+              "end": 9.585,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "of",
+              "start": 9.585,
+              "end": 9.765,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "users",
+              "start": 9.765,
+              "end": 9.945,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            }
+          ]
+        },
+        {
+          "text": "to hide the client\u2014think",
+          "start": 9.945,
+          "end": 11.585,
+          "words": [
+            {
+              "word": "to",
+              "start": 9.945,
+              "end": 10.245,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "hide",
+              "start": 10.245,
+              "end": 10.445,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "the",
+              "start": 10.445,
+              "end": 10.625,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "client\u2014think",
+              "start": 10.625,
+              "end": 11.585,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            }
+          ]
+        },
+        {
+          "text": "VPNs or office",
+          "start": 11.585,
+          "end": 12.905,
+          "words": [
+            {
+              "word": "VPNs",
+              "start": 11.585,
+              "end": 12.365,
+              "highlight": true,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "or",
+              "start": 12.365,
+              "end": 12.525,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            },
+            {
+              "word": "office",
+              "start": 12.525,
+              "end": 12.905,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            }
+          ]
+        },
+        {
+          "text": "firewalls.",
+          "start": 12.905,
+          "end": 13.445,
+          "words": [
+            {
+              "word": "firewalls.",
+              "start": 12.905,
+              "end": 13.445,
+              "highlight": false,
+              "beat_id": "b03_forward_proxy_hide"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_reverse_proxy_hand",
+      "arc": "agitation",
+      "chapter": "Reverse Proxy handles TLS",
+      "tts_text": "Flip it around and you get a Reverse Proxy like Engine-X or Cloudflare sitting in front of your servers.",
+      "caption_text": "Flip it around and you get a Reverse Proxy like Nginx or Cloudflare sitting in front of your servers.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Reverse",
+        "Cloudflare",
+        "Flip",
+        "Proxy"
+      ],
+      "visual_data": {
+        "header": "REVERSE PROXY HANDLES TLS \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "REVERSE",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "FLIP",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "CLOUDFLARE",
+        "info_line1": "scope: Reverse",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "Reverse#1",
+          "Cloudflare#2",
+          "Flip#3"
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b04_reverse_proxy_hand.wav",
+      "start_sec": 13.8,
+      "speech_end_sec": 19.6512,
+      "end_sec": 19.7912,
+      "speech_duration_sec": 5.8512,
+      "duration_sec": 5.9912,
+      "words": [
+        {
+          "word": "Flip",
+          "start": 13.8,
+          "end": 13.98,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "it",
+          "start": 13.98,
+          "end": 14.14,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "around",
+          "start": 14.14,
+          "end": 14.52,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "and",
+          "start": 14.52,
+          "end": 15.0,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "you",
+          "start": 15.0,
+          "end": 15.1,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "get",
+          "start": 15.1,
+          "end": 15.24,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "a",
+          "start": 15.24,
+          "end": 15.34,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "Reverse",
+          "start": 15.34,
+          "end": 15.7,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "Proxy",
+          "start": 15.7,
+          "end": 16.18,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "like",
+          "start": 16.18,
+          "end": 16.54,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "Nginx",
+          "start": 16.54,
+          "end": 17.02,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "or",
+          "start": 17.02,
+          "end": 17.44,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "Cloudflare",
+          "start": 17.44,
+          "end": 18.12,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "sitting",
+          "start": 18.12,
+          "end": 18.48,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "in",
+          "start": 18.48,
+          "end": 18.72,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "front",
+          "start": 18.72,
+          "end": 18.84,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "of",
+          "start": 18.84,
+          "end": 18.96,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "your",
+          "start": 18.96,
+          "end": 19.08,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "servers.",
+          "start": 19.08,
+          "end": 19.38,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Flip it around and",
+          "start": 13.8,
+          "end": 15.0,
+          "words": [
+            {
+              "word": "Flip",
+              "start": 13.8,
+              "end": 13.98,
+              "highlight": true,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "it",
+              "start": 13.98,
+              "end": 14.14,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "around",
+              "start": 14.14,
+              "end": 14.52,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "and",
+              "start": 14.52,
+              "end": 15.0,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "you get a Reverse",
+          "start": 15.0,
+          "end": 15.7,
+          "words": [
+            {
+              "word": "you",
+              "start": 15.0,
+              "end": 15.1,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "get",
+              "start": 15.1,
+              "end": 15.24,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "a",
+              "start": 15.24,
+              "end": 15.34,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "Reverse",
+              "start": 15.34,
+              "end": 15.7,
+              "highlight": true,
+              "beat_id": "b04_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "Proxy like Nginx or",
+          "start": 15.7,
+          "end": 17.44,
+          "words": [
+            {
+              "word": "Proxy",
+              "start": 15.7,
+              "end": 16.18,
+              "highlight": true,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "like",
+              "start": 16.18,
+              "end": 16.54,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "Nginx",
+              "start": 16.54,
+              "end": 17.02,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "or",
+              "start": 17.02,
+              "end": 17.44,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "Cloudflare sitting in",
+          "start": 17.44,
+          "end": 18.72,
+          "words": [
+            {
+              "word": "Cloudflare",
+              "start": 17.44,
+              "end": 18.12,
+              "highlight": true,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "sitting",
+              "start": 18.12,
+              "end": 18.48,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "in",
+              "start": 18.48,
+              "end": 18.72,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "front of your servers.",
+          "start": 18.72,
+          "end": 19.38,
+          "words": [
+            {
+              "word": "front",
+              "start": 18.72,
+              "end": 18.84,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "of",
+              "start": 18.84,
+              "end": 18.96,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "your",
+              "start": 18.96,
+              "end": 19.08,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            },
+            {
+              "word": "servers.",
+              "start": 19.08,
+              "end": 19.38,
+              "highlight": false,
+              "beat_id": "b04_reverse_proxy_hand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_reverse_proxy_hand",
+      "arc": "mechanism",
+      "chapter": "Reverse Proxy handles TLS",
+      "tts_text": "Even with just one backend server, a Reverse Proxy terminates heavy TLS encryption, compresses responses, serves cached static files,",
+      "caption_text": "Even with just one backend server, a Reverse Proxy terminates heavy TLS encryption, compresses responses, serves cached static files,",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "TLS",
+        "Reverse",
+        "Proxy",
+        "server"
+      ],
+      "visual_data": {
+        "title": "REVERSE PROXY HANDLES TLS",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "TLS",
+            "before": "Naive assumption: heavy TLS overhead",
+            "after": "Actual: lightweight TLS primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "REVERSE",
+            "before": "Unconstrained Reverse access",
+            "after": "Scoped & enforced Reverse boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "PROXY",
+            "before": "Full duplication per instance",
+            "after": "Shared Proxy with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b05_reverse_proxy_hand.wav",
+      "start_sec": 19.7912,
+      "speech_end_sec": 28.7613,
+      "end_sec": 28.9013,
+      "speech_duration_sec": 8.9701,
+      "duration_sec": 9.1101,
+      "words": [
+        {
+          "word": "Even",
+          "start": 19.791,
+          "end": 20.031,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "with",
+          "start": 20.031,
+          "end": 20.251,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "just",
+          "start": 20.251,
+          "end": 20.491,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "one",
+          "start": 20.491,
+          "end": 20.811,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "backend",
+          "start": 20.811,
+          "end": 21.211,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "server,",
+          "start": 21.211,
+          "end": 21.731,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "a",
+          "start": 22.211,
+          "end": 22.271,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "Reverse",
+          "start": 22.271,
+          "end": 22.611,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "Proxy",
+          "start": 22.611,
+          "end": 23.071,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "terminates",
+          "start": 23.071,
+          "end": 23.691,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "heavy",
+          "start": 23.691,
+          "end": 23.971,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "TLS",
+          "start": 23.971,
+          "end": 24.531,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "encryption,",
+          "start": 24.531,
+          "end": 25.131,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "compresses",
+          "start": 25.531,
+          "end": 25.971,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "responses,",
+          "start": 25.971,
+          "end": 26.551,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "serves",
+          "start": 26.951,
+          "end": 27.371,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "cached",
+          "start": 27.371,
+          "end": 27.691,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "static",
+          "start": 27.691,
+          "end": 28.111,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "files,",
+          "start": 28.111,
+          "end": 28.491,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Even with just one",
+          "start": 19.791,
+          "end": 20.811,
+          "words": [
+            {
+              "word": "Even",
+              "start": 19.791,
+              "end": 20.031,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "with",
+              "start": 20.031,
+              "end": 20.251,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "just",
+              "start": 20.251,
+              "end": 20.491,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "one",
+              "start": 20.491,
+              "end": 20.811,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "backend server,",
+          "start": 20.811,
+          "end": 21.731,
+          "words": [
+            {
+              "word": "backend",
+              "start": 20.811,
+              "end": 21.211,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "server,",
+              "start": 21.211,
+              "end": 21.731,
+              "highlight": true,
+              "beat_id": "b05_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "a Reverse Proxy",
+          "start": 22.211,
+          "end": 23.071,
+          "words": [
+            {
+              "word": "a",
+              "start": 22.211,
+              "end": 22.271,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "Reverse",
+              "start": 22.271,
+              "end": 22.611,
+              "highlight": true,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "Proxy",
+              "start": 22.611,
+              "end": 23.071,
+              "highlight": true,
+              "beat_id": "b05_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "terminates heavy TLS",
+          "start": 23.071,
+          "end": 24.531,
+          "words": [
+            {
+              "word": "terminates",
+              "start": 23.071,
+              "end": 23.691,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "heavy",
+              "start": 23.691,
+              "end": 23.971,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "TLS",
+              "start": 23.971,
+              "end": 24.531,
+              "highlight": true,
+              "beat_id": "b05_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "encryption, compresses",
+          "start": 24.531,
+          "end": 25.971,
+          "words": [
+            {
+              "word": "encryption,",
+              "start": 24.531,
+              "end": 25.131,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "compresses",
+              "start": 25.531,
+              "end": 25.971,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "responses, serves cached",
+          "start": 25.971,
+          "end": 27.691,
+          "words": [
+            {
+              "word": "responses,",
+              "start": 25.971,
+              "end": 26.551,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "serves",
+              "start": 26.951,
+              "end": 27.371,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "cached",
+              "start": 27.371,
+              "end": 27.691,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            }
+          ]
+        },
+        {
+          "text": "static files,",
+          "start": 27.691,
+          "end": 28.491,
+          "words": [
+            {
+              "word": "static",
+              "start": 27.691,
+              "end": 28.111,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            },
+            {
+              "word": "files,",
+              "start": 28.111,
+              "end": 28.491,
+              "highlight": false,
+              "beat_id": "b05_reverse_proxy_hand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_load_balancer_dist",
+      "arc": "mechanism",
+      "chapter": "Load Balancer distributes traffic",
+      "tts_text": "and hides your real internal IP from attackers.",
+      "caption_text": "and hides your real internal IP from attackers.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "IP",
+        "internal",
+        "attackers"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "REVERSE PROXY VS LOAD",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "LOAD BALANCER DISTRIBUTES TRAFFIC",
+        "bottom_title": "IP + INTERNAL",
+        "pills": [
+          "1. IP",
+          "2. internal"
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b06_load_balancer_dist.wav",
+      "start_sec": 28.9013,
+      "speech_end_sec": 31.5033,
+      "end_sec": 31.6433,
+      "speech_duration_sec": 2.602,
+      "duration_sec": 2.742,
+      "words": [
+        {
+          "word": "and",
+          "start": 28.901,
+          "end": 29.001,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "hides",
+          "start": 29.001,
+          "end": 29.301,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "your",
+          "start": 29.301,
+          "end": 29.481,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "real",
+          "start": 29.481,
+          "end": 29.801,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "internal",
+          "start": 29.801,
+          "end": 30.221,
+          "highlight": true,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "IP",
+          "start": 30.221,
+          "end": 30.641,
+          "highlight": true,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "from",
+          "start": 30.641,
+          "end": 30.901,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "attackers.",
+          "start": 30.901,
+          "end": 31.161,
+          "highlight": true,
+          "beat_id": "b06_load_balancer_dist"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "and hides your real",
+          "start": 28.901,
+          "end": 29.801,
+          "words": [
+            {
+              "word": "and",
+              "start": 28.901,
+              "end": 29.001,
+              "highlight": false,
+              "beat_id": "b06_load_balancer_dist"
+            },
+            {
+              "word": "hides",
+              "start": 29.001,
+              "end": 29.301,
+              "highlight": false,
+              "beat_id": "b06_load_balancer_dist"
+            },
+            {
+              "word": "your",
+              "start": 29.301,
+              "end": 29.481,
+              "highlight": false,
+              "beat_id": "b06_load_balancer_dist"
+            },
+            {
+              "word": "real",
+              "start": 29.481,
+              "end": 29.801,
+              "highlight": false,
+              "beat_id": "b06_load_balancer_dist"
+            }
+          ]
+        },
+        {
+          "text": "internal IP from",
+          "start": 29.801,
+          "end": 30.901,
+          "words": [
+            {
+              "word": "internal",
+              "start": 29.801,
+              "end": 30.221,
+              "highlight": true,
+              "beat_id": "b06_load_balancer_dist"
+            },
+            {
+              "word": "IP",
+              "start": 30.221,
+              "end": 30.641,
+              "highlight": true,
+              "beat_id": "b06_load_balancer_dist"
+            },
+            {
+              "word": "from",
+              "start": 30.641,
+              "end": 30.901,
+              "highlight": false,
+              "beat_id": "b06_load_balancer_dist"
+            }
+          ]
+        },
+        {
+          "text": "attackers.",
+          "start": 30.901,
+          "end": 31.161,
+          "words": [
+            {
+              "word": "attackers.",
+              "start": 30.901,
+              "end": 31.161,
+              "highlight": true,
+              "beat_id": "b06_load_balancer_dist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_layer_4_vs_layer",
+      "arc": "mechanism",
+      "chapter": "Layer 4 vs Layer",
+      "tts_text": "Now scale to ten Docker containers and add a Load Balancer.",
+      "caption_text": "Now scale to ten Docker containers and add a Load Balancer.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Docker",
+        "Balancer",
+        "Load",
+        "containers"
+      ],
+      "visual_data": {
+        "header": "LAYER 4 VS LAYER \u00b7 STACK ANATOMY",
+        "subtitle": "REVERSE PROXY VS LOAD \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Forward Proxy hides the client;",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Reverse Proxy handles TLS",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Load Balancer distributes traffic",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Layer 4 vs Layer 7",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Health checks automatically cut",
+            "highlight": false
+          }
+        ],
+        "footer": "NOW SCALE TO TEN DOCKER CONTAINERS"
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b07_layer_4_vs_layer.wav",
+      "start_sec": 31.6433,
+      "speech_end_sec": 35.1462,
+      "end_sec": 35.2862,
+      "speech_duration_sec": 3.5029,
+      "duration_sec": 3.6429,
+      "words": [
+        {
+          "word": "Now",
+          "start": 31.643,
+          "end": 31.823,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "scale",
+          "start": 31.823,
+          "end": 32.123,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "to",
+          "start": 32.123,
+          "end": 32.323,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "ten",
+          "start": 32.323,
+          "end": 32.563,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "Docker",
+          "start": 32.563,
+          "end": 32.903,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "containers",
+          "start": 32.903,
+          "end": 33.383,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "and",
+          "start": 33.383,
+          "end": 33.963,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "add",
+          "start": 33.963,
+          "end": 34.183,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "a",
+          "start": 34.183,
+          "end": 34.323,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "Load",
+          "start": 34.323,
+          "end": 34.523,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "Balancer.",
+          "start": 34.523,
+          "end": 34.983,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Now scale to ten",
+          "start": 31.643,
+          "end": 32.563,
+          "words": [
+            {
+              "word": "Now",
+              "start": 31.643,
+              "end": 31.823,
+              "highlight": false,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "scale",
+              "start": 31.823,
+              "end": 32.123,
+              "highlight": false,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "to",
+              "start": 32.123,
+              "end": 32.323,
+              "highlight": false,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "ten",
+              "start": 32.323,
+              "end": 32.563,
+              "highlight": false,
+              "beat_id": "b07_layer_4_vs_layer"
+            }
+          ]
+        },
+        {
+          "text": "Docker containers and",
+          "start": 32.563,
+          "end": 33.963,
+          "words": [
+            {
+              "word": "Docker",
+              "start": 32.563,
+              "end": 32.903,
+              "highlight": true,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "containers",
+              "start": 32.903,
+              "end": 33.383,
+              "highlight": true,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "and",
+              "start": 33.383,
+              "end": 33.963,
+              "highlight": false,
+              "beat_id": "b07_layer_4_vs_layer"
+            }
+          ]
+        },
+        {
+          "text": "add a Load Balancer.",
+          "start": 33.963,
+          "end": 34.983,
+          "words": [
+            {
+              "word": "add",
+              "start": 33.963,
+              "end": 34.183,
+              "highlight": false,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "a",
+              "start": 34.183,
+              "end": 34.323,
+              "highlight": false,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "Load",
+              "start": 34.323,
+              "end": 34.523,
+              "highlight": true,
+              "beat_id": "b07_layer_4_vs_layer"
+            },
+            {
+              "word": "Balancer.",
+              "start": 34.523,
+              "end": 34.983,
+              "highlight": true,
+              "beat_id": "b07_layer_4_vs_layer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_layer_4_vs_layer",
+      "arc": "mechanism",
+      "chapter": "Layer 4 vs Layer",
+      "tts_text": "A Layer four Load Balancer forwards raw TCP packets at blazing speed,",
+      "caption_text": "A Layer four Load Balancer forwards raw TCP packets at blazing speed,",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "TCP",
+        "Balancer",
+        "Load",
+        "Layer"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 reverse_proxy_vs_load_balanc",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (Reverse Proxy vs Load)",
+          "\u25bc Subsystem: TCP",
+          "\u25bc Active Primitive: Balancer"
+        ],
+        "highlight_label": "TCP: Balancer -> Load",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "TCP",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "Balancer",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "Load",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "A LAYER FOUR LOAD BALANCER"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b08_layer_4_vs_layer.wav",
+      "start_sec": 35.2862,
+      "speech_end_sec": 39.7648,
+      "end_sec": 39.9048,
+      "speech_duration_sec": 4.4786,
+      "duration_sec": 4.6186,
+      "words": [
+        {
+          "word": "A",
+          "start": 35.286,
+          "end": 35.426,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "Layer",
+          "start": 35.426,
+          "end": 35.586,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "four",
+          "start": 35.586,
+          "end": 35.906,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "Load",
+          "start": 35.906,
+          "end": 36.206,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "Balancer",
+          "start": 36.206,
+          "end": 36.666,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "forwards",
+          "start": 36.666,
+          "end": 37.146,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "raw",
+          "start": 37.146,
+          "end": 37.746,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "TCP",
+          "start": 37.746,
+          "end": 38.206,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "packets",
+          "start": 38.206,
+          "end": 38.726,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "at",
+          "start": 38.726,
+          "end": 38.926,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "blazing",
+          "start": 38.926,
+          "end": 39.246,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "speed,",
+          "start": 39.246,
+          "end": 39.606,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "A Layer four Load",
+          "start": 35.286,
+          "end": 36.206,
+          "words": [
+            {
+              "word": "A",
+              "start": 35.286,
+              "end": 35.426,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "Layer",
+              "start": 35.426,
+              "end": 35.586,
+              "highlight": true,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "four",
+              "start": 35.586,
+              "end": 35.906,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "Load",
+              "start": 35.906,
+              "end": 36.206,
+              "highlight": true,
+              "beat_id": "b08_layer_4_vs_layer"
+            }
+          ]
+        },
+        {
+          "text": "Balancer forwards raw",
+          "start": 36.206,
+          "end": 37.746,
+          "words": [
+            {
+              "word": "Balancer",
+              "start": 36.206,
+              "end": 36.666,
+              "highlight": true,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "forwards",
+              "start": 36.666,
+              "end": 37.146,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "raw",
+              "start": 37.146,
+              "end": 37.746,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            }
+          ]
+        },
+        {
+          "text": "TCP packets at blazing",
+          "start": 37.746,
+          "end": 39.246,
+          "words": [
+            {
+              "word": "TCP",
+              "start": 37.746,
+              "end": 38.206,
+              "highlight": true,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "packets",
+              "start": 38.206,
+              "end": 38.726,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "at",
+              "start": 38.726,
+              "end": 38.926,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            },
+            {
+              "word": "blazing",
+              "start": 38.926,
+              "end": 39.246,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            }
+          ]
+        },
+        {
+          "text": "speed,",
+          "start": 39.246,
+          "end": 39.606,
+          "words": [
+            {
+              "word": "speed,",
+              "start": 39.246,
+              "end": 39.606,
+              "highlight": false,
+              "beat_id": "b08_layer_4_vs_layer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_health_checks_auto",
+      "arc": "payoff",
+      "chapter": "Health checks automatically cut",
+      "tts_text": "while a Layer seven Load Balancer inspects HTTP paths and headers\u2014routing slash api to one pool and slash images to another.",
+      "caption_text": "while a Layer seven Load Balancer inspects HTTP paths and headers\u2014routing slash api to one pool and slash images to another.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTP",
+        "Balancer",
+        "Load",
+        "Layer"
+      ],
+      "visual_data": {
+        "header": "HEALTH CHECKS AUTOMATICALLY CUT \u00b7 TOPOLOGY",
+        "root_title": "HTTP",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA BALANCER",
+        "children": [
+          {
+            "title": "Balancer",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Load",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Layer",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b09_health_checks_auto.wav",
+      "start_sec": 39.9048,
+      "speech_end_sec": 48.4317,
+      "end_sec": 48.5717,
+      "speech_duration_sec": 8.5269,
+      "duration_sec": 8.6669,
+      "words": [
+        {
+          "word": "while",
+          "start": 39.905,
+          "end": 40.005,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "a",
+          "start": 40.005,
+          "end": 40.125,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "Layer",
+          "start": 40.125,
+          "end": 40.265,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "seven",
+          "start": 40.265,
+          "end": 40.705,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "Load",
+          "start": 40.705,
+          "end": 40.965,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "Balancer",
+          "start": 40.965,
+          "end": 41.525,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "inspects",
+          "start": 41.525,
+          "end": 42.265,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "HTTP",
+          "start": 42.265,
+          "end": 42.745,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "paths",
+          "start": 42.745,
+          "end": 43.265,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "and",
+          "start": 43.265,
+          "end": 43.485,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "headers\u2014routing",
+          "start": 43.485,
+          "end": 44.625,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "slash",
+          "start": 44.625,
+          "end": 44.985,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "api",
+          "start": 44.985,
+          "end": 45.525,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "to",
+          "start": 45.525,
+          "end": 45.945,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "one",
+          "start": 45.945,
+          "end": 46.145,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "pool",
+          "start": 46.145,
+          "end": 46.505,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "and",
+          "start": 46.505,
+          "end": 46.985,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "slash",
+          "start": 46.985,
+          "end": 47.305,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "images",
+          "start": 47.305,
+          "end": 47.625,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "to",
+          "start": 47.625,
+          "end": 48.005,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "another.",
+          "start": 48.005,
+          "end": 48.265,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "while a Layer seven",
+          "start": 39.905,
+          "end": 40.705,
+          "words": [
+            {
+              "word": "while",
+              "start": 39.905,
+              "end": 40.005,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "a",
+              "start": 40.005,
+              "end": 40.125,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "Layer",
+              "start": 40.125,
+              "end": 40.265,
+              "highlight": true,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "seven",
+              "start": 40.265,
+              "end": 40.705,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "Load Balancer inspects",
+          "start": 40.705,
+          "end": 42.265,
+          "words": [
+            {
+              "word": "Load",
+              "start": 40.705,
+              "end": 40.965,
+              "highlight": true,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "Balancer",
+              "start": 40.965,
+              "end": 41.525,
+              "highlight": true,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "inspects",
+              "start": 41.525,
+              "end": 42.265,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "HTTP paths and",
+          "start": 42.265,
+          "end": 43.485,
+          "words": [
+            {
+              "word": "HTTP",
+              "start": 42.265,
+              "end": 42.745,
+              "highlight": true,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "paths",
+              "start": 42.745,
+              "end": 43.265,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "and",
+              "start": 43.265,
+              "end": 43.485,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "headers\u2014routing slash",
+          "start": 43.485,
+          "end": 44.985,
+          "words": [
+            {
+              "word": "headers\u2014routing",
+              "start": 43.485,
+              "end": 44.625,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "slash",
+              "start": 44.625,
+              "end": 44.985,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "api to one pool",
+          "start": 44.985,
+          "end": 46.505,
+          "words": [
+            {
+              "word": "api",
+              "start": 44.985,
+              "end": 45.525,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "to",
+              "start": 45.525,
+              "end": 45.945,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "one",
+              "start": 45.945,
+              "end": 46.145,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "pool",
+              "start": 46.145,
+              "end": 46.505,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "and slash images to",
+          "start": 46.505,
+          "end": 48.005,
+          "words": [
+            {
+              "word": "and",
+              "start": 46.505,
+              "end": 46.985,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "slash",
+              "start": 46.985,
+              "end": 47.305,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "images",
+              "start": 47.305,
+              "end": 47.625,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            },
+            {
+              "word": "to",
+              "start": 47.625,
+              "end": 48.005,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "another.",
+          "start": 48.005,
+          "end": 48.265,
+          "words": [
+            {
+              "word": "another.",
+              "start": 48.005,
+              "end": 48.265,
+              "highlight": false,
+              "beat_id": "b09_health_checks_auto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_health_checks_auto",
+      "arc": "payoff",
+      "chapter": "Health checks automatically cut",
+      "tts_text": "Behind the scenes, constant health checks ping every server so crashed nodes drop out automatically with zero downtime.",
+      "caption_text": "Behind the scenes, constant health checks ping every server so crashed nodes drop out automatically with zero downtime.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "steps_roadmap",
+      "visual_template": "steps_roadmap",
+      "sfx": "success_chime",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Behind",
+        "scenes",
+        "health",
+        "checks"
+      ],
+      "visual_data": {
+        "eyebrow": "CORE ARCHITECTURE BREAKDOWN",
+        "title": "3 KEY PILLARS",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Forward Proxy hides the client;",
+            "sub": "Forward Proxy hides the client; Reverse Proxy hides you...",
+            "accent": "emerald"
+          },
+          {
+            "num": "02",
+            "title": "Reverse Proxy handles TLS",
+            "sub": "Reverse Proxy handles TLS termination, caching & compre...",
+            "accent": "violet"
+          },
+          {
+            "num": "03",
+            "title": "Load Balancer distributes traffic",
+            "sub": "Load Balancer distributes traffic across healthy Docker...",
+            "accent": "cyan"
+          }
+        ]
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b10_health_checks_auto.wav",
+      "start_sec": 48.5717,
+      "speech_end_sec": 55.2476,
+      "end_sec": 55.3876,
+      "speech_duration_sec": 6.6759,
+      "duration_sec": 6.8159,
+      "words": [
+        {
+          "word": "Behind",
+          "start": 48.572,
+          "end": 48.792,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "the",
+          "start": 48.792,
+          "end": 48.932,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "scenes,",
+          "start": 48.932,
+          "end": 49.372,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "constant",
+          "start": 49.912,
+          "end": 50.092,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "health",
+          "start": 50.092,
+          "end": 50.412,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "checks",
+          "start": 50.412,
+          "end": 50.712,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "ping",
+          "start": 50.712,
+          "end": 50.992,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "every",
+          "start": 50.992,
+          "end": 51.312,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "server",
+          "start": 51.312,
+          "end": 51.672,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "so",
+          "start": 51.672,
+          "end": 51.932,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "crashed",
+          "start": 51.932,
+          "end": 52.252,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "nodes",
+          "start": 52.252,
+          "end": 52.752,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "drop",
+          "start": 52.752,
+          "end": 53.012,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "out",
+          "start": 53.012,
+          "end": 53.252,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "automatically",
+          "start": 53.252,
+          "end": 53.792,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "with",
+          "start": 53.792,
+          "end": 54.212,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "zero",
+          "start": 54.212,
+          "end": 54.592,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "downtime.",
+          "start": 54.592,
+          "end": 54.972,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Behind the scenes,",
+          "start": 48.572,
+          "end": 49.372,
+          "words": [
+            {
+              "word": "Behind",
+              "start": 48.572,
+              "end": 48.792,
+              "highlight": true,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "the",
+              "start": 48.792,
+              "end": 48.932,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "scenes,",
+              "start": 48.932,
+              "end": 49.372,
+              "highlight": true,
+              "beat_id": "b10_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "constant health checks",
+          "start": 49.912,
+          "end": 50.712,
+          "words": [
+            {
+              "word": "constant",
+              "start": 49.912,
+              "end": 50.092,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "health",
+              "start": 50.092,
+              "end": 50.412,
+              "highlight": true,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "checks",
+              "start": 50.412,
+              "end": 50.712,
+              "highlight": true,
+              "beat_id": "b10_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "ping every server so",
+          "start": 50.712,
+          "end": 51.932,
+          "words": [
+            {
+              "word": "ping",
+              "start": 50.712,
+              "end": 50.992,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "every",
+              "start": 50.992,
+              "end": 51.312,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "server",
+              "start": 51.312,
+              "end": 51.672,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "so",
+              "start": 51.672,
+              "end": 51.932,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "crashed nodes drop out",
+          "start": 51.932,
+          "end": 53.252,
+          "words": [
+            {
+              "word": "crashed",
+              "start": 51.932,
+              "end": 52.252,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "nodes",
+              "start": 52.252,
+              "end": 52.752,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "drop",
+              "start": 52.752,
+              "end": 53.012,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "out",
+              "start": 53.012,
+              "end": 53.252,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "automatically with zero",
+          "start": 53.252,
+          "end": 54.592,
+          "words": [
+            {
+              "word": "automatically",
+              "start": 53.252,
+              "end": 53.792,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "with",
+              "start": 53.792,
+              "end": 54.212,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            },
+            {
+              "word": "zero",
+              "start": 54.212,
+              "end": 54.592,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            }
+          ]
+        },
+        {
+          "text": "downtime.",
+          "start": 54.592,
+          "end": 54.972,
+          "words": [
+            {
+              "word": "downtime.",
+              "start": 54.592,
+              "end": 54.972,
+              "highlight": false,
+              "beat_id": "b10_health_checks_auto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11_inspect_live_edge",
+      "arc": "payoff",
+      "chapter": "Inspect live edge proxy",
+      "tts_text": "Inspect live reverse proxy headers yourself with curl dash I.",
+      "caption_text": "Inspect live reverse proxy headers yourself with curl dash I.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Inspect",
+        "reverse",
+        "headers"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 reverse_proxy_vs_loa",
+        "command": "curl -sI https://app.example.com | grep -iE 'server|x-upstream|via'",
+        "output_lines": [
+          {
+            "text": "server: nginx/1.27 (Reverse Proxy Edge)",
+            "highlight": false
+          },
+          {
+            "text": "x-upstream-pool: backend-node-02:8080",
+            "highlight": false
+          },
+          {
+            "text": "x-cache-status: HIT  (TLS terminated at edge)",
+            "highlight": true
+          },
+          {
+            "text": "backend_ip=HIDDEN  health=3/3 UP",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: INSPECT LIVE EDGE PROXY"
+      },
+      "index": 10,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b11_inspect_live_edge.wav",
+      "start_sec": 55.3876,
+      "speech_end_sec": 58.8966,
+      "end_sec": 59.0366,
+      "speech_duration_sec": 3.509,
+      "duration_sec": 3.649,
+      "words": [
+        {
+          "word": "Inspect",
+          "start": 55.388,
+          "end": 55.728,
+          "highlight": true,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "live",
+          "start": 55.728,
+          "end": 56.088,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "reverse",
+          "start": 56.088,
+          "end": 56.468,
+          "highlight": true,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "proxy",
+          "start": 56.468,
+          "end": 56.968,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "headers",
+          "start": 56.968,
+          "end": 57.228,
+          "highlight": true,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "yourself",
+          "start": 57.228,
+          "end": 57.628,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "with",
+          "start": 57.628,
+          "end": 57.928,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "curl",
+          "start": 57.928,
+          "end": 58.228,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "dash",
+          "start": 58.228,
+          "end": 58.468,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "I.",
+          "start": 58.468,
+          "end": 58.808,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Inspect live reverse",
+          "start": 55.388,
+          "end": 56.468,
+          "words": [
+            {
+              "word": "Inspect",
+              "start": 55.388,
+              "end": 55.728,
+              "highlight": true,
+              "beat_id": "b11_inspect_live_edge"
+            },
+            {
+              "word": "live",
+              "start": 55.728,
+              "end": 56.088,
+              "highlight": false,
+              "beat_id": "b11_inspect_live_edge"
+            },
+            {
+              "word": "reverse",
+              "start": 56.088,
+              "end": 56.468,
+              "highlight": true,
+              "beat_id": "b11_inspect_live_edge"
+            }
+          ]
+        },
+        {
+          "text": "proxy headers yourself",
+          "start": 56.468,
+          "end": 57.628,
+          "words": [
+            {
+              "word": "proxy",
+              "start": 56.468,
+              "end": 56.968,
+              "highlight": false,
+              "beat_id": "b11_inspect_live_edge"
+            },
+            {
+              "word": "headers",
+              "start": 56.968,
+              "end": 57.228,
+              "highlight": true,
+              "beat_id": "b11_inspect_live_edge"
+            },
+            {
+              "word": "yourself",
+              "start": 57.228,
+              "end": 57.628,
+              "highlight": false,
+              "beat_id": "b11_inspect_live_edge"
+            }
+          ]
+        },
+        {
+          "text": "with curl dash I.",
+          "start": 57.628,
+          "end": 58.808,
+          "words": [
+            {
+              "word": "with",
+              "start": 57.628,
+              "end": 57.928,
+              "highlight": false,
+              "beat_id": "b11_inspect_live_edge"
+            },
+            {
+              "word": "curl",
+              "start": 57.928,
+              "end": 58.228,
+              "highlight": false,
+              "beat_id": "b11_inspect_live_edge"
+            },
+            {
+              "word": "dash",
+              "start": 58.228,
+              "end": 58.468,
+              "highlight": false,
+              "beat_id": "b11_inspect_live_edge"
+            },
+            {
+              "word": "I.",
+              "start": 58.468,
+              "end": 58.808,
+              "highlight": false,
+              "beat_id": "b11_inspect_live_edge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Follow the series for Episode six: how Kubernetes scales those containers automatically\u2014because on the modern internet...",
+      "caption_text": "Follow the series for Episode six: how Kubernetes scales those containers automatically\u2014because on the modern internet...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Follow",
+        "Episode",
+        "Kubernetes",
+        "series"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "Reverse Proxy vs Load Balancer \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for Reverse Proxy vs",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 11,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\beats\\b12_takeaway_next_step.wav",
+      "start_sec": 59.0366,
+      "speech_end_sec": 66.1285,
+      "end_sec": 66.2685,
+      "speech_duration_sec": 7.0919,
+      "duration_sec": 7.2319,
+      "words": [
+        {
+          "word": "Follow",
+          "start": 59.037,
+          "end": 59.297,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "the",
+          "start": 59.297,
+          "end": 59.497,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "series",
+          "start": 59.497,
+          "end": 59.777,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "for",
+          "start": 59.777,
+          "end": 60.077,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "Episode",
+          "start": 60.077,
+          "end": 60.437,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "six:",
+          "start": 60.437,
+          "end": 60.837,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "how",
+          "start": 60.837,
+          "end": 61.537,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "Kubernetes",
+          "start": 61.537,
+          "end": 62.257,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "scales",
+          "start": 62.257,
+          "end": 62.557,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "those",
+          "start": 62.557,
+          "end": 62.937,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "containers",
+          "start": 62.937,
+          "end": 63.417,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "automatically\u2014because",
+          "start": 63.417,
+          "end": 64.877,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "on",
+          "start": 64.877,
+          "end": 65.157,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "the",
+          "start": 65.157,
+          "end": 65.297,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "modern",
+          "start": 65.297,
+          "end": 65.577,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "internet...",
+          "start": 65.577,
+          "end": 66.097,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Follow the series for",
+          "start": 59.037,
+          "end": 60.077,
+          "words": [
+            {
+              "word": "Follow",
+              "start": 59.037,
+              "end": 59.297,
+              "highlight": true,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "the",
+              "start": 59.297,
+              "end": 59.497,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "series",
+              "start": 59.497,
+              "end": 59.777,
+              "highlight": true,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "for",
+              "start": 59.777,
+              "end": 60.077,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "Episode six:",
+          "start": 60.077,
+          "end": 60.837,
+          "words": [
+            {
+              "word": "Episode",
+              "start": 60.077,
+              "end": 60.437,
+              "highlight": true,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "six:",
+              "start": 60.437,
+              "end": 60.837,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "how Kubernetes scales",
+          "start": 60.837,
+          "end": 62.557,
+          "words": [
+            {
+              "word": "how",
+              "start": 60.837,
+              "end": 61.537,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "Kubernetes",
+              "start": 61.537,
+              "end": 62.257,
+              "highlight": true,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "scales",
+              "start": 62.257,
+              "end": 62.557,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "those containers",
+          "start": 62.557,
+          "end": 63.417,
+          "words": [
+            {
+              "word": "those",
+              "start": 62.557,
+              "end": 62.937,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "containers",
+              "start": 62.937,
+              "end": 63.417,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "automatically\u2014because on",
+          "start": 63.417,
+          "end": 65.157,
+          "words": [
+            {
+              "word": "automatically\u2014because",
+              "start": 63.417,
+              "end": 64.877,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "on",
+              "start": 64.877,
+              "end": 65.157,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "the modern internet...",
+          "start": 65.157,
+          "end": 66.097,
+          "words": [
+            {
+              "word": "the",
+              "start": 65.157,
+              "end": 65.297,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "modern",
+              "start": 65.297,
+              "end": 65.577,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            },
+            {
+              "word": "internet...",
+              "start": 65.577,
+              "end": 66.097,
+              "highlight": false,
+              "beat_id": "b12_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 3976,
+  "words": [
+    {
+      "word": "Your",
+      "start": 0.12,
+      "end": 0.28,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "browser",
+      "start": 0.28,
+      "end": 0.64,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "almost",
+      "start": 0.64,
+      "end": 1.04,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "never",
+      "start": 1.04,
+      "end": 1.54,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "talks",
+      "start": 1.54,
+      "end": 1.88,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "directly",
+      "start": 1.88,
+      "end": 2.28,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "to",
+      "start": 2.28,
+      "end": 2.56,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "your",
+      "start": 2.56,
+      "end": 2.72,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "backend",
+      "start": 2.72,
+      "end": 3.0,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "server.",
+      "start": 3.0,
+      "end": 3.38,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Here",
+      "start": 3.716,
+      "end": 3.916,
+      "highlight": false,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "is",
+      "start": 3.916,
+      "end": 4.076,
+      "highlight": false,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "what",
+      "start": 4.076,
+      "end": 4.256,
+      "highlight": false,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "intercepts",
+      "start": 4.256,
+      "end": 4.856,
+      "highlight": true,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "every",
+      "start": 4.856,
+      "end": 5.056,
+      "highlight": false,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "single",
+      "start": 5.056,
+      "end": 5.436,
+      "highlight": false,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "HTTP",
+      "start": 5.436,
+      "end": 6.096,
+      "highlight": true,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "and",
+      "start": 6.096,
+      "end": 6.736,
+      "highlight": false,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "QUIC",
+      "start": 6.736,
+      "end": 6.956,
+      "highlight": true,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "request",
+      "start": 6.956,
+      "end": 7.296,
+      "highlight": true,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "first.",
+      "start": 7.296,
+      "end": 7.656,
+      "highlight": false,
+      "beat_id": "b02_forward_proxy_hide"
+    },
+    {
+      "word": "A",
+      "start": 8.025,
+      "end": 8.145,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "Forward",
+      "start": 8.145,
+      "end": 8.525,
+      "highlight": true,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "Proxy",
+      "start": 8.525,
+      "end": 8.905,
+      "highlight": true,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "sits",
+      "start": 8.905,
+      "end": 9.205,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "in",
+      "start": 9.205,
+      "end": 9.465,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "front",
+      "start": 9.465,
+      "end": 9.585,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "of",
+      "start": 9.585,
+      "end": 9.765,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "users",
+      "start": 9.765,
+      "end": 9.945,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "to",
+      "start": 9.945,
+      "end": 10.245,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "hide",
+      "start": 10.245,
+      "end": 10.445,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "the",
+      "start": 10.445,
+      "end": 10.625,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "client\u2014think",
+      "start": 10.625,
+      "end": 11.585,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "VPNs",
+      "start": 11.585,
+      "end": 12.365,
+      "highlight": true,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "or",
+      "start": 12.365,
+      "end": 12.525,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "office",
+      "start": 12.525,
+      "end": 12.905,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "firewalls.",
+      "start": 12.905,
+      "end": 13.445,
+      "highlight": false,
+      "beat_id": "b03_forward_proxy_hide"
+    },
+    {
+      "word": "Flip",
+      "start": 13.8,
+      "end": 13.98,
+      "highlight": true,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "it",
+      "start": 13.98,
+      "end": 14.14,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "around",
+      "start": 14.14,
+      "end": 14.52,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "and",
+      "start": 14.52,
+      "end": 15.0,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "you",
+      "start": 15.0,
+      "end": 15.1,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "get",
+      "start": 15.1,
+      "end": 15.24,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "a",
+      "start": 15.24,
+      "end": 15.34,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "Reverse",
+      "start": 15.34,
+      "end": 15.7,
+      "highlight": true,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "Proxy",
+      "start": 15.7,
+      "end": 16.18,
+      "highlight": true,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "like",
+      "start": 16.18,
+      "end": 16.54,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "Nginx",
+      "start": 16.54,
+      "end": 17.02,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "or",
+      "start": 17.02,
+      "end": 17.44,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "Cloudflare",
+      "start": 17.44,
+      "end": 18.12,
+      "highlight": true,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "sitting",
+      "start": 18.12,
+      "end": 18.48,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "in",
+      "start": 18.48,
+      "end": 18.72,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "front",
+      "start": 18.72,
+      "end": 18.84,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "of",
+      "start": 18.84,
+      "end": 18.96,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "your",
+      "start": 18.96,
+      "end": 19.08,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "servers.",
+      "start": 19.08,
+      "end": 19.38,
+      "highlight": false,
+      "beat_id": "b04_reverse_proxy_hand"
+    },
+    {
+      "word": "Even",
+      "start": 19.791,
+      "end": 20.031,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "with",
+      "start": 20.031,
+      "end": 20.251,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "just",
+      "start": 20.251,
+      "end": 20.491,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "one",
+      "start": 20.491,
+      "end": 20.811,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "backend",
+      "start": 20.811,
+      "end": 21.211,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "server,",
+      "start": 21.211,
+      "end": 21.731,
+      "highlight": true,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "a",
+      "start": 22.211,
+      "end": 22.271,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "Reverse",
+      "start": 22.271,
+      "end": 22.611,
+      "highlight": true,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "Proxy",
+      "start": 22.611,
+      "end": 23.071,
+      "highlight": true,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "terminates",
+      "start": 23.071,
+      "end": 23.691,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "heavy",
+      "start": 23.691,
+      "end": 23.971,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "TLS",
+      "start": 23.971,
+      "end": 24.531,
+      "highlight": true,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "encryption,",
+      "start": 24.531,
+      "end": 25.131,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "compresses",
+      "start": 25.531,
+      "end": 25.971,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "responses,",
+      "start": 25.971,
+      "end": 26.551,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "serves",
+      "start": 26.951,
+      "end": 27.371,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "cached",
+      "start": 27.371,
+      "end": 27.691,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "static",
+      "start": 27.691,
+      "end": 28.111,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "files,",
+      "start": 28.111,
+      "end": 28.491,
+      "highlight": false,
+      "beat_id": "b05_reverse_proxy_hand"
+    },
+    {
+      "word": "and",
+      "start": 28.901,
+      "end": 29.001,
+      "highlight": false,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "hides",
+      "start": 29.001,
+      "end": 29.301,
+      "highlight": false,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "your",
+      "start": 29.301,
+      "end": 29.481,
+      "highlight": false,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "real",
+      "start": 29.481,
+      "end": 29.801,
+      "highlight": false,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "internal",
+      "start": 29.801,
+      "end": 30.221,
+      "highlight": true,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "IP",
+      "start": 30.221,
+      "end": 30.641,
+      "highlight": true,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "from",
+      "start": 30.641,
+      "end": 30.901,
+      "highlight": false,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "attackers.",
+      "start": 30.901,
+      "end": 31.161,
+      "highlight": true,
+      "beat_id": "b06_load_balancer_dist"
+    },
+    {
+      "word": "Now",
+      "start": 31.643,
+      "end": 31.823,
+      "highlight": false,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "scale",
+      "start": 31.823,
+      "end": 32.123,
+      "highlight": false,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "to",
+      "start": 32.123,
+      "end": 32.323,
+      "highlight": false,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "ten",
+      "start": 32.323,
+      "end": 32.563,
+      "highlight": false,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "Docker",
+      "start": 32.563,
+      "end": 32.903,
+      "highlight": true,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "containers",
+      "start": 32.903,
+      "end": 33.383,
+      "highlight": true,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "and",
+      "start": 33.383,
+      "end": 33.963,
+      "highlight": false,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "add",
+      "start": 33.963,
+      "end": 34.183,
+      "highlight": false,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "a",
+      "start": 34.183,
+      "end": 34.323,
+      "highlight": false,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "Load",
+      "start": 34.323,
+      "end": 34.523,
+      "highlight": true,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "Balancer.",
+      "start": 34.523,
+      "end": 34.983,
+      "highlight": true,
+      "beat_id": "b07_layer_4_vs_layer"
+    },
+    {
+      "word": "A",
+      "start": 35.286,
+      "end": 35.426,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "Layer",
+      "start": 35.426,
+      "end": 35.586,
+      "highlight": true,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "four",
+      "start": 35.586,
+      "end": 35.906,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "Load",
+      "start": 35.906,
+      "end": 36.206,
+      "highlight": true,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "Balancer",
+      "start": 36.206,
+      "end": 36.666,
+      "highlight": true,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "forwards",
+      "start": 36.666,
+      "end": 37.146,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "raw",
+      "start": 37.146,
+      "end": 37.746,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "TCP",
+      "start": 37.746,
+      "end": 38.206,
+      "highlight": true,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "packets",
+      "start": 38.206,
+      "end": 38.726,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "at",
+      "start": 38.726,
+      "end": 38.926,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "blazing",
+      "start": 38.926,
+      "end": 39.246,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "speed,",
+      "start": 39.246,
+      "end": 39.606,
+      "highlight": false,
+      "beat_id": "b08_layer_4_vs_layer"
+    },
+    {
+      "word": "while",
+      "start": 39.905,
+      "end": 40.005,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "a",
+      "start": 40.005,
+      "end": 40.125,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "Layer",
+      "start": 40.125,
+      "end": 40.265,
+      "highlight": true,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "seven",
+      "start": 40.265,
+      "end": 40.705,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "Load",
+      "start": 40.705,
+      "end": 40.965,
+      "highlight": true,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "Balancer",
+      "start": 40.965,
+      "end": 41.525,
+      "highlight": true,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "inspects",
+      "start": 41.525,
+      "end": 42.265,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "HTTP",
+      "start": 42.265,
+      "end": 42.745,
+      "highlight": true,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "paths",
+      "start": 42.745,
+      "end": 43.265,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "and",
+      "start": 43.265,
+      "end": 43.485,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "headers\u2014routing",
+      "start": 43.485,
+      "end": 44.625,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "slash",
+      "start": 44.625,
+      "end": 44.985,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "api",
+      "start": 44.985,
+      "end": 45.525,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "to",
+      "start": 45.525,
+      "end": 45.945,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "one",
+      "start": 45.945,
+      "end": 46.145,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "pool",
+      "start": 46.145,
+      "end": 46.505,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "and",
+      "start": 46.505,
+      "end": 46.985,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "slash",
+      "start": 46.985,
+      "end": 47.305,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "images",
+      "start": 47.305,
+      "end": 47.625,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "to",
+      "start": 47.625,
+      "end": 48.005,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "another.",
+      "start": 48.005,
+      "end": 48.265,
+      "highlight": false,
+      "beat_id": "b09_health_checks_auto"
+    },
+    {
+      "word": "Behind",
+      "start": 48.572,
+      "end": 48.792,
+      "highlight": true,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "the",
+      "start": 48.792,
+      "end": 48.932,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "scenes,",
+      "start": 48.932,
+      "end": 49.372,
+      "highlight": true,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "constant",
+      "start": 49.912,
+      "end": 50.092,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "health",
+      "start": 50.092,
+      "end": 50.412,
+      "highlight": true,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "checks",
+      "start": 50.412,
+      "end": 50.712,
+      "highlight": true,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "ping",
+      "start": 50.712,
+      "end": 50.992,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "every",
+      "start": 50.992,
+      "end": 51.312,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "server",
+      "start": 51.312,
+      "end": 51.672,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "so",
+      "start": 51.672,
+      "end": 51.932,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "crashed",
+      "start": 51.932,
+      "end": 52.252,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "nodes",
+      "start": 52.252,
+      "end": 52.752,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "drop",
+      "start": 52.752,
+      "end": 53.012,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "out",
+      "start": 53.012,
+      "end": 53.252,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "automatically",
+      "start": 53.252,
+      "end": 53.792,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "with",
+      "start": 53.792,
+      "end": 54.212,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "zero",
+      "start": 54.212,
+      "end": 54.592,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "downtime.",
+      "start": 54.592,
+      "end": 54.972,
+      "highlight": false,
+      "beat_id": "b10_health_checks_auto"
+    },
+    {
+      "word": "Inspect",
+      "start": 55.388,
+      "end": 55.728,
+      "highlight": true,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "live",
+      "start": 55.728,
+      "end": 56.088,
+      "highlight": false,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "reverse",
+      "start": 56.088,
+      "end": 56.468,
+      "highlight": true,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "proxy",
+      "start": 56.468,
+      "end": 56.968,
+      "highlight": false,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "headers",
+      "start": 56.968,
+      "end": 57.228,
+      "highlight": true,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "yourself",
+      "start": 57.228,
+      "end": 57.628,
+      "highlight": false,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "with",
+      "start": 57.628,
+      "end": 57.928,
+      "highlight": false,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "curl",
+      "start": 57.928,
+      "end": 58.228,
+      "highlight": false,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "dash",
+      "start": 58.228,
+      "end": 58.468,
+      "highlight": false,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "I.",
+      "start": 58.468,
+      "end": 58.808,
+      "highlight": false,
+      "beat_id": "b11_inspect_live_edge"
+    },
+    {
+      "word": "Follow",
+      "start": 59.037,
+      "end": 59.297,
+      "highlight": true,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "the",
+      "start": 59.297,
+      "end": 59.497,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "series",
+      "start": 59.497,
+      "end": 59.777,
+      "highlight": true,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "for",
+      "start": 59.777,
+      "end": 60.077,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "Episode",
+      "start": 60.077,
+      "end": 60.437,
+      "highlight": true,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "six:",
+      "start": 60.437,
+      "end": 60.837,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "how",
+      "start": 60.837,
+      "end": 61.537,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "Kubernetes",
+      "start": 61.537,
+      "end": 62.257,
+      "highlight": true,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "scales",
+      "start": 62.257,
+      "end": 62.557,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "those",
+      "start": 62.557,
+      "end": 62.937,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "containers",
+      "start": 62.937,
+      "end": 63.417,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "automatically\u2014because",
+      "start": 63.417,
+      "end": 64.877,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "on",
+      "start": 64.877,
+      "end": 65.157,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "the",
+      "start": 65.157,
+      "end": 65.297,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "modern",
+      "start": 65.297,
+      "end": 65.577,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    },
+    {
+      "word": "internet...",
+      "start": 65.577,
+      "end": 66.097,
+      "highlight": false,
+      "beat_id": "b12_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Your browser almost",
+      "start": 0.12,
+      "end": 1.04,
+      "words": [
+        {
+          "word": "Your",
+          "start": 0.12,
+          "end": 0.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "browser",
+          "start": 0.28,
+          "end": 0.64,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "almost",
+          "start": 0.64,
+          "end": 1.04,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "never talks directly to",
+      "start": 1.04,
+      "end": 2.56,
+      "words": [
+        {
+          "word": "never",
+          "start": 1.04,
+          "end": 1.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "talks",
+          "start": 1.54,
+          "end": 1.88,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "directly",
+          "start": 1.88,
+          "end": 2.28,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "to",
+          "start": 2.28,
+          "end": 2.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "your backend server.",
+      "start": 2.56,
+      "end": 3.38,
+      "words": [
+        {
+          "word": "your",
+          "start": 2.56,
+          "end": 2.72,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "backend",
+          "start": 2.72,
+          "end": 3.0,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "server.",
+          "start": 3.0,
+          "end": 3.38,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "Here is what intercepts",
+      "start": 3.716,
+      "end": 4.856,
+      "words": [
+        {
+          "word": "Here",
+          "start": 3.716,
+          "end": 3.916,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "is",
+          "start": 3.916,
+          "end": 4.076,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "what",
+          "start": 4.076,
+          "end": 4.256,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "intercepts",
+          "start": 4.256,
+          "end": 4.856,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "every single HTTP and",
+      "start": 4.856,
+      "end": 6.736,
+      "words": [
+        {
+          "word": "every",
+          "start": 4.856,
+          "end": 5.056,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "single",
+          "start": 5.056,
+          "end": 5.436,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "HTTP",
+          "start": 5.436,
+          "end": 6.096,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "and",
+          "start": 6.096,
+          "end": 6.736,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "QUIC request first.",
+      "start": 6.736,
+      "end": 7.656,
+      "words": [
+        {
+          "word": "QUIC",
+          "start": 6.736,
+          "end": 6.956,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "request",
+          "start": 6.956,
+          "end": 7.296,
+          "highlight": true,
+          "beat_id": "b02_forward_proxy_hide"
+        },
+        {
+          "word": "first.",
+          "start": 7.296,
+          "end": 7.656,
+          "highlight": false,
+          "beat_id": "b02_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "A Forward Proxy sits",
+      "start": 8.025,
+      "end": 9.205,
+      "words": [
+        {
+          "word": "A",
+          "start": 8.025,
+          "end": 8.145,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "Forward",
+          "start": 8.145,
+          "end": 8.525,
+          "highlight": true,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "Proxy",
+          "start": 8.525,
+          "end": 8.905,
+          "highlight": true,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "sits",
+          "start": 8.905,
+          "end": 9.205,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "in front of users",
+      "start": 9.205,
+      "end": 9.945,
+      "words": [
+        {
+          "word": "in",
+          "start": 9.205,
+          "end": 9.465,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "front",
+          "start": 9.465,
+          "end": 9.585,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "of",
+          "start": 9.585,
+          "end": 9.765,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "users",
+          "start": 9.765,
+          "end": 9.945,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "to hide the client\u2014think",
+      "start": 9.945,
+      "end": 11.585,
+      "words": [
+        {
+          "word": "to",
+          "start": 9.945,
+          "end": 10.245,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "hide",
+          "start": 10.245,
+          "end": 10.445,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "the",
+          "start": 10.445,
+          "end": 10.625,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "client\u2014think",
+          "start": 10.625,
+          "end": 11.585,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "VPNs or office",
+      "start": 11.585,
+      "end": 12.905,
+      "words": [
+        {
+          "word": "VPNs",
+          "start": 11.585,
+          "end": 12.365,
+          "highlight": true,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "or",
+          "start": 12.365,
+          "end": 12.525,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        },
+        {
+          "word": "office",
+          "start": 12.525,
+          "end": 12.905,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "firewalls.",
+      "start": 12.905,
+      "end": 13.445,
+      "words": [
+        {
+          "word": "firewalls.",
+          "start": 12.905,
+          "end": 13.445,
+          "highlight": false,
+          "beat_id": "b03_forward_proxy_hide"
+        }
+      ]
+    },
+    {
+      "text": "Flip it around and",
+      "start": 13.8,
+      "end": 15.0,
+      "words": [
+        {
+          "word": "Flip",
+          "start": 13.8,
+          "end": 13.98,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "it",
+          "start": 13.98,
+          "end": 14.14,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "around",
+          "start": 14.14,
+          "end": 14.52,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "and",
+          "start": 14.52,
+          "end": 15.0,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "you get a Reverse",
+      "start": 15.0,
+      "end": 15.7,
+      "words": [
+        {
+          "word": "you",
+          "start": 15.0,
+          "end": 15.1,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "get",
+          "start": 15.1,
+          "end": 15.24,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "a",
+          "start": 15.24,
+          "end": 15.34,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "Reverse",
+          "start": 15.34,
+          "end": 15.7,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "Proxy like Nginx or",
+      "start": 15.7,
+      "end": 17.44,
+      "words": [
+        {
+          "word": "Proxy",
+          "start": 15.7,
+          "end": 16.18,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "like",
+          "start": 16.18,
+          "end": 16.54,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "Nginx",
+          "start": 16.54,
+          "end": 17.02,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "or",
+          "start": 17.02,
+          "end": 17.44,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "Cloudflare sitting in",
+      "start": 17.44,
+      "end": 18.72,
+      "words": [
+        {
+          "word": "Cloudflare",
+          "start": 17.44,
+          "end": 18.12,
+          "highlight": true,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "sitting",
+          "start": 18.12,
+          "end": 18.48,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "in",
+          "start": 18.48,
+          "end": 18.72,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "front of your servers.",
+      "start": 18.72,
+      "end": 19.38,
+      "words": [
+        {
+          "word": "front",
+          "start": 18.72,
+          "end": 18.84,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "of",
+          "start": 18.84,
+          "end": 18.96,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "your",
+          "start": 18.96,
+          "end": 19.08,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        },
+        {
+          "word": "servers.",
+          "start": 19.08,
+          "end": 19.38,
+          "highlight": false,
+          "beat_id": "b04_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "Even with just one",
+      "start": 19.791,
+      "end": 20.811,
+      "words": [
+        {
+          "word": "Even",
+          "start": 19.791,
+          "end": 20.031,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "with",
+          "start": 20.031,
+          "end": 20.251,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "just",
+          "start": 20.251,
+          "end": 20.491,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "one",
+          "start": 20.491,
+          "end": 20.811,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "backend server,",
+      "start": 20.811,
+      "end": 21.731,
+      "words": [
+        {
+          "word": "backend",
+          "start": 20.811,
+          "end": 21.211,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "server,",
+          "start": 21.211,
+          "end": 21.731,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "a Reverse Proxy",
+      "start": 22.211,
+      "end": 23.071,
+      "words": [
+        {
+          "word": "a",
+          "start": 22.211,
+          "end": 22.271,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "Reverse",
+          "start": 22.271,
+          "end": 22.611,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "Proxy",
+          "start": 22.611,
+          "end": 23.071,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "terminates heavy TLS",
+      "start": 23.071,
+      "end": 24.531,
+      "words": [
+        {
+          "word": "terminates",
+          "start": 23.071,
+          "end": 23.691,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "heavy",
+          "start": 23.691,
+          "end": 23.971,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "TLS",
+          "start": 23.971,
+          "end": 24.531,
+          "highlight": true,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "encryption, compresses",
+      "start": 24.531,
+      "end": 25.971,
+      "words": [
+        {
+          "word": "encryption,",
+          "start": 24.531,
+          "end": 25.131,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "compresses",
+          "start": 25.531,
+          "end": 25.971,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "responses, serves cached",
+      "start": 25.971,
+      "end": 27.691,
+      "words": [
+        {
+          "word": "responses,",
+          "start": 25.971,
+          "end": 26.551,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "serves",
+          "start": 26.951,
+          "end": 27.371,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "cached",
+          "start": 27.371,
+          "end": 27.691,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "static files,",
+      "start": 27.691,
+      "end": 28.491,
+      "words": [
+        {
+          "word": "static",
+          "start": 27.691,
+          "end": 28.111,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        },
+        {
+          "word": "files,",
+          "start": 28.111,
+          "end": 28.491,
+          "highlight": false,
+          "beat_id": "b05_reverse_proxy_hand"
+        }
+      ]
+    },
+    {
+      "text": "and hides your real",
+      "start": 28.901,
+      "end": 29.801,
+      "words": [
+        {
+          "word": "and",
+          "start": 28.901,
+          "end": 29.001,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "hides",
+          "start": 29.001,
+          "end": 29.301,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "your",
+          "start": 29.301,
+          "end": 29.481,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "real",
+          "start": 29.481,
+          "end": 29.801,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        }
+      ]
+    },
+    {
+      "text": "internal IP from",
+      "start": 29.801,
+      "end": 30.901,
+      "words": [
+        {
+          "word": "internal",
+          "start": 29.801,
+          "end": 30.221,
+          "highlight": true,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "IP",
+          "start": 30.221,
+          "end": 30.641,
+          "highlight": true,
+          "beat_id": "b06_load_balancer_dist"
+        },
+        {
+          "word": "from",
+          "start": 30.641,
+          "end": 30.901,
+          "highlight": false,
+          "beat_id": "b06_load_balancer_dist"
+        }
+      ]
+    },
+    {
+      "text": "attackers.",
+      "start": 30.901,
+      "end": 31.161,
+      "words": [
+        {
+          "word": "attackers.",
+          "start": 30.901,
+          "end": 31.161,
+          "highlight": true,
+          "beat_id": "b06_load_balancer_dist"
+        }
+      ]
+    },
+    {
+      "text": "Now scale to ten",
+      "start": 31.643,
+      "end": 32.563,
+      "words": [
+        {
+          "word": "Now",
+          "start": 31.643,
+          "end": 31.823,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "scale",
+          "start": 31.823,
+          "end": 32.123,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "to",
+          "start": 32.123,
+          "end": 32.323,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "ten",
+          "start": 32.323,
+          "end": 32.563,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        }
+      ]
+    },
+    {
+      "text": "Docker containers and",
+      "start": 32.563,
+      "end": 33.963,
+      "words": [
+        {
+          "word": "Docker",
+          "start": 32.563,
+          "end": 32.903,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "containers",
+          "start": 32.903,
+          "end": 33.383,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "and",
+          "start": 33.383,
+          "end": 33.963,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        }
+      ]
+    },
+    {
+      "text": "add a Load Balancer.",
+      "start": 33.963,
+      "end": 34.983,
+      "words": [
+        {
+          "word": "add",
+          "start": 33.963,
+          "end": 34.183,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "a",
+          "start": 34.183,
+          "end": 34.323,
+          "highlight": false,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "Load",
+          "start": 34.323,
+          "end": 34.523,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        },
+        {
+          "word": "Balancer.",
+          "start": 34.523,
+          "end": 34.983,
+          "highlight": true,
+          "beat_id": "b07_layer_4_vs_layer"
+        }
+      ]
+    },
+    {
+      "text": "A Layer four Load",
+      "start": 35.286,
+      "end": 36.206,
+      "words": [
+        {
+          "word": "A",
+          "start": 35.286,
+          "end": 35.426,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "Layer",
+          "start": 35.426,
+          "end": 35.586,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "four",
+          "start": 35.586,
+          "end": 35.906,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "Load",
+          "start": 35.906,
+          "end": 36.206,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        }
+      ]
+    },
+    {
+      "text": "Balancer forwards raw",
+      "start": 36.206,
+      "end": 37.746,
+      "words": [
+        {
+          "word": "Balancer",
+          "start": 36.206,
+          "end": 36.666,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "forwards",
+          "start": 36.666,
+          "end": 37.146,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "raw",
+          "start": 37.146,
+          "end": 37.746,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        }
+      ]
+    },
+    {
+      "text": "TCP packets at blazing",
+      "start": 37.746,
+      "end": 39.246,
+      "words": [
+        {
+          "word": "TCP",
+          "start": 37.746,
+          "end": 38.206,
+          "highlight": true,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "packets",
+          "start": 38.206,
+          "end": 38.726,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "at",
+          "start": 38.726,
+          "end": 38.926,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        },
+        {
+          "word": "blazing",
+          "start": 38.926,
+          "end": 39.246,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        }
+      ]
+    },
+    {
+      "text": "speed,",
+      "start": 39.246,
+      "end": 39.606,
+      "words": [
+        {
+          "word": "speed,",
+          "start": 39.246,
+          "end": 39.606,
+          "highlight": false,
+          "beat_id": "b08_layer_4_vs_layer"
+        }
+      ]
+    },
+    {
+      "text": "while a Layer seven",
+      "start": 39.905,
+      "end": 40.705,
+      "words": [
+        {
+          "word": "while",
+          "start": 39.905,
+          "end": 40.005,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "a",
+          "start": 40.005,
+          "end": 40.125,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "Layer",
+          "start": 40.125,
+          "end": 40.265,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "seven",
+          "start": 40.265,
+          "end": 40.705,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "Load Balancer inspects",
+      "start": 40.705,
+      "end": 42.265,
+      "words": [
+        {
+          "word": "Load",
+          "start": 40.705,
+          "end": 40.965,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "Balancer",
+          "start": 40.965,
+          "end": 41.525,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "inspects",
+          "start": 41.525,
+          "end": 42.265,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "HTTP paths and",
+      "start": 42.265,
+      "end": 43.485,
+      "words": [
+        {
+          "word": "HTTP",
+          "start": 42.265,
+          "end": 42.745,
+          "highlight": true,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "paths",
+          "start": 42.745,
+          "end": 43.265,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "and",
+          "start": 43.265,
+          "end": 43.485,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "headers\u2014routing slash",
+      "start": 43.485,
+      "end": 44.985,
+      "words": [
+        {
+          "word": "headers\u2014routing",
+          "start": 43.485,
+          "end": 44.625,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "slash",
+          "start": 44.625,
+          "end": 44.985,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "api to one pool",
+      "start": 44.985,
+      "end": 46.505,
+      "words": [
+        {
+          "word": "api",
+          "start": 44.985,
+          "end": 45.525,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "to",
+          "start": 45.525,
+          "end": 45.945,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "one",
+          "start": 45.945,
+          "end": 46.145,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "pool",
+          "start": 46.145,
+          "end": 46.505,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "and slash images to",
+      "start": 46.505,
+      "end": 48.005,
+      "words": [
+        {
+          "word": "and",
+          "start": 46.505,
+          "end": 46.985,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "slash",
+          "start": 46.985,
+          "end": 47.305,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "images",
+          "start": 47.305,
+          "end": 47.625,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        },
+        {
+          "word": "to",
+          "start": 47.625,
+          "end": 48.005,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "another.",
+      "start": 48.005,
+      "end": 48.265,
+      "words": [
+        {
+          "word": "another.",
+          "start": 48.005,
+          "end": 48.265,
+          "highlight": false,
+          "beat_id": "b09_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "Behind the scenes,",
+      "start": 48.572,
+      "end": 49.372,
+      "words": [
+        {
+          "word": "Behind",
+          "start": 48.572,
+          "end": 48.792,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "the",
+          "start": 48.792,
+          "end": 48.932,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "scenes,",
+          "start": 48.932,
+          "end": 49.372,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "constant health checks",
+      "start": 49.912,
+      "end": 50.712,
+      "words": [
+        {
+          "word": "constant",
+          "start": 49.912,
+          "end": 50.092,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "health",
+          "start": 50.092,
+          "end": 50.412,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "checks",
+          "start": 50.412,
+          "end": 50.712,
+          "highlight": true,
+          "beat_id": "b10_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "ping every server so",
+      "start": 50.712,
+      "end": 51.932,
+      "words": [
+        {
+          "word": "ping",
+          "start": 50.712,
+          "end": 50.992,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "every",
+          "start": 50.992,
+          "end": 51.312,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "server",
+          "start": 51.312,
+          "end": 51.672,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "so",
+          "start": 51.672,
+          "end": 51.932,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "crashed nodes drop out",
+      "start": 51.932,
+      "end": 53.252,
+      "words": [
+        {
+          "word": "crashed",
+          "start": 51.932,
+          "end": 52.252,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "nodes",
+          "start": 52.252,
+          "end": 52.752,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "drop",
+          "start": 52.752,
+          "end": 53.012,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "out",
+          "start": 53.012,
+          "end": 53.252,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "automatically with zero",
+      "start": 53.252,
+      "end": 54.592,
+      "words": [
+        {
+          "word": "automatically",
+          "start": 53.252,
+          "end": 53.792,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "with",
+          "start": 53.792,
+          "end": 54.212,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        },
+        {
+          "word": "zero",
+          "start": 54.212,
+          "end": 54.592,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "downtime.",
+      "start": 54.592,
+      "end": 54.972,
+      "words": [
+        {
+          "word": "downtime.",
+          "start": 54.592,
+          "end": 54.972,
+          "highlight": false,
+          "beat_id": "b10_health_checks_auto"
+        }
+      ]
+    },
+    {
+      "text": "Inspect live reverse",
+      "start": 55.388,
+      "end": 56.468,
+      "words": [
+        {
+          "word": "Inspect",
+          "start": 55.388,
+          "end": 55.728,
+          "highlight": true,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "live",
+          "start": 55.728,
+          "end": 56.088,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "reverse",
+          "start": 56.088,
+          "end": 56.468,
+          "highlight": true,
+          "beat_id": "b11_inspect_live_edge"
+        }
+      ]
+    },
+    {
+      "text": "proxy headers yourself",
+      "start": 56.468,
+      "end": 57.628,
+      "words": [
+        {
+          "word": "proxy",
+          "start": 56.468,
+          "end": 56.968,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "headers",
+          "start": 56.968,
+          "end": 57.228,
+          "highlight": true,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "yourself",
+          "start": 57.228,
+          "end": 57.628,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        }
+      ]
+    },
+    {
+      "text": "with curl dash I.",
+      "start": 57.628,
+      "end": 58.808,
+      "words": [
+        {
+          "word": "with",
+          "start": 57.628,
+          "end": 57.928,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "curl",
+          "start": 57.928,
+          "end": 58.228,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "dash",
+          "start": 58.228,
+          "end": 58.468,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        },
+        {
+          "word": "I.",
+          "start": 58.468,
+          "end": 58.808,
+          "highlight": false,
+          "beat_id": "b11_inspect_live_edge"
+        }
+      ]
+    },
+    {
+      "text": "Follow the series for",
+      "start": 59.037,
+      "end": 60.077,
+      "words": [
+        {
+          "word": "Follow",
+          "start": 59.037,
+          "end": 59.297,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "the",
+          "start": 59.297,
+          "end": 59.497,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "series",
+          "start": 59.497,
+          "end": 59.777,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "for",
+          "start": 59.777,
+          "end": 60.077,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "Episode six:",
+      "start": 60.077,
+      "end": 60.837,
+      "words": [
+        {
+          "word": "Episode",
+          "start": 60.077,
+          "end": 60.437,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "six:",
+          "start": 60.437,
+          "end": 60.837,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "how Kubernetes scales",
+      "start": 60.837,
+      "end": 62.557,
+      "words": [
+        {
+          "word": "how",
+          "start": 60.837,
+          "end": 61.537,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "Kubernetes",
+          "start": 61.537,
+          "end": 62.257,
+          "highlight": true,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "scales",
+          "start": 62.257,
+          "end": 62.557,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "those containers",
+      "start": 62.557,
+      "end": 63.417,
+      "words": [
+        {
+          "word": "those",
+          "start": 62.557,
+          "end": 62.937,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "containers",
+          "start": 62.937,
+          "end": 63.417,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "automatically\u2014because on",
+      "start": 63.417,
+      "end": 65.157,
+      "words": [
+        {
+          "word": "automatically\u2014because",
+          "start": 63.417,
+          "end": 64.877,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "on",
+          "start": 64.877,
+          "end": 65.157,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "the modern internet...",
+      "start": 65.157,
+      "end": 66.097,
+      "words": [
+        {
+          "word": "the",
+          "start": 65.157,
+          "end": 65.297,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "modern",
+          "start": 65.297,
+          "end": 65.577,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        },
+        {
+          "word": "internet...",
+          "start": 65.577,
+          "end": 66.097,
+          "highlight": false,
+          "beat_id": "b12_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep05_reverse_proxy_lb\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.31
+}

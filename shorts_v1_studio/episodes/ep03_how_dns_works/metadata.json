@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep03_how_dns_works",
+  "idea": "How DNS Actually Works (URL to IP in Milliseconds)",
+  "format": "short_9x16",
+  "duration_sec": 64.9234,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "How DNS Actually Works (URL to IP in Milliseconds)",
+    "How DNS Actually Works (URL to IP in Milliseconds) \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand How DNS Actually Works (URL to IP in Milliseconds) (Visual Breakdown)",
+    "How DNS Actually Works (URL to IP in Milliseconds) Explained Visually in 65 Seconds",
+    "Stop Guessing How DNS Actually Works (URL to IP in Milliseconds): The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "How DNS Actually Works (URL to IP in Milliseconds)",
+  "description": "Before your browser even starts an HTTPS handshake, it plays a hidden four-server game of telephone in under thirty milliseconds. Here is how DNS turns a website name into a real IP address.\n\nIn this visual architecture breakdown of How DNS Actually Works (URL to IP in Milliseconds), we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:08 \u2014 Browser & OS cache\n00:17 \u2014 Recursive Resolver plays a\n00:28 \u2014 Root Server points to\n00:33 \u2014 Authoritative Nameserver returns\n00:44 \u2014 TTL caching saves milliseconds\n00:54 \u2014 Verify the live chain\n00:57 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for How DNS Actually Works (URL to IP in Milliseconds): [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 RFC 1034 & RFC 1035 \u2014 Domain Names: Concepts, Facilities & Implementation\n\u2022 RFC 8484 \u2014 DNS Queries over HTTPS (DoH)\n\u2022 IANA Root Zone Database & 13 Root Server Identifiers\n\n#DNS #Networking #SystemDesign #Backend #SoftwareEngineering",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:08",
+      "start_sec": 8.04,
+      "title": "Browser & OS cache"
+    },
+    {
+      "timestamp": "00:17",
+      "start_sec": 16.81,
+      "title": "Recursive Resolver plays a"
+    },
+    {
+      "timestamp": "00:28",
+      "start_sec": 27.59,
+      "title": "Root Server points to"
+    },
+    {
+      "timestamp": "00:33",
+      "start_sec": 32.73,
+      "title": "Authoritative Nameserver returns"
+    },
+    {
+      "timestamp": "00:44",
+      "start_sec": 44.45,
+      "title": "TTL caching saves milliseconds"
+    },
+    {
+      "timestamp": "00:54",
+      "start_sec": 53.53,
+      "title": "Verify the live chain"
+    },
+    {
+      "timestamp": "00:57",
+      "start_sec": 57.24,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "DNS explained",
+    "how DNS works",
+    "DNS resolution",
+    "Root server",
+    "TLD nameserver",
+    "TTL caching",
+    "dig trace",
+    "networking fundamentals",
+    "system design",
+    "backend engineering",
+    "How DNS Actually Works",
+    "HTTPS",
+    "four-server",
+    "hidden",
+    "thirty",
+    "IP"
+  ],
+  "hashtags": [
+    "#DNS",
+    "#Networking",
+    "#SystemDesign",
+    "#Backend",
+    "#SoftwareEngineering"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for How DNS Actually Works (URL to IP in Milliseconds)"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\renders\\ep03_how_dns_works_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\renders\\ep03_how_dns_works_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep03_how_dns_works\\timeline.json"
+  },
+  "technical_citations": [
+    "RFC 1034 & RFC 1035 \u2014 Domain Names: Concepts, Facilities & Implementation",
+    "RFC 8484 \u2014 DNS Queries over HTTPS (DoH)",
+    "IANA Root Zone Database & 13 Root Server Identifiers"
+  ]
+}

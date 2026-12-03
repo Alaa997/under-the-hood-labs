@@ -1,0 +1,35 @@
+{
+  "idea": "How DNS Actually Works (URL to IP in Milliseconds)",
+  "slug": "ep03_how_dns_works",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "loop_ending": true,
+  "steps": [
+    "Browser & OS cache check before touching the network",
+    "Recursive Resolver plays a 4-server relay game",
+    "Root Server points to the TLD (.com) Nameserver",
+    "Authoritative Nameserver returns the real IP + TTL",
+    "TTL caching saves milliseconds before HTTPS starts",
+    "Verify the live chain with dig +trace"
+  ],
+  "transcript": "Before your browser even starts an HTTPS handshake, it plays a hidden four-server game of telephone in under thirty milliseconds. Here is how DNS turns a website name into a real IP address. First, your browser checks its local memory cache, then your operating system cache. If both miss, the query jumps to a Recursive Resolver like Cloudflare one point one point one point one. That resolver starts at the top: one of thirteen Root Server clusters worldwide. The Root Server doesn't know the IP, so it points to the dot-com Top-Level Domain server. Next, the dot-com server replies with the website's Authoritative Nameserver—the final source of truth. That server hands back the exact A record IP address plus a Time-to-Live counter called TTL. Your resolver caches that answer for the full TTL window, so the next million requests skip the whole trip and jump straight into TCP and HTTPS. Watch all four hops live on your own machine with dig plus trace. Follow our backend architecture playlist for Episode four on TCP versus QUIC—because every single time you hit enter...",
+  "thumbnail": {
+    "badge": "EP 03 · DNS · NETWORKING",
+    "headline_lines": ["DNS IN", "30 MS!", "4 SERVERS."],
+    "accent_line_index": 1,
+    "subheadline": "HOW URL BECOMES IP BEFORE HTTPS",
+    "top_card_text": "dig +trace api.github.com",
+    "bottom_card_title": "4-HOP DNS CHAIN",
+    "bottom_card_line1": "Root -> .com TLD -> Auth NS",
+    "bottom_card_line2": "IP CACHED FOR TTL"
+  },
+  "tags": ["DNS explained", "how DNS works", "DNS resolution", "Root server", "TLD nameserver", "TTL caching", "dig trace", "networking fundamentals", "system design", "backend engineering"],
+  "hashtags": ["#DNS", "#Networking", "#SystemDesign", "#Backend", "#SoftwareEngineering"],
+  "citations": [
+    "RFC 1034 & RFC 1035 — Domain Names: Concepts, Facilities & Implementation",
+    "RFC 8484 — DNS Queries over HTTPS (DoH)",
+    "IANA Root Zone Database & 13 Root Server Identifiers"
+  ]
+}

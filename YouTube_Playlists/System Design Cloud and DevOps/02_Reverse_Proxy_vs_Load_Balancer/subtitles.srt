@@ -1,0 +1,219 @@
+1
+00:00:00,120 --> 00:00:01,040
+Your browser almost
+
+2
+00:00:01,040 --> 00:00:02,560
+never talks directly to
+
+3
+00:00:02,560 --> 00:00:03,380
+your backend server.
+
+4
+00:00:03,716 --> 00:00:04,856
+Here is what intercepts
+
+5
+00:00:04,856 --> 00:00:06,736
+every single HTTP and
+
+6
+00:00:06,736 --> 00:00:07,656
+QUIC request first.
+
+7
+00:00:08,025 --> 00:00:09,205
+A Forward Proxy sits
+
+8
+00:00:09,205 --> 00:00:09,945
+in front of users
+
+9
+00:00:09,945 --> 00:00:11,585
+to hide the client—think
+
+10
+00:00:11,585 --> 00:00:12,905
+VPNs or office
+
+11
+00:00:12,905 --> 00:00:13,445
+firewalls.
+
+12
+00:00:13,800 --> 00:00:15,000
+Flip it around and
+
+13
+00:00:15,000 --> 00:00:15,700
+you get a Reverse
+
+14
+00:00:15,700 --> 00:00:17,440
+Proxy like Nginx or
+
+15
+00:00:17,440 --> 00:00:18,720
+Cloudflare sitting in
+
+16
+00:00:18,720 --> 00:00:19,380
+front of your servers.
+
+17
+00:00:19,791 --> 00:00:20,811
+Even with just one
+
+18
+00:00:20,811 --> 00:00:21,731
+backend server,
+
+19
+00:00:22,211 --> 00:00:23,071
+a Reverse Proxy
+
+20
+00:00:23,071 --> 00:00:24,531
+terminates heavy TLS
+
+21
+00:00:24,531 --> 00:00:25,971
+encryption, compresses
+
+22
+00:00:25,971 --> 00:00:27,691
+responses, serves cached
+
+23
+00:00:27,691 --> 00:00:28,491
+static files,
+
+24
+00:00:28,901 --> 00:00:29,801
+and hides your real
+
+25
+00:00:29,801 --> 00:00:30,901
+internal IP from
+
+26
+00:00:30,901 --> 00:00:31,161
+attackers.
+
+27
+00:00:31,643 --> 00:00:32,563
+Now scale to ten
+
+28
+00:00:32,563 --> 00:00:33,963
+Docker containers and
+
+29
+00:00:33,963 --> 00:00:34,983
+add a Load Balancer.
+
+30
+00:00:35,286 --> 00:00:36,206
+A Layer four Load
+
+31
+00:00:36,206 --> 00:00:37,746
+Balancer forwards raw
+
+32
+00:00:37,746 --> 00:00:39,246
+TCP packets at blazing
+
+33
+00:00:39,246 --> 00:00:39,606
+speed,
+
+34
+00:00:39,905 --> 00:00:40,705
+while a Layer seven
+
+35
+00:00:40,705 --> 00:00:42,265
+Load Balancer inspects
+
+36
+00:00:42,265 --> 00:00:43,485
+HTTP paths and
+
+37
+00:00:43,485 --> 00:00:44,985
+headers—routing slash
+
+38
+00:00:44,985 --> 00:00:46,505
+api to one pool
+
+39
+00:00:46,505 --> 00:00:48,005
+and slash images to
+
+40
+00:00:48,005 --> 00:00:48,265
+another.
+
+41
+00:00:48,572 --> 00:00:49,372
+Behind the scenes,
+
+42
+00:00:49,912 --> 00:00:50,712
+constant health checks
+
+43
+00:00:50,712 --> 00:00:51,932
+ping every server so
+
+44
+00:00:51,932 --> 00:00:53,252
+crashed nodes drop out
+
+45
+00:00:53,252 --> 00:00:54,592
+automatically with zero
+
+46
+00:00:54,592 --> 00:00:54,972
+downtime.
+
+47
+00:00:55,388 --> 00:00:56,468
+Inspect live reverse
+
+48
+00:00:56,468 --> 00:00:57,628
+proxy headers yourself
+
+49
+00:00:57,628 --> 00:00:58,808
+with curl dash I.
+
+50
+00:00:59,037 --> 00:01:00,077
+Follow the series for
+
+51
+00:01:00,077 --> 00:01:00,837
+Episode six:
+
+52
+00:01:00,837 --> 00:01:02,557
+how Kubernetes scales
+
+53
+00:01:02,557 --> 00:01:03,417
+those containers
+
+54
+00:01:03,417 --> 00:01:05,157
+automatically—because on
+
+55
+00:01:05,157 --> 00:01:06,097
+the modern internet...

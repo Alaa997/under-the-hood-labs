@@ -1,0 +1,6569 @@
+{
+  "episode_id": "ep04_tcp_udp_quic",
+  "idea": "TCP vs UDP & Why HTTP/3 Uses QUIC",
+  "title": "TCP vs UDP & Why HTTP/3 Uses QUIC",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "RFC 9000 \u2014 QUIC: A UDP-Based Multiplexed and Secure Transport",
+    "RFC 9114 \u2014 HTTP/3 Specification",
+    "RFC 9293 \u2014 Transmission Control Protocol (TCP)"
+  ],
+  "thumbnail": {
+    "badge": "EP 04 \u00b7 TCP \u00b7 UDP \u00b7 HTTP/3",
+    "headline_lines": [
+      "WHY WEB",
+      "DROPPED",
+      "TCP."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "TCP vs UDP & QUIC (HTTP/3) EXPLAINED",
+    "top_card_text": "curl --http3 cloudflare.com",
+    "bottom_card_title": "QUIC OVER UDP :443",
+    "bottom_card_line1": "1-RTT TLS + Zero HOL Block",
+    "bottom_card_line2": "SURVIVES WI-FI -> 5G"
+  },
+  "custom_tags": [
+    "TCP vs UDP",
+    "HTTP/3 explained",
+    "QUIC protocol",
+    "Head of line blocking",
+    "TLS 1.3",
+    "network engineering",
+    "system design",
+    "backend engineering",
+    "web performance"
+  ],
+  "custom_hashtags": [
+    "#HTTP3",
+    "#QUIC",
+    "#Networking",
+    "#SystemDesign",
+    "#SoftwareEngineering"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 77.3414,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Everyone learns that TCP is reliable and UDP is fast\u2014so why did the modern web replace TCP with UDP for H-T-T-P three?",
+      "caption_text": "Everyone learns that TCP is reliable and UDP is fast\u2014so why did the modern web replace TCP with UDP for HTTP/3?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTP/3",
+        "TCP",
+        "UDP",
+        "Everyone"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "tcp-vs-udp-why-http-3",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "TCP vs UDP &",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "HTTP/3 EXPOSED",
+        "stamp_text": "HOW HTTP/3 REALLY WORKS",
+        "trigger_word": "Everyone"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 9.6593,
+      "end_sec": 9.7993,
+      "speech_duration_sec": 9.5393,
+      "duration_sec": 9.6793,
+      "words": [
+        {
+          "word": "Everyone",
+          "start": 0.12,
+          "end": 0.48,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "learns",
+          "start": 0.48,
+          "end": 0.84,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "that",
+          "start": 0.84,
+          "end": 1.18,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "TCP",
+          "start": 1.18,
+          "end": 1.58,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "is",
+          "start": 1.58,
+          "end": 2.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "reliable",
+          "start": 2.04,
+          "end": 2.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "and",
+          "start": 2.6,
+          "end": 3.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "UDP",
+          "start": 3.14,
+          "end": 3.5,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "is",
+          "start": 3.5,
+          "end": 3.84,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "fast\u2014so",
+          "start": 3.84,
+          "end": 4.84,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "why",
+          "start": 4.84,
+          "end": 5.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "did",
+          "start": 5.06,
+          "end": 5.24,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "the",
+          "start": 5.24,
+          "end": 5.36,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "modern",
+          "start": 5.36,
+          "end": 5.7,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "web",
+          "start": 5.7,
+          "end": 5.96,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "replace",
+          "start": 5.96,
+          "end": 6.32,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "TCP",
+          "start": 6.32,
+          "end": 6.96,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "with",
+          "start": 6.96,
+          "end": 7.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "UDP",
+          "start": 7.54,
+          "end": 7.98,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "for",
+          "start": 7.98,
+          "end": 8.42,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "HTTP/3?",
+          "start": 8.42,
+          "end": 9.54,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Everyone learns that TCP",
+          "start": 0.12,
+          "end": 1.58,
+          "words": [
+            {
+              "word": "Everyone",
+              "start": 0.12,
+              "end": 0.48,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "learns",
+              "start": 0.48,
+              "end": 0.84,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "that",
+              "start": 0.84,
+              "end": 1.18,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "TCP",
+              "start": 1.18,
+              "end": 1.58,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "is reliable and UDP",
+          "start": 1.58,
+          "end": 3.5,
+          "words": [
+            {
+              "word": "is",
+              "start": 1.58,
+              "end": 2.04,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "reliable",
+              "start": 2.04,
+              "end": 2.6,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "and",
+              "start": 2.6,
+              "end": 3.14,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "UDP",
+              "start": 3.14,
+              "end": 3.5,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "is fast\u2014so why did",
+          "start": 3.5,
+          "end": 5.24,
+          "words": [
+            {
+              "word": "is",
+              "start": 3.5,
+              "end": 3.84,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "fast\u2014so",
+              "start": 3.84,
+              "end": 4.84,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "why",
+              "start": 4.84,
+              "end": 5.06,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "did",
+              "start": 5.06,
+              "end": 5.24,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "the modern web replace",
+          "start": 5.24,
+          "end": 6.32,
+          "words": [
+            {
+              "word": "the",
+              "start": 5.24,
+              "end": 5.36,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "modern",
+              "start": 5.36,
+              "end": 5.7,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "web",
+              "start": 5.7,
+              "end": 5.96,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "replace",
+              "start": 5.96,
+              "end": 6.32,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "TCP with UDP for",
+          "start": 6.32,
+          "end": 8.42,
+          "words": [
+            {
+              "word": "TCP",
+              "start": 6.32,
+              "end": 6.96,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "with",
+              "start": 6.96,
+              "end": 7.54,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "UDP",
+              "start": 7.54,
+              "end": 7.98,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "for",
+              "start": 7.98,
+              "end": 8.42,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "HTTP/3?",
+          "start": 8.42,
+          "end": 9.54,
+          "words": [
+            {
+              "word": "HTTP/3?",
+              "start": 8.42,
+              "end": 9.54,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_tcp_3_way_handshak",
+      "arc": "agitation",
+      "chapter": "TCP 3-way handshake +",
+      "tts_text": "Once DNS hands back an IP, classic HTTPS over TCP needs a three-way handshake plus a separate TLS handshake before sending one byte of data.",
+      "caption_text": "Once DNS hands back an IP, classic HTTPS over TCP needs a three-way handshake plus a separate TLS handshake before sending one byte of data.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTPS",
+        "IP",
+        "DNS",
+        "TCP"
+      ],
+      "visual_data": {
+        "header_title": "TCP VS UDP \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 TCP 3-WAY HANDSHAKE +",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "TCP 3-way handshake + TLS adds",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "HTTPS",
+            "alert": true
+          },
+          {
+            "primary": "TCP Head-of-Line Blocking stalls",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "IP",
+            "alert": false
+          },
+          {
+            "primary": "UDP fires fast packets with zero",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "DNS",
+            "alert": false
+          },
+          {
+            "primary": "QUIC rebuilds reliability + TLS",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "TCP",
+            "alert": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b02_tcp_3_way_handshak.wav",
+      "start_sec": 9.7993,
+      "speech_end_sec": 20.5489,
+      "end_sec": 20.6889,
+      "speech_duration_sec": 10.7496,
+      "duration_sec": 10.8896,
+      "words": [
+        {
+          "word": "Once",
+          "start": 9.799,
+          "end": 9.999,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "DNS",
+          "start": 9.999,
+          "end": 10.419,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "hands",
+          "start": 10.419,
+          "end": 10.839,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "back",
+          "start": 10.839,
+          "end": 11.119,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "an",
+          "start": 11.119,
+          "end": 11.299,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "IP,",
+          "start": 11.299,
+          "end": 11.779,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "classic",
+          "start": 12.459,
+          "end": 12.639,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "HTTPS",
+          "start": 12.639,
+          "end": 13.319,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "over",
+          "start": 13.319,
+          "end": 13.979,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "TCP",
+          "start": 13.979,
+          "end": 14.479,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "needs",
+          "start": 14.479,
+          "end": 15.179,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "a",
+          "start": 15.179,
+          "end": 15.379,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "three-way",
+          "start": 15.379,
+          "end": 15.839,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "handshake",
+          "start": 15.839,
+          "end": 16.339,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "plus",
+          "start": 16.339,
+          "end": 16.839,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "a",
+          "start": 16.839,
+          "end": 17.039,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "separate",
+          "start": 17.039,
+          "end": 17.419,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "TLS",
+          "start": 17.419,
+          "end": 17.939,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "handshake",
+          "start": 17.939,
+          "end": 18.539,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "before",
+          "start": 18.539,
+          "end": 19.099,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "sending",
+          "start": 19.099,
+          "end": 19.439,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "one",
+          "start": 19.439,
+          "end": 19.779,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "byte",
+          "start": 19.779,
+          "end": 19.999,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "of",
+          "start": 19.999,
+          "end": 20.159,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "data.",
+          "start": 20.159,
+          "end": 20.379,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Once DNS hands back",
+          "start": 9.799,
+          "end": 11.119,
+          "words": [
+            {
+              "word": "Once",
+              "start": 9.799,
+              "end": 9.999,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "DNS",
+              "start": 9.999,
+              "end": 10.419,
+              "highlight": true,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "hands",
+              "start": 10.419,
+              "end": 10.839,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "back",
+              "start": 10.839,
+              "end": 11.119,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "an IP,",
+          "start": 11.119,
+          "end": 11.779,
+          "words": [
+            {
+              "word": "an",
+              "start": 11.119,
+              "end": 11.299,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "IP,",
+              "start": 11.299,
+              "end": 11.779,
+              "highlight": true,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "classic HTTPS over TCP",
+          "start": 12.459,
+          "end": 14.479,
+          "words": [
+            {
+              "word": "classic",
+              "start": 12.459,
+              "end": 12.639,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "HTTPS",
+              "start": 12.639,
+              "end": 13.319,
+              "highlight": true,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "over",
+              "start": 13.319,
+              "end": 13.979,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "TCP",
+              "start": 13.979,
+              "end": 14.479,
+              "highlight": true,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "needs a three-way",
+          "start": 14.479,
+          "end": 15.839,
+          "words": [
+            {
+              "word": "needs",
+              "start": 14.479,
+              "end": 15.179,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "a",
+              "start": 15.179,
+              "end": 15.379,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "three-way",
+              "start": 15.379,
+              "end": 15.839,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "handshake plus a",
+          "start": 15.839,
+          "end": 17.039,
+          "words": [
+            {
+              "word": "handshake",
+              "start": 15.839,
+              "end": 16.339,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "plus",
+              "start": 16.339,
+              "end": 16.839,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "a",
+              "start": 16.839,
+              "end": 17.039,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "separate TLS handshake",
+          "start": 17.039,
+          "end": 18.539,
+          "words": [
+            {
+              "word": "separate",
+              "start": 17.039,
+              "end": 17.419,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "TLS",
+              "start": 17.419,
+              "end": 17.939,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "handshake",
+              "start": 17.939,
+              "end": 18.539,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "before sending one byte",
+          "start": 18.539,
+          "end": 19.999,
+          "words": [
+            {
+              "word": "before",
+              "start": 18.539,
+              "end": 19.099,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "sending",
+              "start": 19.099,
+              "end": 19.439,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "one",
+              "start": 19.439,
+              "end": 19.779,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "byte",
+              "start": 19.779,
+              "end": 19.999,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "of data.",
+          "start": 19.999,
+          "end": 20.379,
+          "words": [
+            {
+              "word": "of",
+              "start": 19.999,
+              "end": 20.159,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            },
+            {
+              "word": "data.",
+              "start": 20.159,
+              "end": 20.379,
+              "highlight": false,
+              "beat_id": "b02_tcp_3_way_handshak"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_tcp_3_way_handshak",
+      "arc": "agitation",
+      "chapter": "TCP 3-way handshake +",
+      "tts_text": "Worse, TCP suffers from Head-of-Line Blocking: if a single packet drops on weak mobile signal,",
+      "caption_text": "Worse, TCP suffers from Head-of-Line Blocking: if a single packet drops on weak mobile signal,",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Head-of-Line",
+        "TCP",
+        "Blocking",
+        "Worse"
+      ],
+      "visual_data": {
+        "header": "TCP 3-WAY HANDSHAKE + \u00b7 STACK ANATOMY",
+        "subtitle": "TCP VS UDP & \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "TCP 3-way handshake + TLS",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 02",
+            "val": "TCP Head-of-Line Blocking stalls",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "UDP fires fast packets with",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 04",
+            "val": "QUIC rebuilds reliability + TLS",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Independent streams & Connection",
+            "highlight": false
+          }
+        ],
+        "footer": "WORSE, TCP SUFFERS FROM"
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b03_tcp_3_way_handshak.wav",
+      "start_sec": 20.6889,
+      "speech_end_sec": 26.6299,
+      "end_sec": 26.7699,
+      "speech_duration_sec": 5.941,
+      "duration_sec": 6.081,
+      "words": [
+        {
+          "word": "Worse,",
+          "start": 20.689,
+          "end": 20.969,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "TCP",
+          "start": 21.329,
+          "end": 21.609,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "suffers",
+          "start": 21.609,
+          "end": 22.229,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "from",
+          "start": 22.229,
+          "end": 22.509,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "Head-of-Line",
+          "start": 22.509,
+          "end": 23.029,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "Blocking:",
+          "start": 23.029,
+          "end": 23.489,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "if",
+          "start": 23.489,
+          "end": 24.069,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "a",
+          "start": 24.069,
+          "end": 24.189,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "single",
+          "start": 24.189,
+          "end": 24.429,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "packet",
+          "start": 24.429,
+          "end": 24.809,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "drops",
+          "start": 24.809,
+          "end": 25.149,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "on",
+          "start": 25.149,
+          "end": 25.429,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "weak",
+          "start": 25.429,
+          "end": 25.689,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "mobile",
+          "start": 25.689,
+          "end": 26.069,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "signal,",
+          "start": 26.069,
+          "end": 26.429,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Worse, TCP suffers from",
+          "start": 20.689,
+          "end": 22.509,
+          "words": [
+            {
+              "word": "Worse,",
+              "start": 20.689,
+              "end": 20.969,
+              "highlight": true,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "TCP",
+              "start": 21.329,
+              "end": 21.609,
+              "highlight": true,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "suffers",
+              "start": 21.609,
+              "end": 22.229,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "from",
+              "start": 22.229,
+              "end": 22.509,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "Head-of-Line Blocking:",
+          "start": 22.509,
+          "end": 23.489,
+          "words": [
+            {
+              "word": "Head-of-Line",
+              "start": 22.509,
+              "end": 23.029,
+              "highlight": true,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "Blocking:",
+              "start": 23.029,
+              "end": 23.489,
+              "highlight": true,
+              "beat_id": "b03_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "if a single packet",
+          "start": 23.489,
+          "end": 24.809,
+          "words": [
+            {
+              "word": "if",
+              "start": 23.489,
+              "end": 24.069,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "a",
+              "start": 24.069,
+              "end": 24.189,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "single",
+              "start": 24.189,
+              "end": 24.429,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "packet",
+              "start": 24.429,
+              "end": 24.809,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "drops on weak mobile",
+          "start": 24.809,
+          "end": 26.069,
+          "words": [
+            {
+              "word": "drops",
+              "start": 24.809,
+              "end": 25.149,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "on",
+              "start": 25.149,
+              "end": 25.429,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "weak",
+              "start": 25.429,
+              "end": 25.689,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            },
+            {
+              "word": "mobile",
+              "start": 25.689,
+              "end": 26.069,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            }
+          ]
+        },
+        {
+          "text": "signal,",
+          "start": 26.069,
+          "end": 26.429,
+          "words": [
+            {
+              "word": "signal,",
+              "start": 26.069,
+              "end": 26.429,
+              "highlight": false,
+              "beat_id": "b03_tcp_3_way_handshak"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_tcp_head_of_line_b",
+      "arc": "mechanism",
+      "chapter": "TCP Head-of-Line Blocking stalls",
+      "tts_text": "every other image and script stalls in line waiting for one retransmit.",
+      "caption_text": "every other image and script stalls in line waiting for one retransmit.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "script",
+        "stalls",
+        "waiting",
+        "retransmit"
+      ],
+      "visual_data": {
+        "header": "TCP HEAD-OF-LINE BLOCKING STALLS \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "SCRIPT",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "WAITING",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "STALLS",
+        "info_line1": "scope: script",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "script#1",
+          "stalls#2",
+          "waiting#3"
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b04_tcp_head_of_line_b.wav",
+      "start_sec": 26.7699,
+      "speech_end_sec": 30.9017,
+      "end_sec": 31.0417,
+      "speech_duration_sec": 4.1318,
+      "duration_sec": 4.2718,
+      "words": [
+        {
+          "word": "every",
+          "start": 26.77,
+          "end": 26.99,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "other",
+          "start": 26.99,
+          "end": 27.27,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "image",
+          "start": 27.27,
+          "end": 27.67,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "and",
+          "start": 27.67,
+          "end": 27.93,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "script",
+          "start": 27.93,
+          "end": 28.17,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "stalls",
+          "start": 28.17,
+          "end": 28.55,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "in",
+          "start": 28.55,
+          "end": 28.75,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "line",
+          "start": 28.75,
+          "end": 29.05,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "waiting",
+          "start": 29.05,
+          "end": 29.61,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "for",
+          "start": 29.61,
+          "end": 29.93,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "one",
+          "start": 29.93,
+          "end": 30.17,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "retransmit.",
+          "start": 30.17,
+          "end": 30.87,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "every other image and",
+          "start": 26.77,
+          "end": 27.93,
+          "words": [
+            {
+              "word": "every",
+              "start": 26.77,
+              "end": 26.99,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "other",
+              "start": 26.99,
+              "end": 27.27,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "image",
+              "start": 27.27,
+              "end": 27.67,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "and",
+              "start": 27.67,
+              "end": 27.93,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            }
+          ]
+        },
+        {
+          "text": "script stalls in line",
+          "start": 27.93,
+          "end": 29.05,
+          "words": [
+            {
+              "word": "script",
+              "start": 27.93,
+              "end": 28.17,
+              "highlight": true,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "stalls",
+              "start": 28.17,
+              "end": 28.55,
+              "highlight": true,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "in",
+              "start": 28.55,
+              "end": 28.75,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "line",
+              "start": 28.75,
+              "end": 29.05,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            }
+          ]
+        },
+        {
+          "text": "waiting for one",
+          "start": 29.05,
+          "end": 30.17,
+          "words": [
+            {
+              "word": "waiting",
+              "start": 29.05,
+              "end": 29.61,
+              "highlight": true,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "for",
+              "start": 29.61,
+              "end": 29.93,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            },
+            {
+              "word": "one",
+              "start": 29.93,
+              "end": 30.17,
+              "highlight": false,
+              "beat_id": "b04_tcp_head_of_line_b"
+            }
+          ]
+        },
+        {
+          "text": "retransmit.",
+          "start": 30.17,
+          "end": 30.87,
+          "words": [
+            {
+              "word": "retransmit.",
+              "start": 30.17,
+              "end": 30.87,
+              "highlight": true,
+              "beat_id": "b04_tcp_head_of_line_b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_udp_fires_fast_pac",
+      "arc": "mechanism",
+      "chapter": "UDP fires fast packets",
+      "tts_text": "Raw UDP skips that queue, but drops packets with zero guarantees.",
+      "caption_text": "Raw UDP skips that queue, but drops packets with zero guarantees.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "UDP",
+        "packets",
+        "guarantees"
+      ],
+      "visual_data": {
+        "title": "UDP FIRES FAST PACKETS",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "UDP",
+            "before": "Naive assumption: heavy UDP overhead",
+            "after": "Actual: lightweight UDP primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "PACKETS",
+            "before": "Unconstrained packets access",
+            "after": "Scoped & enforced packets boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "GUARANTEES",
+            "before": "Full duplication per instance",
+            "after": "Shared guarantees with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b05_udp_fires_fast_pac.wav",
+      "start_sec": 31.0417,
+      "speech_end_sec": 35.1986,
+      "end_sec": 35.3386,
+      "speech_duration_sec": 4.1569,
+      "duration_sec": 4.2969,
+      "words": [
+        {
+          "word": "Raw",
+          "start": 31.042,
+          "end": 31.242,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "UDP",
+          "start": 31.242,
+          "end": 31.682,
+          "highlight": true,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "skips",
+          "start": 31.682,
+          "end": 32.142,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "that",
+          "start": 32.142,
+          "end": 32.302,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "queue,",
+          "start": 32.302,
+          "end": 32.582,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "but",
+          "start": 32.842,
+          "end": 33.022,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "drops",
+          "start": 33.022,
+          "end": 33.322,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "packets",
+          "start": 33.322,
+          "end": 33.682,
+          "highlight": true,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "with",
+          "start": 33.682,
+          "end": 33.942,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "zero",
+          "start": 33.942,
+          "end": 34.302,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "guarantees.",
+          "start": 34.302,
+          "end": 34.842,
+          "highlight": true,
+          "beat_id": "b05_udp_fires_fast_pac"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Raw UDP skips that",
+          "start": 31.042,
+          "end": 32.302,
+          "words": [
+            {
+              "word": "Raw",
+              "start": 31.042,
+              "end": 31.242,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "UDP",
+              "start": 31.242,
+              "end": 31.682,
+              "highlight": true,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "skips",
+              "start": 31.682,
+              "end": 32.142,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "that",
+              "start": 32.142,
+              "end": 32.302,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            }
+          ]
+        },
+        {
+          "text": "queue, but drops packets",
+          "start": 32.302,
+          "end": 33.682,
+          "words": [
+            {
+              "word": "queue,",
+              "start": 32.302,
+              "end": 32.582,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "but",
+              "start": 32.842,
+              "end": 33.022,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "drops",
+              "start": 33.022,
+              "end": 33.322,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "packets",
+              "start": 33.322,
+              "end": 33.682,
+              "highlight": true,
+              "beat_id": "b05_udp_fires_fast_pac"
+            }
+          ]
+        },
+        {
+          "text": "with zero guarantees.",
+          "start": 33.682,
+          "end": 34.842,
+          "words": [
+            {
+              "word": "with",
+              "start": 33.682,
+              "end": 33.942,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "zero",
+              "start": 33.942,
+              "end": 34.302,
+              "highlight": false,
+              "beat_id": "b05_udp_fires_fast_pac"
+            },
+            {
+              "word": "guarantees.",
+              "start": 34.302,
+              "end": 34.842,
+              "highlight": true,
+              "beat_id": "b05_udp_fires_fast_pac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_udp_fires_fast_pac",
+      "arc": "mechanism",
+      "chapter": "UDP fires fast packets",
+      "tts_text": "Enter Quick, the transport protocol powering H-T-T-P three.",
+      "caption_text": "Enter QUIC, the transport protocol powering HTTP/3.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "HTTP/3",
+        "QUIC",
+        "Enter",
+        "protocol"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "TCP VS UDP &",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "UDP FIRES FAST PACKETS",
+        "bottom_title": "HTTP/3 + QUIC",
+        "pills": [
+          "1. HTTP/3",
+          "2. QUIC"
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b06_udp_fires_fast_pac.wav",
+      "start_sec": 35.3386,
+      "speech_end_sec": 38.8928,
+      "end_sec": 39.0328,
+      "speech_duration_sec": 3.5542,
+      "duration_sec": 3.6942,
+      "words": [
+        {
+          "word": "Enter",
+          "start": 35.339,
+          "end": 35.559,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "QUIC,",
+          "start": 35.559,
+          "end": 35.839,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "the",
+          "start": 36.099,
+          "end": 36.319,
+          "highlight": false,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "transport",
+          "start": 36.319,
+          "end": 36.639,
+          "highlight": false,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "protocol",
+          "start": 36.639,
+          "end": 37.179,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "powering",
+          "start": 37.179,
+          "end": 37.639,
+          "highlight": false,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "HTTP/3.",
+          "start": 37.639,
+          "end": 38.779,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Enter QUIC,",
+          "start": 35.339,
+          "end": 35.839,
+          "words": [
+            {
+              "word": "Enter",
+              "start": 35.339,
+              "end": 35.559,
+              "highlight": true,
+              "beat_id": "b06_udp_fires_fast_pac"
+            },
+            {
+              "word": "QUIC,",
+              "start": 35.559,
+              "end": 35.839,
+              "highlight": true,
+              "beat_id": "b06_udp_fires_fast_pac"
+            }
+          ]
+        },
+        {
+          "text": "the transport protocol",
+          "start": 36.099,
+          "end": 37.179,
+          "words": [
+            {
+              "word": "the",
+              "start": 36.099,
+              "end": 36.319,
+              "highlight": false,
+              "beat_id": "b06_udp_fires_fast_pac"
+            },
+            {
+              "word": "transport",
+              "start": 36.319,
+              "end": 36.639,
+              "highlight": false,
+              "beat_id": "b06_udp_fires_fast_pac"
+            },
+            {
+              "word": "protocol",
+              "start": 36.639,
+              "end": 37.179,
+              "highlight": true,
+              "beat_id": "b06_udp_fires_fast_pac"
+            }
+          ]
+        },
+        {
+          "text": "powering HTTP/3.",
+          "start": 37.179,
+          "end": 38.779,
+          "words": [
+            {
+              "word": "powering",
+              "start": 37.179,
+              "end": 37.639,
+              "highlight": false,
+              "beat_id": "b06_udp_fires_fast_pac"
+            },
+            {
+              "word": "HTTP/3.",
+              "start": 37.639,
+              "end": 38.779,
+              "highlight": true,
+              "beat_id": "b06_udp_fires_fast_pac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_quic_rebuilds_reli",
+      "arc": "mechanism",
+      "chapter": "QUIC rebuilds reliability +",
+      "tts_text": "Quick runs over UDP port four forty-three, merging transport setup and TLS one point three into a single one-round-trip handshake.",
+      "caption_text": "QUIC runs over UDP port four forty-three, merging transport setup and TLS one point three into a single one-round-trip handshake.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "QUIC",
+        "UDP",
+        "TLS",
+        "forty-three"
+      ],
+      "visual_data": {
+        "header": "QUIC REBUILDS RELIABILITY + \u00b7 STACK ANATOMY",
+        "subtitle": "TCP VS UDP & \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "TCP 3-way handshake + TLS",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "TCP Head-of-Line Blocking stalls",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "UDP fires fast packets with",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "QUIC rebuilds reliability + TLS",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Independent streams & Connection",
+            "highlight": false
+          }
+        ],
+        "footer": "QUIC RUNS OVER UDP PORT FOUR"
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b07_quic_rebuilds_reli.wav",
+      "start_sec": 39.0328,
+      "speech_end_sec": 47.7005,
+      "end_sec": 47.8406,
+      "speech_duration_sec": 8.6677,
+      "duration_sec": 8.8078,
+      "words": [
+        {
+          "word": "QUIC",
+          "start": 39.033,
+          "end": 39.233,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "runs",
+          "start": 39.233,
+          "end": 39.553,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "over",
+          "start": 39.553,
+          "end": 39.813,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "UDP",
+          "start": 39.813,
+          "end": 40.293,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "port",
+          "start": 40.293,
+          "end": 40.693,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "four",
+          "start": 40.693,
+          "end": 40.953,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "forty-three,",
+          "start": 40.953,
+          "end": 41.673,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "merging",
+          "start": 42.153,
+          "end": 42.313,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "transport",
+          "start": 42.313,
+          "end": 42.933,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "setup",
+          "start": 42.933,
+          "end": 43.353,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "and",
+          "start": 43.353,
+          "end": 43.693,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "TLS",
+          "start": 43.693,
+          "end": 44.033,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "one",
+          "start": 44.033,
+          "end": 44.573,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "point",
+          "start": 44.573,
+          "end": 44.853,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "three",
+          "start": 44.853,
+          "end": 45.253,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "into",
+          "start": 45.253,
+          "end": 45.693,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "a",
+          "start": 45.693,
+          "end": 45.893,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "single",
+          "start": 45.893,
+          "end": 46.213,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "one-round-trip",
+          "start": 46.213,
+          "end": 47.013,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "handshake.",
+          "start": 47.013,
+          "end": 47.413,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "QUIC runs over UDP",
+          "start": 39.033,
+          "end": 40.293,
+          "words": [
+            {
+              "word": "QUIC",
+              "start": 39.033,
+              "end": 39.233,
+              "highlight": true,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "runs",
+              "start": 39.233,
+              "end": 39.553,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "over",
+              "start": 39.553,
+              "end": 39.813,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "UDP",
+              "start": 39.813,
+              "end": 40.293,
+              "highlight": true,
+              "beat_id": "b07_quic_rebuilds_reli"
+            }
+          ]
+        },
+        {
+          "text": "port four forty-three,",
+          "start": 40.293,
+          "end": 41.673,
+          "words": [
+            {
+              "word": "port",
+              "start": 40.293,
+              "end": 40.693,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "four",
+              "start": 40.693,
+              "end": 40.953,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "forty-three,",
+              "start": 40.953,
+              "end": 41.673,
+              "highlight": true,
+              "beat_id": "b07_quic_rebuilds_reli"
+            }
+          ]
+        },
+        {
+          "text": "merging transport setup",
+          "start": 42.153,
+          "end": 43.353,
+          "words": [
+            {
+              "word": "merging",
+              "start": 42.153,
+              "end": 42.313,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "transport",
+              "start": 42.313,
+              "end": 42.933,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "setup",
+              "start": 42.933,
+              "end": 43.353,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            }
+          ]
+        },
+        {
+          "text": "and TLS one point",
+          "start": 43.353,
+          "end": 44.853,
+          "words": [
+            {
+              "word": "and",
+              "start": 43.353,
+              "end": 43.693,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "TLS",
+              "start": 43.693,
+              "end": 44.033,
+              "highlight": true,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "one",
+              "start": 44.033,
+              "end": 44.573,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "point",
+              "start": 44.573,
+              "end": 44.853,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            }
+          ]
+        },
+        {
+          "text": "three into a single",
+          "start": 44.853,
+          "end": 46.213,
+          "words": [
+            {
+              "word": "three",
+              "start": 44.853,
+              "end": 45.253,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "into",
+              "start": 45.253,
+              "end": 45.693,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "a",
+              "start": 45.693,
+              "end": 45.893,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            },
+            {
+              "word": "single",
+              "start": 45.893,
+              "end": 46.213,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            }
+          ]
+        },
+        {
+          "text": "one-round-trip",
+          "start": 46.213,
+          "end": 47.013,
+          "words": [
+            {
+              "word": "one-round-trip",
+              "start": 46.213,
+              "end": 47.013,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            }
+          ]
+        },
+        {
+          "text": "handshake.",
+          "start": 47.013,
+          "end": 47.413,
+          "words": [
+            {
+              "word": "handshake.",
+              "start": 47.013,
+              "end": 47.413,
+              "highlight": false,
+              "beat_id": "b07_quic_rebuilds_reli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_independent_stream",
+      "arc": "payoff",
+      "chapter": "Independent streams & Connection",
+      "tts_text": "Every HTTP stream moves independently, so one lost packet never freezes the rest of your page.",
+      "caption_text": "Every HTTP stream moves independently, so one lost packet never freezes the rest of your page.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "HTTP",
+        "stream",
+        "packet",
+        "freezes"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 tcp_vs_udp_why_http_3_uses_q",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (TCP vs UDP &)",
+          "\u25bc Subsystem: HTTP",
+          "\u25bc Active Primitive: stream"
+        ],
+        "highlight_label": "HTTP: stream -> packet",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "HTTP",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "stream",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "packet",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "EVERY HTTP STREAM MOVES"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b08_independent_stream.wav",
+      "start_sec": 47.8406,
+      "speech_end_sec": 54.0021,
+      "end_sec": 54.1421,
+      "speech_duration_sec": 6.1615,
+      "duration_sec": 6.3015,
+      "words": [
+        {
+          "word": "Every",
+          "start": 47.841,
+          "end": 48.101,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "HTTP",
+          "start": 48.101,
+          "end": 48.781,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "stream",
+          "start": 48.781,
+          "end": 49.321,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "moves",
+          "start": 49.321,
+          "end": 49.721,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "independently,",
+          "start": 49.721,
+          "end": 50.321,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "so",
+          "start": 50.801,
+          "end": 51.041,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "one",
+          "start": 51.041,
+          "end": 51.281,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "lost",
+          "start": 51.281,
+          "end": 51.561,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "packet",
+          "start": 51.561,
+          "end": 51.981,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "never",
+          "start": 51.981,
+          "end": 52.301,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "freezes",
+          "start": 52.301,
+          "end": 52.721,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "the",
+          "start": 52.721,
+          "end": 52.981,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "rest",
+          "start": 52.981,
+          "end": 53.161,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "of",
+          "start": 53.161,
+          "end": 53.341,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "your",
+          "start": 53.341,
+          "end": 53.421,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "page.",
+          "start": 53.421,
+          "end": 53.681,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Every HTTP stream moves",
+          "start": 47.841,
+          "end": 49.721,
+          "words": [
+            {
+              "word": "Every",
+              "start": 47.841,
+              "end": 48.101,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "HTTP",
+              "start": 48.101,
+              "end": 48.781,
+              "highlight": true,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "stream",
+              "start": 48.781,
+              "end": 49.321,
+              "highlight": true,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "moves",
+              "start": 49.321,
+              "end": 49.721,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "independently, so one",
+          "start": 49.721,
+          "end": 51.281,
+          "words": [
+            {
+              "word": "independently,",
+              "start": 49.721,
+              "end": 50.321,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "so",
+              "start": 50.801,
+              "end": 51.041,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "one",
+              "start": 51.041,
+              "end": 51.281,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "lost packet never",
+          "start": 51.281,
+          "end": 52.301,
+          "words": [
+            {
+              "word": "lost",
+              "start": 51.281,
+              "end": 51.561,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "packet",
+              "start": 51.561,
+              "end": 51.981,
+              "highlight": true,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "never",
+              "start": 51.981,
+              "end": 52.301,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "freezes the rest of",
+          "start": 52.301,
+          "end": 53.341,
+          "words": [
+            {
+              "word": "freezes",
+              "start": 52.301,
+              "end": 52.721,
+              "highlight": true,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "the",
+              "start": 52.721,
+              "end": 52.981,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "rest",
+              "start": 52.981,
+              "end": 53.161,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "of",
+              "start": 53.161,
+              "end": 53.341,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "your page.",
+          "start": 53.341,
+          "end": 53.681,
+          "words": [
+            {
+              "word": "your",
+              "start": 53.341,
+              "end": 53.421,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            },
+            {
+              "word": "page.",
+              "start": 53.421,
+              "end": 53.681,
+              "highlight": false,
+              "beat_id": "b08_independent_stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_independent_stream",
+      "arc": "payoff",
+      "chapter": "Independent streams & Connection",
+      "tts_text": "Even better, Quick tracks connections with a Connection ID instead of your IP address\u2014so switching from Wi-Fi to 5G never drops your call.",
+      "caption_text": "Even better, QUIC tracks connections with a Connection ID instead of your IP address\u2014so switching from Wi-Fi to 5G never drops your call.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "5G",
+        "QUIC",
+        "Wi-Fi",
+        "ID"
+      ],
+      "visual_data": {
+        "header": "INDEPENDENT STREAMS & CONNECTION \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "5G",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "QUIC",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: Wi-Fi",
+        "after_label": "UPGRADED: QUIC",
+        "badge_text": "5G -> OPTIMIZED"
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b09_independent_stream.wav",
+      "start_sec": 54.1421,
+      "speech_end_sec": 62.749,
+      "end_sec": 62.889,
+      "speech_duration_sec": 8.6069,
+      "duration_sec": 8.7469,
+      "words": [
+        {
+          "word": "Even",
+          "start": 54.142,
+          "end": 54.382,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "better,",
+          "start": 54.382,
+          "end": 54.722,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "QUIC",
+          "start": 55.122,
+          "end": 55.202,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "tracks",
+          "start": 55.202,
+          "end": 55.482,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "connections",
+          "start": 55.482,
+          "end": 55.902,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "with",
+          "start": 55.902,
+          "end": 56.242,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "a",
+          "start": 56.242,
+          "end": 56.402,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "Connection",
+          "start": 56.402,
+          "end": 56.682,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "ID",
+          "start": 56.682,
+          "end": 57.162,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "instead",
+          "start": 57.162,
+          "end": 57.842,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "of",
+          "start": 57.842,
+          "end": 57.982,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "your",
+          "start": 57.982,
+          "end": 58.082,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "IP",
+          "start": 58.082,
+          "end": 58.462,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "address\u2014so",
+          "start": 58.462,
+          "end": 59.502,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "switching",
+          "start": 59.502,
+          "end": 59.802,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "from",
+          "start": 59.802,
+          "end": 60.122,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "Wi-Fi",
+          "start": 60.122,
+          "end": 60.602,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "to",
+          "start": 60.602,
+          "end": 60.802,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "5G",
+          "start": 60.802,
+          "end": 61.422,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "never",
+          "start": 61.422,
+          "end": 61.842,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "drops",
+          "start": 61.842,
+          "end": 62.222,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "your",
+          "start": 62.222,
+          "end": 62.362,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "call.",
+          "start": 62.362,
+          "end": 62.602,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Even better,",
+          "start": 54.142,
+          "end": 54.722,
+          "words": [
+            {
+              "word": "Even",
+              "start": 54.142,
+              "end": 54.382,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "better,",
+              "start": 54.382,
+              "end": 54.722,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "QUIC tracks connections",
+          "start": 55.122,
+          "end": 55.902,
+          "words": [
+            {
+              "word": "QUIC",
+              "start": 55.122,
+              "end": 55.202,
+              "highlight": true,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "tracks",
+              "start": 55.202,
+              "end": 55.482,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "connections",
+              "start": 55.482,
+              "end": 55.902,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "with a Connection ID",
+          "start": 55.902,
+          "end": 57.162,
+          "words": [
+            {
+              "word": "with",
+              "start": 55.902,
+              "end": 56.242,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "a",
+              "start": 56.242,
+              "end": 56.402,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "Connection",
+              "start": 56.402,
+              "end": 56.682,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "ID",
+              "start": 56.682,
+              "end": 57.162,
+              "highlight": true,
+              "beat_id": "b09_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "instead of your IP",
+          "start": 57.162,
+          "end": 58.462,
+          "words": [
+            {
+              "word": "instead",
+              "start": 57.162,
+              "end": 57.842,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "of",
+              "start": 57.842,
+              "end": 57.982,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "your",
+              "start": 57.982,
+              "end": 58.082,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "IP",
+              "start": 58.082,
+              "end": 58.462,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "address\u2014so switching",
+          "start": 58.462,
+          "end": 59.802,
+          "words": [
+            {
+              "word": "address\u2014so",
+              "start": 58.462,
+              "end": 59.502,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "switching",
+              "start": 59.502,
+              "end": 59.802,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "from Wi-Fi to 5G",
+          "start": 59.802,
+          "end": 61.422,
+          "words": [
+            {
+              "word": "from",
+              "start": 59.802,
+              "end": 60.122,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "Wi-Fi",
+              "start": 60.122,
+              "end": 60.602,
+              "highlight": true,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "to",
+              "start": 60.602,
+              "end": 60.802,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "5G",
+              "start": 60.802,
+              "end": 61.422,
+              "highlight": true,
+              "beat_id": "b09_independent_stream"
+            }
+          ]
+        },
+        {
+          "text": "never drops your call.",
+          "start": 61.422,
+          "end": 62.602,
+          "words": [
+            {
+              "word": "never",
+              "start": 61.422,
+              "end": 61.842,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "drops",
+              "start": 61.842,
+              "end": 62.222,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "your",
+              "start": 62.222,
+              "end": 62.362,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            },
+            {
+              "word": "call.",
+              "start": 62.362,
+              "end": 62.602,
+              "highlight": false,
+              "beat_id": "b09_independent_stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_verify_live_http_3",
+      "arc": "payoff",
+      "chapter": "Verify live HTTP/3 QUIC",
+      "tts_text": "Verify H-T-T-P three live in your terminal with curl dash dash http3.",
+      "caption_text": "Verify HTTP/3 live in your terminal with curl dash dash http3.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "HTTP/3",
+        "http3",
+        "Verify",
+        "terminal"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 tcp_vs_udp_why_http",
+        "command": "curl --http3 -sI -w 'proto=%{http_version} tls=%{time_appconnect}s\\n' https://cloudflare.com",
+        "output_lines": [
+          {
+            "text": "HTTP/3 200  (QUIC over UDP :443)",
+            "highlight": false
+          },
+          {
+            "text": "handshake=1-RTT  (0-RTT on resume)",
+            "highlight": false
+          },
+          {
+            "text": "streams=MULTIPLEXED  (zero head-of-line blocking)",
+            "highlight": true
+          },
+          {
+            "text": "proto=3  tls=0.038s  [2.4x FASTER]",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: VERIFY LIVE HTTP/3 QUIC"
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b10_verify_live_http_3.wav",
+      "start_sec": 62.889,
+      "speech_end_sec": 68.2173,
+      "end_sec": 68.3573,
+      "speech_duration_sec": 5.3283,
+      "duration_sec": 5.4683,
+      "words": [
+        {
+          "word": "Verify",
+          "start": 62.889,
+          "end": 63.309,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "HTTP/3",
+          "start": 63.309,
+          "end": 64.489,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "live",
+          "start": 64.489,
+          "end": 64.989,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "in",
+          "start": 64.989,
+          "end": 65.129,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "your",
+          "start": 65.129,
+          "end": 65.229,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "terminal",
+          "start": 65.229,
+          "end": 65.609,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "with",
+          "start": 65.609,
+          "end": 66.009,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "curl",
+          "start": 66.009,
+          "end": 66.289,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "dash",
+          "start": 66.289,
+          "end": 66.629,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "dash",
+          "start": 66.629,
+          "end": 66.909,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "http3.",
+          "start": 66.909,
+          "end": 68.129,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Verify HTTP/3 live in",
+          "start": 62.889,
+          "end": 65.129,
+          "words": [
+            {
+              "word": "Verify",
+              "start": 62.889,
+              "end": 63.309,
+              "highlight": true,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "HTTP/3",
+              "start": 63.309,
+              "end": 64.489,
+              "highlight": true,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "live",
+              "start": 64.489,
+              "end": 64.989,
+              "highlight": false,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "in",
+              "start": 64.989,
+              "end": 65.129,
+              "highlight": false,
+              "beat_id": "b10_verify_live_http_3"
+            }
+          ]
+        },
+        {
+          "text": "your terminal with curl",
+          "start": 65.129,
+          "end": 66.289,
+          "words": [
+            {
+              "word": "your",
+              "start": 65.129,
+              "end": 65.229,
+              "highlight": false,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "terminal",
+              "start": 65.229,
+              "end": 65.609,
+              "highlight": true,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "with",
+              "start": 65.609,
+              "end": 66.009,
+              "highlight": false,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "curl",
+              "start": 66.009,
+              "end": 66.289,
+              "highlight": false,
+              "beat_id": "b10_verify_live_http_3"
+            }
+          ]
+        },
+        {
+          "text": "dash dash http3.",
+          "start": 66.289,
+          "end": 68.129,
+          "words": [
+            {
+              "word": "dash",
+              "start": 66.289,
+              "end": 66.629,
+              "highlight": false,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "dash",
+              "start": 66.629,
+              "end": 66.909,
+              "highlight": false,
+              "beat_id": "b10_verify_live_http_3"
+            },
+            {
+              "word": "http3.",
+              "start": 66.909,
+              "end": 68.129,
+              "highlight": true,
+              "beat_id": "b10_verify_live_http_3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Next up in our backend series: what catches these packets first\u2014Reverse Proxies versus Load Balancers. Because in every system design interview...",
+      "caption_text": "Next up in our backend series: what catches these packets first\u2014Reverse Proxies versus Load Balancers. Because in every system design interview...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Reverse",
+        "Proxies",
+        "Balancers",
+        "Next"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "TCP vs UDP & Why \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for TCP vs UDP",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 10,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\beats\\b11_takeaway_next_step.wav",
+      "start_sec": 68.3573,
+      "speech_end_sec": 77.2014,
+      "end_sec": 77.3414,
+      "speech_duration_sec": 8.8441,
+      "duration_sec": 8.9841,
+      "words": [
+        {
+          "word": "Next",
+          "start": 68.357,
+          "end": 68.557,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "up",
+          "start": 68.557,
+          "end": 68.757,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 68.757,
+          "end": 68.897,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 68.897,
+          "end": 69.017,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "backend",
+          "start": 69.017,
+          "end": 69.337,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "series:",
+          "start": 69.337,
+          "end": 69.797,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "what",
+          "start": 70.317,
+          "end": 70.517,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "catches",
+          "start": 70.517,
+          "end": 70.917,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "these",
+          "start": 70.917,
+          "end": 71.197,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "packets",
+          "start": 71.197,
+          "end": 71.537,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "first\u2014Reverse",
+          "start": 71.537,
+          "end": 72.817,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Proxies",
+          "start": 72.817,
+          "end": 73.337,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "versus",
+          "start": 73.337,
+          "end": 73.637,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Load",
+          "start": 73.637,
+          "end": 73.977,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Balancers.",
+          "start": 73.977,
+          "end": 74.557,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Because",
+          "start": 75.097,
+          "end": 75.297,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 75.297,
+          "end": 75.477,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "every",
+          "start": 75.477,
+          "end": 75.837,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "system",
+          "start": 75.837,
+          "end": 76.157,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "design",
+          "start": 76.157,
+          "end": 76.597,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "interview...",
+          "start": 76.597,
+          "end": 77.177,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Next up in our",
+          "start": 68.357,
+          "end": 69.017,
+          "words": [
+            {
+              "word": "Next",
+              "start": 68.357,
+              "end": 68.557,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "up",
+              "start": 68.557,
+              "end": 68.757,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "in",
+              "start": 68.757,
+              "end": 68.897,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "our",
+              "start": 68.897,
+              "end": 69.017,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "backend series:",
+          "start": 69.017,
+          "end": 69.797,
+          "words": [
+            {
+              "word": "backend",
+              "start": 69.017,
+              "end": 69.337,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "series:",
+              "start": 69.337,
+              "end": 69.797,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "what catches these",
+          "start": 70.317,
+          "end": 71.197,
+          "words": [
+            {
+              "word": "what",
+              "start": 70.317,
+              "end": 70.517,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "catches",
+              "start": 70.517,
+              "end": 70.917,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "these",
+              "start": 70.917,
+              "end": 71.197,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "packets first\u2014Reverse",
+          "start": 71.197,
+          "end": 72.817,
+          "words": [
+            {
+              "word": "packets",
+              "start": 71.197,
+              "end": 71.537,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "first\u2014Reverse",
+              "start": 71.537,
+              "end": 72.817,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "Proxies versus Load",
+          "start": 72.817,
+          "end": 73.977,
+          "words": [
+            {
+              "word": "Proxies",
+              "start": 72.817,
+              "end": 73.337,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "versus",
+              "start": 73.337,
+              "end": 73.637,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "Load",
+              "start": 73.637,
+              "end": 73.977,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "Balancers. Because in",
+          "start": 73.977,
+          "end": 75.477,
+          "words": [
+            {
+              "word": "Balancers.",
+              "start": 73.977,
+              "end": 74.557,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "Because",
+              "start": 75.097,
+              "end": 75.297,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "in",
+              "start": 75.297,
+              "end": 75.477,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "every system design",
+          "start": 75.477,
+          "end": 76.597,
+          "words": [
+            {
+              "word": "every",
+              "start": 75.477,
+              "end": 75.837,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "system",
+              "start": 75.837,
+              "end": 76.157,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "design",
+              "start": 76.157,
+              "end": 76.597,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "interview...",
+          "start": 76.597,
+          "end": 77.177,
+          "words": [
+            {
+              "word": "interview...",
+              "start": 76.597,
+              "end": 77.177,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 4640,
+  "words": [
+    {
+      "word": "Everyone",
+      "start": 0.12,
+      "end": 0.48,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "learns",
+      "start": 0.48,
+      "end": 0.84,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "that",
+      "start": 0.84,
+      "end": 1.18,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "TCP",
+      "start": 1.18,
+      "end": 1.58,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "is",
+      "start": 1.58,
+      "end": 2.04,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "reliable",
+      "start": 2.04,
+      "end": 2.6,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "and",
+      "start": 2.6,
+      "end": 3.14,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "UDP",
+      "start": 3.14,
+      "end": 3.5,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "is",
+      "start": 3.5,
+      "end": 3.84,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "fast\u2014so",
+      "start": 3.84,
+      "end": 4.84,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "why",
+      "start": 4.84,
+      "end": 5.06,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "did",
+      "start": 5.06,
+      "end": 5.24,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "the",
+      "start": 5.24,
+      "end": 5.36,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "modern",
+      "start": 5.36,
+      "end": 5.7,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "web",
+      "start": 5.7,
+      "end": 5.96,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "replace",
+      "start": 5.96,
+      "end": 6.32,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "TCP",
+      "start": 6.32,
+      "end": 6.96,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "with",
+      "start": 6.96,
+      "end": 7.54,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "UDP",
+      "start": 7.54,
+      "end": 7.98,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "for",
+      "start": 7.98,
+      "end": 8.42,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "HTTP/3?",
+      "start": 8.42,
+      "end": 9.54,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Once",
+      "start": 9.799,
+      "end": 9.999,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "DNS",
+      "start": 9.999,
+      "end": 10.419,
+      "highlight": true,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "hands",
+      "start": 10.419,
+      "end": 10.839,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "back",
+      "start": 10.839,
+      "end": 11.119,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "an",
+      "start": 11.119,
+      "end": 11.299,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "IP,",
+      "start": 11.299,
+      "end": 11.779,
+      "highlight": true,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "classic",
+      "start": 12.459,
+      "end": 12.639,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "HTTPS",
+      "start": 12.639,
+      "end": 13.319,
+      "highlight": true,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "over",
+      "start": 13.319,
+      "end": 13.979,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "TCP",
+      "start": 13.979,
+      "end": 14.479,
+      "highlight": true,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "needs",
+      "start": 14.479,
+      "end": 15.179,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "a",
+      "start": 15.179,
+      "end": 15.379,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "three-way",
+      "start": 15.379,
+      "end": 15.839,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "handshake",
+      "start": 15.839,
+      "end": 16.339,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "plus",
+      "start": 16.339,
+      "end": 16.839,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "a",
+      "start": 16.839,
+      "end": 17.039,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "separate",
+      "start": 17.039,
+      "end": 17.419,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "TLS",
+      "start": 17.419,
+      "end": 17.939,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "handshake",
+      "start": 17.939,
+      "end": 18.539,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "before",
+      "start": 18.539,
+      "end": 19.099,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "sending",
+      "start": 19.099,
+      "end": 19.439,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "one",
+      "start": 19.439,
+      "end": 19.779,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "byte",
+      "start": 19.779,
+      "end": 19.999,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "of",
+      "start": 19.999,
+      "end": 20.159,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "data.",
+      "start": 20.159,
+      "end": 20.379,
+      "highlight": false,
+      "beat_id": "b02_tcp_3_way_handshak"
+    },
+    {
+      "word": "Worse,",
+      "start": 20.689,
+      "end": 20.969,
+      "highlight": true,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "TCP",
+      "start": 21.329,
+      "end": 21.609,
+      "highlight": true,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "suffers",
+      "start": 21.609,
+      "end": 22.229,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "from",
+      "start": 22.229,
+      "end": 22.509,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "Head-of-Line",
+      "start": 22.509,
+      "end": 23.029,
+      "highlight": true,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "Blocking:",
+      "start": 23.029,
+      "end": 23.489,
+      "highlight": true,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "if",
+      "start": 23.489,
+      "end": 24.069,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "a",
+      "start": 24.069,
+      "end": 24.189,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "single",
+      "start": 24.189,
+      "end": 24.429,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "packet",
+      "start": 24.429,
+      "end": 24.809,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "drops",
+      "start": 24.809,
+      "end": 25.149,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "on",
+      "start": 25.149,
+      "end": 25.429,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "weak",
+      "start": 25.429,
+      "end": 25.689,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "mobile",
+      "start": 25.689,
+      "end": 26.069,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "signal,",
+      "start": 26.069,
+      "end": 26.429,
+      "highlight": false,
+      "beat_id": "b03_tcp_3_way_handshak"
+    },
+    {
+      "word": "every",
+      "start": 26.77,
+      "end": 26.99,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "other",
+      "start": 26.99,
+      "end": 27.27,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "image",
+      "start": 27.27,
+      "end": 27.67,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "and",
+      "start": 27.67,
+      "end": 27.93,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "script",
+      "start": 27.93,
+      "end": 28.17,
+      "highlight": true,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "stalls",
+      "start": 28.17,
+      "end": 28.55,
+      "highlight": true,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "in",
+      "start": 28.55,
+      "end": 28.75,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "line",
+      "start": 28.75,
+      "end": 29.05,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "waiting",
+      "start": 29.05,
+      "end": 29.61,
+      "highlight": true,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "for",
+      "start": 29.61,
+      "end": 29.93,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "one",
+      "start": 29.93,
+      "end": 30.17,
+      "highlight": false,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "retransmit.",
+      "start": 30.17,
+      "end": 30.87,
+      "highlight": true,
+      "beat_id": "b04_tcp_head_of_line_b"
+    },
+    {
+      "word": "Raw",
+      "start": 31.042,
+      "end": 31.242,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "UDP",
+      "start": 31.242,
+      "end": 31.682,
+      "highlight": true,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "skips",
+      "start": 31.682,
+      "end": 32.142,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "that",
+      "start": 32.142,
+      "end": 32.302,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "queue,",
+      "start": 32.302,
+      "end": 32.582,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "but",
+      "start": 32.842,
+      "end": 33.022,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "drops",
+      "start": 33.022,
+      "end": 33.322,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "packets",
+      "start": 33.322,
+      "end": 33.682,
+      "highlight": true,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "with",
+      "start": 33.682,
+      "end": 33.942,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "zero",
+      "start": 33.942,
+      "end": 34.302,
+      "highlight": false,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "guarantees.",
+      "start": 34.302,
+      "end": 34.842,
+      "highlight": true,
+      "beat_id": "b05_udp_fires_fast_pac"
+    },
+    {
+      "word": "Enter",
+      "start": 35.339,
+      "end": 35.559,
+      "highlight": true,
+      "beat_id": "b06_udp_fires_fast_pac"
+    },
+    {
+      "word": "QUIC,",
+      "start": 35.559,
+      "end": 35.839,
+      "highlight": true,
+      "beat_id": "b06_udp_fires_fast_pac"
+    },
+    {
+      "word": "the",
+      "start": 36.099,
+      "end": 36.319,
+      "highlight": false,
+      "beat_id": "b06_udp_fires_fast_pac"
+    },
+    {
+      "word": "transport",
+      "start": 36.319,
+      "end": 36.639,
+      "highlight": false,
+      "beat_id": "b06_udp_fires_fast_pac"
+    },
+    {
+      "word": "protocol",
+      "start": 36.639,
+      "end": 37.179,
+      "highlight": true,
+      "beat_id": "b06_udp_fires_fast_pac"
+    },
+    {
+      "word": "powering",
+      "start": 37.179,
+      "end": 37.639,
+      "highlight": false,
+      "beat_id": "b06_udp_fires_fast_pac"
+    },
+    {
+      "word": "HTTP/3.",
+      "start": 37.639,
+      "end": 38.779,
+      "highlight": true,
+      "beat_id": "b06_udp_fires_fast_pac"
+    },
+    {
+      "word": "QUIC",
+      "start": 39.033,
+      "end": 39.233,
+      "highlight": true,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "runs",
+      "start": 39.233,
+      "end": 39.553,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "over",
+      "start": 39.553,
+      "end": 39.813,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "UDP",
+      "start": 39.813,
+      "end": 40.293,
+      "highlight": true,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "port",
+      "start": 40.293,
+      "end": 40.693,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "four",
+      "start": 40.693,
+      "end": 40.953,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "forty-three,",
+      "start": 40.953,
+      "end": 41.673,
+      "highlight": true,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "merging",
+      "start": 42.153,
+      "end": 42.313,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "transport",
+      "start": 42.313,
+      "end": 42.933,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "setup",
+      "start": 42.933,
+      "end": 43.353,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "and",
+      "start": 43.353,
+      "end": 43.693,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "TLS",
+      "start": 43.693,
+      "end": 44.033,
+      "highlight": true,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "one",
+      "start": 44.033,
+      "end": 44.573,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "point",
+      "start": 44.573,
+      "end": 44.853,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "three",
+      "start": 44.853,
+      "end": 45.253,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "into",
+      "start": 45.253,
+      "end": 45.693,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "a",
+      "start": 45.693,
+      "end": 45.893,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "single",
+      "start": 45.893,
+      "end": 46.213,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "one-round-trip",
+      "start": 46.213,
+      "end": 47.013,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "handshake.",
+      "start": 47.013,
+      "end": 47.413,
+      "highlight": false,
+      "beat_id": "b07_quic_rebuilds_reli"
+    },
+    {
+      "word": "Every",
+      "start": 47.841,
+      "end": 48.101,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "HTTP",
+      "start": 48.101,
+      "end": 48.781,
+      "highlight": true,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "stream",
+      "start": 48.781,
+      "end": 49.321,
+      "highlight": true,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "moves",
+      "start": 49.321,
+      "end": 49.721,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "independently,",
+      "start": 49.721,
+      "end": 50.321,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "so",
+      "start": 50.801,
+      "end": 51.041,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "one",
+      "start": 51.041,
+      "end": 51.281,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "lost",
+      "start": 51.281,
+      "end": 51.561,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "packet",
+      "start": 51.561,
+      "end": 51.981,
+      "highlight": true,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "never",
+      "start": 51.981,
+      "end": 52.301,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "freezes",
+      "start": 52.301,
+      "end": 52.721,
+      "highlight": true,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "the",
+      "start": 52.721,
+      "end": 52.981,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "rest",
+      "start": 52.981,
+      "end": 53.161,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "of",
+      "start": 53.161,
+      "end": 53.341,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "your",
+      "start": 53.341,
+      "end": 53.421,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "page.",
+      "start": 53.421,
+      "end": 53.681,
+      "highlight": false,
+      "beat_id": "b08_independent_stream"
+    },
+    {
+      "word": "Even",
+      "start": 54.142,
+      "end": 54.382,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "better,",
+      "start": 54.382,
+      "end": 54.722,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "QUIC",
+      "start": 55.122,
+      "end": 55.202,
+      "highlight": true,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "tracks",
+      "start": 55.202,
+      "end": 55.482,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "connections",
+      "start": 55.482,
+      "end": 55.902,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "with",
+      "start": 55.902,
+      "end": 56.242,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "a",
+      "start": 56.242,
+      "end": 56.402,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "Connection",
+      "start": 56.402,
+      "end": 56.682,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "ID",
+      "start": 56.682,
+      "end": 57.162,
+      "highlight": true,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "instead",
+      "start": 57.162,
+      "end": 57.842,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "of",
+      "start": 57.842,
+      "end": 57.982,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "your",
+      "start": 57.982,
+      "end": 58.082,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "IP",
+      "start": 58.082,
+      "end": 58.462,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "address\u2014so",
+      "start": 58.462,
+      "end": 59.502,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "switching",
+      "start": 59.502,
+      "end": 59.802,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "from",
+      "start": 59.802,
+      "end": 60.122,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "Wi-Fi",
+      "start": 60.122,
+      "end": 60.602,
+      "highlight": true,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "to",
+      "start": 60.602,
+      "end": 60.802,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "5G",
+      "start": 60.802,
+      "end": 61.422,
+      "highlight": true,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "never",
+      "start": 61.422,
+      "end": 61.842,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "drops",
+      "start": 61.842,
+      "end": 62.222,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "your",
+      "start": 62.222,
+      "end": 62.362,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "call.",
+      "start": 62.362,
+      "end": 62.602,
+      "highlight": false,
+      "beat_id": "b09_independent_stream"
+    },
+    {
+      "word": "Verify",
+      "start": 62.889,
+      "end": 63.309,
+      "highlight": true,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "HTTP/3",
+      "start": 63.309,
+      "end": 64.489,
+      "highlight": true,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "live",
+      "start": 64.489,
+      "end": 64.989,
+      "highlight": false,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "in",
+      "start": 64.989,
+      "end": 65.129,
+      "highlight": false,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "your",
+      "start": 65.129,
+      "end": 65.229,
+      "highlight": false,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "terminal",
+      "start": 65.229,
+      "end": 65.609,
+      "highlight": true,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "with",
+      "start": 65.609,
+      "end": 66.009,
+      "highlight": false,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "curl",
+      "start": 66.009,
+      "end": 66.289,
+      "highlight": false,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "dash",
+      "start": 66.289,
+      "end": 66.629,
+      "highlight": false,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "dash",
+      "start": 66.629,
+      "end": 66.909,
+      "highlight": false,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "http3.",
+      "start": 66.909,
+      "end": 68.129,
+      "highlight": true,
+      "beat_id": "b10_verify_live_http_3"
+    },
+    {
+      "word": "Next",
+      "start": 68.357,
+      "end": 68.557,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "up",
+      "start": 68.557,
+      "end": 68.757,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "in",
+      "start": 68.757,
+      "end": 68.897,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "our",
+      "start": 68.897,
+      "end": 69.017,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "backend",
+      "start": 69.017,
+      "end": 69.337,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "series:",
+      "start": 69.337,
+      "end": 69.797,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "what",
+      "start": 70.317,
+      "end": 70.517,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "catches",
+      "start": 70.517,
+      "end": 70.917,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "these",
+      "start": 70.917,
+      "end": 71.197,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "packets",
+      "start": 71.197,
+      "end": 71.537,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "first\u2014Reverse",
+      "start": 71.537,
+      "end": 72.817,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "Proxies",
+      "start": 72.817,
+      "end": 73.337,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "versus",
+      "start": 73.337,
+      "end": 73.637,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "Load",
+      "start": 73.637,
+      "end": 73.977,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "Balancers.",
+      "start": 73.977,
+      "end": 74.557,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "Because",
+      "start": 75.097,
+      "end": 75.297,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "in",
+      "start": 75.297,
+      "end": 75.477,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "every",
+      "start": 75.477,
+      "end": 75.837,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "system",
+      "start": 75.837,
+      "end": 76.157,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "design",
+      "start": 76.157,
+      "end": 76.597,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "interview...",
+      "start": 76.597,
+      "end": 77.177,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Everyone learns that TCP",
+      "start": 0.12,
+      "end": 1.58,
+      "words": [
+        {
+          "word": "Everyone",
+          "start": 0.12,
+          "end": 0.48,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "learns",
+          "start": 0.48,
+          "end": 0.84,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "that",
+          "start": 0.84,
+          "end": 1.18,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "TCP",
+          "start": 1.18,
+          "end": 1.58,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "is reliable and UDP",
+      "start": 1.58,
+      "end": 3.5,
+      "words": [
+        {
+          "word": "is",
+          "start": 1.58,
+          "end": 2.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "reliable",
+          "start": 2.04,
+          "end": 2.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "and",
+          "start": 2.6,
+          "end": 3.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "UDP",
+          "start": 3.14,
+          "end": 3.5,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "is fast\u2014so why did",
+      "start": 3.5,
+      "end": 5.24,
+      "words": [
+        {
+          "word": "is",
+          "start": 3.5,
+          "end": 3.84,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "fast\u2014so",
+          "start": 3.84,
+          "end": 4.84,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "why",
+          "start": 4.84,
+          "end": 5.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "did",
+          "start": 5.06,
+          "end": 5.24,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "the modern web replace",
+      "start": 5.24,
+      "end": 6.32,
+      "words": [
+        {
+          "word": "the",
+          "start": 5.24,
+          "end": 5.36,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "modern",
+          "start": 5.36,
+          "end": 5.7,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "web",
+          "start": 5.7,
+          "end": 5.96,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "replace",
+          "start": 5.96,
+          "end": 6.32,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "TCP with UDP for",
+      "start": 6.32,
+      "end": 8.42,
+      "words": [
+        {
+          "word": "TCP",
+          "start": 6.32,
+          "end": 6.96,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "with",
+          "start": 6.96,
+          "end": 7.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "UDP",
+          "start": 7.54,
+          "end": 7.98,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "for",
+          "start": 7.98,
+          "end": 8.42,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "HTTP/3?",
+      "start": 8.42,
+      "end": 9.54,
+      "words": [
+        {
+          "word": "HTTP/3?",
+          "start": 8.42,
+          "end": 9.54,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "Once DNS hands back",
+      "start": 9.799,
+      "end": 11.119,
+      "words": [
+        {
+          "word": "Once",
+          "start": 9.799,
+          "end": 9.999,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "DNS",
+          "start": 9.999,
+          "end": 10.419,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "hands",
+          "start": 10.419,
+          "end": 10.839,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "back",
+          "start": 10.839,
+          "end": 11.119,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "an IP,",
+      "start": 11.119,
+      "end": 11.779,
+      "words": [
+        {
+          "word": "an",
+          "start": 11.119,
+          "end": 11.299,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "IP,",
+          "start": 11.299,
+          "end": 11.779,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "classic HTTPS over TCP",
+      "start": 12.459,
+      "end": 14.479,
+      "words": [
+        {
+          "word": "classic",
+          "start": 12.459,
+          "end": 12.639,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "HTTPS",
+          "start": 12.639,
+          "end": 13.319,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "over",
+          "start": 13.319,
+          "end": 13.979,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "TCP",
+          "start": 13.979,
+          "end": 14.479,
+          "highlight": true,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "needs a three-way",
+      "start": 14.479,
+      "end": 15.839,
+      "words": [
+        {
+          "word": "needs",
+          "start": 14.479,
+          "end": 15.179,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "a",
+          "start": 15.179,
+          "end": 15.379,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "three-way",
+          "start": 15.379,
+          "end": 15.839,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "handshake plus a",
+      "start": 15.839,
+      "end": 17.039,
+      "words": [
+        {
+          "word": "handshake",
+          "start": 15.839,
+          "end": 16.339,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "plus",
+          "start": 16.339,
+          "end": 16.839,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "a",
+          "start": 16.839,
+          "end": 17.039,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "separate TLS handshake",
+      "start": 17.039,
+      "end": 18.539,
+      "words": [
+        {
+          "word": "separate",
+          "start": 17.039,
+          "end": 17.419,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "TLS",
+          "start": 17.419,
+          "end": 17.939,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "handshake",
+          "start": 17.939,
+          "end": 18.539,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "before sending one byte",
+      "start": 18.539,
+      "end": 19.999,
+      "words": [
+        {
+          "word": "before",
+          "start": 18.539,
+          "end": 19.099,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "sending",
+          "start": 19.099,
+          "end": 19.439,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "one",
+          "start": 19.439,
+          "end": 19.779,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "byte",
+          "start": 19.779,
+          "end": 19.999,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "of data.",
+      "start": 19.999,
+      "end": 20.379,
+      "words": [
+        {
+          "word": "of",
+          "start": 19.999,
+          "end": 20.159,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        },
+        {
+          "word": "data.",
+          "start": 20.159,
+          "end": 20.379,
+          "highlight": false,
+          "beat_id": "b02_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "Worse, TCP suffers from",
+      "start": 20.689,
+      "end": 22.509,
+      "words": [
+        {
+          "word": "Worse,",
+          "start": 20.689,
+          "end": 20.969,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "TCP",
+          "start": 21.329,
+          "end": 21.609,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "suffers",
+          "start": 21.609,
+          "end": 22.229,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "from",
+          "start": 22.229,
+          "end": 22.509,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "Head-of-Line Blocking:",
+      "start": 22.509,
+      "end": 23.489,
+      "words": [
+        {
+          "word": "Head-of-Line",
+          "start": 22.509,
+          "end": 23.029,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "Blocking:",
+          "start": 23.029,
+          "end": 23.489,
+          "highlight": true,
+          "beat_id": "b03_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "if a single packet",
+      "start": 23.489,
+      "end": 24.809,
+      "words": [
+        {
+          "word": "if",
+          "start": 23.489,
+          "end": 24.069,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "a",
+          "start": 24.069,
+          "end": 24.189,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "single",
+          "start": 24.189,
+          "end": 24.429,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "packet",
+          "start": 24.429,
+          "end": 24.809,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "drops on weak mobile",
+      "start": 24.809,
+      "end": 26.069,
+      "words": [
+        {
+          "word": "drops",
+          "start": 24.809,
+          "end": 25.149,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "on",
+          "start": 25.149,
+          "end": 25.429,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "weak",
+          "start": 25.429,
+          "end": 25.689,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        },
+        {
+          "word": "mobile",
+          "start": 25.689,
+          "end": 26.069,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "signal,",
+      "start": 26.069,
+      "end": 26.429,
+      "words": [
+        {
+          "word": "signal,",
+          "start": 26.069,
+          "end": 26.429,
+          "highlight": false,
+          "beat_id": "b03_tcp_3_way_handshak"
+        }
+      ]
+    },
+    {
+      "text": "every other image and",
+      "start": 26.77,
+      "end": 27.93,
+      "words": [
+        {
+          "word": "every",
+          "start": 26.77,
+          "end": 26.99,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "other",
+          "start": 26.99,
+          "end": 27.27,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "image",
+          "start": 27.27,
+          "end": 27.67,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "and",
+          "start": 27.67,
+          "end": 27.93,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        }
+      ]
+    },
+    {
+      "text": "script stalls in line",
+      "start": 27.93,
+      "end": 29.05,
+      "words": [
+        {
+          "word": "script",
+          "start": 27.93,
+          "end": 28.17,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "stalls",
+          "start": 28.17,
+          "end": 28.55,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "in",
+          "start": 28.55,
+          "end": 28.75,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "line",
+          "start": 28.75,
+          "end": 29.05,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        }
+      ]
+    },
+    {
+      "text": "waiting for one",
+      "start": 29.05,
+      "end": 30.17,
+      "words": [
+        {
+          "word": "waiting",
+          "start": 29.05,
+          "end": 29.61,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "for",
+          "start": 29.61,
+          "end": 29.93,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        },
+        {
+          "word": "one",
+          "start": 29.93,
+          "end": 30.17,
+          "highlight": false,
+          "beat_id": "b04_tcp_head_of_line_b"
+        }
+      ]
+    },
+    {
+      "text": "retransmit.",
+      "start": 30.17,
+      "end": 30.87,
+      "words": [
+        {
+          "word": "retransmit.",
+          "start": 30.17,
+          "end": 30.87,
+          "highlight": true,
+          "beat_id": "b04_tcp_head_of_line_b"
+        }
+      ]
+    },
+    {
+      "text": "Raw UDP skips that",
+      "start": 31.042,
+      "end": 32.302,
+      "words": [
+        {
+          "word": "Raw",
+          "start": 31.042,
+          "end": 31.242,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "UDP",
+          "start": 31.242,
+          "end": 31.682,
+          "highlight": true,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "skips",
+          "start": 31.682,
+          "end": 32.142,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "that",
+          "start": 32.142,
+          "end": 32.302,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        }
+      ]
+    },
+    {
+      "text": "queue, but drops packets",
+      "start": 32.302,
+      "end": 33.682,
+      "words": [
+        {
+          "word": "queue,",
+          "start": 32.302,
+          "end": 32.582,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "but",
+          "start": 32.842,
+          "end": 33.022,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "drops",
+          "start": 33.022,
+          "end": 33.322,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "packets",
+          "start": 33.322,
+          "end": 33.682,
+          "highlight": true,
+          "beat_id": "b05_udp_fires_fast_pac"
+        }
+      ]
+    },
+    {
+      "text": "with zero guarantees.",
+      "start": 33.682,
+      "end": 34.842,
+      "words": [
+        {
+          "word": "with",
+          "start": 33.682,
+          "end": 33.942,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "zero",
+          "start": 33.942,
+          "end": 34.302,
+          "highlight": false,
+          "beat_id": "b05_udp_fires_fast_pac"
+        },
+        {
+          "word": "guarantees.",
+          "start": 34.302,
+          "end": 34.842,
+          "highlight": true,
+          "beat_id": "b05_udp_fires_fast_pac"
+        }
+      ]
+    },
+    {
+      "text": "Enter QUIC,",
+      "start": 35.339,
+      "end": 35.839,
+      "words": [
+        {
+          "word": "Enter",
+          "start": 35.339,
+          "end": 35.559,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "QUIC,",
+          "start": 35.559,
+          "end": 35.839,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        }
+      ]
+    },
+    {
+      "text": "the transport protocol",
+      "start": 36.099,
+      "end": 37.179,
+      "words": [
+        {
+          "word": "the",
+          "start": 36.099,
+          "end": 36.319,
+          "highlight": false,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "transport",
+          "start": 36.319,
+          "end": 36.639,
+          "highlight": false,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "protocol",
+          "start": 36.639,
+          "end": 37.179,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        }
+      ]
+    },
+    {
+      "text": "powering HTTP/3.",
+      "start": 37.179,
+      "end": 38.779,
+      "words": [
+        {
+          "word": "powering",
+          "start": 37.179,
+          "end": 37.639,
+          "highlight": false,
+          "beat_id": "b06_udp_fires_fast_pac"
+        },
+        {
+          "word": "HTTP/3.",
+          "start": 37.639,
+          "end": 38.779,
+          "highlight": true,
+          "beat_id": "b06_udp_fires_fast_pac"
+        }
+      ]
+    },
+    {
+      "text": "QUIC runs over UDP",
+      "start": 39.033,
+      "end": 40.293,
+      "words": [
+        {
+          "word": "QUIC",
+          "start": 39.033,
+          "end": 39.233,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "runs",
+          "start": 39.233,
+          "end": 39.553,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "over",
+          "start": 39.553,
+          "end": 39.813,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "UDP",
+          "start": 39.813,
+          "end": 40.293,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ]
+    },
+    {
+      "text": "port four forty-three,",
+      "start": 40.293,
+      "end": 41.673,
+      "words": [
+        {
+          "word": "port",
+          "start": 40.293,
+          "end": 40.693,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "four",
+          "start": 40.693,
+          "end": 40.953,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "forty-three,",
+          "start": 40.953,
+          "end": 41.673,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ]
+    },
+    {
+      "text": "merging transport setup",
+      "start": 42.153,
+      "end": 43.353,
+      "words": [
+        {
+          "word": "merging",
+          "start": 42.153,
+          "end": 42.313,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "transport",
+          "start": 42.313,
+          "end": 42.933,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "setup",
+          "start": 42.933,
+          "end": 43.353,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ]
+    },
+    {
+      "text": "and TLS one point",
+      "start": 43.353,
+      "end": 44.853,
+      "words": [
+        {
+          "word": "and",
+          "start": 43.353,
+          "end": 43.693,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "TLS",
+          "start": 43.693,
+          "end": 44.033,
+          "highlight": true,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "one",
+          "start": 44.033,
+          "end": 44.573,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "point",
+          "start": 44.573,
+          "end": 44.853,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ]
+    },
+    {
+      "text": "three into a single",
+      "start": 44.853,
+      "end": 46.213,
+      "words": [
+        {
+          "word": "three",
+          "start": 44.853,
+          "end": 45.253,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "into",
+          "start": 45.253,
+          "end": 45.693,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "a",
+          "start": 45.693,
+          "end": 45.893,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        },
+        {
+          "word": "single",
+          "start": 45.893,
+          "end": 46.213,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ]
+    },
+    {
+      "text": "one-round-trip",
+      "start": 46.213,
+      "end": 47.013,
+      "words": [
+        {
+          "word": "one-round-trip",
+          "start": 46.213,
+          "end": 47.013,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ]
+    },
+    {
+      "text": "handshake.",
+      "start": 47.013,
+      "end": 47.413,
+      "words": [
+        {
+          "word": "handshake.",
+          "start": 47.013,
+          "end": 47.413,
+          "highlight": false,
+          "beat_id": "b07_quic_rebuilds_reli"
+        }
+      ]
+    },
+    {
+      "text": "Every HTTP stream moves",
+      "start": 47.841,
+      "end": 49.721,
+      "words": [
+        {
+          "word": "Every",
+          "start": 47.841,
+          "end": 48.101,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "HTTP",
+          "start": 48.101,
+          "end": 48.781,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "stream",
+          "start": 48.781,
+          "end": 49.321,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "moves",
+          "start": 49.321,
+          "end": 49.721,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "independently, so one",
+      "start": 49.721,
+      "end": 51.281,
+      "words": [
+        {
+          "word": "independently,",
+          "start": 49.721,
+          "end": 50.321,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "so",
+          "start": 50.801,
+          "end": 51.041,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "one",
+          "start": 51.041,
+          "end": 51.281,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "lost packet never",
+      "start": 51.281,
+      "end": 52.301,
+      "words": [
+        {
+          "word": "lost",
+          "start": 51.281,
+          "end": 51.561,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "packet",
+          "start": 51.561,
+          "end": 51.981,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "never",
+          "start": 51.981,
+          "end": 52.301,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "freezes the rest of",
+      "start": 52.301,
+      "end": 53.341,
+      "words": [
+        {
+          "word": "freezes",
+          "start": 52.301,
+          "end": 52.721,
+          "highlight": true,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "the",
+          "start": 52.721,
+          "end": 52.981,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "rest",
+          "start": 52.981,
+          "end": 53.161,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "of",
+          "start": 53.161,
+          "end": 53.341,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "your page.",
+      "start": 53.341,
+      "end": 53.681,
+      "words": [
+        {
+          "word": "your",
+          "start": 53.341,
+          "end": 53.421,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        },
+        {
+          "word": "page.",
+          "start": 53.421,
+          "end": 53.681,
+          "highlight": false,
+          "beat_id": "b08_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "Even better,",
+      "start": 54.142,
+      "end": 54.722,
+      "words": [
+        {
+          "word": "Even",
+          "start": 54.142,
+          "end": 54.382,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "better,",
+          "start": 54.382,
+          "end": 54.722,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "QUIC tracks connections",
+      "start": 55.122,
+      "end": 55.902,
+      "words": [
+        {
+          "word": "QUIC",
+          "start": 55.122,
+          "end": 55.202,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "tracks",
+          "start": 55.202,
+          "end": 55.482,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "connections",
+          "start": 55.482,
+          "end": 55.902,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "with a Connection ID",
+      "start": 55.902,
+      "end": 57.162,
+      "words": [
+        {
+          "word": "with",
+          "start": 55.902,
+          "end": 56.242,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "a",
+          "start": 56.242,
+          "end": 56.402,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "Connection",
+          "start": 56.402,
+          "end": 56.682,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "ID",
+          "start": 56.682,
+          "end": 57.162,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "instead of your IP",
+      "start": 57.162,
+      "end": 58.462,
+      "words": [
+        {
+          "word": "instead",
+          "start": 57.162,
+          "end": 57.842,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "of",
+          "start": 57.842,
+          "end": 57.982,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "your",
+          "start": 57.982,
+          "end": 58.082,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "IP",
+          "start": 58.082,
+          "end": 58.462,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "address\u2014so switching",
+      "start": 58.462,
+      "end": 59.802,
+      "words": [
+        {
+          "word": "address\u2014so",
+          "start": 58.462,
+          "end": 59.502,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "switching",
+          "start": 59.502,
+          "end": 59.802,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "from Wi-Fi to 5G",
+      "start": 59.802,
+      "end": 61.422,
+      "words": [
+        {
+          "word": "from",
+          "start": 59.802,
+          "end": 60.122,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "Wi-Fi",
+          "start": 60.122,
+          "end": 60.602,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "to",
+          "start": 60.602,
+          "end": 60.802,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "5G",
+          "start": 60.802,
+          "end": 61.422,
+          "highlight": true,
+          "beat_id": "b09_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "never drops your call.",
+      "start": 61.422,
+      "end": 62.602,
+      "words": [
+        {
+          "word": "never",
+          "start": 61.422,
+          "end": 61.842,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "drops",
+          "start": 61.842,
+          "end": 62.222,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "your",
+          "start": 62.222,
+          "end": 62.362,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        },
+        {
+          "word": "call.",
+          "start": 62.362,
+          "end": 62.602,
+          "highlight": false,
+          "beat_id": "b09_independent_stream"
+        }
+      ]
+    },
+    {
+      "text": "Verify HTTP/3 live in",
+      "start": 62.889,
+      "end": 65.129,
+      "words": [
+        {
+          "word": "Verify",
+          "start": 62.889,
+          "end": 63.309,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "HTTP/3",
+          "start": 63.309,
+          "end": 64.489,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "live",
+          "start": 64.489,
+          "end": 64.989,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "in",
+          "start": 64.989,
+          "end": 65.129,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        }
+      ]
+    },
+    {
+      "text": "your terminal with curl",
+      "start": 65.129,
+      "end": 66.289,
+      "words": [
+        {
+          "word": "your",
+          "start": 65.129,
+          "end": 65.229,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "terminal",
+          "start": 65.229,
+          "end": 65.609,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "with",
+          "start": 65.609,
+          "end": 66.009,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "curl",
+          "start": 66.009,
+          "end": 66.289,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        }
+      ]
+    },
+    {
+      "text": "dash dash http3.",
+      "start": 66.289,
+      "end": 68.129,
+      "words": [
+        {
+          "word": "dash",
+          "start": 66.289,
+          "end": 66.629,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "dash",
+          "start": 66.629,
+          "end": 66.909,
+          "highlight": false,
+          "beat_id": "b10_verify_live_http_3"
+        },
+        {
+          "word": "http3.",
+          "start": 66.909,
+          "end": 68.129,
+          "highlight": true,
+          "beat_id": "b10_verify_live_http_3"
+        }
+      ]
+    },
+    {
+      "text": "Next up in our",
+      "start": 68.357,
+      "end": 69.017,
+      "words": [
+        {
+          "word": "Next",
+          "start": 68.357,
+          "end": 68.557,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "up",
+          "start": 68.557,
+          "end": 68.757,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 68.757,
+          "end": 68.897,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 68.897,
+          "end": 69.017,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "backend series:",
+      "start": 69.017,
+      "end": 69.797,
+      "words": [
+        {
+          "word": "backend",
+          "start": 69.017,
+          "end": 69.337,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "series:",
+          "start": 69.337,
+          "end": 69.797,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "what catches these",
+      "start": 70.317,
+      "end": 71.197,
+      "words": [
+        {
+          "word": "what",
+          "start": 70.317,
+          "end": 70.517,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "catches",
+          "start": 70.517,
+          "end": 70.917,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "these",
+          "start": 70.917,
+          "end": 71.197,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "packets first\u2014Reverse",
+      "start": 71.197,
+      "end": 72.817,
+      "words": [
+        {
+          "word": "packets",
+          "start": 71.197,
+          "end": 71.537,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "first\u2014Reverse",
+          "start": 71.537,
+          "end": 72.817,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "Proxies versus Load",
+      "start": 72.817,
+      "end": 73.977,
+      "words": [
+        {
+          "word": "Proxies",
+          "start": 72.817,
+          "end": 73.337,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "versus",
+          "start": 73.337,
+          "end": 73.637,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Load",
+          "start": 73.637,
+          "end": 73.977,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "Balancers. Because in",
+      "start": 73.977,
+      "end": 75.477,
+      "words": [
+        {
+          "word": "Balancers.",
+          "start": 73.977,
+          "end": 74.557,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Because",
+          "start": 75.097,
+          "end": 75.297,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 75.297,
+          "end": 75.477,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "every system design",
+      "start": 75.477,
+      "end": 76.597,
+      "words": [
+        {
+          "word": "every",
+          "start": 75.477,
+          "end": 75.837,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "system",
+          "start": 75.837,
+          "end": 76.157,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "design",
+          "start": 76.157,
+          "end": 76.597,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "interview...",
+      "start": 76.597,
+      "end": 77.177,
+      "words": [
+        {
+          "word": "interview...",
+          "start": 76.597,
+          "end": 77.177,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.24
+}

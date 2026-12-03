@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-episode-id="EP-01">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Pack — [AI Agents and Protocols] 01_MCP_vs_Traditional_APIs</title>
+  <style>
+    :root {
+      --bg: #e9dccb; --card: #f6ede0; --card2: #eadbc8; --border: #d2bfa6;
+      --text: #3b2f26; --muted: #85715f; --cyan: #a1583a; --emerald: #5f7f4e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 24px 18px 60px; line-height: 1.5; }
+    .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .hero { background: linear-gradient(135deg, #f8f0e4, #ecd9c2); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: grid; grid-template-columns: 1fr 220px; gap: 20px; align-items: center; }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid #a9c294; background: #dfead3; color: #3f5a32; }
+    .thumb { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .card h2 { margin: 0 0 14px; font-size: 18px; display: flex; align-items: center; justify-content: space-between; }
+    .field { margin-bottom: 14px; }
+    .field-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .field-label { font-size: 13px; font-weight: 700; color: #5a4636; }
+    .copy-box { background: #fbf5ea; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13.5px; white-space: pre-wrap; word-break: break-word; color: #3b2f26; max-height: 220px; overflow-y: auto; }
+    .copy-btn { background: #a1583a; color: #fffaf3; border: none; border-radius: 8px; padding: 6px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .copy-btn.copied { background: #5f7f4e; }
+    .btn-outline { background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .time-card { background: #fbf5ea; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13.5px; }
+    .time-card strong { color: var(--cyan); display: block; margin-bottom: 4px; }
+    video.preview { width: 100%; max-height: 440px; border-radius: 12px; background: #000; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div style="font-size:12px; color:var(--cyan); font-weight:800; letter-spacing:0.08em;">YOUTUBE PLAYLIST: AI Agents and Protocols &middot; FOLDER: 01_MCP_vs_Traditional_APIs</div>
+        <h1>MCP vs Traditional APIs Explained in 70 Seconds (Why Wrappers Break)</h1>
+        <div class="badges">
+          <span class="badge">Playlist: AI Agents and Protocols</span>
+          <span class="badge">Video: video.mp4 (75.9s)</span>
+          <span class="badge">Cover: cover.png + cover_16x9.png</span>
+          <span class="badge">Subtitles: subtitles.srt</span>
+          <span class="badge">TikTok &gt;60s Rewards: YES</span>
+        </div>
+        <button class="btn-outline" onclick="var b=document.getElementById('pbox'); b.style.display=b.style.display==='none'?'block':'none';">Preview Video Here</button>
+      </div>
+      <img class="thumb" src="cover.png" alt="Cover" />
+    </section>
+
+    <div id="pbox" class="card" style="display:none;">
+      <h2>Video Preview</h2>
+      <video class="preview" controls src="video.mp4"></video>
+    </div>
+
+    <section class="card">
+      <h2>Best Time to Post (Netherlands Time) <span id="nlClock" style="font-size:14px; color:var(--emerald);"></span></h2>
+      <div class="time-grid">
+        <div class="time-card">
+          <strong>YouTube Shorts (NL Time)</strong>
+          Best days: <b>Tuesday – Thursday</b><br/>Peak time: <b>18:00 – 20:30 NL</b><br/>Weekend peak: <b>15:00 – 17:30 NL</b>
+        </div>
+        <div class="time-card">
+          <strong>TikTok (NL Time)</strong>
+          Best days: <b>Tuesday – Thursday &amp; Sunday</b><br/>Peak time: <b>19:00 – 21:30 NL</b><br/>Weekend peak: <b>16:00 – 18:30 NL</b>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>YouTube Shorts <span style="font-size:13px; color:#b4443c;">1-Click Copy</span></h2>
+        <div class="field">
+          <div class="field-head"><span class="field-label">0. YouTube Playlist (Add to this exact Playlist!)</span><button class="copy-btn" onclick="copyById('yt-playlist', this)">Copy Playlist</button></div>
+          <div class="copy-box" id="yt-playlist" style="font-weight:800; color:#5f7f4e;">AI Agents and Protocols</div>
+        </div>
+        <div class="field">
+          <div class="field-head"><span class="field-label">1. Title</span><button class="copy-btn" onclick="copyById('yt-title', this)">Copy Title</button></div>
+          <div class="copy-box" id="yt-title">MCP vs Traditional APIs Explained in 70 Seconds (Why Wrappers Break)</div>
+        </div>
+        <div class="field">
+          <div class="field-head"><span class="field-label">2. Description</span><button class="copy-btn" onclick="copyById('yt-desc', this)">Copy Description</button></div>
+          <div class="copy-box" id="yt-desc">Stop writing fragile N x M API wrappers for every AI model. Here is how the Model Context Protocol (MCP) uses JSON-RPC 2.0 (tools/list + tools/call) to flip AI integrations from O(N x M) spaghetti into a clean O(N + M) USB-C standard—without replacing your underlying REST APIs or SQL databases.
+
+FREE MCP Starter Server (Python + TypeScript JSON-RPC 2.0):
+-&gt; GitHub Repo: [PINNED_LEAD_MAGNET_URL]
+
+Deploy remote Streamable HTTP MCP Servers (Cloud VPS Affiliate):
+-&gt; [CLOUD_VPS_AFFILIATE_URL]
+
+Key Technical Concepts Covered:
+- The N x M AI-to-Tool integration bottleneck
+- MCP Host, Client, and Server topology over JSON-RPC 2.0
+- Dynamic runtime discovery via `tools/list` schemas
+- Validated tool execution via `tools/call`
+- Why MCP wraps REST/SQL instead of replacing them
+
+#mcp #aiagents #softwareengineering #systemdesign #modelcontextprotocol #coding #backend</div>
+        </div>
+        <div class="field">
+          <div class="field-head"><span class="field-label">3. Tags</span><button class="copy-btn" onclick="copyById('yt-tags', this)">Copy Tags</button></div>
+          <div class="copy-box" id="yt-tags">Model Context Protocol, MCP explained, MCP vs API, AI agents architecture, JSON-RPC 2.0, AI engineering, system design, software architecture, LLM tool calling, backend engineering</div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <div class="field-head"><span class="field-label">4. First Comment to Pin</span><button class="copy-btn" onclick="copyById('yt-pin', this)">Copy Comment</button></div>
+          <div class="copy-box" id="yt-pin">Grab the free copy-paste Python + TypeScript MCP Starter Server (full JSON-RPC tools/list + tools/call template) here -&gt; [PINNED_LEAD_MAGNET_URL] | Hosting remote MCP servers? Deploy on our recommended Cloud VPS -&gt; [CLOUD_VPS_AFFILIATE_URL]. What tool are you wiring up to MCP first?</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>TikTok (&gt;60s Creator Rewards) <span style="font-size:13px; color:var(--cyan);">1-Click Copy</span></h2>
+        <div class="field">
+          <div class="field-head"><span class="field-label">1. TikTok Caption + Hashtags</span><button class="copy-btn" onclick="copyById('tt-cap', this)">Copy Caption</button></div>
+          <div class="copy-box" id="tt-cap">Everyone is still building fragile API wrappers for AI—MCP just flipped the math from N×M to N+M. Full JSON-RPC wire breakdown in 70s. Free Python + TS MCP starter repo in bio/pinned comment. #mcp #aiagents #softwareengineer #coding #tech #systemdesign</div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <div class="field-head"><span class="field-label">2. Pinned Comment</span><button class="copy-btn" onclick="copyById('tt-pin', this)">Copy Comment</button></div>
+          <div class="copy-box" id="tt-pin">Grab the free copy-paste Python + TypeScript MCP Starter Server (full JSON-RPC tools/list + tools/call template) here -&gt; [PINNED_LEAD_MAGNET_URL] | Hosting remote MCP servers? Deploy on our recommended Cloud VPS -&gt; [CLOUD_VPS_AFFILIATE_URL]. What tool are you wiring up to MCP first?</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    function copyById(id, btn) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.innerText; btn.innerText = 'Copied!'; btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = old; btn.classList.remove('copied'); }, 1600);
+      });
+    }
+    function tickNL() {
+      const now = new Date().toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' });
+      const el = document.getElementById('nlClock'); if (el) el.innerText = 'Now in NL: ' + now;
+    }
+    tickNL(); setInterval(tickNL, 15000);
+  </script>
+</body>
+</html>

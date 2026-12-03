@@ -1,0 +1,35 @@
+{
+  "idea": "Reverse Proxy vs Load Balancer (Nginx & Edge)",
+  "slug": "ep05_reverse_proxy_lb",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "loop_ending": true,
+  "steps": [
+    "Forward Proxy hides the client; Reverse Proxy hides your servers",
+    "Reverse Proxy handles TLS termination, caching & compression at the edge",
+    "Load Balancer distributes traffic across healthy Docker backends",
+    "Layer 4 (TCP) vs Layer 7 (HTTP path/header) smart routing",
+    "Health checks automatically cut out crashed nodes in milliseconds",
+    "Inspect live edge proxy headers with curl -I"
+  ],
+  "transcript": "Your browser almost never talks directly to your backend server. Here is what intercepts every single HTTP and QUIC request first. A Forward Proxy sits in front of users to hide the client—think VPNs or office firewalls. Flip it around and you get a Reverse Proxy like Nginx or Cloudflare sitting in front of your servers. Even with just one backend server, a Reverse Proxy terminates heavy TLS encryption, compresses responses, serves cached static files, and hides your real internal IP from attackers. Now scale to ten Docker containers and add a Load Balancer. A Layer four Load Balancer forwards raw TCP packets at blazing speed, while a Layer seven Load Balancer inspects HTTP paths and headers—routing slash api to one pool and slash images to another. Behind the scenes, constant health checks ping every server so crashed nodes drop out automatically with zero downtime. Inspect live reverse proxy headers yourself with curl dash I. Follow the series for Episode six: how Kubernetes scales those containers automatically—because on the modern internet...",
+  "thumbnail": {
+    "badge": "EP 05 · NGINX · SYSTEM DESIGN",
+    "headline_lines": ["REVERSE", "PROXY vs", "LOAD BAL."],
+    "accent_line_index": 1,
+    "subheadline": "WHAT INTERCEPTS EVERY REQUEST FIRST",
+    "top_card_text": "server: nginx/1.27 (edge)",
+    "bottom_card_title": "L4 vs L7 ROUTING",
+    "bottom_card_line1": "TLS Offload + Hidden IPs",
+    "bottom_card_line2": "AUTO HEALTH CHECKS"
+  },
+  "tags": ["reverse proxy vs load balancer", "Nginx explained", "Layer 4 vs Layer 7", "TLS termination", "system design interview", "backend architecture", "Cloudflare edge", "DevOps"],
+  "hashtags": ["#SystemDesign", "#Nginx", "#Backend", "#DevOps", "#WebDev"],
+  "citations": [
+    "NGINX Official Documentation — HTTP Load Balancing & Reverse Proxy",
+    "RFC 9110 — HTTP Semantics (Intermediaries, Proxies & Gateways)",
+    "Envoy Proxy Architecture — L4/L7 Filter Chains & Active Health Checking"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep06_how_kubernetes_works",
+  "idea": "How Kubernetes Orchestrates Docker Containers",
+  "format": "short_9x16",
+  "duration_sec": 70.2015,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "How Kubernetes Orchestrates Docker Containers",
+    "How Kubernetes Orchestrates Docker Containers \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand How Kubernetes Orchestrates Docker Containers (Visual Breakdown)",
+    "How Kubernetes Orchestrates Docker Containers Explained Visually in 70 Seconds",
+    "Stop Guessing How Kubernetes Orchestrates Docker Containers: The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "How Kubernetes Orchestrates Docker Containers",
+  "description": "Docker runs one container cleanly\u2014so what happens when traffic spikes ten times at three A.M. or a whole server dies? That is why Kubernetes exists.\n\nIn this visual architecture breakdown of How Kubernetes Orchestrates Docker Containers, we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:08 \u2014 Docker runs containers; Kubernetes\n00:19 \u2014 Declarative YAML sets Desired\n00:24 \u2014 Control Plane Reconciliation Loop\n00:39 \u2014 Scheduler places Pods onto\n00:49 \u2014 Kubernetes Services give unstable\n01:01 \u2014 Verify self-healing live with\n01:08 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for How Kubernetes Orchestrates Docker Containers: [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 Kubernetes Official Documentation \u2014 Cluster Architecture & Control Plane\n\u2022 CNCF Cloud Native Architecture \u2014 Declarative Reconciliation Pattern\n\u2022 etcd Distributed Key-Value Store (Raft Consensus)\n\n#Kubernetes #Docker #DevOps #CloudNative #SystemDesign",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:08",
+      "start_sec": 7.73,
+      "title": "Docker runs containers; Kubernetes"
+    },
+    {
+      "timestamp": "00:19",
+      "start_sec": 19.35,
+      "title": "Declarative YAML sets Desired"
+    },
+    {
+      "timestamp": "00:24",
+      "start_sec": 23.9,
+      "title": "Control Plane Reconciliation Loop"
+    },
+    {
+      "timestamp": "00:39",
+      "start_sec": 39.39,
+      "title": "Scheduler places Pods onto"
+    },
+    {
+      "timestamp": "00:49",
+      "start_sec": 48.56,
+      "title": "Kubernetes Services give unstable"
+    },
+    {
+      "timestamp": "01:01",
+      "start_sec": 61.33,
+      "title": "Verify self-healing live with"
+    },
+    {
+      "timestamp": "01:08",
+      "start_sec": 67.78,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "Kubernetes explained",
+    "how Kubernetes works",
+    "Docker vs Kubernetes",
+    "Kubernetes architecture",
+    "etcd",
+    "Pods and Services",
+    "kubectl",
+    "DevOps",
+    "cloud engineering",
+    "A.M",
+    "Docker",
+    "spikes",
+    "server",
+    "Kubernetes",
+    "exists",
+    "YAML"
+  ],
+  "hashtags": [
+    "#Kubernetes",
+    "#Docker",
+    "#DevOps",
+    "#CloudNative",
+    "#SystemDesign"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for How Kubernetes Orchestrates Docker Containers"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\renders\\ep06_how_kubernetes_works_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\renders\\ep06_how_kubernetes_works_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep06_how_kubernetes_works\\timeline.json"
+  },
+  "technical_citations": [
+    "Kubernetes Official Documentation \u2014 Cluster Architecture & Control Plane",
+    "CNCF Cloud Native Architecture \u2014 Declarative Reconciliation Pattern",
+    "etcd Distributed Key-Value Store (Raft Consensus)"
+  ]
+}

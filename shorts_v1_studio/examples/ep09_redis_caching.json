@@ -1,0 +1,35 @@
+{
+  "idea": "How Redis Makes Slow Apps 100x Faster",
+  "slug": "ep09_how_redis_works",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "loop_ending": true,
+  "steps": [
+    "Disk-backed SQL databases bottleneck under massive read traffic",
+    "Redis stores data directly in RAM (100x faster than SSD random I/O)",
+    "Single-threaded I/O Multiplexing (epoll) eliminates lock contention",
+    "Cache-Aside pattern: check Redis first, fall back to SQL on miss, cache with TTL",
+    "Built-in LRU eviction & rate limiting protect your database from spikes",
+    "Measure sub-millisecond Redis latency live with redis-cli"
+  ],
+  "transcript": "Why can Redis answer a million requests a second on a single thread while your SQL database chokes at ten thousand? Even with fast gRPC services, hitting disk storage on every read will melt your database during traffic spikes. Redis fixes that with three ruthless engineering choices. First, everything lives in RAM—reading memory takes nanoseconds, over a hundred times faster than SSD disk seeks. Second, Redis runs one main event-loop thread using Linux epoll I/O multiplexing. Zero worker threads fighting over locks, zero context-switch overhead—just pure in-memory hash tables, sorted sets, and streams executing atomically. Third, production backends put Redis in front of SQL using the Cache-Aside pattern: check Redis first; on a cache hit, reply in under one millisecond; on a miss, query the database once and store the result in Redis with a TTL expiration plus LRU eviction so memory never overflows. Measure that speed live on your server with redis-cli intrinsic latency. And what happens on a cache miss when SQL must touch disk? Watch Episode ten—our series finale on Database B-Tree Indexes. Because every backend engineer wonders...",
+  "thumbnail": {
+    "badge": "EP 09 · REDIS · CACHING",
+    "headline_lines": ["1 MILLION", "OPS/SEC", "1 THREAD!"],
+    "accent_line_index": 1,
+    "subheadline": "HOW REDIS MAKES APPS 100x FASTER",
+    "top_card_text": "redis-cli --intrinsic-latency",
+    "bottom_card_title": "WHY REDIS IS SO FAST",
+    "bottom_card_line1": "RAM Storage + epoll Event Loop",
+    "bottom_card_line2": "ZERO LOCKS · 0.18ms LATENCY"
+  },
+  "tags": ["Redis explained", "how Redis works", "in-memory caching", "cache aside pattern", "single threaded Redis", "epoll event loop", "system design", "backend performance"],
+  "hashtags": ["#Redis", "#Caching", "#SystemDesign", "#Backend", "#SoftwareEngineering"],
+  "citations": [
+    "Redis Official Documentation — Redis Architecture, Eviction Policies & Persistence",
+    "Linux Kernel epoll(7) — I/O Event Notification Facility",
+    "Caching Strategies — Cache-Aside, Write-Through & TTL/LRU Eviction"
+  ]
+}

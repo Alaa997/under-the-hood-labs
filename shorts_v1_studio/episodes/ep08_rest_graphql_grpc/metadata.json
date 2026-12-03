@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep08_rest_graphql_grpc",
+  "idea": "REST vs GraphQL vs gRPC (How APIs Talk)",
+  "format": "short_9x16",
+  "duration_sec": 79.7501,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "REST vs GraphQL vs gRPC (How APIs Talk)",
+    "REST vs GraphQL vs gRPC (How APIs Talk) \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand REST vs GraphQL vs gRPC (How APIs Talk) (Visual Breakdown)",
+    "REST vs GraphQL vs gRPC (How APIs Talk) Explained Visually in 80 Seconds",
+    "Stop Guessing REST vs GraphQL vs gRPC (How APIs Talk): The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "REST vs GraphQL vs gRPC (How APIs Talk)",
+  "description": "REST JSON is easy to read\u2014and quietly burning half your microservice CPU on every single internal call. Once your authenticated request lands inside your cluster, how should services exchange data?\n\nIn this visual architecture breakdown of REST vs GraphQL vs gRPC (How APIs Talk), we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:07 \u2014 REST over HTTP JSON\n00:17 \u2014 GraphQL lets mobile/web clients\n00:26 \u2014 gRPC runs binary Protobuf\n00:44 \u2014 Protobuf shrinks payloads up\n00:51 \u2014 Production pattern: REST or\n01:10 \u2014 Test a live gRPC\n01:13 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for REST vs GraphQL vs gRPC (How APIs Talk): [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\u2022 Verify live in your terminal: `grpcurl -d '{\"user_id\":42}' api.internal:443 orders.v1/GetOrder`\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 Fielding (2000) \u2014 Architectural Styles and the Design of Network-based Software Architectures (REST)\n\u2022 GraphQL Specification \u2014 GraphQL Foundation\n\u2022 gRPC & Protocol Buffers (Protobuf) over HTTP/2 Specification (RFC 9113)\n\n#gRPC #GraphQL #RESTAPI #SystemDesign #Backend",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:07",
+      "start_sec": 7.27,
+      "title": "REST over HTTP JSON"
+    },
+    {
+      "timestamp": "00:17",
+      "start_sec": 17.06,
+      "title": "GraphQL lets mobile/web clients"
+    },
+    {
+      "timestamp": "00:26",
+      "start_sec": 25.67,
+      "title": "gRPC runs binary Protobuf"
+    },
+    {
+      "timestamp": "00:44",
+      "start_sec": 44.16,
+      "title": "Protobuf shrinks payloads up"
+    },
+    {
+      "timestamp": "00:51",
+      "start_sec": 50.53,
+      "title": "Production pattern: REST or"
+    },
+    {
+      "timestamp": "01:10",
+      "start_sec": 69.59,
+      "title": "Test a live gRPC"
+    },
+    {
+      "timestamp": "01:13",
+      "start_sec": 73.27,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "gRPC explained",
+    "Protobuf",
+    "GraphQL explained",
+    "API architecture",
+    "microservices",
+    "system design interview",
+    "backend engineering",
+    "REST",
+    "JSON",
+    "CPU",
+    "quietly",
+    "Once",
+    "request",
+    "cluster",
+    "services",
+    "HTTP"
+  ],
+  "hashtags": [
+    "#gRPC",
+    "#GraphQL",
+    "#RESTAPI",
+    "#SystemDesign",
+    "#Backend"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for REST vs GraphQL vs gRPC (How APIs Talk)"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\renders\\ep08_rest_graphql_grpc_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\renders\\ep08_rest_graphql_grpc_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\timeline.json"
+  },
+  "technical_citations": [
+    "Fielding (2000) \u2014 Architectural Styles and the Design of Network-based Software Architectures (REST)",
+    "GraphQL Specification \u2014 GraphQL Foundation",
+    "gRPC & Protocol Buffers (Protobuf) over HTTP/2 Specification (RFC 9113)"
+  ]
+}

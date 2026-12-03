@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:01.280
+Before your browser even
+
+00:00:01.280 --> 00:00:02.580
+starts an HTTPS
+
+00:00:02.580 --> 00:00:04.500
+handshake, it plays a
+
+00:00:04.500 --> 00:00:05.660
+hidden four-server game
+
+00:00:05.660 --> 00:00:06.700
+of telephone in under
+
+00:00:06.700 --> 00:00:07.500
+thirty milliseconds.
+
+00:00:08.036 --> 00:00:08.876
+Here is how DNS
+
+00:00:08.876 --> 00:00:10.096
+turns a website name
+
+00:00:10.096 --> 00:00:11.376
+into a real IP
+
+00:00:11.376 --> 00:00:11.696
+address.
+
+00:00:12.064 --> 00:00:12.944
+First, your browser
+
+00:00:12.944 --> 00:00:14.164
+checks its local memory
+
+00:00:14.164 --> 00:00:15.304
+cache, then your
+
+00:00:15.304 --> 00:00:16.444
+operating system cache.
+
+00:00:16.808 --> 00:00:17.448
+If both miss,
+
+00:00:17.888 --> 00:00:18.828
+the query jumps to
+
+00:00:18.828 --> 00:00:19.888
+a Recursive Resolver
+
+00:00:19.888 --> 00:00:21.168
+like Cloudflare one
+
+00:00:21.168 --> 00:00:22.268
+point one point one
+
+00:00:22.268 --> 00:00:22.808
+point one.
+
+00:00:23.036 --> 00:00:24.136
+That resolver starts at
+
+00:00:24.136 --> 00:00:24.536
+the top:
+
+00:00:25.016 --> 00:00:25.896
+one of thirteen Root
+
+00:00:25.896 --> 00:00:26.636
+Server clusters
+
+00:00:26.636 --> 00:00:27.156
+worldwide.
+
+00:00:27.591 --> 00:00:28.551
+The Root Server doesn't
+
+00:00:28.551 --> 00:00:29.311
+know the IP,
+
+00:00:29.671 --> 00:00:30.451
+so it points to
+
+00:00:30.451 --> 00:00:31.731
+the dot-com Top-Level
+
+00:00:31.731 --> 00:00:32.371
+Domain server.
+
+00:00:32.728 --> 00:00:34.068
+Next, the dot-com server
+
+00:00:34.068 --> 00:00:34.988
+replies with the
+
+00:00:34.988 --> 00:00:36.108
+website's Authoritative
+
+00:00:36.108 --> 00:00:37.588
+Nameserver—the final
+
+00:00:37.588 --> 00:00:38.348
+source of truth.
+
+00:00:38.599 --> 00:00:39.579
+That server hands back
+
+00:00:39.579 --> 00:00:40.639
+the exact A record
+
+00:00:40.639 --> 00:00:42.279
+IP address plus a
+
+00:00:42.279 --> 00:00:43.179
+Time-to-Live counter
+
+00:00:43.179 --> 00:00:43.859
+called TTL.
+
+00:00:44.453 --> 00:00:45.334
+Your resolver caches
+
+00:00:45.334 --> 00:00:46.173
+that answer for the
+
+00:00:46.173 --> 00:00:47.293
+full TTL window,
+
+00:00:47.598 --> 00:00:48.338
+so the next million
+
+00:00:48.338 --> 00:00:49.478
+requests skip the whole
+
+00:00:49.478 --> 00:00:50.878
+trip and jump straight
+
+00:00:50.878 --> 00:00:52.798
+into TCP and HTTPS.
+
+00:00:53.534 --> 00:00:54.534
+Watch all four hops
+
+00:00:54.534 --> 00:00:55.274
+live on your own
+
+00:00:55.274 --> 00:00:56.554
+machine with dig plus
+
+00:00:56.554 --> 00:00:56.874
+trace.
+
+00:00:57.237 --> 00:00:58.157
+Follow our backend
+
+00:00:58.157 --> 00:00:59.257
+architecture playlist
+
+00:00:59.257 --> 00:01:00.857
+for Episode four on
+
+00:01:00.857 --> 00:01:02.957
+TCP versus QUIC—because
+
+00:01:02.957 --> 00:01:04.217
+every single time you
+
+00:01:04.217 --> 00:01:04.757
+hit enter...

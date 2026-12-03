@@ -1,0 +1,6716 @@
+{
+  "episode_id": "ep10_database_btree_indexes",
+  "idea": "How Database B-Tree Indexes Actually Work",
+  "title": "How Database B-Tree Indexes Actually Work",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "PostgreSQL Documentation \u2014 Index Types & B-Tree Internals",
+    "Lehman & Yao (1981) \u2014 Efficient Locking for Concurrent Operations on B-Trees",
+    "Marcus Winand \u2014 Use The Index, Luke: SQL Indexing & Tuning"
+  ],
+  "thumbnail": {
+    "badge": "EP 10 \u00b7 SQL \u00b7 B-TREE INDEXES",
+    "headline_lines": [
+      "5 SEC ->",
+      "2 MS SQL",
+      "B-TREES!"
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW DATABASE INDEXES ACTUALLY WORK",
+    "top_card_text": "EXPLAIN ANALYZE SELECT...",
+    "bottom_card_title": "O(n) vs O(log n)",
+    "bottom_card_line1": "100M Rows in Just 3-4 Hops",
+    "bottom_card_line2": "CATCH: SLOWER WRITES"
+  },
+  "custom_tags": [
+    "database indexing explained",
+    "B-Tree index",
+    "SQL optimization",
+    "PostgreSQL EXPLAIN ANALYZE",
+    "full table scan vs index scan",
+    "system design",
+    "database internals",
+    "backend engineering"
+  ],
+  "custom_hashtags": [
+    "#SQL",
+    "#Database",
+    "#SystemDesign",
+    "#PostgreSQL",
+    "#SoftwareEngineering"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 73.0715,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Adding one database index makes a five-second S-Q-L query finish in two milliseconds\u2014so why not index every single column?",
+      "caption_text": "Adding one database index makes a five-second SQL query finish in two milliseconds\u2014so why not index every single column?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "SQL",
+        "five-second",
+        "Adding",
+        "finish"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-database-b-tree",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How Database B-Tree",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "SQL EXPOSED",
+        "stamp_text": "HOW SQL REALLY WORKS",
+        "trigger_word": "finish"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 8.0092,
+      "end_sec": 8.1492,
+      "speech_duration_sec": 7.8892,
+      "duration_sec": 8.0292,
+      "words": [
+        {
+          "word": "Adding",
+          "start": 0.12,
+          "end": 0.34,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "one",
+          "start": 0.34,
+          "end": 0.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "database",
+          "start": 0.64,
+          "end": 1.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "index",
+          "start": 1.04,
+          "end": 1.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "makes",
+          "start": 1.5,
+          "end": 1.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 1.82,
+          "end": 2.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "five-second",
+          "start": 2.06,
+          "end": 2.8,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "SQL",
+          "start": 2.8,
+          "end": 3.4,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "query",
+          "start": 3.4,
+          "end": 3.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "finish",
+          "start": 3.82,
+          "end": 4.24,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "in",
+          "start": 4.24,
+          "end": 4.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "two",
+          "start": 4.5,
+          "end": 4.74,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "milliseconds\u2014so",
+          "start": 4.74,
+          "end": 5.94,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "why",
+          "start": 5.94,
+          "end": 6.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "not",
+          "start": 6.14,
+          "end": 6.4,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "index",
+          "start": 6.4,
+          "end": 6.8,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "every",
+          "start": 6.8,
+          "end": 7.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "single",
+          "start": 7.14,
+          "end": 7.46,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "column?",
+          "start": 7.46,
+          "end": 7.78,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Adding one database",
+          "start": 0.12,
+          "end": 1.04,
+          "words": [
+            {
+              "word": "Adding",
+              "start": 0.12,
+              "end": 0.34,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "one",
+              "start": 0.34,
+              "end": 0.64,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "database",
+              "start": 0.64,
+              "end": 1.04,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "index makes a",
+          "start": 1.04,
+          "end": 2.06,
+          "words": [
+            {
+              "word": "index",
+              "start": 1.04,
+              "end": 1.5,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "makes",
+              "start": 1.5,
+              "end": 1.82,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "a",
+              "start": 1.82,
+              "end": 2.06,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "five-second SQL query",
+          "start": 2.06,
+          "end": 3.82,
+          "words": [
+            {
+              "word": "five-second",
+              "start": 2.06,
+              "end": 2.8,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "SQL",
+              "start": 2.8,
+              "end": 3.4,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "query",
+              "start": 3.4,
+              "end": 3.82,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "finish in two",
+          "start": 3.82,
+          "end": 4.74,
+          "words": [
+            {
+              "word": "finish",
+              "start": 3.82,
+              "end": 4.24,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "in",
+              "start": 4.24,
+              "end": 4.5,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "two",
+              "start": 4.5,
+              "end": 4.74,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "milliseconds\u2014so why not",
+          "start": 4.74,
+          "end": 6.4,
+          "words": [
+            {
+              "word": "milliseconds\u2014so",
+              "start": 4.74,
+              "end": 5.94,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "why",
+              "start": 5.94,
+              "end": 6.14,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "not",
+              "start": 6.14,
+              "end": 6.4,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "index every single",
+          "start": 6.4,
+          "end": 7.46,
+          "words": [
+            {
+              "word": "index",
+              "start": 6.4,
+              "end": 6.8,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "every",
+              "start": 6.8,
+              "end": 7.14,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "single",
+              "start": 7.14,
+              "end": 7.46,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "column?",
+          "start": 7.46,
+          "end": 7.78,
+          "words": [
+            {
+              "word": "column?",
+              "start": 7.46,
+              "end": 7.78,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_without_an_index_s",
+      "arc": "agitation",
+      "chapter": "Without an index, SQL",
+      "tts_text": "When Redis misses and your query hits PostgreS-Q-L or MyS-Q-L on disk, an unindexed table forces a Sequential Scan:",
+      "caption_text": "When Redis misses and your query hits PostgreSQL or MySQL on disk, an unindexed table forces a Sequential Scan:",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "PostgreSQL",
+        "Sequential",
+        "Scan",
+        "Redis"
+      ],
+      "visual_data": {
+        "header_title": "HOW DATABASE B-TREE \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 WITHOUT AN INDEX, SQL",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Without an index, SQL runs an",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "POSTGRESQL",
+            "alert": true
+          },
+          {
+            "primary": "A B-Tree Index organizes sorted",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "SEQUENTIAL",
+            "alert": false
+          },
+          {
+            "primary": "Searching 100 million rows takes",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "SCAN",
+            "alert": false
+          },
+          {
+            "primary": "Leaf nodes point directly to exact",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "REDIS",
+            "alert": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b02_without_an_index_s.wav",
+      "start_sec": 8.1492,
+      "speech_end_sec": 16.1555,
+      "end_sec": 16.2955,
+      "speech_duration_sec": 8.0063,
+      "duration_sec": 8.1463,
+      "words": [
+        {
+          "word": "When",
+          "start": 8.149,
+          "end": 8.289,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "Redis",
+          "start": 8.289,
+          "end": 8.529,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "misses",
+          "start": 8.529,
+          "end": 8.849,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "and",
+          "start": 8.849,
+          "end": 9.109,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "your",
+          "start": 9.109,
+          "end": 9.269,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "query",
+          "start": 9.269,
+          "end": 9.549,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "hits",
+          "start": 9.549,
+          "end": 9.829,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "PostgreSQL",
+          "start": 9.829,
+          "end": 10.849,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "or",
+          "start": 10.849,
+          "end": 11.569,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "MySQL",
+          "start": 11.569,
+          "end": 12.049,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "on",
+          "start": 12.049,
+          "end": 12.649,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "disk,",
+          "start": 12.649,
+          "end": 12.969,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "an",
+          "start": 13.449,
+          "end": 13.509,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "unindexed",
+          "start": 13.509,
+          "end": 14.289,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "table",
+          "start": 14.289,
+          "end": 14.529,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "forces",
+          "start": 14.529,
+          "end": 14.909,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "a",
+          "start": 14.909,
+          "end": 15.189,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "Sequential",
+          "start": 15.189,
+          "end": 15.689,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "Scan:",
+          "start": 15.689,
+          "end": 15.969,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "When Redis misses and",
+          "start": 8.149,
+          "end": 9.109,
+          "words": [
+            {
+              "word": "When",
+              "start": 8.149,
+              "end": 8.289,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "Redis",
+              "start": 8.289,
+              "end": 8.529,
+              "highlight": true,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "misses",
+              "start": 8.529,
+              "end": 8.849,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "and",
+              "start": 8.849,
+              "end": 9.109,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "your query hits",
+          "start": 9.109,
+          "end": 9.829,
+          "words": [
+            {
+              "word": "your",
+              "start": 9.109,
+              "end": 9.269,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "query",
+              "start": 9.269,
+              "end": 9.549,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "hits",
+              "start": 9.549,
+              "end": 9.829,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "PostgreSQL or MySQL on",
+          "start": 9.829,
+          "end": 12.649,
+          "words": [
+            {
+              "word": "PostgreSQL",
+              "start": 9.829,
+              "end": 10.849,
+              "highlight": true,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "or",
+              "start": 10.849,
+              "end": 11.569,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "MySQL",
+              "start": 11.569,
+              "end": 12.049,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "on",
+              "start": 12.049,
+              "end": 12.649,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "disk, an unindexed table",
+          "start": 12.649,
+          "end": 14.529,
+          "words": [
+            {
+              "word": "disk,",
+              "start": 12.649,
+              "end": 12.969,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "an",
+              "start": 13.449,
+              "end": 13.509,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "unindexed",
+              "start": 13.509,
+              "end": 14.289,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "table",
+              "start": 14.289,
+              "end": 14.529,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "forces a Sequential",
+          "start": 14.529,
+          "end": 15.689,
+          "words": [
+            {
+              "word": "forces",
+              "start": 14.529,
+              "end": 14.909,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "a",
+              "start": 14.909,
+              "end": 15.189,
+              "highlight": false,
+              "beat_id": "b02_without_an_index_s"
+            },
+            {
+              "word": "Sequential",
+              "start": 15.189,
+              "end": 15.689,
+              "highlight": true,
+              "beat_id": "b02_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "Scan:",
+          "start": 15.689,
+          "end": 15.969,
+          "words": [
+            {
+              "word": "Scan:",
+              "start": 15.689,
+              "end": 15.969,
+              "highlight": true,
+              "beat_id": "b02_without_an_index_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_without_an_index_s",
+      "arc": "agitation",
+      "chapter": "Without an index, SQL",
+      "tts_text": "the database must read millions of rows from top to bottom in big O of N time.",
+      "caption_text": "the database must read millions of rows from top to bottom in O(n) time.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "bottom",
+        "database",
+        "millions"
+      ],
+      "visual_data": {
+        "header": "WITHOUT AN INDEX, SQL \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "BOTTOM",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "MILLIONS",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "DATABASE",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "bottom -> database",
+          "proc: database",
+          "out: millions"
+        ]
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b03_without_an_index_s.wav",
+      "start_sec": 16.2955,
+      "speech_end_sec": 21.0493,
+      "end_sec": 21.1893,
+      "speech_duration_sec": 4.7538,
+      "duration_sec": 4.8938,
+      "words": [
+        {
+          "word": "the",
+          "start": 16.296,
+          "end": 16.396,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "database",
+          "start": 16.396,
+          "end": 16.796,
+          "highlight": true,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "must",
+          "start": 16.796,
+          "end": 17.056,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "read",
+          "start": 17.056,
+          "end": 17.396,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "millions",
+          "start": 17.396,
+          "end": 17.715,
+          "highlight": true,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "of",
+          "start": 17.715,
+          "end": 17.976,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "rows",
+          "start": 17.976,
+          "end": 18.236,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "from",
+          "start": 18.236,
+          "end": 18.515,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "top",
+          "start": 18.515,
+          "end": 18.796,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "to",
+          "start": 18.796,
+          "end": 19.276,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "bottom",
+          "start": 19.276,
+          "end": 19.616,
+          "highlight": true,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "in",
+          "start": 19.616,
+          "end": 19.876,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "O(n)",
+          "start": 19.876,
+          "end": 20.675,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "time.",
+          "start": 20.675,
+          "end": 20.916,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "the database must read",
+          "start": 16.296,
+          "end": 17.396,
+          "words": [
+            {
+              "word": "the",
+              "start": 16.296,
+              "end": 16.396,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "database",
+              "start": 16.396,
+              "end": 16.796,
+              "highlight": true,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "must",
+              "start": 16.796,
+              "end": 17.056,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "read",
+              "start": 17.056,
+              "end": 17.396,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "millions of rows from",
+          "start": 17.396,
+          "end": 18.515,
+          "words": [
+            {
+              "word": "millions",
+              "start": 17.396,
+              "end": 17.715,
+              "highlight": true,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "of",
+              "start": 17.715,
+              "end": 17.976,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "rows",
+              "start": 17.976,
+              "end": 18.236,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "from",
+              "start": 18.236,
+              "end": 18.515,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "top to bottom in",
+          "start": 18.515,
+          "end": 19.876,
+          "words": [
+            {
+              "word": "top",
+              "start": 18.515,
+              "end": 18.796,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "to",
+              "start": 18.796,
+              "end": 19.276,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "bottom",
+              "start": 19.276,
+              "end": 19.616,
+              "highlight": true,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "in",
+              "start": 19.616,
+              "end": 19.876,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            }
+          ]
+        },
+        {
+          "text": "O(n) time.",
+          "start": 19.876,
+          "end": 20.916,
+          "words": [
+            {
+              "word": "O(n)",
+              "start": 19.876,
+              "end": 20.675,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            },
+            {
+              "word": "time.",
+              "start": 20.675,
+              "end": 20.916,
+              "highlight": false,
+              "beat_id": "b03_without_an_index_s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_a_b_tree_index_org",
+      "arc": "mechanism",
+      "chapter": "A B-Tree Index organizes",
+      "tts_text": "A B tree Index changes everything.",
+      "caption_text": "A B-Tree Index changes everything.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "B-Tree",
+        "Index",
+        "changes",
+        "everything"
+      ],
+      "visual_data": {
+        "header": "A B-TREE INDEX ORGANIZES \u00b7 TOPOLOGY",
+        "root_title": "B-TREE",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA INDEX",
+        "children": [
+          {
+            "title": "Index",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "changes",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "everything",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b04_a_b_tree_index_org.wav",
+      "start_sec": 21.1893,
+      "speech_end_sec": 23.055,
+      "end_sec": 23.195,
+      "speech_duration_sec": 1.8657,
+      "duration_sec": 2.0057,
+      "words": [
+        {
+          "word": "A",
+          "start": 21.189,
+          "end": 21.289,
+          "highlight": false,
+          "beat_id": "b04_a_b_tree_index_org"
+        },
+        {
+          "word": "B-Tree",
+          "start": 21.289,
+          "end": 21.609,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        },
+        {
+          "word": "Index",
+          "start": 21.609,
+          "end": 21.909,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        },
+        {
+          "word": "changes",
+          "start": 21.909,
+          "end": 22.389,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        },
+        {
+          "word": "everything.",
+          "start": 22.389,
+          "end": 22.769,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "A B-Tree Index changes",
+          "start": 21.189,
+          "end": 22.389,
+          "words": [
+            {
+              "word": "A",
+              "start": 21.189,
+              "end": 21.289,
+              "highlight": false,
+              "beat_id": "b04_a_b_tree_index_org"
+            },
+            {
+              "word": "B-Tree",
+              "start": 21.289,
+              "end": 21.609,
+              "highlight": true,
+              "beat_id": "b04_a_b_tree_index_org"
+            },
+            {
+              "word": "Index",
+              "start": 21.609,
+              "end": 21.909,
+              "highlight": true,
+              "beat_id": "b04_a_b_tree_index_org"
+            },
+            {
+              "word": "changes",
+              "start": 21.909,
+              "end": 22.389,
+              "highlight": true,
+              "beat_id": "b04_a_b_tree_index_org"
+            }
+          ]
+        },
+        {
+          "text": "everything.",
+          "start": 22.389,
+          "end": 22.769,
+          "words": [
+            {
+              "word": "everything.",
+              "start": 22.389,
+              "end": 22.769,
+              "highlight": true,
+              "beat_id": "b04_a_b_tree_index_org"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_searching_100_mill",
+      "arc": "mechanism",
+      "chapter": "Searching 100 million rows",
+      "tts_text": "Think of a sorted phone book split into balanced disk pages: one Root page points to Branch pages, which point to Leaf pages holding the exact row address on disk.",
+      "caption_text": "Think of a sorted phone book split into balanced disk pages: one Root page points to Branch pages, which point to Leaf pages holding the exact row address on disk.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Branch",
+        "Root",
+        "Leaf",
+        "sorted"
+      ],
+      "visual_data": {
+        "title": "SEARCHING 100 MILLION ROWS",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "BRANCH",
+            "before": "Naive assumption: heavy Branch overhead",
+            "after": "Actual: lightweight Branch primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "ROOT",
+            "before": "Unconstrained Root access",
+            "after": "Scoped & enforced Root boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "LEAF",
+            "before": "Full duplication per instance",
+            "after": "Shared Leaf with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b05_searching_100_mill.wav",
+      "start_sec": 23.195,
+      "speech_end_sec": 33.3864,
+      "end_sec": 33.5264,
+      "speech_duration_sec": 10.1914,
+      "duration_sec": 10.3314,
+      "words": [
+        {
+          "word": "Think",
+          "start": 23.195,
+          "end": 23.315,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "of",
+          "start": 23.315,
+          "end": 23.455,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "a",
+          "start": 23.455,
+          "end": 23.575,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "sorted",
+          "start": 23.575,
+          "end": 23.815,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "phone",
+          "start": 23.815,
+          "end": 24.235,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "book",
+          "start": 24.235,
+          "end": 24.515,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "split",
+          "start": 24.515,
+          "end": 24.835,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "into",
+          "start": 24.835,
+          "end": 25.075,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "balanced",
+          "start": 25.075,
+          "end": 25.515,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "disk",
+          "start": 25.515,
+          "end": 25.775,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "pages:",
+          "start": 25.775,
+          "end": 26.335,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "one",
+          "start": 26.875,
+          "end": 27.055,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "Root",
+          "start": 27.055,
+          "end": 27.315,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "page",
+          "start": 27.315,
+          "end": 27.615,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "points",
+          "start": 27.615,
+          "end": 28.015,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "to",
+          "start": 28.015,
+          "end": 28.255,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "Branch",
+          "start": 28.255,
+          "end": 28.475,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "pages,",
+          "start": 28.475,
+          "end": 29.015,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "which",
+          "start": 29.455,
+          "end": 29.635,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "point",
+          "start": 29.635,
+          "end": 29.915,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "to",
+          "start": 29.915,
+          "end": 30.115,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "Leaf",
+          "start": 30.115,
+          "end": 30.275,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "pages",
+          "start": 30.275,
+          "end": 30.775,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "holding",
+          "start": 30.775,
+          "end": 31.215,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "the",
+          "start": 31.215,
+          "end": 31.475,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "exact",
+          "start": 31.475,
+          "end": 31.815,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "row",
+          "start": 31.815,
+          "end": 32.215,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "address",
+          "start": 32.215,
+          "end": 32.615,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "on",
+          "start": 32.615,
+          "end": 32.915,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "disk.",
+          "start": 32.915,
+          "end": 33.135,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Think of a sorted",
+          "start": 23.195,
+          "end": 23.815,
+          "words": [
+            {
+              "word": "Think",
+              "start": 23.195,
+              "end": 23.315,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "of",
+              "start": 23.315,
+              "end": 23.455,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "a",
+              "start": 23.455,
+              "end": 23.575,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "sorted",
+              "start": 23.575,
+              "end": 23.815,
+              "highlight": true,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        },
+        {
+          "text": "phone book split into",
+          "start": 23.815,
+          "end": 25.075,
+          "words": [
+            {
+              "word": "phone",
+              "start": 23.815,
+              "end": 24.235,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "book",
+              "start": 24.235,
+              "end": 24.515,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "split",
+              "start": 24.515,
+              "end": 24.835,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "into",
+              "start": 24.835,
+              "end": 25.075,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        },
+        {
+          "text": "balanced disk pages:",
+          "start": 25.075,
+          "end": 26.335,
+          "words": [
+            {
+              "word": "balanced",
+              "start": 25.075,
+              "end": 25.515,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "disk",
+              "start": 25.515,
+              "end": 25.775,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "pages:",
+              "start": 25.775,
+              "end": 26.335,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        },
+        {
+          "text": "one Root page points",
+          "start": 26.875,
+          "end": 28.015,
+          "words": [
+            {
+              "word": "one",
+              "start": 26.875,
+              "end": 27.055,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "Root",
+              "start": 27.055,
+              "end": 27.315,
+              "highlight": true,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "page",
+              "start": 27.315,
+              "end": 27.615,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "points",
+              "start": 27.615,
+              "end": 28.015,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        },
+        {
+          "text": "to Branch pages,",
+          "start": 28.015,
+          "end": 29.015,
+          "words": [
+            {
+              "word": "to",
+              "start": 28.015,
+              "end": 28.255,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "Branch",
+              "start": 28.255,
+              "end": 28.475,
+              "highlight": true,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "pages,",
+              "start": 28.475,
+              "end": 29.015,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        },
+        {
+          "text": "which point to Leaf",
+          "start": 29.455,
+          "end": 30.275,
+          "words": [
+            {
+              "word": "which",
+              "start": 29.455,
+              "end": 29.635,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "point",
+              "start": 29.635,
+              "end": 29.915,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "to",
+              "start": 29.915,
+              "end": 30.115,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "Leaf",
+              "start": 30.115,
+              "end": 30.275,
+              "highlight": true,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        },
+        {
+          "text": "pages holding the exact",
+          "start": 30.275,
+          "end": 31.815,
+          "words": [
+            {
+              "word": "pages",
+              "start": 30.275,
+              "end": 30.775,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "holding",
+              "start": 30.775,
+              "end": 31.215,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "the",
+              "start": 31.215,
+              "end": 31.475,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "exact",
+              "start": 31.475,
+              "end": 31.815,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        },
+        {
+          "text": "row address on disk.",
+          "start": 31.815,
+          "end": 33.135,
+          "words": [
+            {
+              "word": "row",
+              "start": 31.815,
+              "end": 32.215,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "address",
+              "start": 32.215,
+              "end": 32.615,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "on",
+              "start": 32.615,
+              "end": 32.915,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            },
+            {
+              "word": "disk.",
+              "start": 32.915,
+              "end": 33.135,
+              "highlight": false,
+              "beat_id": "b05_searching_100_mill"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_leaf_nodes_point_d",
+      "arc": "mechanism",
+      "chapter": "Leaf nodes point directly",
+      "tts_text": "Because each page packs hundreds of sorted keys, searching a hundred million rows takes only three or four disk hops\u2014big O of log N speed, cutting query time by over three hundred times.",
+      "caption_text": "Because each page packs hundreds of sorted keys, searching a hundred million rows takes only three or four disk hops\u2014O(log n) speed, cutting query time by over three hundred times.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "sorted",
+        "hundred",
+        "million",
+        "cutting"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "HOW DATABASE B-TREE INDEXES",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "LEAF NODES POINT DIRECTLY",
+        "bottom_title": "SORTED + HUNDRED",
+        "pills": [
+          "1. sorted",
+          "2. hundred"
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b06_leaf_nodes_point_d.wav",
+      "start_sec": 33.5264,
+      "speech_end_sec": 45.4403,
+      "end_sec": 45.5803,
+      "speech_duration_sec": 11.9139,
+      "duration_sec": 12.0539,
+      "words": [
+        {
+          "word": "Because",
+          "start": 33.526,
+          "end": 33.726,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "each",
+          "start": 33.726,
+          "end": 34.066,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "page",
+          "start": 34.066,
+          "end": 34.346,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "packs",
+          "start": 34.346,
+          "end": 34.746,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "hundreds",
+          "start": 34.746,
+          "end": 35.126,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "of",
+          "start": 35.126,
+          "end": 35.366,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "sorted",
+          "start": 35.366,
+          "end": 35.666,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "keys,",
+          "start": 35.666,
+          "end": 36.246,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "searching",
+          "start": 36.726,
+          "end": 36.966,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "a",
+          "start": 36.966,
+          "end": 37.166,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "hundred",
+          "start": 37.166,
+          "end": 37.446,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "million",
+          "start": 37.446,
+          "end": 37.786,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "rows",
+          "start": 37.786,
+          "end": 38.186,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "takes",
+          "start": 38.186,
+          "end": 38.546,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "only",
+          "start": 38.546,
+          "end": 38.946,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "three",
+          "start": 38.946,
+          "end": 39.246,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "or",
+          "start": 39.246,
+          "end": 39.406,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "four",
+          "start": 39.406,
+          "end": 39.666,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "disk",
+          "start": 39.666,
+          "end": 39.906,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "hops\u2014O(log",
+          "start": 39.906,
+          "end": 41.666,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "n)",
+          "start": 41.666,
+          "end": 41.886,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "speed,",
+          "start": 41.886,
+          "end": 42.226,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "cutting",
+          "start": 42.706,
+          "end": 42.966,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "query",
+          "start": 42.966,
+          "end": 43.346,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "time",
+          "start": 43.346,
+          "end": 43.746,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "by",
+          "start": 43.746,
+          "end": 44.006,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "over",
+          "start": 44.006,
+          "end": 44.246,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "three",
+          "start": 44.246,
+          "end": 44.506,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "hundred",
+          "start": 44.506,
+          "end": 44.806,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "times.",
+          "start": 44.806,
+          "end": 45.226,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Because each page packs",
+          "start": 33.526,
+          "end": 34.746,
+          "words": [
+            {
+              "word": "Because",
+              "start": 33.526,
+              "end": 33.726,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "each",
+              "start": 33.726,
+              "end": 34.066,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "page",
+              "start": 34.066,
+              "end": 34.346,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "packs",
+              "start": 34.346,
+              "end": 34.746,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "hundreds of sorted keys,",
+          "start": 34.746,
+          "end": 36.246,
+          "words": [
+            {
+              "word": "hundreds",
+              "start": 34.746,
+              "end": 35.126,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "of",
+              "start": 35.126,
+              "end": 35.366,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "sorted",
+              "start": 35.366,
+              "end": 35.666,
+              "highlight": true,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "keys,",
+              "start": 35.666,
+              "end": 36.246,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "searching a hundred",
+          "start": 36.726,
+          "end": 37.446,
+          "words": [
+            {
+              "word": "searching",
+              "start": 36.726,
+              "end": 36.966,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "a",
+              "start": 36.966,
+              "end": 37.166,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "hundred",
+              "start": 37.166,
+              "end": 37.446,
+              "highlight": true,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "million rows takes only",
+          "start": 37.446,
+          "end": 38.946,
+          "words": [
+            {
+              "word": "million",
+              "start": 37.446,
+              "end": 37.786,
+              "highlight": true,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "rows",
+              "start": 37.786,
+              "end": 38.186,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "takes",
+              "start": 38.186,
+              "end": 38.546,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "only",
+              "start": 38.546,
+              "end": 38.946,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "three or four disk",
+          "start": 38.946,
+          "end": 39.906,
+          "words": [
+            {
+              "word": "three",
+              "start": 38.946,
+              "end": 39.246,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "or",
+              "start": 39.246,
+              "end": 39.406,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "four",
+              "start": 39.406,
+              "end": 39.666,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "disk",
+              "start": 39.666,
+              "end": 39.906,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "hops\u2014O(log n) speed,",
+          "start": 39.906,
+          "end": 42.226,
+          "words": [
+            {
+              "word": "hops\u2014O(log",
+              "start": 39.906,
+              "end": 41.666,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "n)",
+              "start": 41.666,
+              "end": 41.886,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "speed,",
+              "start": 41.886,
+              "end": 42.226,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "cutting query time by",
+          "start": 42.706,
+          "end": 44.006,
+          "words": [
+            {
+              "word": "cutting",
+              "start": 42.706,
+              "end": 42.966,
+              "highlight": true,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "query",
+              "start": 42.966,
+              "end": 43.346,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "time",
+              "start": 43.346,
+              "end": 43.746,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "by",
+              "start": 43.746,
+              "end": 44.006,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "over three hundred",
+          "start": 44.006,
+          "end": 44.806,
+          "words": [
+            {
+              "word": "over",
+              "start": 44.006,
+              "end": 44.246,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "three",
+              "start": 44.246,
+              "end": 44.506,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            },
+            {
+              "word": "hundred",
+              "start": 44.506,
+              "end": 44.806,
+              "highlight": true,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "times.",
+          "start": 44.806,
+          "end": 45.226,
+          "words": [
+            {
+              "word": "times.",
+              "start": 44.806,
+              "end": 45.226,
+              "highlight": false,
+              "beat_id": "b06_leaf_nodes_point_d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_leaf_nodes_point_d",
+      "arc": "mechanism",
+      "chapter": "Leaf nodes point directly",
+      "tts_text": "So what is the catch?",
+      "caption_text": "So what is the catch?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "catch"
+      ],
+      "visual_data": {
+        "header": "LEAF NODES POINT DIRECTLY \u00b7 STACK ANATOMY",
+        "subtitle": "HOW DATABASE B-TREE INDEXES \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Without an index, SQL runs",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "A B-Tree Index organizes sorted",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Searching 100 million rows takes",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Leaf nodes point directly to",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "The trade-off: every extra index",
+            "highlight": false
+          }
+        ],
+        "footer": "SO WHAT IS THE CATCH?"
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b07_leaf_nodes_point_d.wav",
+      "start_sec": 45.5803,
+      "speech_end_sec": 46.6937,
+      "end_sec": 46.8337,
+      "speech_duration_sec": 1.1134,
+      "duration_sec": 1.2534,
+      "words": [
+        {
+          "word": "So",
+          "start": 45.58,
+          "end": 45.74,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        },
+        {
+          "word": "what",
+          "start": 45.74,
+          "end": 45.9,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        },
+        {
+          "word": "is",
+          "start": 45.9,
+          "end": 46.04,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        },
+        {
+          "word": "the",
+          "start": 46.04,
+          "end": 46.18,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        },
+        {
+          "word": "catch?",
+          "start": 46.18,
+          "end": 46.44,
+          "highlight": true,
+          "beat_id": "b07_leaf_nodes_point_d"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "So what is the",
+          "start": 45.58,
+          "end": 46.18,
+          "words": [
+            {
+              "word": "So",
+              "start": 45.58,
+              "end": 45.74,
+              "highlight": false,
+              "beat_id": "b07_leaf_nodes_point_d"
+            },
+            {
+              "word": "what",
+              "start": 45.74,
+              "end": 45.9,
+              "highlight": false,
+              "beat_id": "b07_leaf_nodes_point_d"
+            },
+            {
+              "word": "is",
+              "start": 45.9,
+              "end": 46.04,
+              "highlight": false,
+              "beat_id": "b07_leaf_nodes_point_d"
+            },
+            {
+              "word": "the",
+              "start": 46.04,
+              "end": 46.18,
+              "highlight": false,
+              "beat_id": "b07_leaf_nodes_point_d"
+            }
+          ]
+        },
+        {
+          "text": "catch?",
+          "start": 46.18,
+          "end": 46.44,
+          "words": [
+            {
+              "word": "catch?",
+              "start": 46.18,
+              "end": 46.44,
+              "highlight": true,
+              "beat_id": "b07_leaf_nodes_point_d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_the_trade_off_ever",
+      "arc": "payoff",
+      "chapter": "The trade-off: every extra",
+      "tts_text": "Every time you INSERT, UPDATE, or DELETE a row, the database must update every single index on that table, rebalance split pages, and burn extra disk and RAM.",
+      "caption_text": "Every time you INSERT, UPDATE, or DELETE a row, the database must update every single index on that table, rebalance split pages, and burn extra disk and RAM.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "RAM"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_database_b_tree_indexes",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How Database B-Tree Indexes)",
+          "\u25bc Subsystem: INSERT",
+          "\u25bc Active Primitive: UPDATE"
+        ],
+        "highlight_label": "INSERT: UPDATE -> DELETE",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "INSERT",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "UPDATE",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "DELETE",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "EVERY TIME YOU INSERT, UPDATE, OR"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b08_the_trade_off_ever.wav",
+      "start_sec": 46.8337,
+      "speech_end_sec": 57.4213,
+      "end_sec": 57.5613,
+      "speech_duration_sec": 10.5876,
+      "duration_sec": 10.7276,
+      "words": [
+        {
+          "word": "Every",
+          "start": 46.834,
+          "end": 47.074,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "time",
+          "start": 47.074,
+          "end": 47.354,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "you",
+          "start": 47.354,
+          "end": 47.594,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "INSERT,",
+          "start": 47.594,
+          "end": 48.054,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "UPDATE,",
+          "start": 48.274,
+          "end": 48.534,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "or",
+          "start": 48.874,
+          "end": 48.994,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "DELETE",
+          "start": 48.994,
+          "end": 49.294,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "a",
+          "start": 49.294,
+          "end": 49.434,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "row,",
+          "start": 49.434,
+          "end": 49.654,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "the",
+          "start": 50.114,
+          "end": 50.274,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "database",
+          "start": 50.274,
+          "end": 50.634,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "must",
+          "start": 50.634,
+          "end": 50.994,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "update",
+          "start": 50.994,
+          "end": 51.434,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "every",
+          "start": 51.434,
+          "end": 51.794,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "single",
+          "start": 51.794,
+          "end": 52.174,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "index",
+          "start": 52.174,
+          "end": 52.574,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "on",
+          "start": 52.574,
+          "end": 52.814,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "that",
+          "start": 52.814,
+          "end": 52.994,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "table,",
+          "start": 52.994,
+          "end": 53.334,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "rebalance",
+          "start": 53.814,
+          "end": 54.234,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "split",
+          "start": 54.234,
+          "end": 54.494,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "pages,",
+          "start": 54.494,
+          "end": 54.934,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "and",
+          "start": 55.254,
+          "end": 55.434,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "burn",
+          "start": 55.434,
+          "end": 55.714,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "extra",
+          "start": 55.714,
+          "end": 56.174,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "disk",
+          "start": 56.174,
+          "end": 56.474,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "and",
+          "start": 56.474,
+          "end": 56.754,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "RAM.",
+          "start": 56.754,
+          "end": 57.034,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Every time you INSERT,",
+          "start": 46.834,
+          "end": 48.054,
+          "words": [
+            {
+              "word": "Every",
+              "start": 46.834,
+              "end": 47.074,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "time",
+              "start": 47.074,
+              "end": 47.354,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "you",
+              "start": 47.354,
+              "end": 47.594,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "INSERT,",
+              "start": 47.594,
+              "end": 48.054,
+              "highlight": true,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        },
+        {
+          "text": "UPDATE, or DELETE a",
+          "start": 48.274,
+          "end": 49.434,
+          "words": [
+            {
+              "word": "UPDATE,",
+              "start": 48.274,
+              "end": 48.534,
+              "highlight": true,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "or",
+              "start": 48.874,
+              "end": 48.994,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "DELETE",
+              "start": 48.994,
+              "end": 49.294,
+              "highlight": true,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "a",
+              "start": 49.294,
+              "end": 49.434,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        },
+        {
+          "text": "row, the database must",
+          "start": 49.434,
+          "end": 50.994,
+          "words": [
+            {
+              "word": "row,",
+              "start": 49.434,
+              "end": 49.654,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "the",
+              "start": 50.114,
+              "end": 50.274,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "database",
+              "start": 50.274,
+              "end": 50.634,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "must",
+              "start": 50.634,
+              "end": 50.994,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        },
+        {
+          "text": "update every single",
+          "start": 50.994,
+          "end": 52.174,
+          "words": [
+            {
+              "word": "update",
+              "start": 50.994,
+              "end": 51.434,
+              "highlight": true,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "every",
+              "start": 51.434,
+              "end": 51.794,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "single",
+              "start": 51.794,
+              "end": 52.174,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        },
+        {
+          "text": "index on that table,",
+          "start": 52.174,
+          "end": 53.334,
+          "words": [
+            {
+              "word": "index",
+              "start": 52.174,
+              "end": 52.574,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "on",
+              "start": 52.574,
+              "end": 52.814,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "that",
+              "start": 52.814,
+              "end": 52.994,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "table,",
+              "start": 52.994,
+              "end": 53.334,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        },
+        {
+          "text": "rebalance split pages,",
+          "start": 53.814,
+          "end": 54.934,
+          "words": [
+            {
+              "word": "rebalance",
+              "start": 53.814,
+              "end": 54.234,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "split",
+              "start": 54.234,
+              "end": 54.494,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "pages,",
+              "start": 54.494,
+              "end": 54.934,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        },
+        {
+          "text": "and burn extra disk",
+          "start": 55.254,
+          "end": 56.474,
+          "words": [
+            {
+              "word": "and",
+              "start": 55.254,
+              "end": 55.434,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "burn",
+              "start": 55.434,
+              "end": 55.714,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "extra",
+              "start": 55.714,
+              "end": 56.174,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "disk",
+              "start": 56.174,
+              "end": 56.474,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        },
+        {
+          "text": "and RAM.",
+          "start": 56.474,
+          "end": 57.034,
+          "words": [
+            {
+              "word": "and",
+              "start": 56.474,
+              "end": 56.754,
+              "highlight": false,
+              "beat_id": "b08_the_trade_off_ever"
+            },
+            {
+              "word": "RAM.",
+              "start": 56.754,
+              "end": 57.034,
+              "highlight": true,
+              "beat_id": "b08_the_trade_off_ever"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_verify_real_index",
+      "arc": "payoff",
+      "chapter": "Verify real Index Scan",
+      "tts_text": "That is why senior engineers index only hot WHERE, JOIN, and ORDER BY columns\u2014and always check with EXPLAIN ANALYZE.",
+      "caption_text": "That is why senior engineers index only hot WHERE, JOIN, and ORDER BY columns\u2014and always check with EXPLAIN ANALYZE.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "EXPLAIN",
+        "ANALYZE",
+        "JOIN",
+        "ORDER"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 how_database_b_tree",
+        "command": "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE email = 'dev@io';",
+        "output_lines": [
+          {
+            "text": "Index Scan using idx_users_email on users",
+            "highlight": false
+          },
+          {
+            "text": "Buffers: shared hit=3 (vs 14,820 Seq Scan)",
+            "highlight": false
+          },
+          {
+            "text": "Planning Time: 0.092 ms",
+            "highlight": true
+          },
+          {
+            "text": "Execution Time: 0.041 ms  [340x FASTER]",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: VERIFY REAL INDEX SCAN"
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b09_verify_real_index.wav",
+      "start_sec": 57.5613,
+      "speech_end_sec": 64.9128,
+      "end_sec": 65.0528,
+      "speech_duration_sec": 7.3515,
+      "duration_sec": 7.4915,
+      "words": [
+        {
+          "word": "That",
+          "start": 57.561,
+          "end": 57.661,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "is",
+          "start": 57.661,
+          "end": 57.781,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "why",
+          "start": 57.781,
+          "end": 57.981,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "senior",
+          "start": 57.981,
+          "end": 58.381,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "engineers",
+          "start": 58.381,
+          "end": 58.841,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "index",
+          "start": 58.841,
+          "end": 59.261,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "only",
+          "start": 59.261,
+          "end": 59.681,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "hot",
+          "start": 59.681,
+          "end": 59.941,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "WHERE,",
+          "start": 59.941,
+          "end": 60.281,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "JOIN,",
+          "start": 60.861,
+          "end": 61.101,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "and",
+          "start": 61.241,
+          "end": 61.361,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "ORDER",
+          "start": 61.361,
+          "end": 61.521,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "BY",
+          "start": 61.521,
+          "end": 61.781,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "columns\u2014and",
+          "start": 61.781,
+          "end": 62.901,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "always",
+          "start": 62.901,
+          "end": 63.221,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "check",
+          "start": 63.221,
+          "end": 63.501,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "with",
+          "start": 63.501,
+          "end": 63.721,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "EXPLAIN",
+          "start": 63.721,
+          "end": 64.181,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "ANALYZE.",
+          "start": 64.181,
+          "end": 64.801,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "That is why senior",
+          "start": 57.561,
+          "end": 58.381,
+          "words": [
+            {
+              "word": "That",
+              "start": 57.561,
+              "end": 57.661,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "is",
+              "start": 57.661,
+              "end": 57.781,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "why",
+              "start": 57.781,
+              "end": 57.981,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "senior",
+              "start": 57.981,
+              "end": 58.381,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            }
+          ]
+        },
+        {
+          "text": "engineers index only hot",
+          "start": 58.381,
+          "end": 59.941,
+          "words": [
+            {
+              "word": "engineers",
+              "start": 58.381,
+              "end": 58.841,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "index",
+              "start": 58.841,
+              "end": 59.261,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "only",
+              "start": 59.261,
+              "end": 59.681,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "hot",
+              "start": 59.681,
+              "end": 59.941,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            }
+          ]
+        },
+        {
+          "text": "WHERE, JOIN,",
+          "start": 59.941,
+          "end": 61.101,
+          "words": [
+            {
+              "word": "WHERE,",
+              "start": 59.941,
+              "end": 60.281,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "JOIN,",
+              "start": 60.861,
+              "end": 61.101,
+              "highlight": true,
+              "beat_id": "b09_verify_real_index"
+            }
+          ]
+        },
+        {
+          "text": "and ORDER BY columns\u2014and",
+          "start": 61.241,
+          "end": 62.901,
+          "words": [
+            {
+              "word": "and",
+              "start": 61.241,
+              "end": 61.361,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "ORDER",
+              "start": 61.361,
+              "end": 61.521,
+              "highlight": true,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "BY",
+              "start": 61.521,
+              "end": 61.781,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "columns\u2014and",
+              "start": 61.781,
+              "end": 62.901,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            }
+          ]
+        },
+        {
+          "text": "always check with",
+          "start": 62.901,
+          "end": 63.721,
+          "words": [
+            {
+              "word": "always",
+              "start": 62.901,
+              "end": 63.221,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "check",
+              "start": 63.221,
+              "end": 63.501,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "with",
+              "start": 63.501,
+              "end": 63.721,
+              "highlight": false,
+              "beat_id": "b09_verify_real_index"
+            }
+          ]
+        },
+        {
+          "text": "EXPLAIN ANALYZE.",
+          "start": 63.721,
+          "end": 64.801,
+          "words": [
+            {
+              "word": "EXPLAIN",
+              "start": 63.721,
+              "end": 64.181,
+              "highlight": true,
+              "beat_id": "b09_verify_real_index"
+            },
+            {
+              "word": "ANALYZE.",
+              "start": 64.181,
+              "end": 64.801,
+              "highlight": true,
+              "beat_id": "b09_verify_real_index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "You just traced a full request from DNS to disk\u2014binge all ten episodes in our backend playlist, because every developer asks...",
+      "caption_text": "You just traced a full request from DNS to disk\u2014binge all ten episodes in our backend playlist, because every developer asks...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "DNS",
+        "traced",
+        "request",
+        "backend"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How Database B-Tree Indexes Actually \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How Database B-Tree",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\beats\\b10_takeaway_next_step.wav",
+      "start_sec": 65.0528,
+      "speech_end_sec": 72.9315,
+      "end_sec": 73.0715,
+      "speech_duration_sec": 7.8787,
+      "duration_sec": 8.0187,
+      "words": [
+        {
+          "word": "You",
+          "start": 65.053,
+          "end": 65.153,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "just",
+          "start": 65.153,
+          "end": 65.313,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "traced",
+          "start": 65.313,
+          "end": 65.613,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "a",
+          "start": 65.613,
+          "end": 65.773,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "full",
+          "start": 65.773,
+          "end": 65.953,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "request",
+          "start": 65.953,
+          "end": 66.353,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "from",
+          "start": 66.353,
+          "end": 66.633,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "DNS",
+          "start": 66.633,
+          "end": 67.013,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "to",
+          "start": 67.013,
+          "end": 67.413,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "disk\u2014binge",
+          "start": 67.413,
+          "end": 68.533,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "all",
+          "start": 68.533,
+          "end": 68.773,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "ten",
+          "start": 68.773,
+          "end": 69.033,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "episodes",
+          "start": 69.033,
+          "end": 69.473,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 69.473,
+          "end": 69.733,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 69.733,
+          "end": 69.873,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "backend",
+          "start": 69.873,
+          "end": 70.233,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "playlist,",
+          "start": 70.233,
+          "end": 70.753,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "because",
+          "start": 71.073,
+          "end": 71.433,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "every",
+          "start": 71.433,
+          "end": 71.793,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "developer",
+          "start": 71.793,
+          "end": 72.193,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "asks...",
+          "start": 72.193,
+          "end": 72.893,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "You just traced a",
+          "start": 65.053,
+          "end": 65.773,
+          "words": [
+            {
+              "word": "You",
+              "start": 65.053,
+              "end": 65.153,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "just",
+              "start": 65.153,
+              "end": 65.313,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "traced",
+              "start": 65.313,
+              "end": 65.613,
+              "highlight": true,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "a",
+              "start": 65.613,
+              "end": 65.773,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "full request from DNS",
+          "start": 65.773,
+          "end": 67.013,
+          "words": [
+            {
+              "word": "full",
+              "start": 65.773,
+              "end": 65.953,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "request",
+              "start": 65.953,
+              "end": 66.353,
+              "highlight": true,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "from",
+              "start": 66.353,
+              "end": 66.633,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "DNS",
+              "start": 66.633,
+              "end": 67.013,
+              "highlight": true,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "to disk\u2014binge all ten",
+          "start": 67.013,
+          "end": 69.033,
+          "words": [
+            {
+              "word": "to",
+              "start": 67.013,
+              "end": 67.413,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "disk\u2014binge",
+              "start": 67.413,
+              "end": 68.533,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "all",
+              "start": 68.533,
+              "end": 68.773,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "ten",
+              "start": 68.773,
+              "end": 69.033,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "episodes in our backend",
+          "start": 69.033,
+          "end": 70.233,
+          "words": [
+            {
+              "word": "episodes",
+              "start": 69.033,
+              "end": 69.473,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "in",
+              "start": 69.473,
+              "end": 69.733,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "our",
+              "start": 69.733,
+              "end": 69.873,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "backend",
+              "start": 69.873,
+              "end": 70.233,
+              "highlight": true,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "playlist, because every",
+          "start": 70.233,
+          "end": 71.793,
+          "words": [
+            {
+              "word": "playlist,",
+              "start": 70.233,
+              "end": 70.753,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "because",
+              "start": 71.073,
+              "end": 71.433,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "every",
+              "start": 71.433,
+              "end": 71.793,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "developer asks...",
+          "start": 71.793,
+          "end": 72.893,
+          "words": [
+            {
+              "word": "developer",
+              "start": 71.793,
+              "end": 72.193,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            },
+            {
+              "word": "asks...",
+              "start": 72.193,
+              "end": 72.893,
+              "highlight": false,
+              "beat_id": "b10_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 4384,
+  "words": [
+    {
+      "word": "Adding",
+      "start": 0.12,
+      "end": 0.34,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "one",
+      "start": 0.34,
+      "end": 0.64,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "database",
+      "start": 0.64,
+      "end": 1.04,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "index",
+      "start": 1.04,
+      "end": 1.5,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "makes",
+      "start": 1.5,
+      "end": 1.82,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "a",
+      "start": 1.82,
+      "end": 2.06,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "five-second",
+      "start": 2.06,
+      "end": 2.8,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "SQL",
+      "start": 2.8,
+      "end": 3.4,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "query",
+      "start": 3.4,
+      "end": 3.82,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "finish",
+      "start": 3.82,
+      "end": 4.24,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "in",
+      "start": 4.24,
+      "end": 4.5,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "two",
+      "start": 4.5,
+      "end": 4.74,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "milliseconds\u2014so",
+      "start": 4.74,
+      "end": 5.94,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "why",
+      "start": 5.94,
+      "end": 6.14,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "not",
+      "start": 6.14,
+      "end": 6.4,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "index",
+      "start": 6.4,
+      "end": 6.8,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "every",
+      "start": 6.8,
+      "end": 7.14,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "single",
+      "start": 7.14,
+      "end": 7.46,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "column?",
+      "start": 7.46,
+      "end": 7.78,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "When",
+      "start": 8.149,
+      "end": 8.289,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "Redis",
+      "start": 8.289,
+      "end": 8.529,
+      "highlight": true,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "misses",
+      "start": 8.529,
+      "end": 8.849,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "and",
+      "start": 8.849,
+      "end": 9.109,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "your",
+      "start": 9.109,
+      "end": 9.269,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "query",
+      "start": 9.269,
+      "end": 9.549,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "hits",
+      "start": 9.549,
+      "end": 9.829,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "PostgreSQL",
+      "start": 9.829,
+      "end": 10.849,
+      "highlight": true,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "or",
+      "start": 10.849,
+      "end": 11.569,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "MySQL",
+      "start": 11.569,
+      "end": 12.049,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "on",
+      "start": 12.049,
+      "end": 12.649,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "disk,",
+      "start": 12.649,
+      "end": 12.969,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "an",
+      "start": 13.449,
+      "end": 13.509,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "unindexed",
+      "start": 13.509,
+      "end": 14.289,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "table",
+      "start": 14.289,
+      "end": 14.529,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "forces",
+      "start": 14.529,
+      "end": 14.909,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "a",
+      "start": 14.909,
+      "end": 15.189,
+      "highlight": false,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "Sequential",
+      "start": 15.189,
+      "end": 15.689,
+      "highlight": true,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "Scan:",
+      "start": 15.689,
+      "end": 15.969,
+      "highlight": true,
+      "beat_id": "b02_without_an_index_s"
+    },
+    {
+      "word": "the",
+      "start": 16.296,
+      "end": 16.396,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "database",
+      "start": 16.396,
+      "end": 16.796,
+      "highlight": true,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "must",
+      "start": 16.796,
+      "end": 17.056,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "read",
+      "start": 17.056,
+      "end": 17.396,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "millions",
+      "start": 17.396,
+      "end": 17.715,
+      "highlight": true,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "of",
+      "start": 17.715,
+      "end": 17.976,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "rows",
+      "start": 17.976,
+      "end": 18.236,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "from",
+      "start": 18.236,
+      "end": 18.515,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "top",
+      "start": 18.515,
+      "end": 18.796,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "to",
+      "start": 18.796,
+      "end": 19.276,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "bottom",
+      "start": 19.276,
+      "end": 19.616,
+      "highlight": true,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "in",
+      "start": 19.616,
+      "end": 19.876,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "O(n)",
+      "start": 19.876,
+      "end": 20.675,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "time.",
+      "start": 20.675,
+      "end": 20.916,
+      "highlight": false,
+      "beat_id": "b03_without_an_index_s"
+    },
+    {
+      "word": "A",
+      "start": 21.189,
+      "end": 21.289,
+      "highlight": false,
+      "beat_id": "b04_a_b_tree_index_org"
+    },
+    {
+      "word": "B-Tree",
+      "start": 21.289,
+      "end": 21.609,
+      "highlight": true,
+      "beat_id": "b04_a_b_tree_index_org"
+    },
+    {
+      "word": "Index",
+      "start": 21.609,
+      "end": 21.909,
+      "highlight": true,
+      "beat_id": "b04_a_b_tree_index_org"
+    },
+    {
+      "word": "changes",
+      "start": 21.909,
+      "end": 22.389,
+      "highlight": true,
+      "beat_id": "b04_a_b_tree_index_org"
+    },
+    {
+      "word": "everything.",
+      "start": 22.389,
+      "end": 22.769,
+      "highlight": true,
+      "beat_id": "b04_a_b_tree_index_org"
+    },
+    {
+      "word": "Think",
+      "start": 23.195,
+      "end": 23.315,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "of",
+      "start": 23.315,
+      "end": 23.455,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "a",
+      "start": 23.455,
+      "end": 23.575,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "sorted",
+      "start": 23.575,
+      "end": 23.815,
+      "highlight": true,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "phone",
+      "start": 23.815,
+      "end": 24.235,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "book",
+      "start": 24.235,
+      "end": 24.515,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "split",
+      "start": 24.515,
+      "end": 24.835,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "into",
+      "start": 24.835,
+      "end": 25.075,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "balanced",
+      "start": 25.075,
+      "end": 25.515,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "disk",
+      "start": 25.515,
+      "end": 25.775,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "pages:",
+      "start": 25.775,
+      "end": 26.335,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "one",
+      "start": 26.875,
+      "end": 27.055,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "Root",
+      "start": 27.055,
+      "end": 27.315,
+      "highlight": true,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "page",
+      "start": 27.315,
+      "end": 27.615,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "points",
+      "start": 27.615,
+      "end": 28.015,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "to",
+      "start": 28.015,
+      "end": 28.255,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "Branch",
+      "start": 28.255,
+      "end": 28.475,
+      "highlight": true,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "pages,",
+      "start": 28.475,
+      "end": 29.015,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "which",
+      "start": 29.455,
+      "end": 29.635,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "point",
+      "start": 29.635,
+      "end": 29.915,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "to",
+      "start": 29.915,
+      "end": 30.115,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "Leaf",
+      "start": 30.115,
+      "end": 30.275,
+      "highlight": true,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "pages",
+      "start": 30.275,
+      "end": 30.775,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "holding",
+      "start": 30.775,
+      "end": 31.215,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "the",
+      "start": 31.215,
+      "end": 31.475,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "exact",
+      "start": 31.475,
+      "end": 31.815,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "row",
+      "start": 31.815,
+      "end": 32.215,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "address",
+      "start": 32.215,
+      "end": 32.615,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "on",
+      "start": 32.615,
+      "end": 32.915,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "disk.",
+      "start": 32.915,
+      "end": 33.135,
+      "highlight": false,
+      "beat_id": "b05_searching_100_mill"
+    },
+    {
+      "word": "Because",
+      "start": 33.526,
+      "end": 33.726,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "each",
+      "start": 33.726,
+      "end": 34.066,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "page",
+      "start": 34.066,
+      "end": 34.346,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "packs",
+      "start": 34.346,
+      "end": 34.746,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "hundreds",
+      "start": 34.746,
+      "end": 35.126,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "of",
+      "start": 35.126,
+      "end": 35.366,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "sorted",
+      "start": 35.366,
+      "end": 35.666,
+      "highlight": true,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "keys,",
+      "start": 35.666,
+      "end": 36.246,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "searching",
+      "start": 36.726,
+      "end": 36.966,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "a",
+      "start": 36.966,
+      "end": 37.166,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "hundred",
+      "start": 37.166,
+      "end": 37.446,
+      "highlight": true,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "million",
+      "start": 37.446,
+      "end": 37.786,
+      "highlight": true,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "rows",
+      "start": 37.786,
+      "end": 38.186,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "takes",
+      "start": 38.186,
+      "end": 38.546,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "only",
+      "start": 38.546,
+      "end": 38.946,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "three",
+      "start": 38.946,
+      "end": 39.246,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "or",
+      "start": 39.246,
+      "end": 39.406,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "four",
+      "start": 39.406,
+      "end": 39.666,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "disk",
+      "start": 39.666,
+      "end": 39.906,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "hops\u2014O(log",
+      "start": 39.906,
+      "end": 41.666,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "n)",
+      "start": 41.666,
+      "end": 41.886,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "speed,",
+      "start": 41.886,
+      "end": 42.226,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "cutting",
+      "start": 42.706,
+      "end": 42.966,
+      "highlight": true,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "query",
+      "start": 42.966,
+      "end": 43.346,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "time",
+      "start": 43.346,
+      "end": 43.746,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "by",
+      "start": 43.746,
+      "end": 44.006,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "over",
+      "start": 44.006,
+      "end": 44.246,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "three",
+      "start": 44.246,
+      "end": 44.506,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "hundred",
+      "start": 44.506,
+      "end": 44.806,
+      "highlight": true,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "times.",
+      "start": 44.806,
+      "end": 45.226,
+      "highlight": false,
+      "beat_id": "b06_leaf_nodes_point_d"
+    },
+    {
+      "word": "So",
+      "start": 45.58,
+      "end": 45.74,
+      "highlight": false,
+      "beat_id": "b07_leaf_nodes_point_d"
+    },
+    {
+      "word": "what",
+      "start": 45.74,
+      "end": 45.9,
+      "highlight": false,
+      "beat_id": "b07_leaf_nodes_point_d"
+    },
+    {
+      "word": "is",
+      "start": 45.9,
+      "end": 46.04,
+      "highlight": false,
+      "beat_id": "b07_leaf_nodes_point_d"
+    },
+    {
+      "word": "the",
+      "start": 46.04,
+      "end": 46.18,
+      "highlight": false,
+      "beat_id": "b07_leaf_nodes_point_d"
+    },
+    {
+      "word": "catch?",
+      "start": 46.18,
+      "end": 46.44,
+      "highlight": true,
+      "beat_id": "b07_leaf_nodes_point_d"
+    },
+    {
+      "word": "Every",
+      "start": 46.834,
+      "end": 47.074,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "time",
+      "start": 47.074,
+      "end": 47.354,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "you",
+      "start": 47.354,
+      "end": 47.594,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "INSERT,",
+      "start": 47.594,
+      "end": 48.054,
+      "highlight": true,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "UPDATE,",
+      "start": 48.274,
+      "end": 48.534,
+      "highlight": true,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "or",
+      "start": 48.874,
+      "end": 48.994,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "DELETE",
+      "start": 48.994,
+      "end": 49.294,
+      "highlight": true,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "a",
+      "start": 49.294,
+      "end": 49.434,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "row,",
+      "start": 49.434,
+      "end": 49.654,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "the",
+      "start": 50.114,
+      "end": 50.274,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "database",
+      "start": 50.274,
+      "end": 50.634,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "must",
+      "start": 50.634,
+      "end": 50.994,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "update",
+      "start": 50.994,
+      "end": 51.434,
+      "highlight": true,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "every",
+      "start": 51.434,
+      "end": 51.794,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "single",
+      "start": 51.794,
+      "end": 52.174,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "index",
+      "start": 52.174,
+      "end": 52.574,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "on",
+      "start": 52.574,
+      "end": 52.814,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "that",
+      "start": 52.814,
+      "end": 52.994,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "table,",
+      "start": 52.994,
+      "end": 53.334,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "rebalance",
+      "start": 53.814,
+      "end": 54.234,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "split",
+      "start": 54.234,
+      "end": 54.494,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "pages,",
+      "start": 54.494,
+      "end": 54.934,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "and",
+      "start": 55.254,
+      "end": 55.434,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "burn",
+      "start": 55.434,
+      "end": 55.714,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "extra",
+      "start": 55.714,
+      "end": 56.174,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "disk",
+      "start": 56.174,
+      "end": 56.474,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "and",
+      "start": 56.474,
+      "end": 56.754,
+      "highlight": false,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "RAM.",
+      "start": 56.754,
+      "end": 57.034,
+      "highlight": true,
+      "beat_id": "b08_the_trade_off_ever"
+    },
+    {
+      "word": "That",
+      "start": 57.561,
+      "end": 57.661,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "is",
+      "start": 57.661,
+      "end": 57.781,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "why",
+      "start": 57.781,
+      "end": 57.981,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "senior",
+      "start": 57.981,
+      "end": 58.381,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "engineers",
+      "start": 58.381,
+      "end": 58.841,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "index",
+      "start": 58.841,
+      "end": 59.261,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "only",
+      "start": 59.261,
+      "end": 59.681,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "hot",
+      "start": 59.681,
+      "end": 59.941,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "WHERE,",
+      "start": 59.941,
+      "end": 60.281,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "JOIN,",
+      "start": 60.861,
+      "end": 61.101,
+      "highlight": true,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "and",
+      "start": 61.241,
+      "end": 61.361,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "ORDER",
+      "start": 61.361,
+      "end": 61.521,
+      "highlight": true,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "BY",
+      "start": 61.521,
+      "end": 61.781,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "columns\u2014and",
+      "start": 61.781,
+      "end": 62.901,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "always",
+      "start": 62.901,
+      "end": 63.221,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "check",
+      "start": 63.221,
+      "end": 63.501,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "with",
+      "start": 63.501,
+      "end": 63.721,
+      "highlight": false,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "EXPLAIN",
+      "start": 63.721,
+      "end": 64.181,
+      "highlight": true,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "ANALYZE.",
+      "start": 64.181,
+      "end": 64.801,
+      "highlight": true,
+      "beat_id": "b09_verify_real_index"
+    },
+    {
+      "word": "You",
+      "start": 65.053,
+      "end": 65.153,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "just",
+      "start": 65.153,
+      "end": 65.313,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "traced",
+      "start": 65.313,
+      "end": 65.613,
+      "highlight": true,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "a",
+      "start": 65.613,
+      "end": 65.773,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "full",
+      "start": 65.773,
+      "end": 65.953,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "request",
+      "start": 65.953,
+      "end": 66.353,
+      "highlight": true,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "from",
+      "start": 66.353,
+      "end": 66.633,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "DNS",
+      "start": 66.633,
+      "end": 67.013,
+      "highlight": true,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "to",
+      "start": 67.013,
+      "end": 67.413,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "disk\u2014binge",
+      "start": 67.413,
+      "end": 68.533,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "all",
+      "start": 68.533,
+      "end": 68.773,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "ten",
+      "start": 68.773,
+      "end": 69.033,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "episodes",
+      "start": 69.033,
+      "end": 69.473,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "in",
+      "start": 69.473,
+      "end": 69.733,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "our",
+      "start": 69.733,
+      "end": 69.873,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "backend",
+      "start": 69.873,
+      "end": 70.233,
+      "highlight": true,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "playlist,",
+      "start": 70.233,
+      "end": 70.753,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "because",
+      "start": 71.073,
+      "end": 71.433,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "every",
+      "start": 71.433,
+      "end": 71.793,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "developer",
+      "start": 71.793,
+      "end": 72.193,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    },
+    {
+      "word": "asks...",
+      "start": 72.193,
+      "end": 72.893,
+      "highlight": false,
+      "beat_id": "b10_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Adding one database",
+      "start": 0.12,
+      "end": 1.04,
+      "words": [
+        {
+          "word": "Adding",
+          "start": 0.12,
+          "end": 0.34,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "one",
+          "start": 0.34,
+          "end": 0.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "database",
+          "start": 0.64,
+          "end": 1.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "index makes a",
+      "start": 1.04,
+      "end": 2.06,
+      "words": [
+        {
+          "word": "index",
+          "start": 1.04,
+          "end": 1.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "makes",
+          "start": 1.5,
+          "end": 1.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "a",
+          "start": 1.82,
+          "end": 2.06,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "five-second SQL query",
+      "start": 2.06,
+      "end": 3.82,
+      "words": [
+        {
+          "word": "five-second",
+          "start": 2.06,
+          "end": 2.8,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "SQL",
+          "start": 2.8,
+          "end": 3.4,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "query",
+          "start": 3.4,
+          "end": 3.82,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "finish in two",
+      "start": 3.82,
+      "end": 4.74,
+      "words": [
+        {
+          "word": "finish",
+          "start": 3.82,
+          "end": 4.24,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "in",
+          "start": 4.24,
+          "end": 4.5,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "two",
+          "start": 4.5,
+          "end": 4.74,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "milliseconds\u2014so why not",
+      "start": 4.74,
+      "end": 6.4,
+      "words": [
+        {
+          "word": "milliseconds\u2014so",
+          "start": 4.74,
+          "end": 5.94,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "why",
+          "start": 5.94,
+          "end": 6.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "not",
+          "start": 6.14,
+          "end": 6.4,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "index every single",
+      "start": 6.4,
+      "end": 7.46,
+      "words": [
+        {
+          "word": "index",
+          "start": 6.4,
+          "end": 6.8,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "every",
+          "start": 6.8,
+          "end": 7.14,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "single",
+          "start": 7.14,
+          "end": 7.46,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "column?",
+      "start": 7.46,
+      "end": 7.78,
+      "words": [
+        {
+          "word": "column?",
+          "start": 7.46,
+          "end": 7.78,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "When Redis misses and",
+      "start": 8.149,
+      "end": 9.109,
+      "words": [
+        {
+          "word": "When",
+          "start": 8.149,
+          "end": 8.289,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "Redis",
+          "start": 8.289,
+          "end": 8.529,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "misses",
+          "start": 8.529,
+          "end": 8.849,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "and",
+          "start": 8.849,
+          "end": 9.109,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "your query hits",
+      "start": 9.109,
+      "end": 9.829,
+      "words": [
+        {
+          "word": "your",
+          "start": 9.109,
+          "end": 9.269,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "query",
+          "start": 9.269,
+          "end": 9.549,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "hits",
+          "start": 9.549,
+          "end": 9.829,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "PostgreSQL or MySQL on",
+      "start": 9.829,
+      "end": 12.649,
+      "words": [
+        {
+          "word": "PostgreSQL",
+          "start": 9.829,
+          "end": 10.849,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "or",
+          "start": 10.849,
+          "end": 11.569,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "MySQL",
+          "start": 11.569,
+          "end": 12.049,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "on",
+          "start": 12.049,
+          "end": 12.649,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "disk, an unindexed table",
+      "start": 12.649,
+      "end": 14.529,
+      "words": [
+        {
+          "word": "disk,",
+          "start": 12.649,
+          "end": 12.969,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "an",
+          "start": 13.449,
+          "end": 13.509,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "unindexed",
+          "start": 13.509,
+          "end": 14.289,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "table",
+          "start": 14.289,
+          "end": 14.529,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "forces a Sequential",
+      "start": 14.529,
+      "end": 15.689,
+      "words": [
+        {
+          "word": "forces",
+          "start": 14.529,
+          "end": 14.909,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "a",
+          "start": 14.909,
+          "end": 15.189,
+          "highlight": false,
+          "beat_id": "b02_without_an_index_s"
+        },
+        {
+          "word": "Sequential",
+          "start": 15.189,
+          "end": 15.689,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "Scan:",
+      "start": 15.689,
+      "end": 15.969,
+      "words": [
+        {
+          "word": "Scan:",
+          "start": 15.689,
+          "end": 15.969,
+          "highlight": true,
+          "beat_id": "b02_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "the database must read",
+      "start": 16.296,
+      "end": 17.396,
+      "words": [
+        {
+          "word": "the",
+          "start": 16.296,
+          "end": 16.396,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "database",
+          "start": 16.396,
+          "end": 16.796,
+          "highlight": true,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "must",
+          "start": 16.796,
+          "end": 17.056,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "read",
+          "start": 17.056,
+          "end": 17.396,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "millions of rows from",
+      "start": 17.396,
+      "end": 18.515,
+      "words": [
+        {
+          "word": "millions",
+          "start": 17.396,
+          "end": 17.715,
+          "highlight": true,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "of",
+          "start": 17.715,
+          "end": 17.976,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "rows",
+          "start": 17.976,
+          "end": 18.236,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "from",
+          "start": 18.236,
+          "end": 18.515,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "top to bottom in",
+      "start": 18.515,
+      "end": 19.876,
+      "words": [
+        {
+          "word": "top",
+          "start": 18.515,
+          "end": 18.796,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "to",
+          "start": 18.796,
+          "end": 19.276,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "bottom",
+          "start": 19.276,
+          "end": 19.616,
+          "highlight": true,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "in",
+          "start": 19.616,
+          "end": 19.876,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "O(n) time.",
+      "start": 19.876,
+      "end": 20.916,
+      "words": [
+        {
+          "word": "O(n)",
+          "start": 19.876,
+          "end": 20.675,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        },
+        {
+          "word": "time.",
+          "start": 20.675,
+          "end": 20.916,
+          "highlight": false,
+          "beat_id": "b03_without_an_index_s"
+        }
+      ]
+    },
+    {
+      "text": "A B-Tree Index changes",
+      "start": 21.189,
+      "end": 22.389,
+      "words": [
+        {
+          "word": "A",
+          "start": 21.189,
+          "end": 21.289,
+          "highlight": false,
+          "beat_id": "b04_a_b_tree_index_org"
+        },
+        {
+          "word": "B-Tree",
+          "start": 21.289,
+          "end": 21.609,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        },
+        {
+          "word": "Index",
+          "start": 21.609,
+          "end": 21.909,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        },
+        {
+          "word": "changes",
+          "start": 21.909,
+          "end": 22.389,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        }
+      ]
+    },
+    {
+      "text": "everything.",
+      "start": 22.389,
+      "end": 22.769,
+      "words": [
+        {
+          "word": "everything.",
+          "start": 22.389,
+          "end": 22.769,
+          "highlight": true,
+          "beat_id": "b04_a_b_tree_index_org"
+        }
+      ]
+    },
+    {
+      "text": "Think of a sorted",
+      "start": 23.195,
+      "end": 23.815,
+      "words": [
+        {
+          "word": "Think",
+          "start": 23.195,
+          "end": 23.315,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "of",
+          "start": 23.315,
+          "end": 23.455,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "a",
+          "start": 23.455,
+          "end": 23.575,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "sorted",
+          "start": 23.575,
+          "end": 23.815,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "phone book split into",
+      "start": 23.815,
+      "end": 25.075,
+      "words": [
+        {
+          "word": "phone",
+          "start": 23.815,
+          "end": 24.235,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "book",
+          "start": 24.235,
+          "end": 24.515,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "split",
+          "start": 24.515,
+          "end": 24.835,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "into",
+          "start": 24.835,
+          "end": 25.075,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "balanced disk pages:",
+      "start": 25.075,
+      "end": 26.335,
+      "words": [
+        {
+          "word": "balanced",
+          "start": 25.075,
+          "end": 25.515,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "disk",
+          "start": 25.515,
+          "end": 25.775,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "pages:",
+          "start": 25.775,
+          "end": 26.335,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "one Root page points",
+      "start": 26.875,
+      "end": 28.015,
+      "words": [
+        {
+          "word": "one",
+          "start": 26.875,
+          "end": 27.055,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "Root",
+          "start": 27.055,
+          "end": 27.315,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "page",
+          "start": 27.315,
+          "end": 27.615,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "points",
+          "start": 27.615,
+          "end": 28.015,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "to Branch pages,",
+      "start": 28.015,
+      "end": 29.015,
+      "words": [
+        {
+          "word": "to",
+          "start": 28.015,
+          "end": 28.255,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "Branch",
+          "start": 28.255,
+          "end": 28.475,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "pages,",
+          "start": 28.475,
+          "end": 29.015,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "which point to Leaf",
+      "start": 29.455,
+      "end": 30.275,
+      "words": [
+        {
+          "word": "which",
+          "start": 29.455,
+          "end": 29.635,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "point",
+          "start": 29.635,
+          "end": 29.915,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "to",
+          "start": 29.915,
+          "end": 30.115,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "Leaf",
+          "start": 30.115,
+          "end": 30.275,
+          "highlight": true,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "pages holding the exact",
+      "start": 30.275,
+      "end": 31.815,
+      "words": [
+        {
+          "word": "pages",
+          "start": 30.275,
+          "end": 30.775,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "holding",
+          "start": 30.775,
+          "end": 31.215,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "the",
+          "start": 31.215,
+          "end": 31.475,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "exact",
+          "start": 31.475,
+          "end": 31.815,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "row address on disk.",
+      "start": 31.815,
+      "end": 33.135,
+      "words": [
+        {
+          "word": "row",
+          "start": 31.815,
+          "end": 32.215,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "address",
+          "start": 32.215,
+          "end": 32.615,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "on",
+          "start": 32.615,
+          "end": 32.915,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        },
+        {
+          "word": "disk.",
+          "start": 32.915,
+          "end": 33.135,
+          "highlight": false,
+          "beat_id": "b05_searching_100_mill"
+        }
+      ]
+    },
+    {
+      "text": "Because each page packs",
+      "start": 33.526,
+      "end": 34.746,
+      "words": [
+        {
+          "word": "Because",
+          "start": 33.526,
+          "end": 33.726,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "each",
+          "start": 33.726,
+          "end": 34.066,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "page",
+          "start": 34.066,
+          "end": 34.346,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "packs",
+          "start": 34.346,
+          "end": 34.746,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "hundreds of sorted keys,",
+      "start": 34.746,
+      "end": 36.246,
+      "words": [
+        {
+          "word": "hundreds",
+          "start": 34.746,
+          "end": 35.126,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "of",
+          "start": 35.126,
+          "end": 35.366,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "sorted",
+          "start": 35.366,
+          "end": 35.666,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "keys,",
+          "start": 35.666,
+          "end": 36.246,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "searching a hundred",
+      "start": 36.726,
+      "end": 37.446,
+      "words": [
+        {
+          "word": "searching",
+          "start": 36.726,
+          "end": 36.966,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "a",
+          "start": 36.966,
+          "end": 37.166,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "hundred",
+          "start": 37.166,
+          "end": 37.446,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "million rows takes only",
+      "start": 37.446,
+      "end": 38.946,
+      "words": [
+        {
+          "word": "million",
+          "start": 37.446,
+          "end": 37.786,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "rows",
+          "start": 37.786,
+          "end": 38.186,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "takes",
+          "start": 38.186,
+          "end": 38.546,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "only",
+          "start": 38.546,
+          "end": 38.946,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "three or four disk",
+      "start": 38.946,
+      "end": 39.906,
+      "words": [
+        {
+          "word": "three",
+          "start": 38.946,
+          "end": 39.246,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "or",
+          "start": 39.246,
+          "end": 39.406,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "four",
+          "start": 39.406,
+          "end": 39.666,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "disk",
+          "start": 39.666,
+          "end": 39.906,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "hops\u2014O(log n) speed,",
+      "start": 39.906,
+      "end": 42.226,
+      "words": [
+        {
+          "word": "hops\u2014O(log",
+          "start": 39.906,
+          "end": 41.666,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "n)",
+          "start": 41.666,
+          "end": 41.886,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "speed,",
+          "start": 41.886,
+          "end": 42.226,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "cutting query time by",
+      "start": 42.706,
+      "end": 44.006,
+      "words": [
+        {
+          "word": "cutting",
+          "start": 42.706,
+          "end": 42.966,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "query",
+          "start": 42.966,
+          "end": 43.346,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "time",
+          "start": 43.346,
+          "end": 43.746,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "by",
+          "start": 43.746,
+          "end": 44.006,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "over three hundred",
+      "start": 44.006,
+      "end": 44.806,
+      "words": [
+        {
+          "word": "over",
+          "start": 44.006,
+          "end": 44.246,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "three",
+          "start": 44.246,
+          "end": 44.506,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        },
+        {
+          "word": "hundred",
+          "start": 44.506,
+          "end": 44.806,
+          "highlight": true,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "times.",
+      "start": 44.806,
+      "end": 45.226,
+      "words": [
+        {
+          "word": "times.",
+          "start": 44.806,
+          "end": 45.226,
+          "highlight": false,
+          "beat_id": "b06_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "So what is the",
+      "start": 45.58,
+      "end": 46.18,
+      "words": [
+        {
+          "word": "So",
+          "start": 45.58,
+          "end": 45.74,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        },
+        {
+          "word": "what",
+          "start": 45.74,
+          "end": 45.9,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        },
+        {
+          "word": "is",
+          "start": 45.9,
+          "end": 46.04,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        },
+        {
+          "word": "the",
+          "start": 46.04,
+          "end": 46.18,
+          "highlight": false,
+          "beat_id": "b07_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "catch?",
+      "start": 46.18,
+      "end": 46.44,
+      "words": [
+        {
+          "word": "catch?",
+          "start": 46.18,
+          "end": 46.44,
+          "highlight": true,
+          "beat_id": "b07_leaf_nodes_point_d"
+        }
+      ]
+    },
+    {
+      "text": "Every time you INSERT,",
+      "start": 46.834,
+      "end": 48.054,
+      "words": [
+        {
+          "word": "Every",
+          "start": 46.834,
+          "end": 47.074,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "time",
+          "start": 47.074,
+          "end": 47.354,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "you",
+          "start": 47.354,
+          "end": 47.594,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "INSERT,",
+          "start": 47.594,
+          "end": 48.054,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "UPDATE, or DELETE a",
+      "start": 48.274,
+      "end": 49.434,
+      "words": [
+        {
+          "word": "UPDATE,",
+          "start": 48.274,
+          "end": 48.534,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "or",
+          "start": 48.874,
+          "end": 48.994,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "DELETE",
+          "start": 48.994,
+          "end": 49.294,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "a",
+          "start": 49.294,
+          "end": 49.434,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "row, the database must",
+      "start": 49.434,
+      "end": 50.994,
+      "words": [
+        {
+          "word": "row,",
+          "start": 49.434,
+          "end": 49.654,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "the",
+          "start": 50.114,
+          "end": 50.274,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "database",
+          "start": 50.274,
+          "end": 50.634,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "must",
+          "start": 50.634,
+          "end": 50.994,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "update every single",
+      "start": 50.994,
+      "end": 52.174,
+      "words": [
+        {
+          "word": "update",
+          "start": 50.994,
+          "end": 51.434,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "every",
+          "start": 51.434,
+          "end": 51.794,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "single",
+          "start": 51.794,
+          "end": 52.174,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "index on that table,",
+      "start": 52.174,
+      "end": 53.334,
+      "words": [
+        {
+          "word": "index",
+          "start": 52.174,
+          "end": 52.574,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "on",
+          "start": 52.574,
+          "end": 52.814,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "that",
+          "start": 52.814,
+          "end": 52.994,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "table,",
+          "start": 52.994,
+          "end": 53.334,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "rebalance split pages,",
+      "start": 53.814,
+      "end": 54.934,
+      "words": [
+        {
+          "word": "rebalance",
+          "start": 53.814,
+          "end": 54.234,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "split",
+          "start": 54.234,
+          "end": 54.494,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "pages,",
+          "start": 54.494,
+          "end": 54.934,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "and burn extra disk",
+      "start": 55.254,
+      "end": 56.474,
+      "words": [
+        {
+          "word": "and",
+          "start": 55.254,
+          "end": 55.434,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "burn",
+          "start": 55.434,
+          "end": 55.714,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "extra",
+          "start": 55.714,
+          "end": 56.174,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "disk",
+          "start": 56.174,
+          "end": 56.474,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "and RAM.",
+      "start": 56.474,
+      "end": 57.034,
+      "words": [
+        {
+          "word": "and",
+          "start": 56.474,
+          "end": 56.754,
+          "highlight": false,
+          "beat_id": "b08_the_trade_off_ever"
+        },
+        {
+          "word": "RAM.",
+          "start": 56.754,
+          "end": 57.034,
+          "highlight": true,
+          "beat_id": "b08_the_trade_off_ever"
+        }
+      ]
+    },
+    {
+      "text": "That is why senior",
+      "start": 57.561,
+      "end": 58.381,
+      "words": [
+        {
+          "word": "That",
+          "start": 57.561,
+          "end": 57.661,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "is",
+          "start": 57.661,
+          "end": 57.781,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "why",
+          "start": 57.781,
+          "end": 57.981,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "senior",
+          "start": 57.981,
+          "end": 58.381,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        }
+      ]
+    },
+    {
+      "text": "engineers index only hot",
+      "start": 58.381,
+      "end": 59.941,
+      "words": [
+        {
+          "word": "engineers",
+          "start": 58.381,
+          "end": 58.841,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "index",
+          "start": 58.841,
+          "end": 59.261,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "only",
+          "start": 59.261,
+          "end": 59.681,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "hot",
+          "start": 59.681,
+          "end": 59.941,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        }
+      ]
+    },
+    {
+      "text": "WHERE, JOIN,",
+      "start": 59.941,
+      "end": 61.101,
+      "words": [
+        {
+          "word": "WHERE,",
+          "start": 59.941,
+          "end": 60.281,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "JOIN,",
+          "start": 60.861,
+          "end": 61.101,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        }
+      ]
+    },
+    {
+      "text": "and ORDER BY columns\u2014and",
+      "start": 61.241,
+      "end": 62.901,
+      "words": [
+        {
+          "word": "and",
+          "start": 61.241,
+          "end": 61.361,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "ORDER",
+          "start": 61.361,
+          "end": 61.521,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "BY",
+          "start": 61.521,
+          "end": 61.781,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "columns\u2014and",
+          "start": 61.781,
+          "end": 62.901,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        }
+      ]
+    },
+    {
+      "text": "always check with",
+      "start": 62.901,
+      "end": 63.721,
+      "words": [
+        {
+          "word": "always",
+          "start": 62.901,
+          "end": 63.221,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "check",
+          "start": 63.221,
+          "end": 63.501,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "with",
+          "start": 63.501,
+          "end": 63.721,
+          "highlight": false,
+          "beat_id": "b09_verify_real_index"
+        }
+      ]
+    },
+    {
+      "text": "EXPLAIN ANALYZE.",
+      "start": 63.721,
+      "end": 64.801,
+      "words": [
+        {
+          "word": "EXPLAIN",
+          "start": 63.721,
+          "end": 64.181,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        },
+        {
+          "word": "ANALYZE.",
+          "start": 64.181,
+          "end": 64.801,
+          "highlight": true,
+          "beat_id": "b09_verify_real_index"
+        }
+      ]
+    },
+    {
+      "text": "You just traced a",
+      "start": 65.053,
+      "end": 65.773,
+      "words": [
+        {
+          "word": "You",
+          "start": 65.053,
+          "end": 65.153,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "just",
+          "start": 65.153,
+          "end": 65.313,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "traced",
+          "start": 65.313,
+          "end": 65.613,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "a",
+          "start": 65.613,
+          "end": 65.773,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "full request from DNS",
+      "start": 65.773,
+      "end": 67.013,
+      "words": [
+        {
+          "word": "full",
+          "start": 65.773,
+          "end": 65.953,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "request",
+          "start": 65.953,
+          "end": 66.353,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "from",
+          "start": 66.353,
+          "end": 66.633,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "DNS",
+          "start": 66.633,
+          "end": 67.013,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "to disk\u2014binge all ten",
+      "start": 67.013,
+      "end": 69.033,
+      "words": [
+        {
+          "word": "to",
+          "start": 67.013,
+          "end": 67.413,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "disk\u2014binge",
+          "start": 67.413,
+          "end": 68.533,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "all",
+          "start": 68.533,
+          "end": 68.773,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "ten",
+          "start": 68.773,
+          "end": 69.033,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "episodes in our backend",
+      "start": 69.033,
+      "end": 70.233,
+      "words": [
+        {
+          "word": "episodes",
+          "start": 69.033,
+          "end": 69.473,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 69.473,
+          "end": 69.733,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 69.733,
+          "end": 69.873,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "backend",
+          "start": 69.873,
+          "end": 70.233,
+          "highlight": true,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "playlist, because every",
+      "start": 70.233,
+      "end": 71.793,
+      "words": [
+        {
+          "word": "playlist,",
+          "start": 70.233,
+          "end": 70.753,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "because",
+          "start": 71.073,
+          "end": 71.433,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "every",
+          "start": 71.433,
+          "end": 71.793,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "developer asks...",
+      "start": 71.793,
+      "end": 72.893,
+      "words": [
+        {
+          "word": "developer",
+          "start": 71.793,
+          "end": 72.193,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        },
+        {
+          "word": "asks...",
+          "start": 72.193,
+          "end": 72.893,
+          "highlight": false,
+          "beat_id": "b10_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep10_database_btree_indexes\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.12
+}

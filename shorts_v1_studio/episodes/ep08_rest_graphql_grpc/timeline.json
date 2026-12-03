@@ -1,0 +1,6530 @@
+{
+  "episode_id": "ep08_rest_graphql_grpc",
+  "idea": "REST vs GraphQL vs gRPC (How APIs Talk)",
+  "title": "REST vs GraphQL vs gRPC (How APIs Talk)",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "Fielding (2000) \u2014 Architectural Styles and the Design of Network-based Software Architectures (REST)",
+    "GraphQL Specification \u2014 GraphQL Foundation",
+    "gRPC & Protocol Buffers (Protobuf) over HTTP/2 Specification (RFC 9113)"
+  ],
+  "thumbnail": {
+    "badge": "EP 08 \u00b7 API DESIGN \u00b7 MICROSERVICES",
+    "headline_lines": [
+      "REST vs",
+      "GRAPHQL",
+      "vs gRPC."
+    ],
+    "accent_line_index": 2,
+    "subheadline": "HOW PRODUCTION APIS ACTUALLY TALK",
+    "top_card_text": "grpcurl orders.v1/GetOrder",
+    "bottom_card_title": "PAYLOAD & SPEED",
+    "bottom_card_line1": "JSON Text: 194 bytes",
+    "bottom_card_line2": "gRPC Protobuf: 28 bytes (7x)"
+  },
+  "custom_tags": [
+    "REST vs GraphQL vs gRPC",
+    "gRPC explained",
+    "Protobuf",
+    "GraphQL explained",
+    "API architecture",
+    "microservices",
+    "system design interview",
+    "backend engineering"
+  ],
+  "custom_hashtags": [
+    "#gRPC",
+    "#GraphQL",
+    "#RESTAPI",
+    "#SystemDesign",
+    "#Backend"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 79.7501,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "REST JSON is easy to read\u2014and quietly burning half your microservice CPU on every single internal call.",
+      "caption_text": "REST JSON is easy to read\u2014and quietly burning half your microservice CPU on every single internal call.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "REST",
+        "JSON",
+        "CPU",
+        "quietly"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "rest-vs-graphql-vs-grpc",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "REST vs GraphQL vs",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "REST EXPOSED",
+        "stamp_text": "HOW REST REALLY WORKS",
+        "trigger_word": "quietly"
+      },
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b01_the_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 7.1336,
+      "end_sec": 7.2736,
+      "speech_duration_sec": 7.0136,
+      "duration_sec": 7.1536,
+      "words": [
+        {
+          "word": "REST",
+          "start": 0.12,
+          "end": 0.34,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "JSON",
+          "start": 0.34,
+          "end": 0.86,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "is",
+          "start": 0.86,
+          "end": 1.12,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "easy",
+          "start": 1.12,
+          "end": 1.4,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "to",
+          "start": 1.4,
+          "end": 1.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "read\u2014and",
+          "start": 1.64,
+          "end": 2.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "quietly",
+          "start": 2.56,
+          "end": 2.92,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "burning",
+          "start": 2.92,
+          "end": 3.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "half",
+          "start": 3.38,
+          "end": 3.72,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "your",
+          "start": 3.72,
+          "end": 3.9,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "microservice",
+          "start": 3.9,
+          "end": 4.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "CPU",
+          "start": 4.6,
+          "end": 5.0,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "on",
+          "start": 5.0,
+          "end": 5.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "every",
+          "start": 5.54,
+          "end": 5.86,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "single",
+          "start": 5.86,
+          "end": 6.26,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "internal",
+          "start": 6.26,
+          "end": 6.68,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "call.",
+          "start": 6.68,
+          "end": 7.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "REST JSON is easy",
+          "start": 0.12,
+          "end": 1.4,
+          "words": [
+            {
+              "word": "REST",
+              "start": 0.12,
+              "end": 0.34,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "JSON",
+              "start": 0.34,
+              "end": 0.86,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "is",
+              "start": 0.86,
+              "end": 1.12,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "easy",
+              "start": 1.12,
+              "end": 1.4,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "to read\u2014and quietly",
+          "start": 1.4,
+          "end": 2.92,
+          "words": [
+            {
+              "word": "to",
+              "start": 1.4,
+              "end": 1.64,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "read\u2014and",
+              "start": 1.64,
+              "end": 2.56,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "quietly",
+              "start": 2.56,
+              "end": 2.92,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "burning half your",
+          "start": 2.92,
+          "end": 3.9,
+          "words": [
+            {
+              "word": "burning",
+              "start": 2.92,
+              "end": 3.38,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "half",
+              "start": 3.38,
+              "end": 3.72,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "your",
+              "start": 3.72,
+              "end": 3.9,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "microservice CPU on",
+          "start": 3.9,
+          "end": 5.54,
+          "words": [
+            {
+              "word": "microservice",
+              "start": 3.9,
+              "end": 4.6,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "CPU",
+              "start": 4.6,
+              "end": 5.0,
+              "highlight": true,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "on",
+              "start": 5.0,
+              "end": 5.54,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "every single internal",
+          "start": 5.54,
+          "end": 6.68,
+          "words": [
+            {
+              "word": "every",
+              "start": 5.54,
+              "end": 5.86,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "single",
+              "start": 5.86,
+              "end": 6.26,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            },
+            {
+              "word": "internal",
+              "start": 6.26,
+              "end": 6.68,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        },
+        {
+          "text": "call.",
+          "start": 6.68,
+          "end": 7.04,
+          "words": [
+            {
+              "word": "call.",
+              "start": 6.68,
+              "end": 7.04,
+              "highlight": false,
+              "beat_id": "b01_the_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_rest_over_http_jso",
+      "arc": "agitation",
+      "chapter": "REST over HTTP JSON",
+      "tts_text": "Once your authenticated request lands inside your cluster, how should services exchange data?",
+      "caption_text": "Once your authenticated request lands inside your cluster, how should services exchange data?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b02_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Once",
+        "request",
+        "cluster",
+        "services"
+      ],
+      "visual_data": {
+        "header": "REST OVER HTTP JSON \u00b7 TOPOLOGY",
+        "root_title": "ONCE",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA REQUEST",
+        "children": [
+          {
+            "title": "request",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "cluster",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "services",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b02_rest_over_http_jso.wav",
+      "start_sec": 7.2736,
+      "speech_end_sec": 12.6927,
+      "end_sec": 12.8327,
+      "speech_duration_sec": 5.4191,
+      "duration_sec": 5.5591,
+      "words": [
+        {
+          "word": "Once",
+          "start": 7.274,
+          "end": 7.474,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "your",
+          "start": 7.474,
+          "end": 7.674,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "authenticated",
+          "start": 7.674,
+          "end": 8.314,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "request",
+          "start": 8.314,
+          "end": 8.794,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "lands",
+          "start": 8.794,
+          "end": 9.234,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "inside",
+          "start": 9.234,
+          "end": 9.714,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "your",
+          "start": 9.714,
+          "end": 9.934,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "cluster,",
+          "start": 9.934,
+          "end": 10.274,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "how",
+          "start": 10.774,
+          "end": 10.854,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "should",
+          "start": 10.854,
+          "end": 11.074,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "services",
+          "start": 11.074,
+          "end": 11.594,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "exchange",
+          "start": 11.594,
+          "end": 12.154,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "data?",
+          "start": 12.154,
+          "end": 12.534,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Once your authenticated",
+          "start": 7.274,
+          "end": 8.314,
+          "words": [
+            {
+              "word": "Once",
+              "start": 7.274,
+              "end": 7.474,
+              "highlight": true,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "your",
+              "start": 7.474,
+              "end": 7.674,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "authenticated",
+              "start": 7.674,
+              "end": 8.314,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            }
+          ]
+        },
+        {
+          "text": "request lands inside",
+          "start": 8.314,
+          "end": 9.714,
+          "words": [
+            {
+              "word": "request",
+              "start": 8.314,
+              "end": 8.794,
+              "highlight": true,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "lands",
+              "start": 8.794,
+              "end": 9.234,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "inside",
+              "start": 9.234,
+              "end": 9.714,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            }
+          ]
+        },
+        {
+          "text": "your cluster,",
+          "start": 9.714,
+          "end": 10.274,
+          "words": [
+            {
+              "word": "your",
+              "start": 9.714,
+              "end": 9.934,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "cluster,",
+              "start": 9.934,
+              "end": 10.274,
+              "highlight": true,
+              "beat_id": "b02_rest_over_http_jso"
+            }
+          ]
+        },
+        {
+          "text": "how should services",
+          "start": 10.774,
+          "end": 11.594,
+          "words": [
+            {
+              "word": "how",
+              "start": 10.774,
+              "end": 10.854,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "should",
+              "start": 10.854,
+              "end": 11.074,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "services",
+              "start": 11.074,
+              "end": 11.594,
+              "highlight": true,
+              "beat_id": "b02_rest_over_http_jso"
+            }
+          ]
+        },
+        {
+          "text": "exchange data?",
+          "start": 11.594,
+          "end": 12.534,
+          "words": [
+            {
+              "word": "exchange",
+              "start": 11.594,
+              "end": 12.154,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            },
+            {
+              "word": "data?",
+              "start": 12.154,
+              "end": 12.534,
+              "highlight": false,
+              "beat_id": "b02_rest_over_http_jso"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_rest_over_http_jso",
+      "arc": "agitation",
+      "chapter": "REST over HTTP JSON",
+      "tts_text": "REST uses standard HTTP verbs and human-readable JSON.",
+      "caption_text": "REST uses standard HTTP verbs and human-readable JSON.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "REST",
+        "HTTP",
+        "JSON",
+        "human-readable"
+      ],
+      "visual_data": {
+        "header": "REST OVER HTTP JSON \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "REST",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "JSON",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "HTTP",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "REST -> HTTP",
+          "proc: HTTP",
+          "out: JSON"
+        ]
+      },
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b03_rest_over_http_jso.wav",
+      "start_sec": 12.8327,
+      "speech_end_sec": 16.9183,
+      "end_sec": 17.0583,
+      "speech_duration_sec": 4.0856,
+      "duration_sec": 4.2256,
+      "words": [
+        {
+          "word": "REST",
+          "start": 12.833,
+          "end": 13.033,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "uses",
+          "start": 13.033,
+          "end": 13.373,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "standard",
+          "start": 13.373,
+          "end": 13.773,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "HTTP",
+          "start": 13.773,
+          "end": 14.373,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "verbs",
+          "start": 14.373,
+          "end": 14.993,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "and",
+          "start": 14.993,
+          "end": 15.513,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "human-readable",
+          "start": 15.513,
+          "end": 16.153,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "JSON.",
+          "start": 16.153,
+          "end": 16.533,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "REST uses standard HTTP",
+          "start": 12.833,
+          "end": 14.373,
+          "words": [
+            {
+              "word": "REST",
+              "start": 12.833,
+              "end": 13.033,
+              "highlight": true,
+              "beat_id": "b03_rest_over_http_jso"
+            },
+            {
+              "word": "uses",
+              "start": 13.033,
+              "end": 13.373,
+              "highlight": false,
+              "beat_id": "b03_rest_over_http_jso"
+            },
+            {
+              "word": "standard",
+              "start": 13.373,
+              "end": 13.773,
+              "highlight": false,
+              "beat_id": "b03_rest_over_http_jso"
+            },
+            {
+              "word": "HTTP",
+              "start": 13.773,
+              "end": 14.373,
+              "highlight": true,
+              "beat_id": "b03_rest_over_http_jso"
+            }
+          ]
+        },
+        {
+          "text": "verbs and human-readable",
+          "start": 14.373,
+          "end": 16.153,
+          "words": [
+            {
+              "word": "verbs",
+              "start": 14.373,
+              "end": 14.993,
+              "highlight": false,
+              "beat_id": "b03_rest_over_http_jso"
+            },
+            {
+              "word": "and",
+              "start": 14.993,
+              "end": 15.513,
+              "highlight": false,
+              "beat_id": "b03_rest_over_http_jso"
+            },
+            {
+              "word": "human-readable",
+              "start": 15.513,
+              "end": 16.153,
+              "highlight": true,
+              "beat_id": "b03_rest_over_http_jso"
+            }
+          ]
+        },
+        {
+          "text": "JSON.",
+          "start": 16.153,
+          "end": 16.533,
+          "words": [
+            {
+              "word": "JSON.",
+              "start": 16.153,
+              "end": 16.533,
+              "highlight": true,
+              "beat_id": "b03_rest_over_http_jso"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_graphql_lets_mobil",
+      "arc": "mechanism",
+      "chapter": "GraphQL lets mobile/web clients",
+      "tts_text": "It is universal and browser-cache friendly, but complex mobile screens often over-fetch giant payloads or fire five separate round trips.",
+      "caption_text": "It is universal and browser-cache friendly, but complex mobile screens often over-fetch giant payloads or fire five separate round trips.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "over-fetch",
+        "browser-cache",
+        "mobile",
+        "complex"
+      ],
+      "visual_data": {
+        "header": "GRAPHQL LETS MOBILE/WEB CLIENTS \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "OVER-FETCH",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "MOBILE",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "BROWSER-CACHE",
+        "info_line1": "scope: over-fetch",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "over-fetch#1",
+          "browser-ca#2",
+          "mobile#3"
+        ]
+      },
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b04_graphql_lets_mobil.wav",
+      "start_sec": 17.0583,
+      "speech_end_sec": 25.5261,
+      "end_sec": 25.6661,
+      "speech_duration_sec": 8.4678,
+      "duration_sec": 8.6078,
+      "words": [
+        {
+          "word": "It",
+          "start": 17.058,
+          "end": 17.158,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "is",
+          "start": 17.158,
+          "end": 17.318,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "universal",
+          "start": 17.318,
+          "end": 17.718,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "and",
+          "start": 17.718,
+          "end": 18.078,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "browser-cache",
+          "start": 18.078,
+          "end": 18.738,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "friendly,",
+          "start": 18.738,
+          "end": 19.218,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "but",
+          "start": 19.698,
+          "end": 19.858,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "complex",
+          "start": 19.858,
+          "end": 20.298,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "mobile",
+          "start": 20.298,
+          "end": 20.718,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "screens",
+          "start": 20.718,
+          "end": 21.238,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "often",
+          "start": 21.238,
+          "end": 21.638,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "over-fetch",
+          "start": 21.638,
+          "end": 22.158,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "giant",
+          "start": 22.158,
+          "end": 22.618,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "payloads",
+          "start": 22.618,
+          "end": 23.238,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "or",
+          "start": 23.238,
+          "end": 23.338,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "fire",
+          "start": 23.338,
+          "end": 23.938,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "five",
+          "start": 23.938,
+          "end": 24.318,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "separate",
+          "start": 24.318,
+          "end": 24.758,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "round",
+          "start": 24.758,
+          "end": 24.998,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "trips.",
+          "start": 24.998,
+          "end": 25.258,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "It is universal and",
+          "start": 17.058,
+          "end": 18.078,
+          "words": [
+            {
+              "word": "It",
+              "start": 17.058,
+              "end": 17.158,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "is",
+              "start": 17.158,
+              "end": 17.318,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "universal",
+              "start": 17.318,
+              "end": 17.718,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "and",
+              "start": 17.718,
+              "end": 18.078,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            }
+          ]
+        },
+        {
+          "text": "browser-cache friendly,",
+          "start": 18.078,
+          "end": 19.218,
+          "words": [
+            {
+              "word": "browser-cache",
+              "start": 18.078,
+              "end": 18.738,
+              "highlight": true,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "friendly,",
+              "start": 18.738,
+              "end": 19.218,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            }
+          ]
+        },
+        {
+          "text": "but complex mobile",
+          "start": 19.698,
+          "end": 20.718,
+          "words": [
+            {
+              "word": "but",
+              "start": 19.698,
+              "end": 19.858,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "complex",
+              "start": 19.858,
+              "end": 20.298,
+              "highlight": true,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "mobile",
+              "start": 20.298,
+              "end": 20.718,
+              "highlight": true,
+              "beat_id": "b04_graphql_lets_mobil"
+            }
+          ]
+        },
+        {
+          "text": "screens often over-fetch",
+          "start": 20.718,
+          "end": 22.158,
+          "words": [
+            {
+              "word": "screens",
+              "start": 20.718,
+              "end": 21.238,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "often",
+              "start": 21.238,
+              "end": 21.638,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "over-fetch",
+              "start": 21.638,
+              "end": 22.158,
+              "highlight": true,
+              "beat_id": "b04_graphql_lets_mobil"
+            }
+          ]
+        },
+        {
+          "text": "giant payloads or fire",
+          "start": 22.158,
+          "end": 23.938,
+          "words": [
+            {
+              "word": "giant",
+              "start": 22.158,
+              "end": 22.618,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "payloads",
+              "start": 22.618,
+              "end": 23.238,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "or",
+              "start": 23.238,
+              "end": 23.338,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "fire",
+              "start": 23.338,
+              "end": 23.938,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            }
+          ]
+        },
+        {
+          "text": "five separate round",
+          "start": 23.938,
+          "end": 24.998,
+          "words": [
+            {
+              "word": "five",
+              "start": 23.938,
+              "end": 24.318,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "separate",
+              "start": 24.318,
+              "end": 24.758,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            },
+            {
+              "word": "round",
+              "start": 24.758,
+              "end": 24.998,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            }
+          ]
+        },
+        {
+          "text": "trips.",
+          "start": 24.998,
+          "end": 25.258,
+          "words": [
+            {
+              "word": "trips.",
+              "start": 24.998,
+              "end": 25.258,
+              "highlight": false,
+              "beat_id": "b04_graphql_lets_mobil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_grpc_runs_binary_p",
+      "arc": "mechanism",
+      "chapter": "gRPC runs binary Protobuf",
+      "tts_text": "Graph Q-L solves that client bottleneck: one endpoint lets the frontend ask for the exact nested fields it needs in a single request\u2014no wasted bytes.",
+      "caption_text": "GraphQL solves that client bottleneck: one endpoint lets the frontend ask for the exact nested fields it needs in a single request\u2014no wasted bytes.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "GraphQL",
+        "solves",
+        "client",
+        "nested"
+      ],
+      "visual_data": {
+        "title": "GRPC RUNS BINARY PROTOBUF",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "GRAPHQL",
+            "before": "Naive assumption: heavy GraphQL overhead",
+            "after": "Actual: lightweight GraphQL primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "SOLVES",
+            "before": "Unconstrained solves access",
+            "after": "Scoped & enforced solves boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "CLIENT",
+            "before": "Full duplication per instance",
+            "after": "Shared client with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      },
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b05_grpc_runs_binary_p.wav",
+      "start_sec": 25.6661,
+      "speech_end_sec": 35.3586,
+      "end_sec": 35.4986,
+      "speech_duration_sec": 9.6925,
+      "duration_sec": 9.8325,
+      "words": [
+        {
+          "word": "GraphQL",
+          "start": 25.666,
+          "end": 26.186,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "solves",
+          "start": 26.186,
+          "end": 26.666,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "that",
+          "start": 26.666,
+          "end": 26.906,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "client",
+          "start": 26.906,
+          "end": 27.286,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "bottleneck:",
+          "start": 27.286,
+          "end": 28.317,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "one",
+          "start": 28.317,
+          "end": 28.626,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "endpoint",
+          "start": 28.626,
+          "end": 29.006,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "lets",
+          "start": 29.006,
+          "end": 29.286,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "the",
+          "start": 29.286,
+          "end": 29.526,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "frontend",
+          "start": 29.526,
+          "end": 29.906,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "ask",
+          "start": 29.906,
+          "end": 30.226,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "for",
+          "start": 30.226,
+          "end": 30.446,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "the",
+          "start": 30.446,
+          "end": 30.586,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "exact",
+          "start": 30.586,
+          "end": 30.946,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "nested",
+          "start": 30.946,
+          "end": 31.326,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "fields",
+          "start": 31.326,
+          "end": 31.746,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "it",
+          "start": 31.746,
+          "end": 32.226,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "needs",
+          "start": 32.226,
+          "end": 32.526,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "in",
+          "start": 32.526,
+          "end": 32.726,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "a",
+          "start": 32.726,
+          "end": 32.826,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "single",
+          "start": 32.826,
+          "end": 33.146,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "request\u2014no",
+          "start": 33.146,
+          "end": 34.366,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "wasted",
+          "start": 34.366,
+          "end": 34.726,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "bytes.",
+          "start": 34.726,
+          "end": 35.086,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "GraphQL solves that",
+          "start": 25.666,
+          "end": 26.906,
+          "words": [
+            {
+              "word": "GraphQL",
+              "start": 25.666,
+              "end": 26.186,
+              "highlight": true,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "solves",
+              "start": 26.186,
+              "end": 26.666,
+              "highlight": true,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "that",
+              "start": 26.666,
+              "end": 26.906,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "client bottleneck:",
+          "start": 26.906,
+          "end": 28.317,
+          "words": [
+            {
+              "word": "client",
+              "start": 26.906,
+              "end": 27.286,
+              "highlight": true,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "bottleneck:",
+              "start": 27.286,
+              "end": 28.317,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "one endpoint lets the",
+          "start": 28.317,
+          "end": 29.526,
+          "words": [
+            {
+              "word": "one",
+              "start": 28.317,
+              "end": 28.626,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "endpoint",
+              "start": 28.626,
+              "end": 29.006,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "lets",
+              "start": 29.006,
+              "end": 29.286,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "the",
+              "start": 29.286,
+              "end": 29.526,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "frontend ask for the",
+          "start": 29.526,
+          "end": 30.586,
+          "words": [
+            {
+              "word": "frontend",
+              "start": 29.526,
+              "end": 29.906,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "ask",
+              "start": 29.906,
+              "end": 30.226,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "for",
+              "start": 30.226,
+              "end": 30.446,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "the",
+              "start": 30.446,
+              "end": 30.586,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "exact nested fields it",
+          "start": 30.586,
+          "end": 32.226,
+          "words": [
+            {
+              "word": "exact",
+              "start": 30.586,
+              "end": 30.946,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "nested",
+              "start": 30.946,
+              "end": 31.326,
+              "highlight": true,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "fields",
+              "start": 31.326,
+              "end": 31.746,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "it",
+              "start": 31.746,
+              "end": 32.226,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "needs in a single",
+          "start": 32.226,
+          "end": 33.146,
+          "words": [
+            {
+              "word": "needs",
+              "start": 32.226,
+              "end": 32.526,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "in",
+              "start": 32.526,
+              "end": 32.726,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "a",
+              "start": 32.726,
+              "end": 32.826,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "single",
+              "start": 32.826,
+              "end": 33.146,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "request\u2014no wasted bytes.",
+          "start": 33.146,
+          "end": 35.086,
+          "words": [
+            {
+              "word": "request\u2014no",
+              "start": 33.146,
+              "end": 34.366,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "wasted",
+              "start": 34.366,
+              "end": 34.726,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            },
+            {
+              "word": "bytes.",
+              "start": 34.726,
+              "end": 35.086,
+              "highlight": false,
+              "beat_id": "b05_grpc_runs_binary_p"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_grpc_runs_binary_p",
+      "arc": "mechanism",
+      "chapter": "gRPC runs binary Protobuf",
+      "tts_text": "Now move inside your backend between two microservices. Parsing text JSON millions of times wastes massive CPU and bandwidth.",
+      "caption_text": "Now move inside your backend between two microservices. Parsing text JSON millions of times wastes massive CPU and bandwidth.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "JSON",
+        "CPU",
+        "Parsing",
+        "wastes"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "REST VS GRAPHQL VS",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "GRPC RUNS BINARY PROTOBUF",
+        "bottom_title": "JSON + CPU",
+        "pills": [
+          "1. JSON",
+          "2. CPU"
+        ]
+      },
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b06_grpc_runs_binary_p.wav",
+      "start_sec": 35.4986,
+      "speech_end_sec": 44.0244,
+      "end_sec": 44.1644,
+      "speech_duration_sec": 8.5258,
+      "duration_sec": 8.6658,
+      "words": [
+        {
+          "word": "Now",
+          "start": 35.499,
+          "end": 35.679,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "move",
+          "start": 35.679,
+          "end": 35.959,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "inside",
+          "start": 35.959,
+          "end": 36.359,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "your",
+          "start": 36.359,
+          "end": 36.559,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "backend",
+          "start": 36.559,
+          "end": 36.959,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "between",
+          "start": 36.959,
+          "end": 37.359,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "two",
+          "start": 37.359,
+          "end": 37.659,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "microservices.",
+          "start": 37.659,
+          "end": 38.539,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "Parsing",
+          "start": 39.299,
+          "end": 39.559,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "text",
+          "start": 39.559,
+          "end": 39.819,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "JSON",
+          "start": 39.819,
+          "end": 40.419,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "millions",
+          "start": 40.419,
+          "end": 40.899,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "of",
+          "start": 40.899,
+          "end": 41.199,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "times",
+          "start": 41.199,
+          "end": 41.599,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "wastes",
+          "start": 41.599,
+          "end": 41.979,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "massive",
+          "start": 41.979,
+          "end": 42.599,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "CPU",
+          "start": 42.599,
+          "end": 43.139,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "and",
+          "start": 43.139,
+          "end": 43.559,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "bandwidth.",
+          "start": 43.559,
+          "end": 43.799,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Now move inside your",
+          "start": 35.499,
+          "end": 36.559,
+          "words": [
+            {
+              "word": "Now",
+              "start": 35.499,
+              "end": 35.679,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "move",
+              "start": 35.679,
+              "end": 35.959,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "inside",
+              "start": 35.959,
+              "end": 36.359,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "your",
+              "start": 36.359,
+              "end": 36.559,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "backend between two",
+          "start": 36.559,
+          "end": 37.659,
+          "words": [
+            {
+              "word": "backend",
+              "start": 36.559,
+              "end": 36.959,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "between",
+              "start": 36.959,
+              "end": 37.359,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "two",
+              "start": 37.359,
+              "end": 37.659,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "microservices. Parsing",
+          "start": 37.659,
+          "end": 39.559,
+          "words": [
+            {
+              "word": "microservices.",
+              "start": 37.659,
+              "end": 38.539,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "Parsing",
+              "start": 39.299,
+              "end": 39.559,
+              "highlight": true,
+              "beat_id": "b06_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "text JSON millions of",
+          "start": 39.559,
+          "end": 41.199,
+          "words": [
+            {
+              "word": "text",
+              "start": 39.559,
+              "end": 39.819,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "JSON",
+              "start": 39.819,
+              "end": 40.419,
+              "highlight": true,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "millions",
+              "start": 40.419,
+              "end": 40.899,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "of",
+              "start": 40.899,
+              "end": 41.199,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "times wastes massive CPU",
+          "start": 41.199,
+          "end": 43.139,
+          "words": [
+            {
+              "word": "times",
+              "start": 41.199,
+              "end": 41.599,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "wastes",
+              "start": 41.599,
+              "end": 41.979,
+              "highlight": true,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "massive",
+              "start": 41.979,
+              "end": 42.599,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "CPU",
+              "start": 42.599,
+              "end": 43.139,
+              "highlight": true,
+              "beat_id": "b06_grpc_runs_binary_p"
+            }
+          ]
+        },
+        {
+          "text": "and bandwidth.",
+          "start": 43.139,
+          "end": 43.799,
+          "words": [
+            {
+              "word": "and",
+              "start": 43.139,
+              "end": 43.559,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            },
+            {
+              "word": "bandwidth.",
+              "start": 43.559,
+              "end": 43.799,
+              "highlight": false,
+              "beat_id": "b06_grpc_runs_binary_p"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_protobuf_shrinks_p",
+      "arc": "mechanism",
+      "chapter": "Protobuf shrinks payloads up",
+      "tts_text": "Enter G-R-P-C: it runs binary Protocol Buffers over multiplexed H-T-T-P two streams.",
+      "caption_text": "Enter gRPC: it runs binary Protocol Buffers over multiplexed HTTP/2 streams.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "HTTP/2",
+        "Buffers",
+        "Protocol",
+        "Enter"
+      ],
+      "visual_data": {
+        "header": "PROTOBUF SHRINKS PAYLOADS UP \u00b7 TOPOLOGY",
+        "root_title": "HTTP/2",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA BUFFERS",
+        "children": [
+          {
+            "title": "Buffers",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Protocol",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Enter",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b07_protobuf_shrinks_p.wav",
+      "start_sec": 44.1644,
+      "speech_end_sec": 50.3865,
+      "end_sec": 50.5265,
+      "speech_duration_sec": 6.2221,
+      "duration_sec": 6.3621,
+      "words": [
+        {
+          "word": "Enter",
+          "start": 44.164,
+          "end": 44.404,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "gRPC:",
+          "start": 44.404,
+          "end": 45.224,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "it",
+          "start": 45.864,
+          "end": 45.964,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "runs",
+          "start": 45.964,
+          "end": 46.224,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "binary",
+          "start": 46.224,
+          "end": 46.704,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "Protocol",
+          "start": 46.704,
+          "end": 47.264,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "Buffers",
+          "start": 47.264,
+          "end": 47.764,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "over",
+          "start": 47.764,
+          "end": 47.984,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "multiplexed",
+          "start": 47.984,
+          "end": 48.804,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "HTTP/2",
+          "start": 48.804,
+          "end": 49.764,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "streams.",
+          "start": 49.764,
+          "end": 50.064,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Enter gRPC:",
+          "start": 44.164,
+          "end": 45.224,
+          "words": [
+            {
+              "word": "Enter",
+              "start": 44.164,
+              "end": 44.404,
+              "highlight": true,
+              "beat_id": "b07_protobuf_shrinks_p"
+            },
+            {
+              "word": "gRPC:",
+              "start": 44.404,
+              "end": 45.224,
+              "highlight": false,
+              "beat_id": "b07_protobuf_shrinks_p"
+            }
+          ]
+        },
+        {
+          "text": "it runs binary Protocol",
+          "start": 45.864,
+          "end": 47.264,
+          "words": [
+            {
+              "word": "it",
+              "start": 45.864,
+              "end": 45.964,
+              "highlight": false,
+              "beat_id": "b07_protobuf_shrinks_p"
+            },
+            {
+              "word": "runs",
+              "start": 45.964,
+              "end": 46.224,
+              "highlight": false,
+              "beat_id": "b07_protobuf_shrinks_p"
+            },
+            {
+              "word": "binary",
+              "start": 46.224,
+              "end": 46.704,
+              "highlight": false,
+              "beat_id": "b07_protobuf_shrinks_p"
+            },
+            {
+              "word": "Protocol",
+              "start": 46.704,
+              "end": 47.264,
+              "highlight": true,
+              "beat_id": "b07_protobuf_shrinks_p"
+            }
+          ]
+        },
+        {
+          "text": "Buffers over multiplexed",
+          "start": 47.264,
+          "end": 48.804,
+          "words": [
+            {
+              "word": "Buffers",
+              "start": 47.264,
+              "end": 47.764,
+              "highlight": true,
+              "beat_id": "b07_protobuf_shrinks_p"
+            },
+            {
+              "word": "over",
+              "start": 47.764,
+              "end": 47.984,
+              "highlight": false,
+              "beat_id": "b07_protobuf_shrinks_p"
+            },
+            {
+              "word": "multiplexed",
+              "start": 47.984,
+              "end": 48.804,
+              "highlight": false,
+              "beat_id": "b07_protobuf_shrinks_p"
+            }
+          ]
+        },
+        {
+          "text": "HTTP/2 streams.",
+          "start": 48.804,
+          "end": 50.064,
+          "words": [
+            {
+              "word": "HTTP/2",
+              "start": 48.804,
+              "end": 49.764,
+              "highlight": true,
+              "beat_id": "b07_protobuf_shrinks_p"
+            },
+            {
+              "word": "streams.",
+              "start": 49.764,
+              "end": 50.064,
+              "highlight": false,
+              "beat_id": "b07_protobuf_shrinks_p"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_production_pattern",
+      "arc": "payoff",
+      "chapter": "Production pattern: REST or",
+      "tts_text": "Payloads shrink up to seven times smaller, strict dot-proto schemas catch breaking changes at compile time, and bidirectional streaming works out of the box.",
+      "caption_text": "Payloads shrink up to seven times smaller, strict dot-proto schemas catch breaking changes at compile time, and bidirectional streaming works out of the box.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "dot-proto",
+        "Payloads",
+        "shrink",
+        "strict"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 rest_vs_graphql_vs_grpc_how",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (REST vs GraphQL vs)",
+          "\u25bc Subsystem: dot-proto",
+          "\u25bc Active Primitive: Payloads"
+        ],
+        "highlight_label": "dot-proto: Payloads -> shrink",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "dot-proto",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "Payloads",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "shrink",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "PAYLOADS SHRINK UP TO SEVEN TIMES"
+      },
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b08_production_pattern.wav",
+      "start_sec": 50.5265,
+      "speech_end_sec": 59.8959,
+      "end_sec": 60.0359,
+      "speech_duration_sec": 9.3694,
+      "duration_sec": 9.5094,
+      "words": [
+        {
+          "word": "Payloads",
+          "start": 50.526,
+          "end": 50.986,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "shrink",
+          "start": 50.986,
+          "end": 51.246,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "up",
+          "start": 51.246,
+          "end": 51.466,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "to",
+          "start": 51.466,
+          "end": 51.646,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "seven",
+          "start": 51.646,
+          "end": 51.926,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "times",
+          "start": 51.926,
+          "end": 52.346,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "smaller,",
+          "start": 52.346,
+          "end": 52.907,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "strict",
+          "start": 53.447,
+          "end": 53.566,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "dot-proto",
+          "start": 53.566,
+          "end": 54.326,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "schemas",
+          "start": 54.326,
+          "end": 54.786,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "catch",
+          "start": 54.786,
+          "end": 55.026,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "breaking",
+          "start": 55.026,
+          "end": 55.407,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "changes",
+          "start": 55.407,
+          "end": 55.926,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "at",
+          "start": 55.926,
+          "end": 56.166,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "compile",
+          "start": 56.166,
+          "end": 56.526,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "time,",
+          "start": 56.526,
+          "end": 57.007,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "and",
+          "start": 57.326,
+          "end": 57.546,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "bidirectional",
+          "start": 57.546,
+          "end": 58.246,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "streaming",
+          "start": 58.246,
+          "end": 58.546,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "works",
+          "start": 58.546,
+          "end": 58.926,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "out",
+          "start": 58.926,
+          "end": 59.186,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "of",
+          "start": 59.186,
+          "end": 59.286,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "the",
+          "start": 59.286,
+          "end": 59.367,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "box.",
+          "start": 59.367,
+          "end": 59.627,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Payloads shrink up to",
+          "start": 50.526,
+          "end": 51.646,
+          "words": [
+            {
+              "word": "Payloads",
+              "start": 50.526,
+              "end": 50.986,
+              "highlight": true,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "shrink",
+              "start": 50.986,
+              "end": 51.246,
+              "highlight": true,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "up",
+              "start": 51.246,
+              "end": 51.466,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "to",
+              "start": 51.466,
+              "end": 51.646,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "seven times smaller,",
+          "start": 51.646,
+          "end": 52.907,
+          "words": [
+            {
+              "word": "seven",
+              "start": 51.646,
+              "end": 51.926,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "times",
+              "start": 51.926,
+              "end": 52.346,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "smaller,",
+              "start": 52.346,
+              "end": 52.907,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "strict dot-proto schemas",
+          "start": 53.447,
+          "end": 54.786,
+          "words": [
+            {
+              "word": "strict",
+              "start": 53.447,
+              "end": 53.566,
+              "highlight": true,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "dot-proto",
+              "start": 53.566,
+              "end": 54.326,
+              "highlight": true,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "schemas",
+              "start": 54.326,
+              "end": 54.786,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "catch breaking changes",
+          "start": 54.786,
+          "end": 55.926,
+          "words": [
+            {
+              "word": "catch",
+              "start": 54.786,
+              "end": 55.026,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "breaking",
+              "start": 55.026,
+              "end": 55.407,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "changes",
+              "start": 55.407,
+              "end": 55.926,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "at compile time,",
+          "start": 55.926,
+          "end": 57.007,
+          "words": [
+            {
+              "word": "at",
+              "start": 55.926,
+              "end": 56.166,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "compile",
+              "start": 56.166,
+              "end": 56.526,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "time,",
+              "start": 56.526,
+              "end": 57.007,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "and bidirectional",
+          "start": 57.326,
+          "end": 58.246,
+          "words": [
+            {
+              "word": "and",
+              "start": 57.326,
+              "end": 57.546,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "bidirectional",
+              "start": 57.546,
+              "end": 58.246,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "streaming works out of",
+          "start": 58.246,
+          "end": 59.286,
+          "words": [
+            {
+              "word": "streaming",
+              "start": 58.246,
+              "end": 58.546,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "works",
+              "start": 58.546,
+              "end": 58.926,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "out",
+              "start": 58.926,
+              "end": 59.186,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "of",
+              "start": 59.186,
+              "end": 59.286,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "the box.",
+          "start": 59.286,
+          "end": 59.627,
+          "words": [
+            {
+              "word": "the",
+              "start": 59.286,
+              "end": 59.367,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            },
+            {
+              "word": "box.",
+              "start": 59.367,
+              "end": 59.627,
+              "highlight": false,
+              "beat_id": "b08_production_pattern"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_production_pattern",
+      "arc": "payoff",
+      "chapter": "Production pattern: REST or",
+      "tts_text": "That is why senior architects combine them: REST or Graph Q-L for public clients, and G-R-P-C for internal microservice-to-microservice calls.",
+      "caption_text": "That is why senior architects combine them: REST or GraphQL for public clients, and gRPC for internal microservice-to-microservice calls.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "REST",
+        "microservice-to-microservice",
+        "GraphQL",
+        "senior"
+      ],
+      "visual_data": {
+        "header": "PRODUCTION PATTERN: REST OR \u00b7 TOPOLOGY",
+        "root_title": "REST",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA MICROSERVICE-T",
+        "children": [
+          {
+            "title": "microservice-to-",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "GraphQL",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "senior",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      },
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b09_production_pattern.wav",
+      "start_sec": 60.0359,
+      "speech_end_sec": 69.4509,
+      "end_sec": 69.5909,
+      "speech_duration_sec": 9.415,
+      "duration_sec": 9.555,
+      "words": [
+        {
+          "word": "That",
+          "start": 60.036,
+          "end": 60.136,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "is",
+          "start": 60.136,
+          "end": 60.236,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "why",
+          "start": 60.236,
+          "end": 60.456,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "senior",
+          "start": 60.456,
+          "end": 60.856,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "architects",
+          "start": 60.856,
+          "end": 61.356,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "combine",
+          "start": 61.356,
+          "end": 61.876,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "them:",
+          "start": 61.876,
+          "end": 62.296,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "REST",
+          "start": 62.776,
+          "end": 62.856,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "or",
+          "start": 62.856,
+          "end": 63.216,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "GraphQL",
+          "start": 63.216,
+          "end": 63.836,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "for",
+          "start": 63.836,
+          "end": 64.216,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "public",
+          "start": 64.216,
+          "end": 64.536,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "clients,",
+          "start": 64.536,
+          "end": 65.056,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "and",
+          "start": 65.556,
+          "end": 65.616,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "gRPC",
+          "start": 65.616,
+          "end": 66.376,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "for",
+          "start": 66.376,
+          "end": 66.776,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "internal",
+          "start": 66.776,
+          "end": 67.196,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "microservice-to-microservice",
+          "start": 67.196,
+          "end": 68.856,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "calls.",
+          "start": 68.856,
+          "end": 69.196,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "That is why senior",
+          "start": 60.036,
+          "end": 60.856,
+          "words": [
+            {
+              "word": "That",
+              "start": 60.036,
+              "end": 60.136,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "is",
+              "start": 60.136,
+              "end": 60.236,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "why",
+              "start": 60.236,
+              "end": 60.456,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "senior",
+              "start": 60.456,
+              "end": 60.856,
+              "highlight": true,
+              "beat_id": "b09_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "architects combine them:",
+          "start": 60.856,
+          "end": 62.296,
+          "words": [
+            {
+              "word": "architects",
+              "start": 60.856,
+              "end": 61.356,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "combine",
+              "start": 61.356,
+              "end": 61.876,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "them:",
+              "start": 61.876,
+              "end": 62.296,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "REST or GraphQL for",
+          "start": 62.776,
+          "end": 64.216,
+          "words": [
+            {
+              "word": "REST",
+              "start": 62.776,
+              "end": 62.856,
+              "highlight": true,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "or",
+              "start": 62.856,
+              "end": 63.216,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "GraphQL",
+              "start": 63.216,
+              "end": 63.836,
+              "highlight": true,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "for",
+              "start": 63.836,
+              "end": 64.216,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "public clients,",
+          "start": 64.216,
+          "end": 65.056,
+          "words": [
+            {
+              "word": "public",
+              "start": 64.216,
+              "end": 64.536,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "clients,",
+              "start": 64.536,
+              "end": 65.056,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "and gRPC for internal",
+          "start": 65.556,
+          "end": 67.196,
+          "words": [
+            {
+              "word": "and",
+              "start": 65.556,
+              "end": 65.616,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "gRPC",
+              "start": 65.616,
+              "end": 66.376,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "for",
+              "start": 66.376,
+              "end": 66.776,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            },
+            {
+              "word": "internal",
+              "start": 66.776,
+              "end": 67.196,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "microservice-to-microservice",
+          "start": 67.196,
+          "end": 68.856,
+          "words": [
+            {
+              "word": "microservice-to-microservice",
+              "start": 67.196,
+              "end": 68.856,
+              "highlight": true,
+              "beat_id": "b09_production_pattern"
+            }
+          ]
+        },
+        {
+          "text": "calls.",
+          "start": 68.856,
+          "end": 69.196,
+          "words": [
+            {
+              "word": "calls.",
+              "start": 68.856,
+              "end": 69.196,
+              "highlight": false,
+              "beat_id": "b09_production_pattern"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_test_a_live_grpc",
+      "arc": "payoff",
+      "chapter": "Test a live gRPC",
+      "tts_text": "Test G-R-P-C live from your terminal with grpcurl.",
+      "caption_text": "Test gRPC live from your terminal with grpcurl.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Test",
+        "grpcurl",
+        "terminal"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 rest_vs_graphql_vs_g",
+        "command": "grpcurl -d '{\"user_id\":42}' api.internal:443 orders.v1/GetOrder",
+        "output_lines": [
+          {
+            "text": "transport=HTTP/2  encoding=Protobuf (binary)",
+            "highlight": false
+          },
+          {
+            "text": "payload_size=28 bytes (vs 194 bytes JSON)",
+            "highlight": false
+          },
+          {
+            "text": "schema=order.proto (strictly typed contract)",
+            "highlight": true
+          },
+          {
+            "text": "latency_p99=0.8ms  [7x SMALLER]",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: TEST A LIVE GRPC"
+      },
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b10_test_a_live_grpc.wav",
+      "start_sec": 69.5909,
+      "speech_end_sec": 73.1311,
+      "end_sec": 73.2711,
+      "speech_duration_sec": 3.5402,
+      "duration_sec": 3.6802,
+      "words": [
+        {
+          "word": "Test",
+          "start": 69.591,
+          "end": 69.791,
+          "highlight": true,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "gRPC",
+          "start": 69.791,
+          "end": 70.571,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "live",
+          "start": 70.571,
+          "end": 71.171,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "from",
+          "start": 71.171,
+          "end": 71.411,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "your",
+          "start": 71.411,
+          "end": 71.551,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "terminal",
+          "start": 71.551,
+          "end": 71.931,
+          "highlight": true,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "with",
+          "start": 71.931,
+          "end": 72.211,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "grpcurl.",
+          "start": 72.211,
+          "end": 72.971,
+          "highlight": true,
+          "beat_id": "b10_test_a_live_grpc"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Test gRPC live from",
+          "start": 69.591,
+          "end": 71.411,
+          "words": [
+            {
+              "word": "Test",
+              "start": 69.591,
+              "end": 69.791,
+              "highlight": true,
+              "beat_id": "b10_test_a_live_grpc"
+            },
+            {
+              "word": "gRPC",
+              "start": 69.791,
+              "end": 70.571,
+              "highlight": false,
+              "beat_id": "b10_test_a_live_grpc"
+            },
+            {
+              "word": "live",
+              "start": 70.571,
+              "end": 71.171,
+              "highlight": false,
+              "beat_id": "b10_test_a_live_grpc"
+            },
+            {
+              "word": "from",
+              "start": 71.171,
+              "end": 71.411,
+              "highlight": false,
+              "beat_id": "b10_test_a_live_grpc"
+            }
+          ]
+        },
+        {
+          "text": "your terminal with",
+          "start": 71.411,
+          "end": 72.211,
+          "words": [
+            {
+              "word": "your",
+              "start": 71.411,
+              "end": 71.551,
+              "highlight": false,
+              "beat_id": "b10_test_a_live_grpc"
+            },
+            {
+              "word": "terminal",
+              "start": 71.551,
+              "end": 71.931,
+              "highlight": true,
+              "beat_id": "b10_test_a_live_grpc"
+            },
+            {
+              "word": "with",
+              "start": 71.931,
+              "end": 72.211,
+              "highlight": false,
+              "beat_id": "b10_test_a_live_grpc"
+            }
+          ]
+        },
+        {
+          "text": "grpcurl.",
+          "start": 72.211,
+          "end": 72.971,
+          "words": [
+            {
+              "word": "grpcurl.",
+              "start": 72.211,
+              "end": 72.971,
+              "highlight": true,
+              "beat_id": "b10_test_a_live_grpc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Next in our series: how Redis makes those A-P-Is answer in under a millisecond\u2014because inside big tech...",
+      "caption_text": "Next in our series: how Redis makes those APIs answer in under a millisecond\u2014because inside big tech...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Next",
+        "APIs",
+        "Redis",
+        "series"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "REST vs GraphQL vs gRPC \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for REST vs GraphQL",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      },
+      "index": 10,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\beats\\b11_takeaway_next_step.wav",
+      "start_sec": 73.2711,
+      "speech_end_sec": 79.61,
+      "end_sec": 79.75,
+      "speech_duration_sec": 6.3389,
+      "duration_sec": 6.4789,
+      "words": [
+        {
+          "word": "Next",
+          "start": 73.271,
+          "end": 73.471,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 73.471,
+          "end": 73.631,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 73.631,
+          "end": 73.771,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "series:",
+          "start": 73.771,
+          "end": 74.151,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "how",
+          "start": 74.671,
+          "end": 74.771,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Redis",
+          "start": 74.771,
+          "end": 75.111,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "makes",
+          "start": 75.111,
+          "end": 75.311,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "those",
+          "start": 75.311,
+          "end": 75.611,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "APIs",
+          "start": 75.611,
+          "end": 76.091,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "answer",
+          "start": 76.091,
+          "end": 76.611,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 76.611,
+          "end": 76.891,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "under",
+          "start": 76.891,
+          "end": 77.111,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "a",
+          "start": 77.111,
+          "end": 77.231,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "millisecond\u2014because",
+          "start": 77.231,
+          "end": 78.311,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "inside",
+          "start": 78.311,
+          "end": 78.831,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "big",
+          "start": 78.831,
+          "end": 79.131,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "tech...",
+          "start": 79.131,
+          "end": 79.571,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Next in our series:",
+          "start": 73.271,
+          "end": 74.151,
+          "words": [
+            {
+              "word": "Next",
+              "start": 73.271,
+              "end": 73.471,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "in",
+              "start": 73.471,
+              "end": 73.631,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "our",
+              "start": 73.631,
+              "end": 73.771,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "series:",
+              "start": 73.771,
+              "end": 74.151,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "how Redis makes those",
+          "start": 74.671,
+          "end": 75.611,
+          "words": [
+            {
+              "word": "how",
+              "start": 74.671,
+              "end": 74.771,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "Redis",
+              "start": 74.771,
+              "end": 75.111,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "makes",
+              "start": 75.111,
+              "end": 75.311,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "those",
+              "start": 75.311,
+              "end": 75.611,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "APIs answer in under",
+          "start": 75.611,
+          "end": 77.111,
+          "words": [
+            {
+              "word": "APIs",
+              "start": 75.611,
+              "end": 76.091,
+              "highlight": true,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "answer",
+              "start": 76.091,
+              "end": 76.611,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "in",
+              "start": 76.611,
+              "end": 76.891,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "under",
+              "start": 76.891,
+              "end": 77.111,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "a millisecond\u2014because",
+          "start": 77.111,
+          "end": 78.311,
+          "words": [
+            {
+              "word": "a",
+              "start": 77.111,
+              "end": 77.231,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "millisecond\u2014because",
+              "start": 77.231,
+              "end": 78.311,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        },
+        {
+          "text": "inside big tech...",
+          "start": 78.311,
+          "end": 79.571,
+          "words": [
+            {
+              "word": "inside",
+              "start": 78.311,
+              "end": 78.831,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "big",
+              "start": 78.831,
+              "end": 79.131,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            },
+            {
+              "word": "tech...",
+              "start": 79.131,
+              "end": 79.571,
+              "highlight": false,
+              "beat_id": "b11_takeaway_next_step"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 4785,
+  "words": [
+    {
+      "word": "REST",
+      "start": 0.12,
+      "end": 0.34,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "JSON",
+      "start": 0.34,
+      "end": 0.86,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "is",
+      "start": 0.86,
+      "end": 1.12,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "easy",
+      "start": 1.12,
+      "end": 1.4,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "to",
+      "start": 1.4,
+      "end": 1.64,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "read\u2014and",
+      "start": 1.64,
+      "end": 2.56,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "quietly",
+      "start": 2.56,
+      "end": 2.92,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "burning",
+      "start": 2.92,
+      "end": 3.38,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "half",
+      "start": 3.38,
+      "end": 3.72,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "your",
+      "start": 3.72,
+      "end": 3.9,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "microservice",
+      "start": 3.9,
+      "end": 4.6,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "CPU",
+      "start": 4.6,
+      "end": 5.0,
+      "highlight": true,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "on",
+      "start": 5.0,
+      "end": 5.54,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "every",
+      "start": 5.54,
+      "end": 5.86,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "single",
+      "start": 5.86,
+      "end": 6.26,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "internal",
+      "start": 6.26,
+      "end": 6.68,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "call.",
+      "start": 6.68,
+      "end": 7.04,
+      "highlight": false,
+      "beat_id": "b01_the_hook"
+    },
+    {
+      "word": "Once",
+      "start": 7.274,
+      "end": 7.474,
+      "highlight": true,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "your",
+      "start": 7.474,
+      "end": 7.674,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "authenticated",
+      "start": 7.674,
+      "end": 8.314,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "request",
+      "start": 8.314,
+      "end": 8.794,
+      "highlight": true,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "lands",
+      "start": 8.794,
+      "end": 9.234,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "inside",
+      "start": 9.234,
+      "end": 9.714,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "your",
+      "start": 9.714,
+      "end": 9.934,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "cluster,",
+      "start": 9.934,
+      "end": 10.274,
+      "highlight": true,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "how",
+      "start": 10.774,
+      "end": 10.854,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "should",
+      "start": 10.854,
+      "end": 11.074,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "services",
+      "start": 11.074,
+      "end": 11.594,
+      "highlight": true,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "exchange",
+      "start": 11.594,
+      "end": 12.154,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "data?",
+      "start": 12.154,
+      "end": 12.534,
+      "highlight": false,
+      "beat_id": "b02_rest_over_http_jso"
+    },
+    {
+      "word": "REST",
+      "start": 12.833,
+      "end": 13.033,
+      "highlight": true,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "uses",
+      "start": 13.033,
+      "end": 13.373,
+      "highlight": false,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "standard",
+      "start": 13.373,
+      "end": 13.773,
+      "highlight": false,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "HTTP",
+      "start": 13.773,
+      "end": 14.373,
+      "highlight": true,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "verbs",
+      "start": 14.373,
+      "end": 14.993,
+      "highlight": false,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "and",
+      "start": 14.993,
+      "end": 15.513,
+      "highlight": false,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "human-readable",
+      "start": 15.513,
+      "end": 16.153,
+      "highlight": true,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "JSON.",
+      "start": 16.153,
+      "end": 16.533,
+      "highlight": true,
+      "beat_id": "b03_rest_over_http_jso"
+    },
+    {
+      "word": "It",
+      "start": 17.058,
+      "end": 17.158,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "is",
+      "start": 17.158,
+      "end": 17.318,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "universal",
+      "start": 17.318,
+      "end": 17.718,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "and",
+      "start": 17.718,
+      "end": 18.078,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "browser-cache",
+      "start": 18.078,
+      "end": 18.738,
+      "highlight": true,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "friendly,",
+      "start": 18.738,
+      "end": 19.218,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "but",
+      "start": 19.698,
+      "end": 19.858,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "complex",
+      "start": 19.858,
+      "end": 20.298,
+      "highlight": true,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "mobile",
+      "start": 20.298,
+      "end": 20.718,
+      "highlight": true,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "screens",
+      "start": 20.718,
+      "end": 21.238,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "often",
+      "start": 21.238,
+      "end": 21.638,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "over-fetch",
+      "start": 21.638,
+      "end": 22.158,
+      "highlight": true,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "giant",
+      "start": 22.158,
+      "end": 22.618,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "payloads",
+      "start": 22.618,
+      "end": 23.238,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "or",
+      "start": 23.238,
+      "end": 23.338,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "fire",
+      "start": 23.338,
+      "end": 23.938,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "five",
+      "start": 23.938,
+      "end": 24.318,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "separate",
+      "start": 24.318,
+      "end": 24.758,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "round",
+      "start": 24.758,
+      "end": 24.998,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "trips.",
+      "start": 24.998,
+      "end": 25.258,
+      "highlight": false,
+      "beat_id": "b04_graphql_lets_mobil"
+    },
+    {
+      "word": "GraphQL",
+      "start": 25.666,
+      "end": 26.186,
+      "highlight": true,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "solves",
+      "start": 26.186,
+      "end": 26.666,
+      "highlight": true,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "that",
+      "start": 26.666,
+      "end": 26.906,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "client",
+      "start": 26.906,
+      "end": 27.286,
+      "highlight": true,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "bottleneck:",
+      "start": 27.286,
+      "end": 28.317,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "one",
+      "start": 28.317,
+      "end": 28.626,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "endpoint",
+      "start": 28.626,
+      "end": 29.006,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "lets",
+      "start": 29.006,
+      "end": 29.286,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "the",
+      "start": 29.286,
+      "end": 29.526,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "frontend",
+      "start": 29.526,
+      "end": 29.906,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "ask",
+      "start": 29.906,
+      "end": 30.226,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "for",
+      "start": 30.226,
+      "end": 30.446,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "the",
+      "start": 30.446,
+      "end": 30.586,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "exact",
+      "start": 30.586,
+      "end": 30.946,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "nested",
+      "start": 30.946,
+      "end": 31.326,
+      "highlight": true,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "fields",
+      "start": 31.326,
+      "end": 31.746,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "it",
+      "start": 31.746,
+      "end": 32.226,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "needs",
+      "start": 32.226,
+      "end": 32.526,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "in",
+      "start": 32.526,
+      "end": 32.726,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "a",
+      "start": 32.726,
+      "end": 32.826,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "single",
+      "start": 32.826,
+      "end": 33.146,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "request\u2014no",
+      "start": 33.146,
+      "end": 34.366,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "wasted",
+      "start": 34.366,
+      "end": 34.726,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "bytes.",
+      "start": 34.726,
+      "end": 35.086,
+      "highlight": false,
+      "beat_id": "b05_grpc_runs_binary_p"
+    },
+    {
+      "word": "Now",
+      "start": 35.499,
+      "end": 35.679,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "move",
+      "start": 35.679,
+      "end": 35.959,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "inside",
+      "start": 35.959,
+      "end": 36.359,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "your",
+      "start": 36.359,
+      "end": 36.559,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "backend",
+      "start": 36.559,
+      "end": 36.959,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "between",
+      "start": 36.959,
+      "end": 37.359,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "two",
+      "start": 37.359,
+      "end": 37.659,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "microservices.",
+      "start": 37.659,
+      "end": 38.539,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "Parsing",
+      "start": 39.299,
+      "end": 39.559,
+      "highlight": true,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "text",
+      "start": 39.559,
+      "end": 39.819,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "JSON",
+      "start": 39.819,
+      "end": 40.419,
+      "highlight": true,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "millions",
+      "start": 40.419,
+      "end": 40.899,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "of",
+      "start": 40.899,
+      "end": 41.199,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "times",
+      "start": 41.199,
+      "end": 41.599,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "wastes",
+      "start": 41.599,
+      "end": 41.979,
+      "highlight": true,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "massive",
+      "start": 41.979,
+      "end": 42.599,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "CPU",
+      "start": 42.599,
+      "end": 43.139,
+      "highlight": true,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "and",
+      "start": 43.139,
+      "end": 43.559,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "bandwidth.",
+      "start": 43.559,
+      "end": 43.799,
+      "highlight": false,
+      "beat_id": "b06_grpc_runs_binary_p"
+    },
+    {
+      "word": "Enter",
+      "start": 44.164,
+      "end": 44.404,
+      "highlight": true,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "gRPC:",
+      "start": 44.404,
+      "end": 45.224,
+      "highlight": false,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "it",
+      "start": 45.864,
+      "end": 45.964,
+      "highlight": false,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "runs",
+      "start": 45.964,
+      "end": 46.224,
+      "highlight": false,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "binary",
+      "start": 46.224,
+      "end": 46.704,
+      "highlight": false,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "Protocol",
+      "start": 46.704,
+      "end": 47.264,
+      "highlight": true,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "Buffers",
+      "start": 47.264,
+      "end": 47.764,
+      "highlight": true,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "over",
+      "start": 47.764,
+      "end": 47.984,
+      "highlight": false,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "multiplexed",
+      "start": 47.984,
+      "end": 48.804,
+      "highlight": false,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "HTTP/2",
+      "start": 48.804,
+      "end": 49.764,
+      "highlight": true,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "streams.",
+      "start": 49.764,
+      "end": 50.064,
+      "highlight": false,
+      "beat_id": "b07_protobuf_shrinks_p"
+    },
+    {
+      "word": "Payloads",
+      "start": 50.526,
+      "end": 50.986,
+      "highlight": true,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "shrink",
+      "start": 50.986,
+      "end": 51.246,
+      "highlight": true,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "up",
+      "start": 51.246,
+      "end": 51.466,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "to",
+      "start": 51.466,
+      "end": 51.646,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "seven",
+      "start": 51.646,
+      "end": 51.926,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "times",
+      "start": 51.926,
+      "end": 52.346,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "smaller,",
+      "start": 52.346,
+      "end": 52.907,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "strict",
+      "start": 53.447,
+      "end": 53.566,
+      "highlight": true,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "dot-proto",
+      "start": 53.566,
+      "end": 54.326,
+      "highlight": true,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "schemas",
+      "start": 54.326,
+      "end": 54.786,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "catch",
+      "start": 54.786,
+      "end": 55.026,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "breaking",
+      "start": 55.026,
+      "end": 55.407,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "changes",
+      "start": 55.407,
+      "end": 55.926,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "at",
+      "start": 55.926,
+      "end": 56.166,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "compile",
+      "start": 56.166,
+      "end": 56.526,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "time,",
+      "start": 56.526,
+      "end": 57.007,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "and",
+      "start": 57.326,
+      "end": 57.546,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "bidirectional",
+      "start": 57.546,
+      "end": 58.246,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "streaming",
+      "start": 58.246,
+      "end": 58.546,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "works",
+      "start": 58.546,
+      "end": 58.926,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "out",
+      "start": 58.926,
+      "end": 59.186,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "of",
+      "start": 59.186,
+      "end": 59.286,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "the",
+      "start": 59.286,
+      "end": 59.367,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "box.",
+      "start": 59.367,
+      "end": 59.627,
+      "highlight": false,
+      "beat_id": "b08_production_pattern"
+    },
+    {
+      "word": "That",
+      "start": 60.036,
+      "end": 60.136,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "is",
+      "start": 60.136,
+      "end": 60.236,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "why",
+      "start": 60.236,
+      "end": 60.456,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "senior",
+      "start": 60.456,
+      "end": 60.856,
+      "highlight": true,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "architects",
+      "start": 60.856,
+      "end": 61.356,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "combine",
+      "start": 61.356,
+      "end": 61.876,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "them:",
+      "start": 61.876,
+      "end": 62.296,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "REST",
+      "start": 62.776,
+      "end": 62.856,
+      "highlight": true,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "or",
+      "start": 62.856,
+      "end": 63.216,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "GraphQL",
+      "start": 63.216,
+      "end": 63.836,
+      "highlight": true,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "for",
+      "start": 63.836,
+      "end": 64.216,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "public",
+      "start": 64.216,
+      "end": 64.536,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "clients,",
+      "start": 64.536,
+      "end": 65.056,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "and",
+      "start": 65.556,
+      "end": 65.616,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "gRPC",
+      "start": 65.616,
+      "end": 66.376,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "for",
+      "start": 66.376,
+      "end": 66.776,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "internal",
+      "start": 66.776,
+      "end": 67.196,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "microservice-to-microservice",
+      "start": 67.196,
+      "end": 68.856,
+      "highlight": true,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "calls.",
+      "start": 68.856,
+      "end": 69.196,
+      "highlight": false,
+      "beat_id": "b09_production_pattern"
+    },
+    {
+      "word": "Test",
+      "start": 69.591,
+      "end": 69.791,
+      "highlight": true,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "gRPC",
+      "start": 69.791,
+      "end": 70.571,
+      "highlight": false,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "live",
+      "start": 70.571,
+      "end": 71.171,
+      "highlight": false,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "from",
+      "start": 71.171,
+      "end": 71.411,
+      "highlight": false,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "your",
+      "start": 71.411,
+      "end": 71.551,
+      "highlight": false,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "terminal",
+      "start": 71.551,
+      "end": 71.931,
+      "highlight": true,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "with",
+      "start": 71.931,
+      "end": 72.211,
+      "highlight": false,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "grpcurl.",
+      "start": 72.211,
+      "end": 72.971,
+      "highlight": true,
+      "beat_id": "b10_test_a_live_grpc"
+    },
+    {
+      "word": "Next",
+      "start": 73.271,
+      "end": 73.471,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "in",
+      "start": 73.471,
+      "end": 73.631,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "our",
+      "start": 73.631,
+      "end": 73.771,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "series:",
+      "start": 73.771,
+      "end": 74.151,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "how",
+      "start": 74.671,
+      "end": 74.771,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "Redis",
+      "start": 74.771,
+      "end": 75.111,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "makes",
+      "start": 75.111,
+      "end": 75.311,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "those",
+      "start": 75.311,
+      "end": 75.611,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "APIs",
+      "start": 75.611,
+      "end": 76.091,
+      "highlight": true,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "answer",
+      "start": 76.091,
+      "end": 76.611,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "in",
+      "start": 76.611,
+      "end": 76.891,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "under",
+      "start": 76.891,
+      "end": 77.111,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "a",
+      "start": 77.111,
+      "end": 77.231,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "millisecond\u2014because",
+      "start": 77.231,
+      "end": 78.311,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "inside",
+      "start": 78.311,
+      "end": 78.831,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "big",
+      "start": 78.831,
+      "end": 79.131,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    },
+    {
+      "word": "tech...",
+      "start": 79.131,
+      "end": 79.571,
+      "highlight": false,
+      "beat_id": "b11_takeaway_next_step"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "REST JSON is easy",
+      "start": 0.12,
+      "end": 1.4,
+      "words": [
+        {
+          "word": "REST",
+          "start": 0.12,
+          "end": 0.34,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "JSON",
+          "start": 0.34,
+          "end": 0.86,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "is",
+          "start": 0.86,
+          "end": 1.12,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "easy",
+          "start": 1.12,
+          "end": 1.4,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "to read\u2014and quietly",
+      "start": 1.4,
+      "end": 2.92,
+      "words": [
+        {
+          "word": "to",
+          "start": 1.4,
+          "end": 1.64,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "read\u2014and",
+          "start": 1.64,
+          "end": 2.56,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "quietly",
+          "start": 2.56,
+          "end": 2.92,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "burning half your",
+      "start": 2.92,
+      "end": 3.9,
+      "words": [
+        {
+          "word": "burning",
+          "start": 2.92,
+          "end": 3.38,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "half",
+          "start": 3.38,
+          "end": 3.72,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "your",
+          "start": 3.72,
+          "end": 3.9,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "microservice CPU on",
+      "start": 3.9,
+      "end": 5.54,
+      "words": [
+        {
+          "word": "microservice",
+          "start": 3.9,
+          "end": 4.6,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "CPU",
+          "start": 4.6,
+          "end": 5.0,
+          "highlight": true,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "on",
+          "start": 5.0,
+          "end": 5.54,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "every single internal",
+      "start": 5.54,
+      "end": 6.68,
+      "words": [
+        {
+          "word": "every",
+          "start": 5.54,
+          "end": 5.86,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "single",
+          "start": 5.86,
+          "end": 6.26,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        },
+        {
+          "word": "internal",
+          "start": 6.26,
+          "end": 6.68,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "call.",
+      "start": 6.68,
+      "end": 7.04,
+      "words": [
+        {
+          "word": "call.",
+          "start": 6.68,
+          "end": 7.04,
+          "highlight": false,
+          "beat_id": "b01_the_hook"
+        }
+      ]
+    },
+    {
+      "text": "Once your authenticated",
+      "start": 7.274,
+      "end": 8.314,
+      "words": [
+        {
+          "word": "Once",
+          "start": 7.274,
+          "end": 7.474,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "your",
+          "start": 7.474,
+          "end": 7.674,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "authenticated",
+          "start": 7.674,
+          "end": 8.314,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "request lands inside",
+      "start": 8.314,
+      "end": 9.714,
+      "words": [
+        {
+          "word": "request",
+          "start": 8.314,
+          "end": 8.794,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "lands",
+          "start": 8.794,
+          "end": 9.234,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "inside",
+          "start": 9.234,
+          "end": 9.714,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "your cluster,",
+      "start": 9.714,
+      "end": 10.274,
+      "words": [
+        {
+          "word": "your",
+          "start": 9.714,
+          "end": 9.934,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "cluster,",
+          "start": 9.934,
+          "end": 10.274,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "how should services",
+      "start": 10.774,
+      "end": 11.594,
+      "words": [
+        {
+          "word": "how",
+          "start": 10.774,
+          "end": 10.854,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "should",
+          "start": 10.854,
+          "end": 11.074,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "services",
+          "start": 11.074,
+          "end": 11.594,
+          "highlight": true,
+          "beat_id": "b02_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "exchange data?",
+      "start": 11.594,
+      "end": 12.534,
+      "words": [
+        {
+          "word": "exchange",
+          "start": 11.594,
+          "end": 12.154,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        },
+        {
+          "word": "data?",
+          "start": 12.154,
+          "end": 12.534,
+          "highlight": false,
+          "beat_id": "b02_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "REST uses standard HTTP",
+      "start": 12.833,
+      "end": 14.373,
+      "words": [
+        {
+          "word": "REST",
+          "start": 12.833,
+          "end": 13.033,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "uses",
+          "start": 13.033,
+          "end": 13.373,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "standard",
+          "start": 13.373,
+          "end": 13.773,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "HTTP",
+          "start": 13.773,
+          "end": 14.373,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "verbs and human-readable",
+      "start": 14.373,
+      "end": 16.153,
+      "words": [
+        {
+          "word": "verbs",
+          "start": 14.373,
+          "end": 14.993,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "and",
+          "start": 14.993,
+          "end": 15.513,
+          "highlight": false,
+          "beat_id": "b03_rest_over_http_jso"
+        },
+        {
+          "word": "human-readable",
+          "start": 15.513,
+          "end": 16.153,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "JSON.",
+      "start": 16.153,
+      "end": 16.533,
+      "words": [
+        {
+          "word": "JSON.",
+          "start": 16.153,
+          "end": 16.533,
+          "highlight": true,
+          "beat_id": "b03_rest_over_http_jso"
+        }
+      ]
+    },
+    {
+      "text": "It is universal and",
+      "start": 17.058,
+      "end": 18.078,
+      "words": [
+        {
+          "word": "It",
+          "start": 17.058,
+          "end": 17.158,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "is",
+          "start": 17.158,
+          "end": 17.318,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "universal",
+          "start": 17.318,
+          "end": 17.718,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "and",
+          "start": 17.718,
+          "end": 18.078,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ]
+    },
+    {
+      "text": "browser-cache friendly,",
+      "start": 18.078,
+      "end": 19.218,
+      "words": [
+        {
+          "word": "browser-cache",
+          "start": 18.078,
+          "end": 18.738,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "friendly,",
+          "start": 18.738,
+          "end": 19.218,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ]
+    },
+    {
+      "text": "but complex mobile",
+      "start": 19.698,
+      "end": 20.718,
+      "words": [
+        {
+          "word": "but",
+          "start": 19.698,
+          "end": 19.858,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "complex",
+          "start": 19.858,
+          "end": 20.298,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "mobile",
+          "start": 20.298,
+          "end": 20.718,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ]
+    },
+    {
+      "text": "screens often over-fetch",
+      "start": 20.718,
+      "end": 22.158,
+      "words": [
+        {
+          "word": "screens",
+          "start": 20.718,
+          "end": 21.238,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "often",
+          "start": 21.238,
+          "end": 21.638,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "over-fetch",
+          "start": 21.638,
+          "end": 22.158,
+          "highlight": true,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ]
+    },
+    {
+      "text": "giant payloads or fire",
+      "start": 22.158,
+      "end": 23.938,
+      "words": [
+        {
+          "word": "giant",
+          "start": 22.158,
+          "end": 22.618,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "payloads",
+          "start": 22.618,
+          "end": 23.238,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "or",
+          "start": 23.238,
+          "end": 23.338,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "fire",
+          "start": 23.338,
+          "end": 23.938,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ]
+    },
+    {
+      "text": "five separate round",
+      "start": 23.938,
+      "end": 24.998,
+      "words": [
+        {
+          "word": "five",
+          "start": 23.938,
+          "end": 24.318,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "separate",
+          "start": 24.318,
+          "end": 24.758,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        },
+        {
+          "word": "round",
+          "start": 24.758,
+          "end": 24.998,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ]
+    },
+    {
+      "text": "trips.",
+      "start": 24.998,
+      "end": 25.258,
+      "words": [
+        {
+          "word": "trips.",
+          "start": 24.998,
+          "end": 25.258,
+          "highlight": false,
+          "beat_id": "b04_graphql_lets_mobil"
+        }
+      ]
+    },
+    {
+      "text": "GraphQL solves that",
+      "start": 25.666,
+      "end": 26.906,
+      "words": [
+        {
+          "word": "GraphQL",
+          "start": 25.666,
+          "end": 26.186,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "solves",
+          "start": 26.186,
+          "end": 26.666,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "that",
+          "start": 26.666,
+          "end": 26.906,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "client bottleneck:",
+      "start": 26.906,
+      "end": 28.317,
+      "words": [
+        {
+          "word": "client",
+          "start": 26.906,
+          "end": 27.286,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "bottleneck:",
+          "start": 27.286,
+          "end": 28.317,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "one endpoint lets the",
+      "start": 28.317,
+      "end": 29.526,
+      "words": [
+        {
+          "word": "one",
+          "start": 28.317,
+          "end": 28.626,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "endpoint",
+          "start": 28.626,
+          "end": 29.006,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "lets",
+          "start": 29.006,
+          "end": 29.286,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "the",
+          "start": 29.286,
+          "end": 29.526,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "frontend ask for the",
+      "start": 29.526,
+      "end": 30.586,
+      "words": [
+        {
+          "word": "frontend",
+          "start": 29.526,
+          "end": 29.906,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "ask",
+          "start": 29.906,
+          "end": 30.226,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "for",
+          "start": 30.226,
+          "end": 30.446,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "the",
+          "start": 30.446,
+          "end": 30.586,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "exact nested fields it",
+      "start": 30.586,
+      "end": 32.226,
+      "words": [
+        {
+          "word": "exact",
+          "start": 30.586,
+          "end": 30.946,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "nested",
+          "start": 30.946,
+          "end": 31.326,
+          "highlight": true,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "fields",
+          "start": 31.326,
+          "end": 31.746,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "it",
+          "start": 31.746,
+          "end": 32.226,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "needs in a single",
+      "start": 32.226,
+      "end": 33.146,
+      "words": [
+        {
+          "word": "needs",
+          "start": 32.226,
+          "end": 32.526,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "in",
+          "start": 32.526,
+          "end": 32.726,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "a",
+          "start": 32.726,
+          "end": 32.826,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "single",
+          "start": 32.826,
+          "end": 33.146,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "request\u2014no wasted bytes.",
+      "start": 33.146,
+      "end": 35.086,
+      "words": [
+        {
+          "word": "request\u2014no",
+          "start": 33.146,
+          "end": 34.366,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "wasted",
+          "start": 34.366,
+          "end": 34.726,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        },
+        {
+          "word": "bytes.",
+          "start": 34.726,
+          "end": 35.086,
+          "highlight": false,
+          "beat_id": "b05_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "Now move inside your",
+      "start": 35.499,
+      "end": 36.559,
+      "words": [
+        {
+          "word": "Now",
+          "start": 35.499,
+          "end": 35.679,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "move",
+          "start": 35.679,
+          "end": 35.959,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "inside",
+          "start": 35.959,
+          "end": 36.359,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "your",
+          "start": 36.359,
+          "end": 36.559,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "backend between two",
+      "start": 36.559,
+      "end": 37.659,
+      "words": [
+        {
+          "word": "backend",
+          "start": 36.559,
+          "end": 36.959,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "between",
+          "start": 36.959,
+          "end": 37.359,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "two",
+          "start": 37.359,
+          "end": 37.659,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "microservices. Parsing",
+      "start": 37.659,
+      "end": 39.559,
+      "words": [
+        {
+          "word": "microservices.",
+          "start": 37.659,
+          "end": 38.539,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "Parsing",
+          "start": 39.299,
+          "end": 39.559,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "text JSON millions of",
+      "start": 39.559,
+      "end": 41.199,
+      "words": [
+        {
+          "word": "text",
+          "start": 39.559,
+          "end": 39.819,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "JSON",
+          "start": 39.819,
+          "end": 40.419,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "millions",
+          "start": 40.419,
+          "end": 40.899,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "of",
+          "start": 40.899,
+          "end": 41.199,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "times wastes massive CPU",
+      "start": 41.199,
+      "end": 43.139,
+      "words": [
+        {
+          "word": "times",
+          "start": 41.199,
+          "end": 41.599,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "wastes",
+          "start": 41.599,
+          "end": 41.979,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "massive",
+          "start": 41.979,
+          "end": 42.599,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "CPU",
+          "start": 42.599,
+          "end": 43.139,
+          "highlight": true,
+          "beat_id": "b06_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "and bandwidth.",
+      "start": 43.139,
+      "end": 43.799,
+      "words": [
+        {
+          "word": "and",
+          "start": 43.139,
+          "end": 43.559,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        },
+        {
+          "word": "bandwidth.",
+          "start": 43.559,
+          "end": 43.799,
+          "highlight": false,
+          "beat_id": "b06_grpc_runs_binary_p"
+        }
+      ]
+    },
+    {
+      "text": "Enter gRPC:",
+      "start": 44.164,
+      "end": 45.224,
+      "words": [
+        {
+          "word": "Enter",
+          "start": 44.164,
+          "end": 44.404,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "gRPC:",
+          "start": 44.404,
+          "end": 45.224,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        }
+      ]
+    },
+    {
+      "text": "it runs binary Protocol",
+      "start": 45.864,
+      "end": 47.264,
+      "words": [
+        {
+          "word": "it",
+          "start": 45.864,
+          "end": 45.964,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "runs",
+          "start": 45.964,
+          "end": 46.224,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "binary",
+          "start": 46.224,
+          "end": 46.704,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "Protocol",
+          "start": 46.704,
+          "end": 47.264,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        }
+      ]
+    },
+    {
+      "text": "Buffers over multiplexed",
+      "start": 47.264,
+      "end": 48.804,
+      "words": [
+        {
+          "word": "Buffers",
+          "start": 47.264,
+          "end": 47.764,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "over",
+          "start": 47.764,
+          "end": 47.984,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "multiplexed",
+          "start": 47.984,
+          "end": 48.804,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        }
+      ]
+    },
+    {
+      "text": "HTTP/2 streams.",
+      "start": 48.804,
+      "end": 50.064,
+      "words": [
+        {
+          "word": "HTTP/2",
+          "start": 48.804,
+          "end": 49.764,
+          "highlight": true,
+          "beat_id": "b07_protobuf_shrinks_p"
+        },
+        {
+          "word": "streams.",
+          "start": 49.764,
+          "end": 50.064,
+          "highlight": false,
+          "beat_id": "b07_protobuf_shrinks_p"
+        }
+      ]
+    },
+    {
+      "text": "Payloads shrink up to",
+      "start": 50.526,
+      "end": 51.646,
+      "words": [
+        {
+          "word": "Payloads",
+          "start": 50.526,
+          "end": 50.986,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "shrink",
+          "start": 50.986,
+          "end": 51.246,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "up",
+          "start": 51.246,
+          "end": 51.466,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "to",
+          "start": 51.466,
+          "end": 51.646,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "seven times smaller,",
+      "start": 51.646,
+      "end": 52.907,
+      "words": [
+        {
+          "word": "seven",
+          "start": 51.646,
+          "end": 51.926,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "times",
+          "start": 51.926,
+          "end": 52.346,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "smaller,",
+          "start": 52.346,
+          "end": 52.907,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "strict dot-proto schemas",
+      "start": 53.447,
+      "end": 54.786,
+      "words": [
+        {
+          "word": "strict",
+          "start": 53.447,
+          "end": 53.566,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "dot-proto",
+          "start": 53.566,
+          "end": 54.326,
+          "highlight": true,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "schemas",
+          "start": 54.326,
+          "end": 54.786,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "catch breaking changes",
+      "start": 54.786,
+      "end": 55.926,
+      "words": [
+        {
+          "word": "catch",
+          "start": 54.786,
+          "end": 55.026,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "breaking",
+          "start": 55.026,
+          "end": 55.407,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "changes",
+          "start": 55.407,
+          "end": 55.926,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "at compile time,",
+      "start": 55.926,
+      "end": 57.007,
+      "words": [
+        {
+          "word": "at",
+          "start": 55.926,
+          "end": 56.166,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "compile",
+          "start": 56.166,
+          "end": 56.526,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "time,",
+          "start": 56.526,
+          "end": 57.007,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "and bidirectional",
+      "start": 57.326,
+      "end": 58.246,
+      "words": [
+        {
+          "word": "and",
+          "start": 57.326,
+          "end": 57.546,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "bidirectional",
+          "start": 57.546,
+          "end": 58.246,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "streaming works out of",
+      "start": 58.246,
+      "end": 59.286,
+      "words": [
+        {
+          "word": "streaming",
+          "start": 58.246,
+          "end": 58.546,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "works",
+          "start": 58.546,
+          "end": 58.926,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "out",
+          "start": 58.926,
+          "end": 59.186,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "of",
+          "start": 59.186,
+          "end": 59.286,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "the box.",
+      "start": 59.286,
+      "end": 59.627,
+      "words": [
+        {
+          "word": "the",
+          "start": 59.286,
+          "end": 59.367,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        },
+        {
+          "word": "box.",
+          "start": 59.367,
+          "end": 59.627,
+          "highlight": false,
+          "beat_id": "b08_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "That is why senior",
+      "start": 60.036,
+      "end": 60.856,
+      "words": [
+        {
+          "word": "That",
+          "start": 60.036,
+          "end": 60.136,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "is",
+          "start": 60.136,
+          "end": 60.236,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "why",
+          "start": 60.236,
+          "end": 60.456,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "senior",
+          "start": 60.456,
+          "end": 60.856,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "architects combine them:",
+      "start": 60.856,
+      "end": 62.296,
+      "words": [
+        {
+          "word": "architects",
+          "start": 60.856,
+          "end": 61.356,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "combine",
+          "start": 61.356,
+          "end": 61.876,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "them:",
+          "start": 61.876,
+          "end": 62.296,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "REST or GraphQL for",
+      "start": 62.776,
+      "end": 64.216,
+      "words": [
+        {
+          "word": "REST",
+          "start": 62.776,
+          "end": 62.856,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "or",
+          "start": 62.856,
+          "end": 63.216,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "GraphQL",
+          "start": 63.216,
+          "end": 63.836,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "for",
+          "start": 63.836,
+          "end": 64.216,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "public clients,",
+      "start": 64.216,
+      "end": 65.056,
+      "words": [
+        {
+          "word": "public",
+          "start": 64.216,
+          "end": 64.536,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "clients,",
+          "start": 64.536,
+          "end": 65.056,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "and gRPC for internal",
+      "start": 65.556,
+      "end": 67.196,
+      "words": [
+        {
+          "word": "and",
+          "start": 65.556,
+          "end": 65.616,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "gRPC",
+          "start": 65.616,
+          "end": 66.376,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "for",
+          "start": 66.376,
+          "end": 66.776,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        },
+        {
+          "word": "internal",
+          "start": 66.776,
+          "end": 67.196,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "microservice-to-microservice",
+      "start": 67.196,
+      "end": 68.856,
+      "words": [
+        {
+          "word": "microservice-to-microservice",
+          "start": 67.196,
+          "end": 68.856,
+          "highlight": true,
+          "beat_id": "b09_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "calls.",
+      "start": 68.856,
+      "end": 69.196,
+      "words": [
+        {
+          "word": "calls.",
+          "start": 68.856,
+          "end": 69.196,
+          "highlight": false,
+          "beat_id": "b09_production_pattern"
+        }
+      ]
+    },
+    {
+      "text": "Test gRPC live from",
+      "start": 69.591,
+      "end": 71.411,
+      "words": [
+        {
+          "word": "Test",
+          "start": 69.591,
+          "end": 69.791,
+          "highlight": true,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "gRPC",
+          "start": 69.791,
+          "end": 70.571,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "live",
+          "start": 70.571,
+          "end": 71.171,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "from",
+          "start": 71.171,
+          "end": 71.411,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        }
+      ]
+    },
+    {
+      "text": "your terminal with",
+      "start": 71.411,
+      "end": 72.211,
+      "words": [
+        {
+          "word": "your",
+          "start": 71.411,
+          "end": 71.551,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "terminal",
+          "start": 71.551,
+          "end": 71.931,
+          "highlight": true,
+          "beat_id": "b10_test_a_live_grpc"
+        },
+        {
+          "word": "with",
+          "start": 71.931,
+          "end": 72.211,
+          "highlight": false,
+          "beat_id": "b10_test_a_live_grpc"
+        }
+      ]
+    },
+    {
+      "text": "grpcurl.",
+      "start": 72.211,
+      "end": 72.971,
+      "words": [
+        {
+          "word": "grpcurl.",
+          "start": 72.211,
+          "end": 72.971,
+          "highlight": true,
+          "beat_id": "b10_test_a_live_grpc"
+        }
+      ]
+    },
+    {
+      "text": "Next in our series:",
+      "start": 73.271,
+      "end": 74.151,
+      "words": [
+        {
+          "word": "Next",
+          "start": 73.271,
+          "end": 73.471,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 73.471,
+          "end": 73.631,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "our",
+          "start": 73.631,
+          "end": 73.771,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "series:",
+          "start": 73.771,
+          "end": 74.151,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "how Redis makes those",
+      "start": 74.671,
+      "end": 75.611,
+      "words": [
+        {
+          "word": "how",
+          "start": 74.671,
+          "end": 74.771,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "Redis",
+          "start": 74.771,
+          "end": 75.111,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "makes",
+          "start": 75.111,
+          "end": 75.311,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "those",
+          "start": 75.311,
+          "end": 75.611,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "APIs answer in under",
+      "start": 75.611,
+      "end": 77.111,
+      "words": [
+        {
+          "word": "APIs",
+          "start": 75.611,
+          "end": 76.091,
+          "highlight": true,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "answer",
+          "start": 76.091,
+          "end": 76.611,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "in",
+          "start": 76.611,
+          "end": 76.891,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "under",
+          "start": 76.891,
+          "end": 77.111,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "a millisecond\u2014because",
+      "start": 77.111,
+      "end": 78.311,
+      "words": [
+        {
+          "word": "a",
+          "start": 77.111,
+          "end": 77.231,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "millisecond\u2014because",
+          "start": 77.231,
+          "end": 78.311,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    },
+    {
+      "text": "inside big tech...",
+      "start": 78.311,
+      "end": 79.571,
+      "words": [
+        {
+          "word": "inside",
+          "start": 78.311,
+          "end": 78.831,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "big",
+          "start": 78.831,
+          "end": 79.131,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        },
+        {
+          "word": "tech...",
+          "start": 79.131,
+          "end": 79.571,
+          "highlight": false,
+          "beat_id": "b11_takeaway_next_step"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep08_rest_graphql_grpc\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.23
+}

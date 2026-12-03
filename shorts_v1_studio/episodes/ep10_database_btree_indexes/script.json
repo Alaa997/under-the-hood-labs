@@ -1,0 +1,462 @@
+{
+  "episode_id": "ep10_database_btree_indexes",
+  "idea": "How Database B-Tree Indexes Actually Work",
+  "title": "How Database B-Tree Indexes Actually Work",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "PostgreSQL Documentation \u2014 Index Types & B-Tree Internals",
+    "Lehman & Yao (1981) \u2014 Efficient Locking for Concurrent Operations on B-Trees",
+    "Marcus Winand \u2014 Use The Index, Luke: SQL Indexing & Tuning"
+  ],
+  "thumbnail": {
+    "badge": "EP 10 \u00b7 SQL \u00b7 B-TREE INDEXES",
+    "headline_lines": [
+      "5 SEC ->",
+      "2 MS SQL",
+      "B-TREES!"
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW DATABASE INDEXES ACTUALLY WORK",
+    "top_card_text": "EXPLAIN ANALYZE SELECT...",
+    "bottom_card_title": "O(n) vs O(log n)",
+    "bottom_card_line1": "100M Rows in Just 3-4 Hops",
+    "bottom_card_line2": "CATCH: SLOWER WRITES"
+  },
+  "custom_tags": [
+    "database indexing explained",
+    "B-Tree index",
+    "SQL optimization",
+    "PostgreSQL EXPLAIN ANALYZE",
+    "full table scan vs index scan",
+    "system design",
+    "database internals",
+    "backend engineering"
+  ],
+  "custom_hashtags": [
+    "#SQL",
+    "#Database",
+    "#SystemDesign",
+    "#PostgreSQL",
+    "#SoftwareEngineering"
+  ],
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Adding one database index makes a five-second S-Q-L query finish in two milliseconds\u2014so why not index every single column?",
+      "caption_text": "Adding one database index makes a five-second SQL query finish in two milliseconds\u2014so why not index every single column?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "SQL",
+        "five-second",
+        "Adding",
+        "finish"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-database-b-tree",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How Database B-Tree",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "SQL EXPOSED",
+        "stamp_text": "HOW SQL REALLY WORKS",
+        "trigger_word": "finish"
+      }
+    },
+    {
+      "id": "b02_without_an_index_s",
+      "arc": "agitation",
+      "chapter": "Without an index, SQL",
+      "tts_text": "When Redis misses and your query hits PostgreS-Q-L or MyS-Q-L on disk, an unindexed table forces a Sequential Scan:",
+      "caption_text": "When Redis misses and your query hits PostgreSQL or MySQL on disk, an unindexed table forces a Sequential Scan:",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "PostgreSQL",
+        "Sequential",
+        "Scan",
+        "Redis"
+      ],
+      "visual_data": {
+        "header_title": "HOW DATABASE B-TREE \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 WITHOUT AN INDEX, SQL",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Without an index, SQL runs an",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "POSTGRESQL",
+            "alert": true
+          },
+          {
+            "primary": "A B-Tree Index organizes sorted",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "SEQUENTIAL",
+            "alert": false
+          },
+          {
+            "primary": "Searching 100 million rows takes",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "SCAN",
+            "alert": false
+          },
+          {
+            "primary": "Leaf nodes point directly to exact",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "REDIS",
+            "alert": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03_without_an_index_s",
+      "arc": "agitation",
+      "chapter": "Without an index, SQL",
+      "tts_text": "the database must read millions of rows from top to bottom in big O of N time.",
+      "caption_text": "the database must read millions of rows from top to bottom in O(n) time.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_flow",
+      "visual_template": "manim_flow",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "bottom",
+        "database",
+        "millions"
+      ],
+      "visual_data": {
+        "header": "WITHOUT AN INDEX, SQL \u00b7 DATA FLOW",
+        "accent": "crimson",
+        "top_node": {
+          "title": "BOTTOM",
+          "sub": "Initiator / Input",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "MILLIONS",
+          "sub": "Target / Runtime",
+          "accent": "amber"
+        },
+        "side_node": {
+          "title": "DATABASE",
+          "sub": "Active Layer",
+          "accent": "crimson"
+        },
+        "log_title": "RUNTIME TRACE",
+        "packets": [
+          "bottom -> database",
+          "proc: database",
+          "out: millions"
+        ]
+      }
+    },
+    {
+      "id": "b04_a_b_tree_index_org",
+      "arc": "mechanism",
+      "chapter": "A B-Tree Index organizes",
+      "tts_text": "A B tree Index changes everything.",
+      "caption_text": "A B-Tree Index changes everything.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "B-Tree",
+        "Index",
+        "changes",
+        "everything"
+      ],
+      "visual_data": {
+        "header": "A B-TREE INDEX ORGANIZES \u00b7 TOPOLOGY",
+        "root_title": "B-TREE",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA INDEX",
+        "children": [
+          {
+            "title": "Index",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "changes",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "everything",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b05_searching_100_mill",
+      "arc": "mechanism",
+      "chapter": "Searching 100 million rows",
+      "tts_text": "Think of a sorted phone book split into balanced disk pages: one Root page points to Branch pages, which point to Leaf pages holding the exact row address on disk.",
+      "caption_text": "Think of a sorted phone book split into balanced disk pages: one Root page points to Branch pages, which point to Leaf pages holding the exact row address on disk.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Branch",
+        "Root",
+        "Leaf",
+        "sorted"
+      ],
+      "visual_data": {
+        "title": "SEARCHING 100 MILLION ROWS",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "BRANCH",
+            "before": "Naive assumption: heavy Branch overhead",
+            "after": "Actual: lightweight Branch primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "ROOT",
+            "before": "Unconstrained Root access",
+            "after": "Scoped & enforced Root boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "LEAF",
+            "before": "Full duplication per instance",
+            "after": "Shared Leaf with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b06_leaf_nodes_point_d",
+      "arc": "mechanism",
+      "chapter": "Leaf nodes point directly",
+      "tts_text": "Because each page packs hundreds of sorted keys, searching a hundred million rows takes only three or four disk hops\u2014big O of log N speed, cutting query time by over three hundred times.",
+      "caption_text": "Because each page packs hundreds of sorted keys, searching a hundred million rows takes only three or four disk hops\u2014O(log n) speed, cutting query time by over three hundred times.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "sorted",
+        "hundred",
+        "million",
+        "cutting"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "HOW DATABASE B-TREE INDEXES",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "LEAF NODES POINT DIRECTLY",
+        "bottom_title": "SORTED + HUNDRED",
+        "pills": [
+          "1. sorted",
+          "2. hundred"
+        ]
+      }
+    },
+    {
+      "id": "b07_leaf_nodes_point_d",
+      "arc": "mechanism",
+      "chapter": "Leaf nodes point directly",
+      "tts_text": "So what is the catch?",
+      "caption_text": "So what is the catch?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "catch"
+      ],
+      "visual_data": {
+        "header": "LEAF NODES POINT DIRECTLY \u00b7 STACK ANATOMY",
+        "subtitle": "HOW DATABASE B-TREE INDEXES \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Without an index, SQL runs",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "A B-Tree Index organizes sorted",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Searching 100 million rows takes",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Leaf nodes point directly to",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "The trade-off: every extra index",
+            "highlight": false
+          }
+        ],
+        "footer": "SO WHAT IS THE CATCH?"
+      }
+    },
+    {
+      "id": "b08_the_trade_off_ever",
+      "arc": "payoff",
+      "chapter": "The trade-off: every extra",
+      "tts_text": "Every time you INSERT, UPDATE, or DELETE a row, the database must update every single index on that table, rebalance split pages, and burn extra disk and RAM.",
+      "caption_text": "Every time you INSERT, UPDATE, or DELETE a row, the database must update every single index on that table, rebalance split pages, and burn extra disk and RAM.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "RAM"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_database_b_tree_indexes",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How Database B-Tree Indexes)",
+          "\u25bc Subsystem: INSERT",
+          "\u25bc Active Primitive: UPDATE"
+        ],
+        "highlight_label": "INSERT: UPDATE -> DELETE",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "INSERT",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "UPDATE",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "DELETE",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "EVERY TIME YOU INSERT, UPDATE, OR"
+      }
+    },
+    {
+      "id": "b09_verify_real_index",
+      "arc": "payoff",
+      "chapter": "Verify real Index Scan",
+      "tts_text": "That is why senior engineers index only hot WHERE, JOIN, and ORDER BY columns\u2014and always check with EXPLAIN ANALYZE.",
+      "caption_text": "That is why senior engineers index only hot WHERE, JOIN, and ORDER BY columns\u2014and always check with EXPLAIN ANALYZE.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "terminal",
+      "visual_template": "terminal",
+      "sfx": "typing_burst",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "EXPLAIN",
+        "ANALYZE",
+        "JOIN",
+        "ORDER"
+      ],
+      "visual_data": {
+        "title": "zsh \u2014 how_database_b_tree",
+        "command": "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE email = 'dev@io';",
+        "output_lines": [
+          {
+            "text": "Index Scan using idx_users_email on users",
+            "highlight": false
+          },
+          {
+            "text": "Buffers: shared hit=3 (vs 14,820 Seq Scan)",
+            "highlight": false
+          },
+          {
+            "text": "Planning Time: 0.092 ms",
+            "highlight": true
+          },
+          {
+            "text": "Execution Time: 0.041 ms  [340x FASTER]",
+            "highlight": true
+          }
+        ],
+        "verified_banner": "VERIFIED: VERIFY REAL INDEX SCAN"
+      }
+    },
+    {
+      "id": "b10_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "You just traced a full request from DNS to disk\u2014binge all ten episodes in our backend playlist, because every developer asks...",
+      "caption_text": "You just traced a full request from DNS to disk\u2014binge all ten episodes in our backend playlist, because every developer asks...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "DNS",
+        "traced",
+        "request",
+        "backend"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How Database B-Tree Indexes Actually \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How Database B-Tree",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      }
+    }
+  ]
+}

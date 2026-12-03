@@ -1,0 +1,35 @@
+{
+  "idea": "JWT vs Session Cookies (Stop Getting Auth Wrong)",
+  "slug": "ep07_jwt_vs_sessions",
+  "format": "short",
+  "series": "How The Modern Backend Actually Works",
+  "voice": "am_michael",
+  "speed": 1.20,
+  "loop_ending": true,
+  "steps": [
+    "JWT is Base64-encoded (anyone can decode payload), only the signature is verified",
+    "Storing JWTs in localStorage exposes every user to XSS token theft",
+    "Stateless JWTs cannot be instantly revoked before expiry without a blocklist",
+    "Stateful Session Cookies use an HttpOnly Secure opaque ID stored in Redis",
+    "Best practice: HttpOnly cookies + short-lived access tokens & rotation",
+    "Inspect secure Set-Cookie headers live with curl"
+  ],
+  "transcript": "Everyone puts JWTs in localStorage and calls it secure—until one tiny XSS script steals every user account. Once a request enters your Kubernetes container, how should your backend verify identity? A JSON Web Token has three Base64 parts: header, payload, and cryptographic signature. First myth: JWTs are not encrypted—anyone can decode the payload in two seconds. Second problem: storing a JWT in localStorage lets any malicious JavaScript read and steal it. Third trap: because JWTs are stateless, you cannot instantly log out a hacked user until the token expires—unless you add a server blocklist, which defeats being stateless. Compare that to classic Session Cookies: the server stores user state in Redis and sends only a random opaque ID inside an HttpOnly, Secure, SameSite cookie. JavaScript cannot touch it, and revoking a stolen session takes one millisecond. Need JWTs for microservices? Keep access tokens under fifteen minutes and store refresh tokens in HttpOnly cookies. Verify cookie security live with curl dash I. Next in our backend series: how microservices talk—REST versus GraphQL versus gRPC. Because even today...",
+  "thumbnail": {
+    "badge": "EP 07 · AUTH · WEB SECURITY",
+    "headline_lines": ["STOP", "JWT IN", "STORAGE!"],
+    "accent_line_index": 1,
+    "subheadline": "JWT vs SESSION COOKIES EXPLAINED",
+    "top_card_text": "HttpOnly; Secure; SameSite",
+    "bottom_card_title": "AUTH REALITY CHECK",
+    "bottom_card_line1": "localStorage -> XSS Stolen",
+    "bottom_card_line2": "HttpOnly Cookie -> JS Blocked"
+  },
+  "tags": ["JWT vs session cookies", "JWT security", "HttpOnly cookie", "XSS localStorage", "authentication explained", "web security", "backend engineering", "system design"],
+  "hashtags": ["#JWT", "#WebSecurity", "#Backend", "#CyberSecurity", "#SoftwareEngineering"],
+  "citations": [
+    "RFC 7519 — JSON Web Token (JWT)",
+    "RFC 6265 — HTTP State Management Mechanism (HttpOnly & Secure Cookies)",
+    "OWASP Cheat Sheet Series — Session Management & HTML5 Security"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep07_jwt_vs_sessions",
+  "idea": "JWT vs Session Cookies (Stop Getting Auth Wrong)",
+  "format": "short_9x16",
+  "duration_sec": 78.9237,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "JWT vs Session Cookies (Stop Getting Auth Wrong)",
+    "JWT vs Session Cookies (Stop Getting Auth Wrong) \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand JWT vs Session Cookies (Stop Getting Auth Wrong) (Visual Breakdown)",
+    "JWT vs Session Cookies (Stop Getting Auth Wrong) Explained Visually in 79 Seconds",
+    "Stop Guessing JWT vs Session Cookies (Stop Getting Auth Wrong): The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "JWT vs Session Cookies (Stop Getting Auth Wrong)",
+  "description": "Everyone puts JWTs in localStorage and calls it secure\u2014until one tiny XSS script steals every user account. Once a request enters your Kubernetes container, how should your backend verify identity?\n\nIn this visual architecture breakdown of JWT vs Session Cookies (Stop Getting Auth Wrong), we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:08 \u2014 JWT is Base64-encoded\n00:20 \u2014 Storing JWTs in localStorage\n00:33 \u2014 Stateless JWTs cannot be\n00:36 \u2014 Stateful Session Cookies use\n00:46 \u2014 Best practice: HttpOnly cookies\n00:59 \u2014 Inspect secure Set-Cookie headers\n01:08 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for JWT vs Session Cookies (Stop Getting Auth Wrong): [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 RFC 7519 \u2014 JSON Web Token (JWT)\n\u2022 RFC 6265 \u2014 HTTP State Management Mechanism (HttpOnly & Secure Cookies)\n\u2022 OWASP Cheat Sheet Series \u2014 Session Management & HTML5 Security\n\n#JWT #WebSecurity #Backend #CyberSecurity #SoftwareEngineering",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:08",
+      "start_sec": 8.32,
+      "title": "JWT is Base64-encoded"
+    },
+    {
+      "timestamp": "00:20",
+      "start_sec": 19.86,
+      "title": "Storing JWTs in localStorage"
+    },
+    {
+      "timestamp": "00:33",
+      "start_sec": 32.5,
+      "title": "Stateless JWTs cannot be"
+    },
+    {
+      "timestamp": "00:36",
+      "start_sec": 35.66,
+      "title": "Stateful Session Cookies use"
+    },
+    {
+      "timestamp": "00:46",
+      "start_sec": 45.51,
+      "title": "Best practice: HttpOnly cookies"
+    },
+    {
+      "timestamp": "00:59",
+      "start_sec": 58.81,
+      "title": "Inspect secure Set-Cookie headers"
+    },
+    {
+      "timestamp": "01:08",
+      "start_sec": 67.64,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "JWT vs session cookies",
+    "JWT security",
+    "HttpOnly cookie",
+    "XSS localStorage",
+    "authentication explained",
+    "web security",
+    "backend engineering",
+    "system design",
+    "XSS",
+    "Everyone",
+    "JWTs",
+    "secure",
+    "Kubernetes",
+    "Once",
+    "enters",
+    "verify"
+  ],
+  "hashtags": [
+    "#JWT",
+    "#WebSecurity",
+    "#Backend",
+    "#CyberSecurity",
+    "#SoftwareEngineering"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for JWT vs Session Cookies (Stop Getting Auth Wrong)"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep07_jwt_vs_sessions\\renders\\ep07_jwt_vs_sessions_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep07_jwt_vs_sessions\\renders\\ep07_jwt_vs_sessions_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep07_jwt_vs_sessions\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep07_jwt_vs_sessions\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep07_jwt_vs_sessions\\timeline.json"
+  },
+  "technical_citations": [
+    "RFC 7519 \u2014 JSON Web Token (JWT)",
+    "RFC 6265 \u2014 HTTP State Management Mechanism (HttpOnly & Secure Cookies)",
+    "OWASP Cheat Sheet Series \u2014 Session Management & HTML5 Security"
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "episode_id": "ep06_how_kubernetes_works",
+  "idea": "How Kubernetes Orchestrates Docker Containers",
+  "title": "How Kubernetes Orchestrates Docker Containers",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "Kubernetes Official Documentation \u2014 Cluster Architecture & Control Plane",
+    "CNCF Cloud Native Architecture \u2014 Declarative Reconciliation Pattern",
+    "etcd Distributed Key-Value Store (Raft Consensus)"
+  ],
+  "thumbnail": {
+    "badge": "EP 06 \u00b7 KUBERNETES \u00b7 DEVOPS",
+    "headline_lines": [
+      "WHY",
+      "K8S BEATS",
+      "MANUAL OPS."
+    ],
+    "accent_line_index": 1,
+    "subheadline": "HOW KUBERNETES SELF-HEALS DOCKER PODS",
+    "top_card_text": "kubectl get pods -o wide",
+    "bottom_card_title": "RECONCILIATION LOOP",
+    "bottom_card_line1": "Desired State in etcd",
+    "bottom_card_line2": "AUTO-HEAL + ZERO DOWNTIME"
+  },
+  "custom_tags": [
+    "Kubernetes explained",
+    "how Kubernetes works",
+    "Docker vs Kubernetes",
+    "Kubernetes architecture",
+    "etcd",
+    "Pods and Services",
+    "kubectl",
+    "DevOps",
+    "cloud engineering"
+  ],
+  "custom_hashtags": [
+    "#Kubernetes",
+    "#Docker",
+    "#DevOps",
+    "#CloudNative",
+    "#SystemDesign"
+  ],
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Docker runs one container cleanly\u2014so what happens when traffic spikes ten times at three A.M. or a whole server dies?",
+      "caption_text": "Docker runs one container cleanly\u2014so what happens when traffic spikes ten times at three A.M. or a whole server dies?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "A.M",
+        "Docker",
+        "spikes",
+        "server"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "how-kubernetes",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "How Kubernetes",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "A.M EXPOSED",
+        "stamp_text": "HOW A.M REALLY WORKS",
+        "trigger_word": "server"
+      }
+    },
+    {
+      "id": "b02_docker_runs_contai",
+      "arc": "agitation",
+      "chapter": "Docker runs containers; Kubernetes",
+      "tts_text": "That is why Kubernetes exists.",
+      "caption_text": "That is why Kubernetes exists.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Kubernetes",
+        "exists"
+      ],
+      "visual_data": {
+        "header_title": "HOW KUBERNETES ORCHESTRATES \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 DOCKER RUNS CONTAINERS; KUBERNETES",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "Docker runs containers; Kubernetes",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "KUBERNETES",
+            "alert": true
+          },
+          {
+            "primary": "Declarative YAML sets Desired",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "EXISTS",
+            "alert": false
+          },
+          {
+            "primary": "Control Plane Reconciliation Loop",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "KUBERNETES",
+            "alert": false
+          },
+          {
+            "primary": "Scheduler places Pods onto healthy",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "EXISTS",
+            "alert": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03_docker_runs_contai",
+      "arc": "agitation",
+      "chapter": "Docker runs containers; Kubernetes",
+      "tts_text": "Instead of manually starting containers on servers, you hand Kubernetes a simple YAML file describing your Desired State\u2014say, five copies of your payments app.",
+      "caption_text": "Instead of manually starting containers on servers, you hand Kubernetes a simple YAML file describing your Desired State\u2014say, five copies of your payments app.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "YAML",
+        "Instead",
+        "Desired",
+        "Kubernetes"
+      ],
+      "visual_data": {
+        "header": "DOCKER RUNS CONTAINERS; KUBERNETES \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "YAML",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "Instead",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: Desired",
+        "after_label": "UPGRADED: Instead",
+        "badge_text": "YAML -> OPTIMIZED"
+      }
+    },
+    {
+      "id": "b04_declarative_yaml_s",
+      "arc": "mechanism",
+      "chapter": "Declarative YAML sets Desired",
+      "tts_text": "The Control Plane saves that goal inside etcd, its distributed database.",
+      "caption_text": "The Control Plane saves that goal inside etcd, its distributed database.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Control",
+        "Plane",
+        "database",
+        "distributed"
+      ],
+      "visual_data": {
+        "header": "DECLARATIVE YAML SETS DESIRED \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "CONTROL",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "DATABASE",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "PLANE",
+        "info_line1": "scope: Control",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "Control#1",
+          "Plane#2",
+          "database#3"
+        ]
+      }
+    },
+    {
+      "id": "b05_control_plane_reco",
+      "arc": "mechanism",
+      "chapter": "Control Plane Reconciliation Loop",
+      "tts_text": "Then a relentless Reconciliation Loop compares desired state against live reality every second.",
+      "caption_text": "Then a relentless Reconciliation Loop compares desired state against live reality every second.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Reconciliation",
+        "Loop",
+        "desired",
+        "against"
+      ],
+      "visual_data": {
+        "title": "CONTROL PLANE RECONCILIATION",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "RECONCILIATION",
+            "before": "Naive assumption: heavy Reconciliation overhead",
+            "after": "Actual: lightweight Reconciliation primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "LOOP",
+            "before": "Unconstrained Loop access",
+            "after": "Scoped & enforced Loop boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "DESIRED",
+            "before": "Full duplication per instance",
+            "after": "Shared desired with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b06_control_plane_reco",
+      "arc": "mechanism",
+      "chapter": "Control Plane Reconciliation Loop",
+      "tts_text": "If one container crashes or a worker machine unplugs, the Scheduler immediately spins up a replacement Pod on a healthy node with free CPU and RAM.",
+      "caption_text": "If one container crashes or a worker machine unplugs, the Scheduler immediately spins up a replacement Pod on a healthy node with free CPU and RAM.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b06_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "CPU",
+        "RAM",
+        "Scheduler",
+        "worker"
+      ],
+      "visual_data": {
+        "header": "CONTROL PLANE RECONCILIATION LOOP \u00b7 TOPOLOGY",
+        "root_title": "CPU",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA RAM",
+        "children": [
+          {
+            "title": "RAM",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "Scheduler",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "worker",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b07_scheduler_places_p",
+      "arc": "mechanism",
+      "chapter": "Scheduler places Pods onto",
+      "tts_text": "Because Pods come and go with changing IP addresses, a Kubernetes Service sits in front as an internal load balancer with one stable DNS name.",
+      "caption_text": "Because Pods come and go with changing IP addresses, a Kubernetes Service sits in front as an internal load balancer with one stable DNS name.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "IP",
+        "DNS",
+        "Service",
+        "Kubernetes"
+      ],
+      "visual_data": {
+        "header": "SCHEDULER PLACES PODS ONTO \u00b7 STACK ANATOMY",
+        "subtitle": "HOW KUBERNETES ORCHESTRATES DOCKER \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "Docker runs containers; Kubernetes",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Declarative YAML sets Desired",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Control Plane Reconciliation Loop",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Scheduler places Pods onto healthy",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Kubernetes Services give unstable",
+            "highlight": false
+          }
+        ],
+        "footer": "BECAUSE PODS COME AND GO WITH"
+      }
+    },
+    {
+      "id": "b08_kubernetes_service",
+      "arc": "payoff",
+      "chapter": "Kubernetes Services give unstable",
+      "tts_text": "Zero manual SSH, zero paging engineers at midnight\u2014just automatic self-healing and zero-downtime rolling updates.",
+      "caption_text": "Zero manual SSH, zero paging engineers at midnight\u2014just automatic self-healing and zero-downtime rolling updates.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "SSH",
+        "self-healing",
+        "zero-downtime",
+        "Zero"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 how_kubernetes_orchestrates",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (How Kubernetes Orchestrates Docker)",
+          "\u25bc Subsystem: SSH",
+          "\u25bc Active Primitive: self-healing"
+        ],
+        "highlight_label": "SSH: self-healing -> zero-downtime",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "SSH",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "self-healing",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "zero-downtime",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "ZERO MANUAL SSH, ZERO PAGING"
+      }
+    },
+    {
+      "id": "b09_kubernetes_service",
+      "arc": "payoff",
+      "chapter": "Kubernetes Services give unstable",
+      "tts_text": "Inspect live Pods and nodes yourself with kube-control get pods dash o wide.",
+      "caption_text": "Inspect live Pods and nodes yourself with kubectl get pods dash o wide.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Inspect",
+        "Pods",
+        "kubectl"
+      ],
+      "visual_data": {
+        "header": "KUBERNETES SERVICES GIVE UNSTABLE \u00b7 TOPOLOGY",
+        "root_title": "INSPECT",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA PODS",
+        "children": [
+          {
+            "title": "Pods",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "kubectl",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "Output",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b10_verify_self_healin",
+      "arc": "payoff",
+      "chapter": "Verify self-healing live with",
+      "tts_text": "Next in our backend series: how those containers prove who you are\u2014J-W-T versus Session Cookies.",
+      "caption_text": "Next in our backend series: how those containers prove who you are\u2014JWT versus Session Cookies.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "steps_roadmap",
+      "visual_template": "steps_roadmap",
+      "sfx": "success_chime",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "JWT",
+        "Session",
+        "Cookies",
+        "Next"
+      ],
+      "visual_data": {
+        "eyebrow": "CORE ARCHITECTURE BREAKDOWN",
+        "title": "3 KEY PILLARS",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Docker runs containers; Kubernetes",
+            "sub": "Docker runs containers; Kubernetes manages clusters of ...",
+            "accent": "emerald"
+          },
+          {
+            "num": "02",
+            "title": "Declarative YAML sets Desired",
+            "sub": "Declarative YAML sets Desired State inside etcd",
+            "accent": "violet"
+          },
+          {
+            "num": "03",
+            "title": "Control Plane Reconciliation Loop",
+            "sub": "Control Plane Reconciliation Loop fixes crashed Pods au...",
+            "accent": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b11_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Because running apps in production starts when...",
+      "caption_text": "Because running apps in production starts when...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "running",
+        "production"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "How Kubernetes Orchestrates Docker \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for How Kubernetes",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      }
+    }
+  ]
+}

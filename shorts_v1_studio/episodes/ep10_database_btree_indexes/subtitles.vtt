@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:01.040
+Adding one database
+
+00:00:01.040 --> 00:00:02.060
+index makes a
+
+00:00:02.060 --> 00:00:03.820
+five-second SQL query
+
+00:00:03.820 --> 00:00:04.740
+finish in two
+
+00:00:04.740 --> 00:00:06.400
+milliseconds—so why not
+
+00:00:06.400 --> 00:00:07.460
+index every single
+
+00:00:07.460 --> 00:00:07.780
+column?
+
+00:00:08.149 --> 00:00:09.109
+When Redis misses and
+
+00:00:09.109 --> 00:00:09.829
+your query hits
+
+00:00:09.829 --> 00:00:12.649
+PostgreSQL or MySQL on
+
+00:00:12.649 --> 00:00:14.529
+disk, an unindexed table
+
+00:00:14.529 --> 00:00:15.689
+forces a Sequential
+
+00:00:15.689 --> 00:00:15.969
+Scan:
+
+00:00:16.296 --> 00:00:17.396
+the database must read
+
+00:00:17.396 --> 00:00:18.515
+millions of rows from
+
+00:00:18.515 --> 00:00:19.876
+top to bottom in
+
+00:00:19.876 --> 00:00:20.916
+O(n) time.
+
+00:00:21.189 --> 00:00:22.389
+A B-Tree Index changes
+
+00:00:22.389 --> 00:00:22.769
+everything.
+
+00:00:23.195 --> 00:00:23.815
+Think of a sorted
+
+00:00:23.815 --> 00:00:25.075
+phone book split into
+
+00:00:25.075 --> 00:00:26.335
+balanced disk pages:
+
+00:00:26.875 --> 00:00:28.015
+one Root page points
+
+00:00:28.015 --> 00:00:29.015
+to Branch pages,
+
+00:00:29.455 --> 00:00:30.275
+which point to Leaf
+
+00:00:30.275 --> 00:00:31.815
+pages holding the exact
+
+00:00:31.815 --> 00:00:33.135
+row address on disk.
+
+00:00:33.526 --> 00:00:34.746
+Because each page packs
+
+00:00:34.746 --> 00:00:36.246
+hundreds of sorted keys,
+
+00:00:36.726 --> 00:00:37.446
+searching a hundred
+
+00:00:37.446 --> 00:00:38.946
+million rows takes only
+
+00:00:38.946 --> 00:00:39.906
+three or four disk
+
+00:00:39.906 --> 00:00:42.226
+hops—O(log n) speed,
+
+00:00:42.706 --> 00:00:44.006
+cutting query time by
+
+00:00:44.006 --> 00:00:44.806
+over three hundred
+
+00:00:44.806 --> 00:00:45.226
+times.
+
+00:00:45.580 --> 00:00:46.180
+So what is the
+
+00:00:46.180 --> 00:00:46.440
+catch?
+
+00:00:46.834 --> 00:00:48.054
+Every time you INSERT,
+
+00:00:48.274 --> 00:00:49.434
+UPDATE, or DELETE a
+
+00:00:49.434 --> 00:00:50.994
+row, the database must
+
+00:00:50.994 --> 00:00:52.174
+update every single
+
+00:00:52.174 --> 00:00:53.334
+index on that table,
+
+00:00:53.814 --> 00:00:54.934
+rebalance split pages,
+
+00:00:55.254 --> 00:00:56.474
+and burn extra disk
+
+00:00:56.474 --> 00:00:57.034
+and RAM.
+
+00:00:57.561 --> 00:00:58.381
+That is why senior
+
+00:00:58.381 --> 00:00:59.941
+engineers index only hot
+
+00:00:59.941 --> 00:01:01.101
+WHERE, JOIN,
+
+00:01:01.241 --> 00:01:02.901
+and ORDER BY columns—and
+
+00:01:02.901 --> 00:01:03.721
+always check with
+
+00:01:03.721 --> 00:01:04.801
+EXPLAIN ANALYZE.
+
+00:01:05.053 --> 00:01:05.773
+You just traced a
+
+00:01:05.773 --> 00:01:07.013
+full request from DNS
+
+00:01:07.013 --> 00:01:09.033
+to disk—binge all ten
+
+00:01:09.033 --> 00:01:10.233
+episodes in our backend
+
+00:01:10.233 --> 00:01:11.793
+playlist, because every
+
+00:01:11.793 --> 00:01:12.893
+developer asks...

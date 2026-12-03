@@ -1,0 +1,106 @@
+{
+  "episode_id": "ep04_tcp_udp_quic",
+  "idea": "TCP vs UDP & Why HTTP/3 Uses QUIC",
+  "format": "short_9x16",
+  "duration_sec": 77.3414,
+  "monetization_compliance": {
+    "tiktok_creator_rewards_eligible": true,
+    "youtube_shorts_3min_eligible": true,
+    "youtube_long_form_eligible": false,
+    "transformative_originality": "First-principles technical script, bespoke data-driven Manim & Remotion animations, original mastered audio.",
+    "loudness_standard": "-14 LUFS EBU R128"
+  },
+  "title_variations_ctr": [
+    "TCP vs UDP & Why HTTP/3 Uses QUIC",
+    "TCP vs UDP & Why HTTP/3 Uses QUIC \u2014 What Actually Happens Under the Hood",
+    "Why Most Developers Misunderstand TCP vs UDP & Why HTTP/3 Uses QUIC (Visual Breakdown)",
+    "TCP vs UDP & Why HTTP/3 Uses QUIC Explained Visually in 77 Seconds",
+    "Stop Guessing TCP vs UDP & Why HTTP/3 Uses QUIC: The Real Mechanism + Live Proof"
+  ],
+  "selected_title": "TCP vs UDP & Why HTTP/3 Uses QUIC",
+  "description": "Everyone learns that TCP is reliable and UDP is fast\u2014so why did the modern web replace TCP with UDP for HTTP/3? Once DNS hands back an IP, classic HTTPS over TCP needs a three-way handshake plus a separate TLS handshake before sending one byte of data.\n\nIn this visual architecture breakdown of TCP vs UDP & Why HTTP/3 Uses QUIC, we step through the real under-the-hood mechanisms with custom vector diagrams, state inspections, and concrete production takeaways.\n\n\u23f1\ufe0f CHAPTERS\n00:00 \u2014 The Hook\n00:10 \u2014 TCP 3-way handshake +\n00:27 \u2014 TCP Head-of-Line Blocking stalls\n00:31 \u2014 UDP fires fast packets\n00:39 \u2014 QUIC rebuilds reliability +\n00:48 \u2014 Independent streams & Connection\n01:03 \u2014 Verify live HTTP/3 QUIC\n01:08 \u2014 Takeaway & Next Step\n\n\ud83d\udee0\ufe0f COMPANION LAB & RESOURCES\n\u2022 Free Runnable Lab & Architecture Cheat Sheet for TCP vs UDP & Why HTTP/3 Uses QUIC: [GitHub Repo Link]\n\u2022 Full Progressive Playlist (Novice -> Intermediate -> Architect): How The Modern Backend Actually Works\n\u2022 Verify live in your terminal: `curl --http3 -sI -w 'proto=%{http_version} tls=%{time_appconnect}s\\n' https://cloudflare.com`\n\n\ud83d\udcda PRIMARY SPECIFICATIONS & SOURCES (E-E-A-T)\n\u2022 RFC 9000 \u2014 QUIC: A UDP-Based Multiplexed and Secure Transport\n\u2022 RFC 9114 \u2014 HTTP/3 Specification\n\u2022 RFC 9293 \u2014 Transmission Control Protocol (TCP)\n\n#HTTP3 #QUIC #Networking #SystemDesign #SoftwareEngineering",
+  "chapters": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.12,
+      "title": "The Hook"
+    },
+    {
+      "timestamp": "00:10",
+      "start_sec": 9.8,
+      "title": "TCP 3-way handshake +"
+    },
+    {
+      "timestamp": "00:27",
+      "start_sec": 26.77,
+      "title": "TCP Head-of-Line Blocking stalls"
+    },
+    {
+      "timestamp": "00:31",
+      "start_sec": 31.04,
+      "title": "UDP fires fast packets"
+    },
+    {
+      "timestamp": "00:39",
+      "start_sec": 39.03,
+      "title": "QUIC rebuilds reliability +"
+    },
+    {
+      "timestamp": "00:48",
+      "start_sec": 47.84,
+      "title": "Independent streams & Connection"
+    },
+    {
+      "timestamp": "01:03",
+      "start_sec": 62.89,
+      "title": "Verify live HTTP/3 QUIC"
+    },
+    {
+      "timestamp": "01:08",
+      "start_sec": 68.36,
+      "title": "Takeaway & Next Step"
+    }
+  ],
+  "tags": [
+    "TCP vs UDP",
+    "HTTP/3 explained",
+    "QUIC protocol",
+    "Head of line blocking",
+    "TLS 1.3",
+    "network engineering",
+    "system design",
+    "backend engineering",
+    "web performance",
+    "HTTP/3",
+    "TCP",
+    "UDP",
+    "Everyone",
+    "HTTPS",
+    "IP",
+    "DNS"
+  ],
+  "hashtags": [
+    "#HTTP3",
+    "#QUIC",
+    "#Networking",
+    "#SystemDesign",
+    "#SoftwareEngineering"
+  ],
+  "playlist": {
+    "name": "How The Modern Backend Actually Works",
+    "tier": "Novice -> Intermediate -> Architect",
+    "companion_bridge": "Companion Long-Form Deep-Dive for TCP vs UDP & Why HTTP/3 Uses QUIC"
+  },
+  "deliverables": {
+    "final_video": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\renders\\ep04_tcp_udp_quic_final.mp4",
+    "thumbnail": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\renders\\ep04_tcp_udp_quic_thumbnail.png",
+    "subtitles_srt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\subtitles.srt",
+    "subtitles_vtt": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\subtitles.vtt",
+    "timeline_json": "C:\\Users\\Alaa\\Desktop\\YouTubeShorts\\episodes\\ep04_tcp_udp_quic\\timeline.json"
+  },
+  "technical_citations": [
+    "RFC 9000 \u2014 QUIC: A UDP-Based Multiplexed and Secure Transport",
+    "RFC 9114 \u2014 HTTP/3 Specification",
+    "RFC 9293 \u2014 Transmission Control Protocol (TCP)"
+  ]
+}

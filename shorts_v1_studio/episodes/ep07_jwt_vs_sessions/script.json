@@ -1,0 +1,554 @@
+{
+  "episode_id": "ep07_jwt_vs_sessions",
+  "idea": "JWT vs Session Cookies (Stop Getting Auth Wrong)",
+  "title": "JWT vs Session Cookies (Stop Getting Auth Wrong)",
+  "series": "How The Modern Backend Actually Works",
+  "playlist_level": "Novice -> Intermediate -> Architect",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "target_duration_range_sec": [
+    61,
+    90
+  ],
+  "technical_citations": [
+    "RFC 7519 \u2014 JSON Web Token (JWT)",
+    "RFC 6265 \u2014 HTTP State Management Mechanism (HttpOnly & Secure Cookies)",
+    "OWASP Cheat Sheet Series \u2014 Session Management & HTML5 Security"
+  ],
+  "thumbnail": {
+    "badge": "EP 07 \u00b7 AUTH \u00b7 WEB SECURITY",
+    "headline_lines": [
+      "STOP",
+      "JWT IN",
+      "STORAGE!"
+    ],
+    "accent_line_index": 1,
+    "subheadline": "JWT vs SESSION COOKIES EXPLAINED",
+    "top_card_text": "HttpOnly; Secure; SameSite",
+    "bottom_card_title": "AUTH REALITY CHECK",
+    "bottom_card_line1": "localStorage -> XSS Stolen",
+    "bottom_card_line2": "HttpOnly Cookie -> JS Blocked"
+  },
+  "custom_tags": [
+    "JWT vs session cookies",
+    "JWT security",
+    "HttpOnly cookie",
+    "XSS localStorage",
+    "authentication explained",
+    "web security",
+    "backend engineering",
+    "system design"
+  ],
+  "custom_hashtags": [
+    "#JWT",
+    "#WebSecurity",
+    "#Backend",
+    "#CyberSecurity",
+    "#SoftwareEngineering"
+  ],
+  "beats": [
+    {
+      "id": "b01_the_hook",
+      "arc": "hook",
+      "chapter": "The Hook",
+      "tts_text": "Everyone puts J-W-Ts in local storage and calls it secure\u2014until one tiny X-S-S script steals every user account.",
+      "caption_text": "Everyone puts JWTs in localStorage and calls it secure\u2014until one tiny XSS script steals every user account.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "title_hook",
+      "visual_template": "title_hook",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "XSS",
+        "Everyone",
+        "JWTs",
+        "secure"
+      ],
+      "visual_data": {
+        "eyebrow_before": "WHAT MOST DEVELOPERS ASSUME",
+        "eyebrow_after": "\u26a0 REALITY CHECK \u00b7 UNDER THE HOOD",
+        "bar_prefix": "arch://",
+        "bar_text": "jwt-vs-session-cookies",
+        "meta_right": "THE HOOK",
+        "left_label": "SURFACE MODEL",
+        "left_value": "JWT vs Session Cookies",
+        "right_label": "ACTUAL MECHANISM",
+        "right_before": "Simple... right?",
+        "right_after": "XSS EXPOSED",
+        "stamp_text": "HOW XSS REALLY WORKS",
+        "trigger_word": "secure"
+      }
+    },
+    {
+      "id": "b02_jwt_is_base64_enco",
+      "arc": "agitation",
+      "chapter": "JWT is Base64-encoded",
+      "tts_text": "Once a request enters your Kubernetes container, how should your backend verify identity?",
+      "caption_text": "Once a request enters your Kubernetes container, how should your backend verify identity?",
+      "pause_after_sec": 0.14,
+      "visual_scene": "live_feed",
+      "visual_template": "live_feed",
+      "sfx": "whoosh_fast",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "Kubernetes",
+        "Once",
+        "enters",
+        "verify"
+      ],
+      "visual_data": {
+        "header_title": "JWT VS SESSION \u00b7 LIVE TRACE",
+        "header_sub": "TELEMETRY STREAM \u00b7 JWT IS BASE64-ENCODED",
+        "status_tag": "LIVE",
+        "rows": [
+          {
+            "primary": "JWT is Base64-encoded , only the",
+            "meta": "00:01.294 \u00b7 STEP 1",
+            "tag": "KUBERNETES",
+            "alert": true
+          },
+          {
+            "primary": "Storing JWTs in localStorage",
+            "meta": "00:02.441 \u00b7 STEP 2",
+            "tag": "ONCE",
+            "alert": false
+          },
+          {
+            "primary": "Stateless JWTs cannot be instantly",
+            "meta": "00:03.588 \u00b7 STEP 3",
+            "tag": "ENTERS",
+            "alert": false
+          },
+          {
+            "primary": "Stateful Session Cookies use an",
+            "meta": "00:04.735 \u00b7 STEP 4",
+            "tag": "VERIFY",
+            "alert": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03_jwt_is_base64_enco",
+      "arc": "agitation",
+      "chapter": "JWT is Base64-encoded",
+      "tts_text": "A JSON Web Token has three Base64 parts: header, payload, and cryptographic signature.",
+      "caption_text": "A JSON Web Token has three Base64 parts: header, payload, and cryptographic signature.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b03_manim_layers",
+      "visual_template": "manim_layers",
+      "sfx": "scan_ping",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "JSON",
+        "Base64",
+        "Token",
+        "header"
+      ],
+      "visual_data": {
+        "header": "JWT IS BASE64-ENCODED \u00b7 STACK ANATOMY",
+        "subtitle": "JWT VS SESSION COOKIES \u00b7 INTERNAL LAYERS",
+        "accent": "cyan",
+        "rows": [
+          {
+            "key": "LAYER 01",
+            "val": "JWT is Base64-encoded , only",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 02",
+            "val": "Storing JWTs in localStorage",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 03",
+            "val": "Stateless JWTs cannot be instantly",
+            "highlight": true
+          },
+          {
+            "key": "LAYER 04",
+            "val": "Stateful Session Cookies use an",
+            "highlight": false
+          },
+          {
+            "key": "LAYER 05",
+            "val": "Best practice: HttpOnly cookies +",
+            "highlight": false
+          }
+        ],
+        "footer": "A JSON WEB TOKEN HAS THREE BASE64"
+      }
+    },
+    {
+      "id": "b04_storing_jwts_in_lo",
+      "arc": "agitation",
+      "chapter": "Storing JWTs in localStorage",
+      "tts_text": "First myth: J-W-Ts are not encrypted\u2014anyone can decode the payload in two seconds.",
+      "caption_text": "First myth: JWTs are not encrypted\u2014anyone can decode the payload in two seconds.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b04_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "JWTs",
+        "anyone",
+        "decode",
+        "payload"
+      ],
+      "visual_data": {
+        "header": "STORING JWTS IN LOCALSTORAGE \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "JWTS",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "DECODE",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "ANYONE",
+        "info_line1": "scope: JWTs",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "JWTs#1",
+          "anyone#2",
+          "decode#3"
+        ]
+      }
+    },
+    {
+      "id": "b05_storing_jwts_in_lo",
+      "arc": "mechanism",
+      "chapter": "Storing JWTs in localStorage",
+      "tts_text": "Second problem: storing a J-W-T in local storage lets any malicious JavaScript read and steal it.",
+      "caption_text": "Second problem: storing a JWT in localStorage lets any malicious JavaScript read and steal it.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "code_diff",
+      "visual_template": "code_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "JWT",
+        "JavaScript",
+        "problem",
+        "storing"
+      ],
+      "visual_data": {
+        "title": "STORING JWTS IN LOCALSTORAGE",
+        "badge": "MECHANISM DIFF",
+        "rows": [
+          {
+            "label": "JWT",
+            "before": "Naive assumption: heavy JWT overhead",
+            "after": "Actual: lightweight JWT primitive",
+            "tag": "VERIFIED"
+          },
+          {
+            "label": "JAVASCRIPT",
+            "before": "Unconstrained JavaScript access",
+            "after": "Scoped & enforced JavaScript boundary",
+            "tag": "ENFORCED"
+          },
+          {
+            "label": "PROBLEM",
+            "before": "Full duplication per instance",
+            "after": "Shared problem with zero-copy speed",
+            "tag": "OPTIMIZED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b06_stateless_jwts_can",
+      "arc": "mechanism",
+      "chapter": "Stateless JWTs cannot be",
+      "tts_text": "Third trap: because J-W-Ts are stateless,",
+      "caption_text": "Third trap: because JWTs are stateless,",
+      "pause_after_sec": 0.14,
+      "visual_scene": "split_contrast",
+      "visual_template": "split_contrast",
+      "sfx": "impact_hit",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "JWTs",
+        "stateless"
+      ],
+      "visual_data": {
+        "top_label": "WHAT IT LOOKS LIKE ON THE SURFACE",
+        "top_title": "JWT VS SESSION COOKIES",
+        "divider_text": "WHAT ACTUALLY HAPPENS",
+        "bottom_label": "STATELESS JWTS CANNOT BE",
+        "bottom_title": "JWTS + STATELESS",
+        "pills": [
+          "1. JWTs",
+          "2. stateless"
+        ]
+      }
+    },
+    {
+      "id": "b07_stateful_session_c",
+      "arc": "mechanism",
+      "chapter": "Stateful Session Cookies use",
+      "tts_text": "you cannot instantly log out a hacked user until the token expires\u2014unless you add a server blocklist, which defeats being stateless.",
+      "caption_text": "you cannot instantly log out a hacked user until the token expires\u2014unless you add a server blocklist, which defeats being stateless.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b07_manim_shield",
+      "visual_template": "manim_shield",
+      "sfx": "lock_click",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "cannot",
+        "hacked",
+        "unless",
+        "server"
+      ],
+      "visual_data": {
+        "header": "STATEFUL SESSION COOKIES USE \u00b7 ISOLATION BOUNDARY",
+        "accent": "emerald",
+        "top_node": {
+          "title": "CANNOT",
+          "sub": "Scoped Process",
+          "accent": "cyan"
+        },
+        "bottom_node": {
+          "title": "UNLESS",
+          "sub": "Shared Core",
+          "accent": "emerald"
+        },
+        "side_node": {
+          "title": "OUTSIDE HOP",
+          "sub": "Isolated View",
+          "accent": "crimson"
+        },
+        "blocked_label": "ISOLATED",
+        "info_title": "HACKED",
+        "info_line1": "scope: cannot",
+        "info_line2": "BOUNDARY ENFORCED",
+        "packets": [
+          "cannot#1",
+          "hacked#2",
+          "unless#3"
+        ]
+      }
+    },
+    {
+      "id": "b08_stateful_session_c",
+      "arc": "mechanism",
+      "chapter": "Stateful Session Cookies use",
+      "tts_text": "Compare that to classic Session Cookies:",
+      "caption_text": "Compare that to classic Session Cookies:",
+      "pause_after_sec": 0.14,
+      "visual_scene": "inspector",
+      "visual_template": "inspector",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "Compare",
+        "Session",
+        "Cookies",
+        "classic"
+      ],
+      "visual_data": {
+        "window_title": "Inspector \u00b7 jwt_vs_session_cookies_stop",
+        "spec_badge": "KERNEL / WIRE",
+        "tree": [
+          "\u25bc Root Context (JWT vs Session Cookies)",
+          "\u25bc Subsystem: Compare",
+          "\u25bc Active Primitive: Session"
+        ],
+        "highlight_label": "Compare: Session -> Cookies",
+        "highlight_tag": "ACTIVE",
+        "raw_title": "STRUCTURED STATE SNAPSHOT",
+        "raw_lines": [
+          {
+            "prefix": "0010  scope=",
+            "match": "Compare",
+            "suffix": "  mode=isolated"
+          },
+          {
+            "prefix": "0020  limit=",
+            "match": "Session",
+            "suffix": "  enforced=true"
+          },
+          {
+            "prefix": "0030  layer=",
+            "match": "Cookies",
+            "suffix": "  zero_copy=1"
+          }
+        ],
+        "footer": "COMPARE THAT TO CLASSIC SESSION"
+      }
+    },
+    {
+      "id": "b09_best_practice_http",
+      "arc": "payoff",
+      "chapter": "Best practice: HttpOnly cookies",
+      "tts_text": "the server stores user state in Redis and sends only a random opaque ID inside an H-T-T-P Only, Secure, Same Site cookie.",
+      "caption_text": "the server stores user state in Redis and sends only a random opaque ID inside an HttpOnly, Secure, SameSite cookie.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b09_manim_tree",
+      "visual_template": "manim_tree",
+      "sfx": "whoosh_soft",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "ID",
+        "Secure",
+        "HttpOnly",
+        "SameSite"
+      ],
+      "visual_data": {
+        "header": "BEST PRACTICE: HTTPONLY COOKIES \u00b7 TOPOLOGY",
+        "root_title": "ID",
+        "root_sub": "Shared Root / Dispatcher",
+        "connector_label": "ROUTES VIA SECURE",
+        "children": [
+          {
+            "title": "Secure",
+            "sub": "Node #1",
+            "active": false
+          },
+          {
+            "title": "HttpOnly",
+            "sub": "Node #2",
+            "active": true
+          },
+          {
+            "title": "SameSite",
+            "sub": "Node #3",
+            "active": false
+          },
+          {
+            "title": "Shared Core",
+            "sub": "Node #4",
+            "active": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b10_best_practice_http",
+      "arc": "payoff",
+      "chapter": "Best practice: HttpOnly cookies",
+      "tts_text": "JavaScript cannot touch it, and revoking a stolen session takes one millisecond.",
+      "caption_text": "JavaScript cannot touch it, and revoking a stolen session takes one millisecond.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "steps_roadmap",
+      "visual_template": "steps_roadmap",
+      "sfx": "success_chime",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "JavaScript",
+        "cannot",
+        "stolen",
+        "session"
+      ],
+      "visual_data": {
+        "eyebrow": "CORE ARCHITECTURE BREAKDOWN",
+        "title": "3 KEY PILLARS",
+        "steps": [
+          {
+            "num": "01",
+            "title": "JWT is Base64-encoded , only",
+            "sub": "JWT is Base64-encoded (anyone can decode payload), only...",
+            "accent": "emerald"
+          },
+          {
+            "num": "02",
+            "title": "Storing JWTs in localStorage",
+            "sub": "Storing JWTs in localStorage exposes every user to XSS ...",
+            "accent": "violet"
+          },
+          {
+            "num": "03",
+            "title": "Stateless JWTs cannot be instantly",
+            "sub": "Stateless JWTs cannot be instantly revoked before expir...",
+            "accent": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b11_inspect_secure_set",
+      "arc": "payoff",
+      "chapter": "Inspect secure Set-Cookie headers",
+      "tts_text": "Need J-W-Ts for microservices? Keep access tokens under fifteen minutes and store refresh tokens in H-T-T-P Only cookies.",
+      "caption_text": "Need JWTs for microservices? Keep access tokens under fifteen minutes and store refresh tokens in HttpOnly cookies.",
+      "pause_after_sec": 0.14,
+      "visual_scene": "b11_manim_transform",
+      "visual_template": "manim_transform",
+      "sfx": "success_chime",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "HttpOnly",
+        "JWTs",
+        "Keep",
+        "access"
+      ],
+      "visual_data": {
+        "header": "INSPECT SECURE SET-COOKIE HEADERS \u00b7 ARCHITECTURE UPGRADE",
+        "accent": "emerald",
+        "left_node": {
+          "title": "CLIENT / APP",
+          "sub": "HttpOnly",
+          "accent": "cyan"
+        },
+        "right_node": {
+          "title": "RUNTIME",
+          "sub": "JWTs",
+          "accent": "emerald"
+        },
+        "bottom_node": {
+          "title": "OVERHEAD",
+          "sub": "ELIMINATED",
+          "accent": "crimson"
+        },
+        "before_label": "LEGACY: Keep",
+        "after_label": "UPGRADED: JWTs",
+        "badge_text": "HTTPONLY -> OPTIMIZED"
+      }
+    },
+    {
+      "id": "b12_takeaway_next_step",
+      "arc": "cta_loop",
+      "chapter": "Takeaway & Next Step",
+      "tts_text": "Verify cookie security live with curl dash I. Next in our backend series: how microservices talk\u2014REST versus Graph Q-L versus G-R-P-C. Because even today...",
+      "caption_text": "Verify cookie security live with curl dash I. Next in our backend series: how microservices talk\u2014REST versus GraphQL versus gRPC. Because even today...",
+      "pause_after_sec": 0.14,
+      "visual_scene": "cta_card",
+      "visual_template": "cta_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "REST",
+        "Verify",
+        "GraphQL",
+        "Next"
+      ],
+      "visual_data": {
+        "eyebrow": "COMPANION DEVELOPER LAB",
+        "title": "JWT vs Session Cookies \u2014 Lab & Cheat Sheet",
+        "bullets": [
+          "Hands-on runnable repo & scripts for JWT vs Session",
+          "Annotated architecture diagrams & production checklist",
+          "Series Playlist: How The Modern Backend Actually Works"
+        ],
+        "playlist_label": "HOW THE MODERN BACKEND PLAYLIST",
+        "cta_tag": "FREE REPO ->",
+        "loop_text": "\u21bb KEEP BUILDING \u2014 NEXT EPISODE"
+      }
+    }
+  ]
+}

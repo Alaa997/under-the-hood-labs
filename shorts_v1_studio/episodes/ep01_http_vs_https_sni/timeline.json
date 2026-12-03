@@ -1,0 +1,7627 @@
+{
+  "episode_id": "ep01_http_vs_https_sni",
+  "title": "Why HTTPS Doesn't Hide the Websites You Visit (TLS 1.3, SNI & ECH Explained)",
+  "series": "Network Engineering & Security: Novice to Architect",
+  "playlist_level": "Novice -> Intermediate",
+  "format": "short_9x16",
+  "target_fps": 60,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "technical_citations": [
+    "RFC 8446 \u2014 The Transport Layer Security (TLS) Protocol Version 1.3",
+    "RFC 6066 \u2014 Transport Layer Security (TLS) Extensions: Server Name Indication (SNI)",
+    "RFC 8484 \u2014 DNS Queries over HTTPS (DoH)",
+    "RFC 9460 \u2014 Service Binding and Parameter Specification via the DNS (HTTPS RR)",
+    "draft-ietf-tls-esni \u2014 TLS Encrypted Client Hello (ECH)"
+  ],
+  "tts_provider": "kokoro",
+  "sample_rate": 48000,
+  "total_duration_sec": 87.6125,
+  "voiceover_raw_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\voiceover_raw.wav",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "arc": "hook",
+      "chapter": "The HTTPS Myth",
+      "tts_text": "Everyone thinks HTTPS hides the websites you visit. It doesn't.",
+      "caption_text": "Everyone thinks HTTPS hides the websites you visit. It doesn't.",
+      "pause_after_sec": 0.22,
+      "visual_scene": "hook_myth",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "HTTPS",
+        "doesn't"
+      ],
+      "index": 0,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b01_hook.wav",
+      "start_sec": 0.12,
+      "speech_end_sec": 4.1286,
+      "end_sec": 4.3486,
+      "speech_duration_sec": 4.0086,
+      "duration_sec": 4.2286,
+      "words": [
+        {
+          "word": "Everyone",
+          "start": 0.12,
+          "end": 0.48,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "thinks",
+          "start": 0.48,
+          "end": 0.8,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "HTTPS",
+          "start": 0.8,
+          "end": 1.46,
+          "highlight": true,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "hides",
+          "start": 1.46,
+          "end": 2.12,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "the",
+          "start": 2.12,
+          "end": 2.34,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "websites",
+          "start": 2.34,
+          "end": 2.66,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "you",
+          "start": 2.66,
+          "end": 2.94,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "visit.",
+          "start": 2.94,
+          "end": 3.22,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "It",
+          "start": 3.62,
+          "end": 3.76,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "doesn't.",
+          "start": 3.76,
+          "end": 4.1,
+          "highlight": true,
+          "beat_id": "b01_hook"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Everyone thinks HTTPS",
+          "start": 0.12,
+          "end": 1.46,
+          "words": [
+            {
+              "word": "Everyone",
+              "start": 0.12,
+              "end": 0.48,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            },
+            {
+              "word": "thinks",
+              "start": 0.48,
+              "end": 0.8,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            },
+            {
+              "word": "HTTPS",
+              "start": 0.8,
+              "end": 1.46,
+              "highlight": true,
+              "beat_id": "b01_hook"
+            }
+          ]
+        },
+        {
+          "text": "hides the websites you",
+          "start": 1.46,
+          "end": 2.94,
+          "words": [
+            {
+              "word": "hides",
+              "start": 1.46,
+              "end": 2.12,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            },
+            {
+              "word": "the",
+              "start": 2.12,
+              "end": 2.34,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            },
+            {
+              "word": "websites",
+              "start": 2.34,
+              "end": 2.66,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            },
+            {
+              "word": "you",
+              "start": 2.66,
+              "end": 2.94,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            }
+          ]
+        },
+        {
+          "text": "visit. It doesn't.",
+          "start": 2.94,
+          "end": 4.1,
+          "words": [
+            {
+              "word": "visit.",
+              "start": 2.94,
+              "end": 3.22,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            },
+            {
+              "word": "It",
+              "start": 3.62,
+              "end": 3.76,
+              "highlight": false,
+              "beat_id": "b01_hook"
+            },
+            {
+              "word": "doesn't.",
+              "start": 3.76,
+              "end": 4.1,
+              "highlight": true,
+              "beat_id": "b01_hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b02_hook_isp",
+      "arc": "hook",
+      "chapter": "The HTTPS Myth",
+      "tts_text": "Here is what your ISP actually sees on the wire.",
+      "caption_text": "Here is what your ISP actually sees on the wire.",
+      "pause_after_sec": 0.18,
+      "visual_scene": "hook_isp_eye",
+      "sfx": "whoosh_fast",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "ISP",
+        "wire"
+      ],
+      "index": 1,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b02_hook_isp.wav",
+      "start_sec": 4.3486,
+      "speech_end_sec": 6.9747,
+      "end_sec": 7.1547,
+      "speech_duration_sec": 2.6261,
+      "duration_sec": 2.8061,
+      "words": [
+        {
+          "word": "Here",
+          "start": 4.349,
+          "end": 4.509,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "is",
+          "start": 4.509,
+          "end": 4.649,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "what",
+          "start": 4.649,
+          "end": 4.829,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "your",
+          "start": 4.829,
+          "end": 4.989,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "ISP",
+          "start": 4.989,
+          "end": 5.489,
+          "highlight": true,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "actually",
+          "start": 5.489,
+          "end": 6.009,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "sees",
+          "start": 6.009,
+          "end": 6.289,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "on",
+          "start": 6.289,
+          "end": 6.509,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "the",
+          "start": 6.509,
+          "end": 6.609,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "wire.",
+          "start": 6.609,
+          "end": 6.789,
+          "highlight": true,
+          "beat_id": "b02_hook_isp"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Here is what your",
+          "start": 4.349,
+          "end": 4.989,
+          "words": [
+            {
+              "word": "Here",
+              "start": 4.349,
+              "end": 4.509,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            },
+            {
+              "word": "is",
+              "start": 4.509,
+              "end": 4.649,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            },
+            {
+              "word": "what",
+              "start": 4.649,
+              "end": 4.829,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            },
+            {
+              "word": "your",
+              "start": 4.829,
+              "end": 4.989,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            }
+          ]
+        },
+        {
+          "text": "ISP actually sees on",
+          "start": 4.989,
+          "end": 6.509,
+          "words": [
+            {
+              "word": "ISP",
+              "start": 4.989,
+              "end": 5.489,
+              "highlight": true,
+              "beat_id": "b02_hook_isp"
+            },
+            {
+              "word": "actually",
+              "start": 5.489,
+              "end": 6.009,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            },
+            {
+              "word": "sees",
+              "start": 6.009,
+              "end": 6.289,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            },
+            {
+              "word": "on",
+              "start": 6.289,
+              "end": 6.509,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            }
+          ]
+        },
+        {
+          "text": "the wire.",
+          "start": 6.509,
+          "end": 6.789,
+          "words": [
+            {
+              "word": "the",
+              "start": 6.509,
+              "end": 6.609,
+              "highlight": false,
+              "beat_id": "b02_hook_isp"
+            },
+            {
+              "word": "wire.",
+              "start": 6.609,
+              "end": 6.789,
+              "highlight": true,
+              "beat_id": "b02_hook_isp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_http_plaintext",
+      "arc": "agitation",
+      "chapter": "Plain HTTP Exposure",
+      "tts_text": "With plain HTTP on port eighty, every byte travels naked \u2014 your URL path, cookies, and passwords.",
+      "caption_text": "With plain HTTP on port 80, every byte travels naked \u2014 your URL path, cookies, and passwords.",
+      "pause_after_sec": 0.18,
+      "visual_scene": "manim_http_plaintext",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "HTTP",
+        "port 80",
+        "naked",
+        "cookies",
+        "passwords"
+      ],
+      "index": 2,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b03_http_plaintext.wav",
+      "start_sec": 7.1547,
+      "speech_end_sec": 13.8209,
+      "end_sec": 14.0009,
+      "speech_duration_sec": 6.6662,
+      "duration_sec": 6.8462,
+      "words": [
+        {
+          "word": "With",
+          "start": 7.155,
+          "end": 7.295,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "plain",
+          "start": 7.295,
+          "end": 7.595,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "HTTP",
+          "start": 7.595,
+          "end": 8.335,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "on",
+          "start": 8.335,
+          "end": 8.735,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "port",
+          "start": 8.735,
+          "end": 8.935,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "80,",
+          "start": 8.935,
+          "end": 9.255,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "every",
+          "start": 9.655,
+          "end": 9.915,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "byte",
+          "start": 9.915,
+          "end": 10.135,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "travels",
+          "start": 10.135,
+          "end": 10.555,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "naked",
+          "start": 10.555,
+          "end": 10.975,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "\u2014",
+          "start": 10.975,
+          "end": 11.415,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "your",
+          "start": 11.415,
+          "end": 11.535,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "URL",
+          "start": 11.535,
+          "end": 11.895,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "path,",
+          "start": 11.895,
+          "end": 12.355,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "cookies,",
+          "start": 12.595,
+          "end": 12.855,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "and",
+          "start": 13.115,
+          "end": 13.155,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "passwords.",
+          "start": 13.115,
+          "end": 13.535,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "With plain HTTP on",
+          "start": 7.155,
+          "end": 8.735,
+          "words": [
+            {
+              "word": "With",
+              "start": 7.155,
+              "end": 7.295,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "plain",
+              "start": 7.295,
+              "end": 7.595,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "HTTP",
+              "start": 7.595,
+              "end": 8.335,
+              "highlight": true,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "on",
+              "start": 8.335,
+              "end": 8.735,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            }
+          ]
+        },
+        {
+          "text": "port 80,",
+          "start": 8.735,
+          "end": 9.255,
+          "words": [
+            {
+              "word": "port",
+              "start": 8.735,
+              "end": 8.935,
+              "highlight": true,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "80,",
+              "start": 8.935,
+              "end": 9.255,
+              "highlight": true,
+              "beat_id": "b03_http_plaintext"
+            }
+          ]
+        },
+        {
+          "text": "every byte travels naked",
+          "start": 9.655,
+          "end": 10.975,
+          "words": [
+            {
+              "word": "every",
+              "start": 9.655,
+              "end": 9.915,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "byte",
+              "start": 9.915,
+              "end": 10.135,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "travels",
+              "start": 10.135,
+              "end": 10.555,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "naked",
+              "start": 10.555,
+              "end": 10.975,
+              "highlight": true,
+              "beat_id": "b03_http_plaintext"
+            }
+          ]
+        },
+        {
+          "text": "your URL path,",
+          "start": 11.415,
+          "end": 12.355,
+          "words": [
+            {
+              "word": "your",
+              "start": 11.415,
+              "end": 11.535,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "URL",
+              "start": 11.535,
+              "end": 11.895,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "path,",
+              "start": 11.895,
+              "end": 12.355,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            }
+          ]
+        },
+        {
+          "text": "cookies, and passwords.",
+          "start": 12.595,
+          "end": 13.535,
+          "words": [
+            {
+              "word": "cookies,",
+              "start": 12.595,
+              "end": 12.855,
+              "highlight": true,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "and",
+              "start": 13.115,
+              "end": 13.155,
+              "highlight": false,
+              "beat_id": "b03_http_plaintext"
+            },
+            {
+              "word": "passwords.",
+              "start": 13.115,
+              "end": 13.535,
+              "highlight": true,
+              "beat_id": "b03_http_plaintext"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04_https_tls",
+      "arc": "agitation",
+      "chapter": "What TLS 1.3 Protects",
+      "tts_text": "Switch to HTTPS, and TLS one point three locks that payload inside authenticated encryption.",
+      "caption_text": "Switch to HTTPS, and TLS 1.3 locks that payload inside authenticated encryption.",
+      "pause_after_sec": 0.16,
+      "visual_scene": "manim_tls_tunnel",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "HTTPS",
+        "TLS 1.3",
+        "authenticated encryption"
+      ],
+      "index": 3,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b04_https_tls.wav",
+      "start_sec": 14.0009,
+      "speech_end_sec": 20.4324,
+      "end_sec": 20.5924,
+      "speech_duration_sec": 6.4315,
+      "duration_sec": 6.5915,
+      "words": [
+        {
+          "word": "Switch",
+          "start": 14.001,
+          "end": 14.201,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "to",
+          "start": 14.201,
+          "end": 14.421,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "HTTPS,",
+          "start": 14.421,
+          "end": 15.121,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "and",
+          "start": 15.881,
+          "end": 16.021,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "TLS",
+          "start": 16.021,
+          "end": 16.401,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "1.3",
+          "start": 16.401,
+          "end": 17.401,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "locks",
+          "start": 17.401,
+          "end": 17.701,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "that",
+          "start": 17.701,
+          "end": 17.981,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "payload",
+          "start": 17.981,
+          "end": 18.301,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "inside",
+          "start": 18.301,
+          "end": 18.921,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "authenticated",
+          "start": 18.921,
+          "end": 19.621,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "encryption.",
+          "start": 19.621,
+          "end": 20.141,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Switch to HTTPS,",
+          "start": 14.001,
+          "end": 15.121,
+          "words": [
+            {
+              "word": "Switch",
+              "start": 14.001,
+              "end": 14.201,
+              "highlight": false,
+              "beat_id": "b04_https_tls"
+            },
+            {
+              "word": "to",
+              "start": 14.201,
+              "end": 14.421,
+              "highlight": false,
+              "beat_id": "b04_https_tls"
+            },
+            {
+              "word": "HTTPS,",
+              "start": 14.421,
+              "end": 15.121,
+              "highlight": true,
+              "beat_id": "b04_https_tls"
+            }
+          ]
+        },
+        {
+          "text": "and TLS 1.3 locks",
+          "start": 15.881,
+          "end": 17.701,
+          "words": [
+            {
+              "word": "and",
+              "start": 15.881,
+              "end": 16.021,
+              "highlight": false,
+              "beat_id": "b04_https_tls"
+            },
+            {
+              "word": "TLS",
+              "start": 16.021,
+              "end": 16.401,
+              "highlight": true,
+              "beat_id": "b04_https_tls"
+            },
+            {
+              "word": "1.3",
+              "start": 16.401,
+              "end": 17.401,
+              "highlight": true,
+              "beat_id": "b04_https_tls"
+            },
+            {
+              "word": "locks",
+              "start": 17.401,
+              "end": 17.701,
+              "highlight": false,
+              "beat_id": "b04_https_tls"
+            }
+          ]
+        },
+        {
+          "text": "that payload inside",
+          "start": 17.701,
+          "end": 18.921,
+          "words": [
+            {
+              "word": "that",
+              "start": 17.701,
+              "end": 17.981,
+              "highlight": false,
+              "beat_id": "b04_https_tls"
+            },
+            {
+              "word": "payload",
+              "start": 17.981,
+              "end": 18.301,
+              "highlight": false,
+              "beat_id": "b04_https_tls"
+            },
+            {
+              "word": "inside",
+              "start": 18.301,
+              "end": 18.921,
+              "highlight": false,
+              "beat_id": "b04_https_tls"
+            }
+          ]
+        },
+        {
+          "text": "authenticated",
+          "start": 18.921,
+          "end": 19.621,
+          "words": [
+            {
+              "word": "authenticated",
+              "start": 18.921,
+              "end": 19.621,
+              "highlight": true,
+              "beat_id": "b04_https_tls"
+            }
+          ]
+        },
+        {
+          "text": "encryption.",
+          "start": 19.621,
+          "end": 20.141,
+          "words": [
+            {
+              "word": "encryption.",
+              "start": 19.621,
+              "end": 20.141,
+              "highlight": true,
+              "beat_id": "b04_https_tls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05_https_hidden",
+      "arc": "agitation",
+      "chapter": "What TLS 1.3 Protects",
+      "tts_text": "Your ISP can no longer read your messages, auth tokens, or the exact page.",
+      "caption_text": "Your ISP can no longer read your messages, auth tokens, or the exact page.",
+      "pause_after_sec": 0.22,
+      "visual_scene": "packet_diff_encrypted",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "ISP",
+        "auth tokens",
+        "exact page"
+      ],
+      "index": 4,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b05_https_hidden.wav",
+      "start_sec": 20.5924,
+      "speech_end_sec": 25.4594,
+      "end_sec": 25.6794,
+      "speech_duration_sec": 4.867,
+      "duration_sec": 5.087,
+      "words": [
+        {
+          "word": "Your",
+          "start": 20.592,
+          "end": 20.732,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "ISP",
+          "start": 20.732,
+          "end": 21.192,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "can",
+          "start": 21.192,
+          "end": 21.492,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "no",
+          "start": 21.492,
+          "end": 21.652,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "longer",
+          "start": 21.652,
+          "end": 21.912,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "read",
+          "start": 21.912,
+          "end": 22.172,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "your",
+          "start": 22.172,
+          "end": 22.312,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "messages,",
+          "start": 22.312,
+          "end": 22.792,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "auth",
+          "start": 23.352,
+          "end": 23.392,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "tokens,",
+          "start": 23.372,
+          "end": 23.872,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "or",
+          "start": 24.292,
+          "end": 24.332,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "the",
+          "start": 24.332,
+          "end": 24.472,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "exact",
+          "start": 24.472,
+          "end": 24.792,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "page.",
+          "start": 24.792,
+          "end": 25.132,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Your ISP can no",
+          "start": 20.592,
+          "end": 21.652,
+          "words": [
+            {
+              "word": "Your",
+              "start": 20.592,
+              "end": 20.732,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "ISP",
+              "start": 20.732,
+              "end": 21.192,
+              "highlight": true,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "can",
+              "start": 21.192,
+              "end": 21.492,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "no",
+              "start": 21.492,
+              "end": 21.652,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            }
+          ]
+        },
+        {
+          "text": "longer read your",
+          "start": 21.652,
+          "end": 22.312,
+          "words": [
+            {
+              "word": "longer",
+              "start": 21.652,
+              "end": 21.912,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "read",
+              "start": 21.912,
+              "end": 22.172,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "your",
+              "start": 22.172,
+              "end": 22.312,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            }
+          ]
+        },
+        {
+          "text": "messages, auth tokens,",
+          "start": 22.312,
+          "end": 23.872,
+          "words": [
+            {
+              "word": "messages,",
+              "start": 22.312,
+              "end": 22.792,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "auth",
+              "start": 23.352,
+              "end": 23.392,
+              "highlight": true,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "tokens,",
+              "start": 23.372,
+              "end": 23.872,
+              "highlight": true,
+              "beat_id": "b05_https_hidden"
+            }
+          ]
+        },
+        {
+          "text": "or the exact page.",
+          "start": 24.292,
+          "end": 25.132,
+          "words": [
+            {
+              "word": "or",
+              "start": 24.292,
+              "end": 24.332,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "the",
+              "start": 24.332,
+              "end": 24.472,
+              "highlight": false,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "exact",
+              "start": 24.472,
+              "end": 24.792,
+              "highlight": true,
+              "beat_id": "b05_https_hidden"
+            },
+            {
+              "word": "page.",
+              "start": 24.792,
+              "end": 25.132,
+              "highlight": true,
+              "beat_id": "b05_https_hidden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06_the_twist",
+      "arc": "mechanism",
+      "chapter": "The Two Cleartext Leaks",
+      "tts_text": "So how do they still log every domain you open?",
+      "caption_text": "So how do they still log every domain you open?",
+      "pause_after_sec": 0.2,
+      "visual_scene": "twist_split",
+      "sfx": "impact_hit",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "log",
+        "every domain"
+      ],
+      "index": 5,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b06_the_twist.wav",
+      "start_sec": 25.6794,
+      "speech_end_sec": 28.3903,
+      "end_sec": 28.5903,
+      "speech_duration_sec": 2.7109,
+      "duration_sec": 2.9109,
+      "words": [
+        {
+          "word": "So",
+          "start": 25.679,
+          "end": 25.819,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "how",
+          "start": 25.819,
+          "end": 25.999,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "do",
+          "start": 25.999,
+          "end": 26.179,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "they",
+          "start": 26.179,
+          "end": 26.319,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "still",
+          "start": 26.319,
+          "end": 26.539,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "log",
+          "start": 26.539,
+          "end": 26.899,
+          "highlight": true,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "every",
+          "start": 26.899,
+          "end": 27.379,
+          "highlight": true,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "domain",
+          "start": 27.379,
+          "end": 27.719,
+          "highlight": true,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "you",
+          "start": 27.719,
+          "end": 27.979,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "open?",
+          "start": 27.979,
+          "end": 28.179,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "So how do they",
+          "start": 25.679,
+          "end": 26.319,
+          "words": [
+            {
+              "word": "So",
+              "start": 25.679,
+              "end": 25.819,
+              "highlight": false,
+              "beat_id": "b06_the_twist"
+            },
+            {
+              "word": "how",
+              "start": 25.819,
+              "end": 25.999,
+              "highlight": false,
+              "beat_id": "b06_the_twist"
+            },
+            {
+              "word": "do",
+              "start": 25.999,
+              "end": 26.179,
+              "highlight": false,
+              "beat_id": "b06_the_twist"
+            },
+            {
+              "word": "they",
+              "start": 26.179,
+              "end": 26.319,
+              "highlight": false,
+              "beat_id": "b06_the_twist"
+            }
+          ]
+        },
+        {
+          "text": "still log every domain",
+          "start": 26.319,
+          "end": 27.719,
+          "words": [
+            {
+              "word": "still",
+              "start": 26.319,
+              "end": 26.539,
+              "highlight": false,
+              "beat_id": "b06_the_twist"
+            },
+            {
+              "word": "log",
+              "start": 26.539,
+              "end": 26.899,
+              "highlight": true,
+              "beat_id": "b06_the_twist"
+            },
+            {
+              "word": "every",
+              "start": 26.899,
+              "end": 27.379,
+              "highlight": true,
+              "beat_id": "b06_the_twist"
+            },
+            {
+              "word": "domain",
+              "start": 27.379,
+              "end": 27.719,
+              "highlight": true,
+              "beat_id": "b06_the_twist"
+            }
+          ]
+        },
+        {
+          "text": "you open?",
+          "start": 27.719,
+          "end": 28.179,
+          "words": [
+            {
+              "word": "you",
+              "start": 27.719,
+              "end": 27.979,
+              "highlight": false,
+              "beat_id": "b06_the_twist"
+            },
+            {
+              "word": "open?",
+              "start": 27.979,
+              "end": 28.179,
+              "highlight": false,
+              "beat_id": "b06_the_twist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_leak1_dns",
+      "arc": "mechanism",
+      "chapter": "Leak 1: Plaintext DNS",
+      "tts_text": "Leak one: before TLS even starts, classic DNS on port fifty-three broadcasts your domain lookup in plain text.",
+      "caption_text": "Leak 1: before TLS even starts, classic DNS on port 53 broadcasts your domain lookup in plain text.",
+      "pause_after_sec": 0.18,
+      "visual_scene": "manim_dns_leak",
+      "sfx": "whoosh_fast",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Leak 1",
+        "DNS",
+        "port 53",
+        "plain text"
+      ],
+      "index": 6,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b07_leak1_dns.wav",
+      "start_sec": 28.5903,
+      "speech_end_sec": 35.5159,
+      "end_sec": 35.6959,
+      "speech_duration_sec": 6.9256,
+      "duration_sec": 7.1056,
+      "words": [
+        {
+          "word": "Leak",
+          "start": 28.59,
+          "end": 28.83,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "1:",
+          "start": 28.83,
+          "end": 29.01,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "before",
+          "start": 29.01,
+          "end": 29.35,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "TLS",
+          "start": 29.35,
+          "end": 29.81,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "even",
+          "start": 29.81,
+          "end": 30.23,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "starts,",
+          "start": 30.23,
+          "end": 30.73,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "classic",
+          "start": 31.47,
+          "end": 31.51,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "DNS",
+          "start": 31.47,
+          "end": 31.91,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "on",
+          "start": 31.91,
+          "end": 32.25,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "port",
+          "start": 32.25,
+          "end": 32.43,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "53",
+          "start": 32.43,
+          "end": 32.97,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "broadcasts",
+          "start": 32.97,
+          "end": 33.53,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "your",
+          "start": 33.53,
+          "end": 33.81,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "domain",
+          "start": 33.81,
+          "end": 34.11,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "lookup",
+          "start": 34.11,
+          "end": 34.49,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "in",
+          "start": 34.49,
+          "end": 34.75,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "plain",
+          "start": 34.75,
+          "end": 34.99,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "text.",
+          "start": 34.99,
+          "end": 35.31,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Leak 1:",
+          "start": 28.59,
+          "end": 29.01,
+          "words": [
+            {
+              "word": "Leak",
+              "start": 28.59,
+              "end": 28.83,
+              "highlight": true,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "1:",
+              "start": 28.83,
+              "end": 29.01,
+              "highlight": true,
+              "beat_id": "b07_leak1_dns"
+            }
+          ]
+        },
+        {
+          "text": "before TLS even starts,",
+          "start": 29.01,
+          "end": 30.73,
+          "words": [
+            {
+              "word": "before",
+              "start": 29.01,
+              "end": 29.35,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "TLS",
+              "start": 29.35,
+              "end": 29.81,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "even",
+              "start": 29.81,
+              "end": 30.23,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "starts,",
+              "start": 30.23,
+              "end": 30.73,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            }
+          ]
+        },
+        {
+          "text": "classic DNS on port",
+          "start": 31.47,
+          "end": 32.43,
+          "words": [
+            {
+              "word": "classic",
+              "start": 31.47,
+              "end": 31.51,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "DNS",
+              "start": 31.47,
+              "end": 31.91,
+              "highlight": true,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "on",
+              "start": 31.91,
+              "end": 32.25,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "port",
+              "start": 32.25,
+              "end": 32.43,
+              "highlight": true,
+              "beat_id": "b07_leak1_dns"
+            }
+          ]
+        },
+        {
+          "text": "53 broadcasts your",
+          "start": 32.43,
+          "end": 33.81,
+          "words": [
+            {
+              "word": "53",
+              "start": 32.43,
+              "end": 32.97,
+              "highlight": true,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "broadcasts",
+              "start": 32.97,
+              "end": 33.53,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "your",
+              "start": 33.53,
+              "end": 33.81,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            }
+          ]
+        },
+        {
+          "text": "domain lookup in plain",
+          "start": 33.81,
+          "end": 34.99,
+          "words": [
+            {
+              "word": "domain",
+              "start": 33.81,
+              "end": 34.11,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "lookup",
+              "start": 34.11,
+              "end": 34.49,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "in",
+              "start": 34.49,
+              "end": 34.75,
+              "highlight": false,
+              "beat_id": "b07_leak1_dns"
+            },
+            {
+              "word": "plain",
+              "start": 34.75,
+              "end": 34.99,
+              "highlight": true,
+              "beat_id": "b07_leak1_dns"
+            }
+          ]
+        },
+        {
+          "text": "text.",
+          "start": 34.99,
+          "end": 35.31,
+          "words": [
+            {
+              "word": "text.",
+              "start": 34.99,
+              "end": 35.31,
+              "highlight": true,
+              "beat_id": "b07_leak1_dns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08_leak2_clienthello",
+      "arc": "mechanism",
+      "chapter": "Leak 2: TLS SNI",
+      "tts_text": "Leak two is sneakier. The very first TLS packet, ClientHello, leaves your browser unencrypted.",
+      "caption_text": "Leak 2 is sneakier. The very first TLS packet, ClientHello, leaves your browser unencrypted.",
+      "pause_after_sec": 0.18,
+      "visual_scene": "manim_sni_leak",
+      "sfx": "alert_glitch",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Leak 2",
+        "ClientHello",
+        "unencrypted"
+      ],
+      "index": 7,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b08_leak2_clienthello.wav",
+      "start_sec": 35.6959,
+      "speech_end_sec": 41.6783,
+      "end_sec": 41.8583,
+      "speech_duration_sec": 5.9824,
+      "duration_sec": 6.1624,
+      "words": [
+        {
+          "word": "Leak",
+          "start": 35.696,
+          "end": 35.936,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "2",
+          "start": 35.936,
+          "end": 36.136,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "is",
+          "start": 36.136,
+          "end": 36.336,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "sneakier.",
+          "start": 36.336,
+          "end": 36.856,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "The",
+          "start": 37.296,
+          "end": 37.336,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "very",
+          "start": 37.316,
+          "end": 37.516,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "first",
+          "start": 37.516,
+          "end": 37.856,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "TLS",
+          "start": 37.856,
+          "end": 38.316,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "packet,",
+          "start": 38.316,
+          "end": 38.796,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "ClientHello,",
+          "start": 38.916,
+          "end": 39.576,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "leaves",
+          "start": 39.876,
+          "end": 40.196,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "your",
+          "start": 40.196,
+          "end": 40.416,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "browser",
+          "start": 40.416,
+          "end": 40.816,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "unencrypted.",
+          "start": 40.816,
+          "end": 41.416,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Leak 2 is sneakier.",
+          "start": 35.696,
+          "end": 36.856,
+          "words": [
+            {
+              "word": "Leak",
+              "start": 35.696,
+              "end": 35.936,
+              "highlight": true,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "2",
+              "start": 35.936,
+              "end": 36.136,
+              "highlight": true,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "is",
+              "start": 36.136,
+              "end": 36.336,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "sneakier.",
+              "start": 36.336,
+              "end": 36.856,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            }
+          ]
+        },
+        {
+          "text": "The very first TLS",
+          "start": 37.296,
+          "end": 38.316,
+          "words": [
+            {
+              "word": "The",
+              "start": 37.296,
+              "end": 37.336,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "very",
+              "start": 37.316,
+              "end": 37.516,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "first",
+              "start": 37.516,
+              "end": 37.856,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "TLS",
+              "start": 37.856,
+              "end": 38.316,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            }
+          ]
+        },
+        {
+          "text": "packet, ClientHello,",
+          "start": 38.316,
+          "end": 39.576,
+          "words": [
+            {
+              "word": "packet,",
+              "start": 38.316,
+              "end": 38.796,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "ClientHello,",
+              "start": 38.916,
+              "end": 39.576,
+              "highlight": true,
+              "beat_id": "b08_leak2_clienthello"
+            }
+          ]
+        },
+        {
+          "text": "leaves your browser",
+          "start": 39.876,
+          "end": 40.816,
+          "words": [
+            {
+              "word": "leaves",
+              "start": 39.876,
+              "end": 40.196,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "your",
+              "start": 40.196,
+              "end": 40.416,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            },
+            {
+              "word": "browser",
+              "start": 40.416,
+              "end": 40.816,
+              "highlight": false,
+              "beat_id": "b08_leak2_clienthello"
+            }
+          ]
+        },
+        {
+          "text": "unencrypted.",
+          "start": 40.816,
+          "end": 41.416,
+          "words": [
+            {
+              "word": "unencrypted.",
+              "start": 40.816,
+              "end": 41.416,
+              "highlight": true,
+              "beat_id": "b08_leak2_clienthello"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_sni_ascii",
+      "arc": "mechanism",
+      "chapter": "Leak 2: TLS SNI",
+      "tts_text": "Inside sits S-N-I, Server Name Indication, stamping your exact hostname in readable ASCII.",
+      "caption_text": "Inside sits SNI, Server Name Indication, stamping your exact hostname in readable ASCII.",
+      "pause_after_sec": 0.16,
+      "visual_scene": "wireshark_sni_inspect",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "SNI",
+        "Server Name Indication",
+        "ASCII"
+      ],
+      "index": 8,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b09_sni_ascii.wav",
+      "start_sec": 41.8583,
+      "speech_end_sec": 47.8955,
+      "end_sec": 48.0555,
+      "speech_duration_sec": 6.0372,
+      "duration_sec": 6.1972,
+      "words": [
+        {
+          "word": "Inside",
+          "start": 41.858,
+          "end": 42.218,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "sits",
+          "start": 42.218,
+          "end": 42.558,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "SNI,",
+          "start": 42.558,
+          "end": 43.318,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "Server",
+          "start": 43.818,
+          "end": 43.918,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "Name",
+          "start": 43.918,
+          "end": 44.218,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "Indication,",
+          "start": 44.218,
+          "end": 44.818,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "stamping",
+          "start": 45.378,
+          "end": 45.698,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "your",
+          "start": 45.698,
+          "end": 45.798,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "exact",
+          "start": 45.798,
+          "end": 46.178,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "hostname",
+          "start": 46.178,
+          "end": 46.758,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "in",
+          "start": 46.758,
+          "end": 46.938,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "readable",
+          "start": 46.938,
+          "end": 47.258,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "ASCII.",
+          "start": 47.258,
+          "end": 47.638,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Inside sits SNI,",
+          "start": 41.858,
+          "end": 43.318,
+          "words": [
+            {
+              "word": "Inside",
+              "start": 41.858,
+              "end": 42.218,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "sits",
+              "start": 42.218,
+              "end": 42.558,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "SNI,",
+              "start": 42.558,
+              "end": 43.318,
+              "highlight": true,
+              "beat_id": "b09_sni_ascii"
+            }
+          ]
+        },
+        {
+          "text": "Server Name Indication,",
+          "start": 43.818,
+          "end": 44.818,
+          "words": [
+            {
+              "word": "Server",
+              "start": 43.818,
+              "end": 43.918,
+              "highlight": true,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "Name",
+              "start": 43.918,
+              "end": 44.218,
+              "highlight": true,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "Indication,",
+              "start": 44.218,
+              "end": 44.818,
+              "highlight": true,
+              "beat_id": "b09_sni_ascii"
+            }
+          ]
+        },
+        {
+          "text": "stamping your exact",
+          "start": 45.378,
+          "end": 46.178,
+          "words": [
+            {
+              "word": "stamping",
+              "start": 45.378,
+              "end": 45.698,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "your",
+              "start": 45.698,
+              "end": 45.798,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "exact",
+              "start": 45.798,
+              "end": 46.178,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            }
+          ]
+        },
+        {
+          "text": "hostname in readable",
+          "start": 46.178,
+          "end": 47.258,
+          "words": [
+            {
+              "word": "hostname",
+              "start": 46.178,
+              "end": 46.758,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "in",
+              "start": 46.758,
+              "end": 46.938,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            },
+            {
+              "word": "readable",
+              "start": 46.938,
+              "end": 47.258,
+              "highlight": false,
+              "beat_id": "b09_sni_ascii"
+            }
+          ]
+        },
+        {
+          "text": "ASCII.",
+          "start": 47.258,
+          "end": 47.638,
+          "words": [
+            {
+              "word": "ASCII.",
+              "start": 47.258,
+              "end": 47.638,
+              "highlight": true,
+              "beat_id": "b09_sni_ascii"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10_why_sni",
+      "arc": "mechanism",
+      "chapter": "Why SNI Exists",
+      "tts_text": "Shared cloud servers need it because thousands of sites live behind one IP address with different certificates.",
+      "caption_text": "Shared cloud servers need it because thousands of sites live behind one IP address with different certificates.",
+      "pause_after_sec": 0.22,
+      "visual_scene": "cdn_multitenant",
+      "sfx": "whoosh_soft",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "one IP address",
+        "certificates"
+      ],
+      "index": 9,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b10_why_sni.wav",
+      "start_sec": 48.0555,
+      "speech_end_sec": 54.5195,
+      "end_sec": 54.7395,
+      "speech_duration_sec": 6.464,
+      "duration_sec": 6.684,
+      "words": [
+        {
+          "word": "Shared",
+          "start": 48.056,
+          "end": 48.336,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "cloud",
+          "start": 48.336,
+          "end": 48.636,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "servers",
+          "start": 48.636,
+          "end": 49.116,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "need",
+          "start": 49.116,
+          "end": 49.355,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "it",
+          "start": 49.355,
+          "end": 49.535,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "because",
+          "start": 49.535,
+          "end": 49.796,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "thousands",
+          "start": 49.796,
+          "end": 50.516,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "of",
+          "start": 50.516,
+          "end": 50.736,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "sites",
+          "start": 50.736,
+          "end": 51.056,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "live",
+          "start": 51.056,
+          "end": 51.476,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "behind",
+          "start": 51.476,
+          "end": 51.836,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "one",
+          "start": 51.836,
+          "end": 52.175,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "IP",
+          "start": 52.175,
+          "end": 52.675,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "address",
+          "start": 52.675,
+          "end": 53.056,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "with",
+          "start": 53.056,
+          "end": 53.436,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "different",
+          "start": 53.436,
+          "end": 53.736,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "certificates.",
+          "start": 53.736,
+          "end": 54.216,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Shared cloud servers",
+          "start": 48.056,
+          "end": 49.116,
+          "words": [
+            {
+              "word": "Shared",
+              "start": 48.056,
+              "end": 48.336,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "cloud",
+              "start": 48.336,
+              "end": 48.636,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "servers",
+              "start": 48.636,
+              "end": 49.116,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            }
+          ]
+        },
+        {
+          "text": "need it because",
+          "start": 49.116,
+          "end": 49.796,
+          "words": [
+            {
+              "word": "need",
+              "start": 49.116,
+              "end": 49.355,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "it",
+              "start": 49.355,
+              "end": 49.535,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "because",
+              "start": 49.535,
+              "end": 49.796,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            }
+          ]
+        },
+        {
+          "text": "thousands of sites live",
+          "start": 49.796,
+          "end": 51.476,
+          "words": [
+            {
+              "word": "thousands",
+              "start": 49.796,
+              "end": 50.516,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "of",
+              "start": 50.516,
+              "end": 50.736,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "sites",
+              "start": 50.736,
+              "end": 51.056,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "live",
+              "start": 51.056,
+              "end": 51.476,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            }
+          ]
+        },
+        {
+          "text": "behind one IP address",
+          "start": 51.476,
+          "end": 53.056,
+          "words": [
+            {
+              "word": "behind",
+              "start": 51.476,
+              "end": 51.836,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "one",
+              "start": 51.836,
+              "end": 52.175,
+              "highlight": true,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "IP",
+              "start": 52.175,
+              "end": 52.675,
+              "highlight": true,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "address",
+              "start": 52.675,
+              "end": 53.056,
+              "highlight": true,
+              "beat_id": "b10_why_sni"
+            }
+          ]
+        },
+        {
+          "text": "with different",
+          "start": 53.056,
+          "end": 53.736,
+          "words": [
+            {
+              "word": "with",
+              "start": 53.056,
+              "end": 53.436,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            },
+            {
+              "word": "different",
+              "start": 53.436,
+              "end": 53.736,
+              "highlight": false,
+              "beat_id": "b10_why_sni"
+            }
+          ]
+        },
+        {
+          "text": "certificates.",
+          "start": 53.736,
+          "end": 54.216,
+          "words": [
+            {
+              "word": "certificates.",
+              "start": 53.736,
+              "end": 54.216,
+              "highlight": true,
+              "beat_id": "b10_why_sni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11_payoff_bridge",
+      "arc": "payoff",
+      "chapter": "The Modern Fix",
+      "tts_text": "Closing both leaks takes two modern upgrades.",
+      "caption_text": "Closing both leaks takes two modern upgrades.",
+      "pause_after_sec": 0.2,
+      "visual_scene": "upgrade_banner",
+      "sfx": "success_chime",
+      "camera_motion": "punch_in",
+      "highlight_terms": [
+        "two modern upgrades"
+      ],
+      "index": 10,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b11_payoff_bridge.wav",
+      "start_sec": 54.7395,
+      "speech_end_sec": 57.1147,
+      "end_sec": 57.3147,
+      "speech_duration_sec": 2.3752,
+      "duration_sec": 2.5752,
+      "words": [
+        {
+          "word": "Closing",
+          "start": 54.739,
+          "end": 55.08,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "both",
+          "start": 55.08,
+          "end": 55.34,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "leaks",
+          "start": 55.34,
+          "end": 55.62,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "takes",
+          "start": 55.62,
+          "end": 55.84,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "two",
+          "start": 55.84,
+          "end": 56.16,
+          "highlight": true,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "modern",
+          "start": 56.16,
+          "end": 56.459,
+          "highlight": true,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "upgrades.",
+          "start": 56.459,
+          "end": 56.859,
+          "highlight": true,
+          "beat_id": "b11_payoff_bridge"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Closing both leaks takes",
+          "start": 54.739,
+          "end": 55.84,
+          "words": [
+            {
+              "word": "Closing",
+              "start": 54.739,
+              "end": 55.08,
+              "highlight": false,
+              "beat_id": "b11_payoff_bridge"
+            },
+            {
+              "word": "both",
+              "start": 55.08,
+              "end": 55.34,
+              "highlight": false,
+              "beat_id": "b11_payoff_bridge"
+            },
+            {
+              "word": "leaks",
+              "start": 55.34,
+              "end": 55.62,
+              "highlight": false,
+              "beat_id": "b11_payoff_bridge"
+            },
+            {
+              "word": "takes",
+              "start": 55.62,
+              "end": 55.84,
+              "highlight": false,
+              "beat_id": "b11_payoff_bridge"
+            }
+          ]
+        },
+        {
+          "text": "two modern upgrades.",
+          "start": 55.84,
+          "end": 56.859,
+          "words": [
+            {
+              "word": "two",
+              "start": 55.84,
+              "end": 56.16,
+              "highlight": true,
+              "beat_id": "b11_payoff_bridge"
+            },
+            {
+              "word": "modern",
+              "start": 56.16,
+              "end": 56.459,
+              "highlight": true,
+              "beat_id": "b11_payoff_bridge"
+            },
+            {
+              "word": "upgrades.",
+              "start": 56.459,
+              "end": 56.859,
+              "highlight": true,
+              "beat_id": "b11_payoff_bridge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12_fix1_doh",
+      "arc": "payoff",
+      "chapter": "Upgrade 1: DNS over HTTPS",
+      "tts_text": "First, enable DNS over HTTPS, so your router can't snoop on your lookups.",
+      "caption_text": "First, enable DNS over HTTPS (DoH), so your router can't snoop on your lookups.",
+      "pause_after_sec": 0.18,
+      "visual_scene": "manim_doh_fix",
+      "sfx": "lock_click",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "DNS over HTTPS",
+        "DoH"
+      ],
+      "index": 11,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b12_fix1_doh.wav",
+      "start_sec": 57.3147,
+      "speech_end_sec": 62.5036,
+      "end_sec": 62.6836,
+      "speech_duration_sec": 5.1889,
+      "duration_sec": 5.3689,
+      "words": [
+        {
+          "word": "First,",
+          "start": 57.315,
+          "end": 57.595,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "enable",
+          "start": 57.735,
+          "end": 58.055,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "DNS",
+          "start": 58.055,
+          "end": 58.555,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "over",
+          "start": 58.555,
+          "end": 58.975,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "HTTPS",
+          "start": 58.975,
+          "end": 59.595,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "(DoH),",
+          "start": 59.595,
+          "end": 60.315,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "so",
+          "start": 60.315,
+          "end": 60.535,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "your",
+          "start": 60.535,
+          "end": 60.715,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "router",
+          "start": 60.715,
+          "end": 60.995,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "can't",
+          "start": 60.995,
+          "end": 61.415,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "snoop",
+          "start": 61.415,
+          "end": 61.655,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "on",
+          "start": 61.655,
+          "end": 61.835,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "your",
+          "start": 61.835,
+          "end": 61.955,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "lookups.",
+          "start": 61.955,
+          "end": 62.315,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "First, enable DNS over",
+          "start": 57.315,
+          "end": 58.975,
+          "words": [
+            {
+              "word": "First,",
+              "start": 57.315,
+              "end": 57.595,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "enable",
+              "start": 57.735,
+              "end": 58.055,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "DNS",
+              "start": 58.055,
+              "end": 58.555,
+              "highlight": true,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "over",
+              "start": 58.555,
+              "end": 58.975,
+              "highlight": true,
+              "beat_id": "b12_fix1_doh"
+            }
+          ]
+        },
+        {
+          "text": "HTTPS (DoH),",
+          "start": 58.975,
+          "end": 60.315,
+          "words": [
+            {
+              "word": "HTTPS",
+              "start": 58.975,
+              "end": 59.595,
+              "highlight": true,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "(DoH),",
+              "start": 59.595,
+              "end": 60.315,
+              "highlight": true,
+              "beat_id": "b12_fix1_doh"
+            }
+          ]
+        },
+        {
+          "text": "so your router can't",
+          "start": 60.315,
+          "end": 61.415,
+          "words": [
+            {
+              "word": "so",
+              "start": 60.315,
+              "end": 60.535,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "your",
+              "start": 60.535,
+              "end": 60.715,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "router",
+              "start": 60.715,
+              "end": 60.995,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "can't",
+              "start": 60.995,
+              "end": 61.415,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            }
+          ]
+        },
+        {
+          "text": "snoop on your lookups.",
+          "start": 61.415,
+          "end": 62.315,
+          "words": [
+            {
+              "word": "snoop",
+              "start": 61.415,
+              "end": 61.655,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "on",
+              "start": 61.655,
+              "end": 61.835,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "your",
+              "start": 61.835,
+              "end": 61.955,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            },
+            {
+              "word": "lookups.",
+              "start": 61.955,
+              "end": 62.315,
+              "highlight": false,
+              "beat_id": "b12_fix1_doh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b13_fix2_ech",
+      "arc": "payoff",
+      "chapter": "Upgrade 2: Encrypted Client Hello",
+      "tts_text": "Second, Encrypted Client Hello, or E-C-H, fetches a server public key from DNS to encrypt the real hostname.",
+      "caption_text": "Second, Encrypted Client Hello (ECH) fetches a server public key from DNS to encrypt the real hostname.",
+      "pause_after_sec": 0.18,
+      "visual_scene": "manim_ech_fix",
+      "sfx": "lock_click",
+      "camera_motion": "pan_right",
+      "highlight_terms": [
+        "Encrypted Client Hello",
+        "ECH",
+        "public key"
+      ],
+      "index": 12,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b13_fix2_ech.wav",
+      "start_sec": 62.6836,
+      "speech_end_sec": 70.0394,
+      "end_sec": 70.2194,
+      "speech_duration_sec": 7.3558,
+      "duration_sec": 7.5358,
+      "words": [
+        {
+          "word": "Second,",
+          "start": 62.684,
+          "end": 63.044,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "Encrypted",
+          "start": 63.204,
+          "end": 63.584,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "Client",
+          "start": 63.584,
+          "end": 63.924,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "Hello",
+          "start": 63.924,
+          "end": 64.364,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "(ECH)",
+          "start": 64.844,
+          "end": 65.544,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "fetches",
+          "start": 66.024,
+          "end": 66.364,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "a",
+          "start": 66.364,
+          "end": 66.564,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "server",
+          "start": 66.564,
+          "end": 66.784,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "public",
+          "start": 66.784,
+          "end": 67.144,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "key",
+          "start": 67.144,
+          "end": 67.524,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "from",
+          "start": 67.524,
+          "end": 67.744,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "DNS",
+          "start": 67.744,
+          "end": 68.204,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "to",
+          "start": 68.204,
+          "end": 68.584,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "encrypt",
+          "start": 68.584,
+          "end": 68.944,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "the",
+          "start": 68.944,
+          "end": 69.144,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "real",
+          "start": 69.144,
+          "end": 69.404,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "hostname.",
+          "start": 69.404,
+          "end": 69.964,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Second, Encrypted Client",
+          "start": 62.684,
+          "end": 63.924,
+          "words": [
+            {
+              "word": "Second,",
+              "start": 62.684,
+              "end": 63.044,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "Encrypted",
+              "start": 63.204,
+              "end": 63.584,
+              "highlight": true,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "Client",
+              "start": 63.584,
+              "end": 63.924,
+              "highlight": true,
+              "beat_id": "b13_fix2_ech"
+            }
+          ]
+        },
+        {
+          "text": "Hello (ECH) fetches a",
+          "start": 63.924,
+          "end": 66.564,
+          "words": [
+            {
+              "word": "Hello",
+              "start": 63.924,
+              "end": 64.364,
+              "highlight": true,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "(ECH)",
+              "start": 64.844,
+              "end": 65.544,
+              "highlight": true,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "fetches",
+              "start": 66.024,
+              "end": 66.364,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "a",
+              "start": 66.364,
+              "end": 66.564,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            }
+          ]
+        },
+        {
+          "text": "server public key from",
+          "start": 66.564,
+          "end": 67.744,
+          "words": [
+            {
+              "word": "server",
+              "start": 66.564,
+              "end": 66.784,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "public",
+              "start": 66.784,
+              "end": 67.144,
+              "highlight": true,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "key",
+              "start": 67.144,
+              "end": 67.524,
+              "highlight": true,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "from",
+              "start": 67.524,
+              "end": 67.744,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            }
+          ]
+        },
+        {
+          "text": "DNS to encrypt the",
+          "start": 67.744,
+          "end": 69.144,
+          "words": [
+            {
+              "word": "DNS",
+              "start": 67.744,
+              "end": 68.204,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "to",
+              "start": 68.204,
+              "end": 68.584,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "encrypt",
+              "start": 68.584,
+              "end": 68.944,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "the",
+              "start": 68.944,
+              "end": 69.144,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            }
+          ]
+        },
+        {
+          "text": "real hostname.",
+          "start": 69.144,
+          "end": 69.964,
+          "words": [
+            {
+              "word": "real",
+              "start": 69.144,
+              "end": 69.404,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            },
+            {
+              "word": "hostname.",
+              "start": 69.404,
+              "end": 69.964,
+              "highlight": false,
+              "beat_id": "b13_fix2_ech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b14_ech_outer_inner",
+      "arc": "payoff",
+      "chapter": "How ECH Seals SNI",
+      "tts_text": "Now your ISP only sees a shared CDN front, while the true site stays sealed inside the inner handshake.",
+      "caption_text": "Now your ISP only sees a shared CDN front, while the true site stays sealed inside the inner handshake.",
+      "pause_after_sec": 0.18,
+      "visual_scene": "ech_envelope_diff",
+      "sfx": "scan_ping",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "shared CDN front",
+        "sealed",
+        "inner handshake"
+      ],
+      "index": 13,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b14_ech_outer_inner.wav",
+      "start_sec": 70.2194,
+      "speech_end_sec": 76.5839,
+      "end_sec": 76.7639,
+      "speech_duration_sec": 6.3645,
+      "duration_sec": 6.5445,
+      "words": [
+        {
+          "word": "Now",
+          "start": 70.219,
+          "end": 70.399,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "your",
+          "start": 70.399,
+          "end": 70.599,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "ISP",
+          "start": 70.599,
+          "end": 71.079,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "only",
+          "start": 71.079,
+          "end": 71.439,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "sees",
+          "start": 71.439,
+          "end": 71.779,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "a",
+          "start": 71.779,
+          "end": 71.979,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "shared",
+          "start": 71.979,
+          "end": 72.279,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "CDN",
+          "start": 72.279,
+          "end": 72.899,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "front,",
+          "start": 72.899,
+          "end": 73.199,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "while",
+          "start": 73.559,
+          "end": 73.799,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "the",
+          "start": 73.799,
+          "end": 73.919,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "true",
+          "start": 73.919,
+          "end": 74.139,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "site",
+          "start": 74.139,
+          "end": 74.419,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "stays",
+          "start": 74.419,
+          "end": 74.759,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "sealed",
+          "start": 74.759,
+          "end": 75.199,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "inside",
+          "start": 75.199,
+          "end": 75.659,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "the",
+          "start": 75.659,
+          "end": 75.859,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "inner",
+          "start": 75.859,
+          "end": 76.059,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "handshake.",
+          "start": 76.059,
+          "end": 76.379,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Now your ISP only",
+          "start": 70.219,
+          "end": 71.439,
+          "words": [
+            {
+              "word": "Now",
+              "start": 70.219,
+              "end": 70.399,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "your",
+              "start": 70.399,
+              "end": 70.599,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "ISP",
+              "start": 70.599,
+              "end": 71.079,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "only",
+              "start": 71.079,
+              "end": 71.439,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            }
+          ]
+        },
+        {
+          "text": "sees a shared CDN",
+          "start": 71.439,
+          "end": 72.899,
+          "words": [
+            {
+              "word": "sees",
+              "start": 71.439,
+              "end": 71.779,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "a",
+              "start": 71.779,
+              "end": 71.979,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "shared",
+              "start": 71.979,
+              "end": 72.279,
+              "highlight": true,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "CDN",
+              "start": 72.279,
+              "end": 72.899,
+              "highlight": true,
+              "beat_id": "b14_ech_outer_inner"
+            }
+          ]
+        },
+        {
+          "text": "front, while the true",
+          "start": 72.899,
+          "end": 74.139,
+          "words": [
+            {
+              "word": "front,",
+              "start": 72.899,
+              "end": 73.199,
+              "highlight": true,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "while",
+              "start": 73.559,
+              "end": 73.799,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "the",
+              "start": 73.799,
+              "end": 73.919,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "true",
+              "start": 73.919,
+              "end": 74.139,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            }
+          ]
+        },
+        {
+          "text": "site stays sealed inside",
+          "start": 74.139,
+          "end": 75.659,
+          "words": [
+            {
+              "word": "site",
+              "start": 74.139,
+              "end": 74.419,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "stays",
+              "start": 74.419,
+              "end": 74.759,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "sealed",
+              "start": 74.759,
+              "end": 75.199,
+              "highlight": true,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "inside",
+              "start": 75.199,
+              "end": 75.659,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            }
+          ]
+        },
+        {
+          "text": "the inner handshake.",
+          "start": 75.659,
+          "end": 76.379,
+          "words": [
+            {
+              "word": "the",
+              "start": 75.659,
+              "end": 75.859,
+              "highlight": false,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "inner",
+              "start": 75.859,
+              "end": 76.059,
+              "highlight": true,
+              "beat_id": "b14_ech_outer_inner"
+            },
+            {
+              "word": "handshake.",
+              "start": 76.059,
+              "end": 76.379,
+              "highlight": true,
+              "beat_id": "b14_ech_outer_inner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b15_verify_terminal",
+      "arc": "payoff",
+      "chapter": "Verify It Live",
+      "tts_text": "Test it yourself in seconds using curl with E-C-H or your browser's TLS security tab.",
+      "caption_text": "Test it yourself in seconds using curl --ech or your browser's TLS security tab.",
+      "pause_after_sec": 0.2,
+      "visual_scene": "terminal_verify_ech",
+      "sfx": "typing_burst",
+      "camera_motion": "zoom_out",
+      "highlight_terms": [
+        "curl --ech",
+        "TLS security"
+      ],
+      "index": 14,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b15_verify_terminal.wav",
+      "start_sec": 76.7639,
+      "speech_end_sec": 82.2394,
+      "end_sec": 82.4394,
+      "speech_duration_sec": 5.4755,
+      "duration_sec": 5.6755,
+      "words": [
+        {
+          "word": "Test",
+          "start": 76.764,
+          "end": 76.964,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "it",
+          "start": 76.964,
+          "end": 77.104,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "yourself",
+          "start": 77.104,
+          "end": 77.404,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "in",
+          "start": 77.404,
+          "end": 77.644,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "seconds",
+          "start": 77.644,
+          "end": 77.984,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "using",
+          "start": 77.984,
+          "end": 78.344,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "curl",
+          "start": 78.344,
+          "end": 78.664,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "--ech",
+          "start": 78.884,
+          "end": 79.364,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "or",
+          "start": 79.364,
+          "end": 80.144,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "your",
+          "start": 80.144,
+          "end": 80.324,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "browser's",
+          "start": 80.324,
+          "end": 80.924,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "TLS",
+          "start": 80.924,
+          "end": 81.304,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "security",
+          "start": 81.304,
+          "end": 81.784,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "tab.",
+          "start": 81.784,
+          "end": 82.144,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Test it yourself in",
+          "start": 76.764,
+          "end": 77.644,
+          "words": [
+            {
+              "word": "Test",
+              "start": 76.764,
+              "end": 76.964,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "it",
+              "start": 76.964,
+              "end": 77.104,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "yourself",
+              "start": 77.104,
+              "end": 77.404,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "in",
+              "start": 77.404,
+              "end": 77.644,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            }
+          ]
+        },
+        {
+          "text": "seconds using curl --ech",
+          "start": 77.644,
+          "end": 79.364,
+          "words": [
+            {
+              "word": "seconds",
+              "start": 77.644,
+              "end": 77.984,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "using",
+              "start": 77.984,
+              "end": 78.344,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "curl",
+              "start": 78.344,
+              "end": 78.664,
+              "highlight": true,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "--ech",
+              "start": 78.884,
+              "end": 79.364,
+              "highlight": true,
+              "beat_id": "b15_verify_terminal"
+            }
+          ]
+        },
+        {
+          "text": "or your browser's TLS",
+          "start": 79.364,
+          "end": 81.304,
+          "words": [
+            {
+              "word": "or",
+              "start": 79.364,
+              "end": 80.144,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "your",
+              "start": 80.144,
+              "end": 80.324,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "browser's",
+              "start": 80.324,
+              "end": 80.924,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "TLS",
+              "start": 80.924,
+              "end": 81.304,
+              "highlight": true,
+              "beat_id": "b15_verify_terminal"
+            }
+          ]
+        },
+        {
+          "text": "security tab.",
+          "start": 81.304,
+          "end": 82.144,
+          "words": [
+            {
+              "word": "security",
+              "start": 81.304,
+              "end": 81.784,
+              "highlight": true,
+              "beat_id": "b15_verify_terminal"
+            },
+            {
+              "word": "tab.",
+              "start": 81.784,
+              "end": 82.144,
+              "highlight": false,
+              "beat_id": "b15_verify_terminal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b16_cta_loop",
+      "arc": "cta_loop",
+      "chapter": "Next Step & Full Lab",
+      "tts_text": "Grab the free Wireshark lab and cheat sheet in our networking playlist \u2014 because even today...",
+      "caption_text": "Grab the free Wireshark lab & cheat sheet in our networking playlist \u2014 because even today...",
+      "pause_after_sec": 0.12,
+      "visual_scene": "cta_loop_card",
+      "sfx": "loop_riser",
+      "camera_motion": "zoom_in",
+      "highlight_terms": [
+        "Wireshark lab",
+        "networking playlist"
+      ],
+      "index": 15,
+      "wav_path": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\beats\\b16_cta_loop.wav",
+      "start_sec": 82.4394,
+      "speech_end_sec": 87.4924,
+      "end_sec": 87.6124,
+      "speech_duration_sec": 5.053,
+      "duration_sec": 5.173,
+      "words": [
+        {
+          "word": "Grab",
+          "start": 82.439,
+          "end": 82.639,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "the",
+          "start": 82.639,
+          "end": 82.819,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "free",
+          "start": 82.819,
+          "end": 83.079,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "Wireshark",
+          "start": 83.079,
+          "end": 83.699,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "lab",
+          "start": 83.699,
+          "end": 83.959,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "&",
+          "start": 83.959,
+          "end": 84.159,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "cheat",
+          "start": 84.159,
+          "end": 84.379,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "sheet",
+          "start": 84.379,
+          "end": 84.679,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "in",
+          "start": 84.679,
+          "end": 84.819,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "our",
+          "start": 84.819,
+          "end": 84.939,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "networking",
+          "start": 84.939,
+          "end": 85.319,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "playlist",
+          "start": 85.319,
+          "end": 85.859,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "\u2014",
+          "start": 85.859,
+          "end": 86.279,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "because",
+          "start": 86.279,
+          "end": 86.559,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "even",
+          "start": 86.559,
+          "end": 86.899,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "today...",
+          "start": 86.899,
+          "end": 87.279,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Grab the free Wireshark",
+          "start": 82.439,
+          "end": 83.699,
+          "words": [
+            {
+              "word": "Grab",
+              "start": 82.439,
+              "end": 82.639,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "the",
+              "start": 82.639,
+              "end": 82.819,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "free",
+              "start": 82.819,
+              "end": 83.079,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "Wireshark",
+              "start": 83.079,
+              "end": 83.699,
+              "highlight": true,
+              "beat_id": "b16_cta_loop"
+            }
+          ]
+        },
+        {
+          "text": "lab & cheat sheet",
+          "start": 83.699,
+          "end": 84.679,
+          "words": [
+            {
+              "word": "lab",
+              "start": 83.699,
+              "end": 83.959,
+              "highlight": true,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "&",
+              "start": 83.959,
+              "end": 84.159,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "cheat",
+              "start": 84.159,
+              "end": 84.379,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "sheet",
+              "start": 84.379,
+              "end": 84.679,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            }
+          ]
+        },
+        {
+          "text": "in our networking",
+          "start": 84.679,
+          "end": 85.319,
+          "words": [
+            {
+              "word": "in",
+              "start": 84.679,
+              "end": 84.819,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "our",
+              "start": 84.819,
+              "end": 84.939,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "networking",
+              "start": 84.939,
+              "end": 85.319,
+              "highlight": true,
+              "beat_id": "b16_cta_loop"
+            }
+          ]
+        },
+        {
+          "text": "playlist",
+          "start": 85.319,
+          "end": 85.859,
+          "words": [
+            {
+              "word": "playlist",
+              "start": 85.319,
+              "end": 85.859,
+              "highlight": true,
+              "beat_id": "b16_cta_loop"
+            }
+          ]
+        },
+        {
+          "text": "because even today...",
+          "start": 86.279,
+          "end": 87.279,
+          "words": [
+            {
+              "word": "because",
+              "start": 86.279,
+              "end": 86.559,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "even",
+              "start": 86.559,
+              "end": 86.899,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            },
+            {
+              "word": "today...",
+              "start": 86.899,
+              "end": 87.279,
+              "highlight": false,
+              "beat_id": "b16_cta_loop"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_frames": 5257,
+  "words": [
+    {
+      "word": "Everyone",
+      "start": 0.12,
+      "end": 0.48,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "thinks",
+      "start": 0.48,
+      "end": 0.8,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "HTTPS",
+      "start": 0.8,
+      "end": 1.46,
+      "highlight": true,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "hides",
+      "start": 1.46,
+      "end": 2.12,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "the",
+      "start": 2.12,
+      "end": 2.34,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "websites",
+      "start": 2.34,
+      "end": 2.66,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "you",
+      "start": 2.66,
+      "end": 2.94,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "visit.",
+      "start": 2.94,
+      "end": 3.22,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "It",
+      "start": 3.62,
+      "end": 3.76,
+      "highlight": false,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "doesn't.",
+      "start": 3.76,
+      "end": 4.1,
+      "highlight": true,
+      "beat_id": "b01_hook"
+    },
+    {
+      "word": "Here",
+      "start": 4.349,
+      "end": 4.509,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "is",
+      "start": 4.509,
+      "end": 4.649,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "what",
+      "start": 4.649,
+      "end": 4.829,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "your",
+      "start": 4.829,
+      "end": 4.989,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "ISP",
+      "start": 4.989,
+      "end": 5.489,
+      "highlight": true,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "actually",
+      "start": 5.489,
+      "end": 6.009,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "sees",
+      "start": 6.009,
+      "end": 6.289,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "on",
+      "start": 6.289,
+      "end": 6.509,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "the",
+      "start": 6.509,
+      "end": 6.609,
+      "highlight": false,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "wire.",
+      "start": 6.609,
+      "end": 6.789,
+      "highlight": true,
+      "beat_id": "b02_hook_isp"
+    },
+    {
+      "word": "With",
+      "start": 7.155,
+      "end": 7.295,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "plain",
+      "start": 7.295,
+      "end": 7.595,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "HTTP",
+      "start": 7.595,
+      "end": 8.335,
+      "highlight": true,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "on",
+      "start": 8.335,
+      "end": 8.735,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "port",
+      "start": 8.735,
+      "end": 8.935,
+      "highlight": true,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "80,",
+      "start": 8.935,
+      "end": 9.255,
+      "highlight": true,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "every",
+      "start": 9.655,
+      "end": 9.915,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "byte",
+      "start": 9.915,
+      "end": 10.135,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "travels",
+      "start": 10.135,
+      "end": 10.555,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "naked",
+      "start": 10.555,
+      "end": 10.975,
+      "highlight": true,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "\u2014",
+      "start": 10.975,
+      "end": 11.415,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "your",
+      "start": 11.415,
+      "end": 11.535,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "URL",
+      "start": 11.535,
+      "end": 11.895,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "path,",
+      "start": 11.895,
+      "end": 12.355,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "cookies,",
+      "start": 12.595,
+      "end": 12.855,
+      "highlight": true,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "and",
+      "start": 13.115,
+      "end": 13.155,
+      "highlight": false,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "passwords.",
+      "start": 13.115,
+      "end": 13.535,
+      "highlight": true,
+      "beat_id": "b03_http_plaintext"
+    },
+    {
+      "word": "Switch",
+      "start": 14.001,
+      "end": 14.201,
+      "highlight": false,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "to",
+      "start": 14.201,
+      "end": 14.421,
+      "highlight": false,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "HTTPS,",
+      "start": 14.421,
+      "end": 15.121,
+      "highlight": true,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "and",
+      "start": 15.881,
+      "end": 16.021,
+      "highlight": false,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "TLS",
+      "start": 16.021,
+      "end": 16.401,
+      "highlight": true,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "1.3",
+      "start": 16.401,
+      "end": 17.401,
+      "highlight": true,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "locks",
+      "start": 17.401,
+      "end": 17.701,
+      "highlight": false,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "that",
+      "start": 17.701,
+      "end": 17.981,
+      "highlight": false,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "payload",
+      "start": 17.981,
+      "end": 18.301,
+      "highlight": false,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "inside",
+      "start": 18.301,
+      "end": 18.921,
+      "highlight": false,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "authenticated",
+      "start": 18.921,
+      "end": 19.621,
+      "highlight": true,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "encryption.",
+      "start": 19.621,
+      "end": 20.141,
+      "highlight": true,
+      "beat_id": "b04_https_tls"
+    },
+    {
+      "word": "Your",
+      "start": 20.592,
+      "end": 20.732,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "ISP",
+      "start": 20.732,
+      "end": 21.192,
+      "highlight": true,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "can",
+      "start": 21.192,
+      "end": 21.492,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "no",
+      "start": 21.492,
+      "end": 21.652,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "longer",
+      "start": 21.652,
+      "end": 21.912,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "read",
+      "start": 21.912,
+      "end": 22.172,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "your",
+      "start": 22.172,
+      "end": 22.312,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "messages,",
+      "start": 22.312,
+      "end": 22.792,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "auth",
+      "start": 23.352,
+      "end": 23.392,
+      "highlight": true,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "tokens,",
+      "start": 23.372,
+      "end": 23.872,
+      "highlight": true,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "or",
+      "start": 24.292,
+      "end": 24.332,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "the",
+      "start": 24.332,
+      "end": 24.472,
+      "highlight": false,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "exact",
+      "start": 24.472,
+      "end": 24.792,
+      "highlight": true,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "page.",
+      "start": 24.792,
+      "end": 25.132,
+      "highlight": true,
+      "beat_id": "b05_https_hidden"
+    },
+    {
+      "word": "So",
+      "start": 25.679,
+      "end": 25.819,
+      "highlight": false,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "how",
+      "start": 25.819,
+      "end": 25.999,
+      "highlight": false,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "do",
+      "start": 25.999,
+      "end": 26.179,
+      "highlight": false,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "they",
+      "start": 26.179,
+      "end": 26.319,
+      "highlight": false,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "still",
+      "start": 26.319,
+      "end": 26.539,
+      "highlight": false,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "log",
+      "start": 26.539,
+      "end": 26.899,
+      "highlight": true,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "every",
+      "start": 26.899,
+      "end": 27.379,
+      "highlight": true,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "domain",
+      "start": 27.379,
+      "end": 27.719,
+      "highlight": true,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "you",
+      "start": 27.719,
+      "end": 27.979,
+      "highlight": false,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "open?",
+      "start": 27.979,
+      "end": 28.179,
+      "highlight": false,
+      "beat_id": "b06_the_twist"
+    },
+    {
+      "word": "Leak",
+      "start": 28.59,
+      "end": 28.83,
+      "highlight": true,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "1:",
+      "start": 28.83,
+      "end": 29.01,
+      "highlight": true,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "before",
+      "start": 29.01,
+      "end": 29.35,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "TLS",
+      "start": 29.35,
+      "end": 29.81,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "even",
+      "start": 29.81,
+      "end": 30.23,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "starts,",
+      "start": 30.23,
+      "end": 30.73,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "classic",
+      "start": 31.47,
+      "end": 31.51,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "DNS",
+      "start": 31.47,
+      "end": 31.91,
+      "highlight": true,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "on",
+      "start": 31.91,
+      "end": 32.25,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "port",
+      "start": 32.25,
+      "end": 32.43,
+      "highlight": true,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "53",
+      "start": 32.43,
+      "end": 32.97,
+      "highlight": true,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "broadcasts",
+      "start": 32.97,
+      "end": 33.53,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "your",
+      "start": 33.53,
+      "end": 33.81,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "domain",
+      "start": 33.81,
+      "end": 34.11,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "lookup",
+      "start": 34.11,
+      "end": 34.49,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "in",
+      "start": 34.49,
+      "end": 34.75,
+      "highlight": false,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "plain",
+      "start": 34.75,
+      "end": 34.99,
+      "highlight": true,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "text.",
+      "start": 34.99,
+      "end": 35.31,
+      "highlight": true,
+      "beat_id": "b07_leak1_dns"
+    },
+    {
+      "word": "Leak",
+      "start": 35.696,
+      "end": 35.936,
+      "highlight": true,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "2",
+      "start": 35.936,
+      "end": 36.136,
+      "highlight": true,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "is",
+      "start": 36.136,
+      "end": 36.336,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "sneakier.",
+      "start": 36.336,
+      "end": 36.856,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "The",
+      "start": 37.296,
+      "end": 37.336,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "very",
+      "start": 37.316,
+      "end": 37.516,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "first",
+      "start": 37.516,
+      "end": 37.856,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "TLS",
+      "start": 37.856,
+      "end": 38.316,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "packet,",
+      "start": 38.316,
+      "end": 38.796,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "ClientHello,",
+      "start": 38.916,
+      "end": 39.576,
+      "highlight": true,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "leaves",
+      "start": 39.876,
+      "end": 40.196,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "your",
+      "start": 40.196,
+      "end": 40.416,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "browser",
+      "start": 40.416,
+      "end": 40.816,
+      "highlight": false,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "unencrypted.",
+      "start": 40.816,
+      "end": 41.416,
+      "highlight": true,
+      "beat_id": "b08_leak2_clienthello"
+    },
+    {
+      "word": "Inside",
+      "start": 41.858,
+      "end": 42.218,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "sits",
+      "start": 42.218,
+      "end": 42.558,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "SNI,",
+      "start": 42.558,
+      "end": 43.318,
+      "highlight": true,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "Server",
+      "start": 43.818,
+      "end": 43.918,
+      "highlight": true,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "Name",
+      "start": 43.918,
+      "end": 44.218,
+      "highlight": true,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "Indication,",
+      "start": 44.218,
+      "end": 44.818,
+      "highlight": true,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "stamping",
+      "start": 45.378,
+      "end": 45.698,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "your",
+      "start": 45.698,
+      "end": 45.798,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "exact",
+      "start": 45.798,
+      "end": 46.178,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "hostname",
+      "start": 46.178,
+      "end": 46.758,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "in",
+      "start": 46.758,
+      "end": 46.938,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "readable",
+      "start": 46.938,
+      "end": 47.258,
+      "highlight": false,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "ASCII.",
+      "start": 47.258,
+      "end": 47.638,
+      "highlight": true,
+      "beat_id": "b09_sni_ascii"
+    },
+    {
+      "word": "Shared",
+      "start": 48.056,
+      "end": 48.336,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "cloud",
+      "start": 48.336,
+      "end": 48.636,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "servers",
+      "start": 48.636,
+      "end": 49.116,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "need",
+      "start": 49.116,
+      "end": 49.355,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "it",
+      "start": 49.355,
+      "end": 49.535,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "because",
+      "start": 49.535,
+      "end": 49.796,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "thousands",
+      "start": 49.796,
+      "end": 50.516,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "of",
+      "start": 50.516,
+      "end": 50.736,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "sites",
+      "start": 50.736,
+      "end": 51.056,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "live",
+      "start": 51.056,
+      "end": 51.476,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "behind",
+      "start": 51.476,
+      "end": 51.836,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "one",
+      "start": 51.836,
+      "end": 52.175,
+      "highlight": true,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "IP",
+      "start": 52.175,
+      "end": 52.675,
+      "highlight": true,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "address",
+      "start": 52.675,
+      "end": 53.056,
+      "highlight": true,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "with",
+      "start": 53.056,
+      "end": 53.436,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "different",
+      "start": 53.436,
+      "end": 53.736,
+      "highlight": false,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "certificates.",
+      "start": 53.736,
+      "end": 54.216,
+      "highlight": true,
+      "beat_id": "b10_why_sni"
+    },
+    {
+      "word": "Closing",
+      "start": 54.739,
+      "end": 55.08,
+      "highlight": false,
+      "beat_id": "b11_payoff_bridge"
+    },
+    {
+      "word": "both",
+      "start": 55.08,
+      "end": 55.34,
+      "highlight": false,
+      "beat_id": "b11_payoff_bridge"
+    },
+    {
+      "word": "leaks",
+      "start": 55.34,
+      "end": 55.62,
+      "highlight": false,
+      "beat_id": "b11_payoff_bridge"
+    },
+    {
+      "word": "takes",
+      "start": 55.62,
+      "end": 55.84,
+      "highlight": false,
+      "beat_id": "b11_payoff_bridge"
+    },
+    {
+      "word": "two",
+      "start": 55.84,
+      "end": 56.16,
+      "highlight": true,
+      "beat_id": "b11_payoff_bridge"
+    },
+    {
+      "word": "modern",
+      "start": 56.16,
+      "end": 56.459,
+      "highlight": true,
+      "beat_id": "b11_payoff_bridge"
+    },
+    {
+      "word": "upgrades.",
+      "start": 56.459,
+      "end": 56.859,
+      "highlight": true,
+      "beat_id": "b11_payoff_bridge"
+    },
+    {
+      "word": "First,",
+      "start": 57.315,
+      "end": 57.595,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "enable",
+      "start": 57.735,
+      "end": 58.055,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "DNS",
+      "start": 58.055,
+      "end": 58.555,
+      "highlight": true,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "over",
+      "start": 58.555,
+      "end": 58.975,
+      "highlight": true,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "HTTPS",
+      "start": 58.975,
+      "end": 59.595,
+      "highlight": true,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "(DoH),",
+      "start": 59.595,
+      "end": 60.315,
+      "highlight": true,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "so",
+      "start": 60.315,
+      "end": 60.535,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "your",
+      "start": 60.535,
+      "end": 60.715,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "router",
+      "start": 60.715,
+      "end": 60.995,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "can't",
+      "start": 60.995,
+      "end": 61.415,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "snoop",
+      "start": 61.415,
+      "end": 61.655,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "on",
+      "start": 61.655,
+      "end": 61.835,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "your",
+      "start": 61.835,
+      "end": 61.955,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "lookups.",
+      "start": 61.955,
+      "end": 62.315,
+      "highlight": false,
+      "beat_id": "b12_fix1_doh"
+    },
+    {
+      "word": "Second,",
+      "start": 62.684,
+      "end": 63.044,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "Encrypted",
+      "start": 63.204,
+      "end": 63.584,
+      "highlight": true,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "Client",
+      "start": 63.584,
+      "end": 63.924,
+      "highlight": true,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "Hello",
+      "start": 63.924,
+      "end": 64.364,
+      "highlight": true,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "(ECH)",
+      "start": 64.844,
+      "end": 65.544,
+      "highlight": true,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "fetches",
+      "start": 66.024,
+      "end": 66.364,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "a",
+      "start": 66.364,
+      "end": 66.564,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "server",
+      "start": 66.564,
+      "end": 66.784,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "public",
+      "start": 66.784,
+      "end": 67.144,
+      "highlight": true,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "key",
+      "start": 67.144,
+      "end": 67.524,
+      "highlight": true,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "from",
+      "start": 67.524,
+      "end": 67.744,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "DNS",
+      "start": 67.744,
+      "end": 68.204,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "to",
+      "start": 68.204,
+      "end": 68.584,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "encrypt",
+      "start": 68.584,
+      "end": 68.944,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "the",
+      "start": 68.944,
+      "end": 69.144,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "real",
+      "start": 69.144,
+      "end": 69.404,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "hostname.",
+      "start": 69.404,
+      "end": 69.964,
+      "highlight": false,
+      "beat_id": "b13_fix2_ech"
+    },
+    {
+      "word": "Now",
+      "start": 70.219,
+      "end": 70.399,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "your",
+      "start": 70.399,
+      "end": 70.599,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "ISP",
+      "start": 70.599,
+      "end": 71.079,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "only",
+      "start": 71.079,
+      "end": 71.439,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "sees",
+      "start": 71.439,
+      "end": 71.779,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "a",
+      "start": 71.779,
+      "end": 71.979,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "shared",
+      "start": 71.979,
+      "end": 72.279,
+      "highlight": true,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "CDN",
+      "start": 72.279,
+      "end": 72.899,
+      "highlight": true,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "front,",
+      "start": 72.899,
+      "end": 73.199,
+      "highlight": true,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "while",
+      "start": 73.559,
+      "end": 73.799,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "the",
+      "start": 73.799,
+      "end": 73.919,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "true",
+      "start": 73.919,
+      "end": 74.139,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "site",
+      "start": 74.139,
+      "end": 74.419,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "stays",
+      "start": 74.419,
+      "end": 74.759,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "sealed",
+      "start": 74.759,
+      "end": 75.199,
+      "highlight": true,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "inside",
+      "start": 75.199,
+      "end": 75.659,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "the",
+      "start": 75.659,
+      "end": 75.859,
+      "highlight": false,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "inner",
+      "start": 75.859,
+      "end": 76.059,
+      "highlight": true,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "handshake.",
+      "start": 76.059,
+      "end": 76.379,
+      "highlight": true,
+      "beat_id": "b14_ech_outer_inner"
+    },
+    {
+      "word": "Test",
+      "start": 76.764,
+      "end": 76.964,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "it",
+      "start": 76.964,
+      "end": 77.104,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "yourself",
+      "start": 77.104,
+      "end": 77.404,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "in",
+      "start": 77.404,
+      "end": 77.644,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "seconds",
+      "start": 77.644,
+      "end": 77.984,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "using",
+      "start": 77.984,
+      "end": 78.344,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "curl",
+      "start": 78.344,
+      "end": 78.664,
+      "highlight": true,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "--ech",
+      "start": 78.884,
+      "end": 79.364,
+      "highlight": true,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "or",
+      "start": 79.364,
+      "end": 80.144,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "your",
+      "start": 80.144,
+      "end": 80.324,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "browser's",
+      "start": 80.324,
+      "end": 80.924,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "TLS",
+      "start": 80.924,
+      "end": 81.304,
+      "highlight": true,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "security",
+      "start": 81.304,
+      "end": 81.784,
+      "highlight": true,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "tab.",
+      "start": 81.784,
+      "end": 82.144,
+      "highlight": false,
+      "beat_id": "b15_verify_terminal"
+    },
+    {
+      "word": "Grab",
+      "start": 82.439,
+      "end": 82.639,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "the",
+      "start": 82.639,
+      "end": 82.819,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "free",
+      "start": 82.819,
+      "end": 83.079,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "Wireshark",
+      "start": 83.079,
+      "end": 83.699,
+      "highlight": true,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "lab",
+      "start": 83.699,
+      "end": 83.959,
+      "highlight": true,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "&",
+      "start": 83.959,
+      "end": 84.159,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "cheat",
+      "start": 84.159,
+      "end": 84.379,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "sheet",
+      "start": 84.379,
+      "end": 84.679,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "in",
+      "start": 84.679,
+      "end": 84.819,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "our",
+      "start": 84.819,
+      "end": 84.939,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "networking",
+      "start": 84.939,
+      "end": 85.319,
+      "highlight": true,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "playlist",
+      "start": 85.319,
+      "end": 85.859,
+      "highlight": true,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "\u2014",
+      "start": 85.859,
+      "end": 86.279,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "because",
+      "start": 86.279,
+      "end": 86.559,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "even",
+      "start": 86.559,
+      "end": 86.899,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    },
+    {
+      "word": "today...",
+      "start": 86.899,
+      "end": 87.279,
+      "highlight": false,
+      "beat_id": "b16_cta_loop"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Everyone thinks HTTPS",
+      "start": 0.12,
+      "end": 1.46,
+      "words": [
+        {
+          "word": "Everyone",
+          "start": 0.12,
+          "end": 0.48,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "thinks",
+          "start": 0.48,
+          "end": 0.8,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "HTTPS",
+          "start": 0.8,
+          "end": 1.46,
+          "highlight": true,
+          "beat_id": "b01_hook"
+        }
+      ]
+    },
+    {
+      "text": "hides the websites you",
+      "start": 1.46,
+      "end": 2.94,
+      "words": [
+        {
+          "word": "hides",
+          "start": 1.46,
+          "end": 2.12,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "the",
+          "start": 2.12,
+          "end": 2.34,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "websites",
+          "start": 2.34,
+          "end": 2.66,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "you",
+          "start": 2.66,
+          "end": 2.94,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        }
+      ]
+    },
+    {
+      "text": "visit. It doesn't.",
+      "start": 2.94,
+      "end": 4.1,
+      "words": [
+        {
+          "word": "visit.",
+          "start": 2.94,
+          "end": 3.22,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "It",
+          "start": 3.62,
+          "end": 3.76,
+          "highlight": false,
+          "beat_id": "b01_hook"
+        },
+        {
+          "word": "doesn't.",
+          "start": 3.76,
+          "end": 4.1,
+          "highlight": true,
+          "beat_id": "b01_hook"
+        }
+      ]
+    },
+    {
+      "text": "Here is what your",
+      "start": 4.349,
+      "end": 4.989,
+      "words": [
+        {
+          "word": "Here",
+          "start": 4.349,
+          "end": 4.509,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "is",
+          "start": 4.509,
+          "end": 4.649,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "what",
+          "start": 4.649,
+          "end": 4.829,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "your",
+          "start": 4.829,
+          "end": 4.989,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        }
+      ]
+    },
+    {
+      "text": "ISP actually sees on",
+      "start": 4.989,
+      "end": 6.509,
+      "words": [
+        {
+          "word": "ISP",
+          "start": 4.989,
+          "end": 5.489,
+          "highlight": true,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "actually",
+          "start": 5.489,
+          "end": 6.009,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "sees",
+          "start": 6.009,
+          "end": 6.289,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "on",
+          "start": 6.289,
+          "end": 6.509,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        }
+      ]
+    },
+    {
+      "text": "the wire.",
+      "start": 6.509,
+      "end": 6.789,
+      "words": [
+        {
+          "word": "the",
+          "start": 6.509,
+          "end": 6.609,
+          "highlight": false,
+          "beat_id": "b02_hook_isp"
+        },
+        {
+          "word": "wire.",
+          "start": 6.609,
+          "end": 6.789,
+          "highlight": true,
+          "beat_id": "b02_hook_isp"
+        }
+      ]
+    },
+    {
+      "text": "With plain HTTP on",
+      "start": 7.155,
+      "end": 8.735,
+      "words": [
+        {
+          "word": "With",
+          "start": 7.155,
+          "end": 7.295,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "plain",
+          "start": 7.295,
+          "end": 7.595,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "HTTP",
+          "start": 7.595,
+          "end": 8.335,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "on",
+          "start": 8.335,
+          "end": 8.735,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        }
+      ]
+    },
+    {
+      "text": "port 80,",
+      "start": 8.735,
+      "end": 9.255,
+      "words": [
+        {
+          "word": "port",
+          "start": 8.735,
+          "end": 8.935,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "80,",
+          "start": 8.935,
+          "end": 9.255,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        }
+      ]
+    },
+    {
+      "text": "every byte travels naked",
+      "start": 9.655,
+      "end": 10.975,
+      "words": [
+        {
+          "word": "every",
+          "start": 9.655,
+          "end": 9.915,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "byte",
+          "start": 9.915,
+          "end": 10.135,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "travels",
+          "start": 10.135,
+          "end": 10.555,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "naked",
+          "start": 10.555,
+          "end": 10.975,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        }
+      ]
+    },
+    {
+      "text": "your URL path,",
+      "start": 11.415,
+      "end": 12.355,
+      "words": [
+        {
+          "word": "your",
+          "start": 11.415,
+          "end": 11.535,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "URL",
+          "start": 11.535,
+          "end": 11.895,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "path,",
+          "start": 11.895,
+          "end": 12.355,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        }
+      ]
+    },
+    {
+      "text": "cookies, and passwords.",
+      "start": 12.595,
+      "end": 13.535,
+      "words": [
+        {
+          "word": "cookies,",
+          "start": 12.595,
+          "end": 12.855,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "and",
+          "start": 13.115,
+          "end": 13.155,
+          "highlight": false,
+          "beat_id": "b03_http_plaintext"
+        },
+        {
+          "word": "passwords.",
+          "start": 13.115,
+          "end": 13.535,
+          "highlight": true,
+          "beat_id": "b03_http_plaintext"
+        }
+      ]
+    },
+    {
+      "text": "Switch to HTTPS,",
+      "start": 14.001,
+      "end": 15.121,
+      "words": [
+        {
+          "word": "Switch",
+          "start": 14.001,
+          "end": 14.201,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "to",
+          "start": 14.201,
+          "end": 14.421,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "HTTPS,",
+          "start": 14.421,
+          "end": 15.121,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        }
+      ]
+    },
+    {
+      "text": "and TLS 1.3 locks",
+      "start": 15.881,
+      "end": 17.701,
+      "words": [
+        {
+          "word": "and",
+          "start": 15.881,
+          "end": 16.021,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "TLS",
+          "start": 16.021,
+          "end": 16.401,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "1.3",
+          "start": 16.401,
+          "end": 17.401,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "locks",
+          "start": 17.401,
+          "end": 17.701,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        }
+      ]
+    },
+    {
+      "text": "that payload inside",
+      "start": 17.701,
+      "end": 18.921,
+      "words": [
+        {
+          "word": "that",
+          "start": 17.701,
+          "end": 17.981,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "payload",
+          "start": 17.981,
+          "end": 18.301,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        },
+        {
+          "word": "inside",
+          "start": 18.301,
+          "end": 18.921,
+          "highlight": false,
+          "beat_id": "b04_https_tls"
+        }
+      ]
+    },
+    {
+      "text": "authenticated",
+      "start": 18.921,
+      "end": 19.621,
+      "words": [
+        {
+          "word": "authenticated",
+          "start": 18.921,
+          "end": 19.621,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        }
+      ]
+    },
+    {
+      "text": "encryption.",
+      "start": 19.621,
+      "end": 20.141,
+      "words": [
+        {
+          "word": "encryption.",
+          "start": 19.621,
+          "end": 20.141,
+          "highlight": true,
+          "beat_id": "b04_https_tls"
+        }
+      ]
+    },
+    {
+      "text": "Your ISP can no",
+      "start": 20.592,
+      "end": 21.652,
+      "words": [
+        {
+          "word": "Your",
+          "start": 20.592,
+          "end": 20.732,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "ISP",
+          "start": 20.732,
+          "end": 21.192,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "can",
+          "start": 21.192,
+          "end": 21.492,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "no",
+          "start": 21.492,
+          "end": 21.652,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        }
+      ]
+    },
+    {
+      "text": "longer read your",
+      "start": 21.652,
+      "end": 22.312,
+      "words": [
+        {
+          "word": "longer",
+          "start": 21.652,
+          "end": 21.912,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "read",
+          "start": 21.912,
+          "end": 22.172,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "your",
+          "start": 22.172,
+          "end": 22.312,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        }
+      ]
+    },
+    {
+      "text": "messages, auth tokens,",
+      "start": 22.312,
+      "end": 23.872,
+      "words": [
+        {
+          "word": "messages,",
+          "start": 22.312,
+          "end": 22.792,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "auth",
+          "start": 23.352,
+          "end": 23.392,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "tokens,",
+          "start": 23.372,
+          "end": 23.872,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        }
+      ]
+    },
+    {
+      "text": "or the exact page.",
+      "start": 24.292,
+      "end": 25.132,
+      "words": [
+        {
+          "word": "or",
+          "start": 24.292,
+          "end": 24.332,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "the",
+          "start": 24.332,
+          "end": 24.472,
+          "highlight": false,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "exact",
+          "start": 24.472,
+          "end": 24.792,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        },
+        {
+          "word": "page.",
+          "start": 24.792,
+          "end": 25.132,
+          "highlight": true,
+          "beat_id": "b05_https_hidden"
+        }
+      ]
+    },
+    {
+      "text": "So how do they",
+      "start": 25.679,
+      "end": 26.319,
+      "words": [
+        {
+          "word": "So",
+          "start": 25.679,
+          "end": 25.819,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "how",
+          "start": 25.819,
+          "end": 25.999,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "do",
+          "start": 25.999,
+          "end": 26.179,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "they",
+          "start": 26.179,
+          "end": 26.319,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        }
+      ]
+    },
+    {
+      "text": "still log every domain",
+      "start": 26.319,
+      "end": 27.719,
+      "words": [
+        {
+          "word": "still",
+          "start": 26.319,
+          "end": 26.539,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "log",
+          "start": 26.539,
+          "end": 26.899,
+          "highlight": true,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "every",
+          "start": 26.899,
+          "end": 27.379,
+          "highlight": true,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "domain",
+          "start": 27.379,
+          "end": 27.719,
+          "highlight": true,
+          "beat_id": "b06_the_twist"
+        }
+      ]
+    },
+    {
+      "text": "you open?",
+      "start": 27.719,
+      "end": 28.179,
+      "words": [
+        {
+          "word": "you",
+          "start": 27.719,
+          "end": 27.979,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        },
+        {
+          "word": "open?",
+          "start": 27.979,
+          "end": 28.179,
+          "highlight": false,
+          "beat_id": "b06_the_twist"
+        }
+      ]
+    },
+    {
+      "text": "Leak 1:",
+      "start": 28.59,
+      "end": 29.01,
+      "words": [
+        {
+          "word": "Leak",
+          "start": 28.59,
+          "end": 28.83,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "1:",
+          "start": 28.83,
+          "end": 29.01,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        }
+      ]
+    },
+    {
+      "text": "before TLS even starts,",
+      "start": 29.01,
+      "end": 30.73,
+      "words": [
+        {
+          "word": "before",
+          "start": 29.01,
+          "end": 29.35,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "TLS",
+          "start": 29.35,
+          "end": 29.81,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "even",
+          "start": 29.81,
+          "end": 30.23,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "starts,",
+          "start": 30.23,
+          "end": 30.73,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        }
+      ]
+    },
+    {
+      "text": "classic DNS on port",
+      "start": 31.47,
+      "end": 32.43,
+      "words": [
+        {
+          "word": "classic",
+          "start": 31.47,
+          "end": 31.51,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "DNS",
+          "start": 31.47,
+          "end": 31.91,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "on",
+          "start": 31.91,
+          "end": 32.25,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "port",
+          "start": 32.25,
+          "end": 32.43,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        }
+      ]
+    },
+    {
+      "text": "53 broadcasts your",
+      "start": 32.43,
+      "end": 33.81,
+      "words": [
+        {
+          "word": "53",
+          "start": 32.43,
+          "end": 32.97,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "broadcasts",
+          "start": 32.97,
+          "end": 33.53,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "your",
+          "start": 33.53,
+          "end": 33.81,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        }
+      ]
+    },
+    {
+      "text": "domain lookup in plain",
+      "start": 33.81,
+      "end": 34.99,
+      "words": [
+        {
+          "word": "domain",
+          "start": 33.81,
+          "end": 34.11,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "lookup",
+          "start": 34.11,
+          "end": 34.49,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "in",
+          "start": 34.49,
+          "end": 34.75,
+          "highlight": false,
+          "beat_id": "b07_leak1_dns"
+        },
+        {
+          "word": "plain",
+          "start": 34.75,
+          "end": 34.99,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        }
+      ]
+    },
+    {
+      "text": "text.",
+      "start": 34.99,
+      "end": 35.31,
+      "words": [
+        {
+          "word": "text.",
+          "start": 34.99,
+          "end": 35.31,
+          "highlight": true,
+          "beat_id": "b07_leak1_dns"
+        }
+      ]
+    },
+    {
+      "text": "Leak 2 is sneakier.",
+      "start": 35.696,
+      "end": 36.856,
+      "words": [
+        {
+          "word": "Leak",
+          "start": 35.696,
+          "end": 35.936,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "2",
+          "start": 35.936,
+          "end": 36.136,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "is",
+          "start": 36.136,
+          "end": 36.336,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "sneakier.",
+          "start": 36.336,
+          "end": 36.856,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        }
+      ]
+    },
+    {
+      "text": "The very first TLS",
+      "start": 37.296,
+      "end": 38.316,
+      "words": [
+        {
+          "word": "The",
+          "start": 37.296,
+          "end": 37.336,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "very",
+          "start": 37.316,
+          "end": 37.516,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "first",
+          "start": 37.516,
+          "end": 37.856,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "TLS",
+          "start": 37.856,
+          "end": 38.316,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        }
+      ]
+    },
+    {
+      "text": "packet, ClientHello,",
+      "start": 38.316,
+      "end": 39.576,
+      "words": [
+        {
+          "word": "packet,",
+          "start": 38.316,
+          "end": 38.796,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "ClientHello,",
+          "start": 38.916,
+          "end": 39.576,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        }
+      ]
+    },
+    {
+      "text": "leaves your browser",
+      "start": 39.876,
+      "end": 40.816,
+      "words": [
+        {
+          "word": "leaves",
+          "start": 39.876,
+          "end": 40.196,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "your",
+          "start": 40.196,
+          "end": 40.416,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        },
+        {
+          "word": "browser",
+          "start": 40.416,
+          "end": 40.816,
+          "highlight": false,
+          "beat_id": "b08_leak2_clienthello"
+        }
+      ]
+    },
+    {
+      "text": "unencrypted.",
+      "start": 40.816,
+      "end": 41.416,
+      "words": [
+        {
+          "word": "unencrypted.",
+          "start": 40.816,
+          "end": 41.416,
+          "highlight": true,
+          "beat_id": "b08_leak2_clienthello"
+        }
+      ]
+    },
+    {
+      "text": "Inside sits SNI,",
+      "start": 41.858,
+      "end": 43.318,
+      "words": [
+        {
+          "word": "Inside",
+          "start": 41.858,
+          "end": 42.218,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "sits",
+          "start": 42.218,
+          "end": 42.558,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "SNI,",
+          "start": 42.558,
+          "end": 43.318,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        }
+      ]
+    },
+    {
+      "text": "Server Name Indication,",
+      "start": 43.818,
+      "end": 44.818,
+      "words": [
+        {
+          "word": "Server",
+          "start": 43.818,
+          "end": 43.918,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "Name",
+          "start": 43.918,
+          "end": 44.218,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "Indication,",
+          "start": 44.218,
+          "end": 44.818,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        }
+      ]
+    },
+    {
+      "text": "stamping your exact",
+      "start": 45.378,
+      "end": 46.178,
+      "words": [
+        {
+          "word": "stamping",
+          "start": 45.378,
+          "end": 45.698,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "your",
+          "start": 45.698,
+          "end": 45.798,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "exact",
+          "start": 45.798,
+          "end": 46.178,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        }
+      ]
+    },
+    {
+      "text": "hostname in readable",
+      "start": 46.178,
+      "end": 47.258,
+      "words": [
+        {
+          "word": "hostname",
+          "start": 46.178,
+          "end": 46.758,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "in",
+          "start": 46.758,
+          "end": 46.938,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        },
+        {
+          "word": "readable",
+          "start": 46.938,
+          "end": 47.258,
+          "highlight": false,
+          "beat_id": "b09_sni_ascii"
+        }
+      ]
+    },
+    {
+      "text": "ASCII.",
+      "start": 47.258,
+      "end": 47.638,
+      "words": [
+        {
+          "word": "ASCII.",
+          "start": 47.258,
+          "end": 47.638,
+          "highlight": true,
+          "beat_id": "b09_sni_ascii"
+        }
+      ]
+    },
+    {
+      "text": "Shared cloud servers",
+      "start": 48.056,
+      "end": 49.116,
+      "words": [
+        {
+          "word": "Shared",
+          "start": 48.056,
+          "end": 48.336,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "cloud",
+          "start": 48.336,
+          "end": 48.636,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "servers",
+          "start": 48.636,
+          "end": 49.116,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        }
+      ]
+    },
+    {
+      "text": "need it because",
+      "start": 49.116,
+      "end": 49.796,
+      "words": [
+        {
+          "word": "need",
+          "start": 49.116,
+          "end": 49.355,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "it",
+          "start": 49.355,
+          "end": 49.535,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "because",
+          "start": 49.535,
+          "end": 49.796,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        }
+      ]
+    },
+    {
+      "text": "thousands of sites live",
+      "start": 49.796,
+      "end": 51.476,
+      "words": [
+        {
+          "word": "thousands",
+          "start": 49.796,
+          "end": 50.516,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "of",
+          "start": 50.516,
+          "end": 50.736,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "sites",
+          "start": 50.736,
+          "end": 51.056,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "live",
+          "start": 51.056,
+          "end": 51.476,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        }
+      ]
+    },
+    {
+      "text": "behind one IP address",
+      "start": 51.476,
+      "end": 53.056,
+      "words": [
+        {
+          "word": "behind",
+          "start": 51.476,
+          "end": 51.836,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "one",
+          "start": 51.836,
+          "end": 52.175,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "IP",
+          "start": 52.175,
+          "end": 52.675,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "address",
+          "start": 52.675,
+          "end": 53.056,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        }
+      ]
+    },
+    {
+      "text": "with different",
+      "start": 53.056,
+      "end": 53.736,
+      "words": [
+        {
+          "word": "with",
+          "start": 53.056,
+          "end": 53.436,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        },
+        {
+          "word": "different",
+          "start": 53.436,
+          "end": 53.736,
+          "highlight": false,
+          "beat_id": "b10_why_sni"
+        }
+      ]
+    },
+    {
+      "text": "certificates.",
+      "start": 53.736,
+      "end": 54.216,
+      "words": [
+        {
+          "word": "certificates.",
+          "start": 53.736,
+          "end": 54.216,
+          "highlight": true,
+          "beat_id": "b10_why_sni"
+        }
+      ]
+    },
+    {
+      "text": "Closing both leaks takes",
+      "start": 54.739,
+      "end": 55.84,
+      "words": [
+        {
+          "word": "Closing",
+          "start": 54.739,
+          "end": 55.08,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "both",
+          "start": 55.08,
+          "end": 55.34,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "leaks",
+          "start": 55.34,
+          "end": 55.62,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "takes",
+          "start": 55.62,
+          "end": 55.84,
+          "highlight": false,
+          "beat_id": "b11_payoff_bridge"
+        }
+      ]
+    },
+    {
+      "text": "two modern upgrades.",
+      "start": 55.84,
+      "end": 56.859,
+      "words": [
+        {
+          "word": "two",
+          "start": 55.84,
+          "end": 56.16,
+          "highlight": true,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "modern",
+          "start": 56.16,
+          "end": 56.459,
+          "highlight": true,
+          "beat_id": "b11_payoff_bridge"
+        },
+        {
+          "word": "upgrades.",
+          "start": 56.459,
+          "end": 56.859,
+          "highlight": true,
+          "beat_id": "b11_payoff_bridge"
+        }
+      ]
+    },
+    {
+      "text": "First, enable DNS over",
+      "start": 57.315,
+      "end": 58.975,
+      "words": [
+        {
+          "word": "First,",
+          "start": 57.315,
+          "end": 57.595,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "enable",
+          "start": 57.735,
+          "end": 58.055,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "DNS",
+          "start": 58.055,
+          "end": 58.555,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "over",
+          "start": 58.555,
+          "end": 58.975,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        }
+      ]
+    },
+    {
+      "text": "HTTPS (DoH),",
+      "start": 58.975,
+      "end": 60.315,
+      "words": [
+        {
+          "word": "HTTPS",
+          "start": 58.975,
+          "end": 59.595,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "(DoH),",
+          "start": 59.595,
+          "end": 60.315,
+          "highlight": true,
+          "beat_id": "b12_fix1_doh"
+        }
+      ]
+    },
+    {
+      "text": "so your router can't",
+      "start": 60.315,
+      "end": 61.415,
+      "words": [
+        {
+          "word": "so",
+          "start": 60.315,
+          "end": 60.535,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "your",
+          "start": 60.535,
+          "end": 60.715,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "router",
+          "start": 60.715,
+          "end": 60.995,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "can't",
+          "start": 60.995,
+          "end": 61.415,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        }
+      ]
+    },
+    {
+      "text": "snoop on your lookups.",
+      "start": 61.415,
+      "end": 62.315,
+      "words": [
+        {
+          "word": "snoop",
+          "start": 61.415,
+          "end": 61.655,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "on",
+          "start": 61.655,
+          "end": 61.835,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "your",
+          "start": 61.835,
+          "end": 61.955,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        },
+        {
+          "word": "lookups.",
+          "start": 61.955,
+          "end": 62.315,
+          "highlight": false,
+          "beat_id": "b12_fix1_doh"
+        }
+      ]
+    },
+    {
+      "text": "Second, Encrypted Client",
+      "start": 62.684,
+      "end": 63.924,
+      "words": [
+        {
+          "word": "Second,",
+          "start": 62.684,
+          "end": 63.044,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "Encrypted",
+          "start": 63.204,
+          "end": 63.584,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "Client",
+          "start": 63.584,
+          "end": 63.924,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        }
+      ]
+    },
+    {
+      "text": "Hello (ECH) fetches a",
+      "start": 63.924,
+      "end": 66.564,
+      "words": [
+        {
+          "word": "Hello",
+          "start": 63.924,
+          "end": 64.364,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "(ECH)",
+          "start": 64.844,
+          "end": 65.544,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "fetches",
+          "start": 66.024,
+          "end": 66.364,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "a",
+          "start": 66.364,
+          "end": 66.564,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        }
+      ]
+    },
+    {
+      "text": "server public key from",
+      "start": 66.564,
+      "end": 67.744,
+      "words": [
+        {
+          "word": "server",
+          "start": 66.564,
+          "end": 66.784,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "public",
+          "start": 66.784,
+          "end": 67.144,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "key",
+          "start": 67.144,
+          "end": 67.524,
+          "highlight": true,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "from",
+          "start": 67.524,
+          "end": 67.744,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        }
+      ]
+    },
+    {
+      "text": "DNS to encrypt the",
+      "start": 67.744,
+      "end": 69.144,
+      "words": [
+        {
+          "word": "DNS",
+          "start": 67.744,
+          "end": 68.204,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "to",
+          "start": 68.204,
+          "end": 68.584,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "encrypt",
+          "start": 68.584,
+          "end": 68.944,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "the",
+          "start": 68.944,
+          "end": 69.144,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        }
+      ]
+    },
+    {
+      "text": "real hostname.",
+      "start": 69.144,
+      "end": 69.964,
+      "words": [
+        {
+          "word": "real",
+          "start": 69.144,
+          "end": 69.404,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        },
+        {
+          "word": "hostname.",
+          "start": 69.404,
+          "end": 69.964,
+          "highlight": false,
+          "beat_id": "b13_fix2_ech"
+        }
+      ]
+    },
+    {
+      "text": "Now your ISP only",
+      "start": 70.219,
+      "end": 71.439,
+      "words": [
+        {
+          "word": "Now",
+          "start": 70.219,
+          "end": 70.399,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "your",
+          "start": 70.399,
+          "end": 70.599,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "ISP",
+          "start": 70.599,
+          "end": 71.079,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "only",
+          "start": 71.079,
+          "end": 71.439,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        }
+      ]
+    },
+    {
+      "text": "sees a shared CDN",
+      "start": 71.439,
+      "end": 72.899,
+      "words": [
+        {
+          "word": "sees",
+          "start": 71.439,
+          "end": 71.779,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "a",
+          "start": 71.779,
+          "end": 71.979,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "shared",
+          "start": 71.979,
+          "end": 72.279,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "CDN",
+          "start": 72.279,
+          "end": 72.899,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        }
+      ]
+    },
+    {
+      "text": "front, while the true",
+      "start": 72.899,
+      "end": 74.139,
+      "words": [
+        {
+          "word": "front,",
+          "start": 72.899,
+          "end": 73.199,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "while",
+          "start": 73.559,
+          "end": 73.799,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "the",
+          "start": 73.799,
+          "end": 73.919,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "true",
+          "start": 73.919,
+          "end": 74.139,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        }
+      ]
+    },
+    {
+      "text": "site stays sealed inside",
+      "start": 74.139,
+      "end": 75.659,
+      "words": [
+        {
+          "word": "site",
+          "start": 74.139,
+          "end": 74.419,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "stays",
+          "start": 74.419,
+          "end": 74.759,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "sealed",
+          "start": 74.759,
+          "end": 75.199,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "inside",
+          "start": 75.199,
+          "end": 75.659,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        }
+      ]
+    },
+    {
+      "text": "the inner handshake.",
+      "start": 75.659,
+      "end": 76.379,
+      "words": [
+        {
+          "word": "the",
+          "start": 75.659,
+          "end": 75.859,
+          "highlight": false,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "inner",
+          "start": 75.859,
+          "end": 76.059,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        },
+        {
+          "word": "handshake.",
+          "start": 76.059,
+          "end": 76.379,
+          "highlight": true,
+          "beat_id": "b14_ech_outer_inner"
+        }
+      ]
+    },
+    {
+      "text": "Test it yourself in",
+      "start": 76.764,
+      "end": 77.644,
+      "words": [
+        {
+          "word": "Test",
+          "start": 76.764,
+          "end": 76.964,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "it",
+          "start": 76.964,
+          "end": 77.104,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "yourself",
+          "start": 77.104,
+          "end": 77.404,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "in",
+          "start": 77.404,
+          "end": 77.644,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        }
+      ]
+    },
+    {
+      "text": "seconds using curl --ech",
+      "start": 77.644,
+      "end": 79.364,
+      "words": [
+        {
+          "word": "seconds",
+          "start": 77.644,
+          "end": 77.984,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "using",
+          "start": 77.984,
+          "end": 78.344,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "curl",
+          "start": 78.344,
+          "end": 78.664,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "--ech",
+          "start": 78.884,
+          "end": 79.364,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        }
+      ]
+    },
+    {
+      "text": "or your browser's TLS",
+      "start": 79.364,
+      "end": 81.304,
+      "words": [
+        {
+          "word": "or",
+          "start": 79.364,
+          "end": 80.144,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "your",
+          "start": 80.144,
+          "end": 80.324,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "browser's",
+          "start": 80.324,
+          "end": 80.924,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "TLS",
+          "start": 80.924,
+          "end": 81.304,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        }
+      ]
+    },
+    {
+      "text": "security tab.",
+      "start": 81.304,
+      "end": 82.144,
+      "words": [
+        {
+          "word": "security",
+          "start": 81.304,
+          "end": 81.784,
+          "highlight": true,
+          "beat_id": "b15_verify_terminal"
+        },
+        {
+          "word": "tab.",
+          "start": 81.784,
+          "end": 82.144,
+          "highlight": false,
+          "beat_id": "b15_verify_terminal"
+        }
+      ]
+    },
+    {
+      "text": "Grab the free Wireshark",
+      "start": 82.439,
+      "end": 83.699,
+      "words": [
+        {
+          "word": "Grab",
+          "start": 82.439,
+          "end": 82.639,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "the",
+          "start": 82.639,
+          "end": 82.819,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "free",
+          "start": 82.819,
+          "end": 83.079,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "Wireshark",
+          "start": 83.079,
+          "end": 83.699,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        }
+      ]
+    },
+    {
+      "text": "lab & cheat sheet",
+      "start": 83.699,
+      "end": 84.679,
+      "words": [
+        {
+          "word": "lab",
+          "start": 83.699,
+          "end": 83.959,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "&",
+          "start": 83.959,
+          "end": 84.159,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "cheat",
+          "start": 84.159,
+          "end": 84.379,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "sheet",
+          "start": 84.379,
+          "end": 84.679,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        }
+      ]
+    },
+    {
+      "text": "in our networking",
+      "start": 84.679,
+      "end": 85.319,
+      "words": [
+        {
+          "word": "in",
+          "start": 84.679,
+          "end": 84.819,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "our",
+          "start": 84.819,
+          "end": 84.939,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "networking",
+          "start": 84.939,
+          "end": 85.319,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        }
+      ]
+    },
+    {
+      "text": "playlist",
+      "start": 85.319,
+      "end": 85.859,
+      "words": [
+        {
+          "word": "playlist",
+          "start": 85.319,
+          "end": 85.859,
+          "highlight": true,
+          "beat_id": "b16_cta_loop"
+        }
+      ]
+    },
+    {
+      "text": "because even today...",
+      "start": 86.279,
+      "end": 87.279,
+      "words": [
+        {
+          "word": "because",
+          "start": 86.279,
+          "end": 86.559,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "even",
+          "start": 86.559,
+          "end": 86.899,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        },
+        {
+          "word": "today...",
+          "start": 86.899,
+          "end": 87.279,
+          "highlight": false,
+          "beat_id": "b16_cta_loop"
+        }
+      ]
+    }
+  ],
+  "master_audio_wav": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\master_audio.wav",
+  "master_audio_aac": "C:\\Users\\Alaa\\Desktop\\AutoComment\\episodes\\ep01_http_vs_https_sni\\audio\\master_audio.m4a",
+  "loudness_lufs": -14.13
+}
