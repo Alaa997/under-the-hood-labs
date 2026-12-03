@@ -5,7 +5,7 @@
   "active_batch": 1,
   "active_episode_id": "EP-02",
   "auto_pause_after_each_episode": true,
-  "last_updated_utc": "2026-12-03T13:25:52Z",
+  "last_updated_utc": "2026-12-03T13:31:20Z",
   "episodes": {
     "EP-01": {
       "batch": 1,
@@ -24,7 +24,7 @@
       "duration_sec": 75.92,
       "lufs_integrated": -14.02,
       "github_commit_sha": "9bd29182aeeff4aabfc4f520f8a7a5369660da70",
-      "notes": "Synced to origin/main (release=batch-1)"
+      "notes": "Local-mode QA_PASSED & committed (1976bed); intermediate renders purged."
     },
     "EP-02": {
       "batch": 1,
