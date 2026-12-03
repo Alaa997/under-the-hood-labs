@@ -5,18 +5,25 @@
   "active_batch": 1,
   "active_episode_id": "EP-01",
   "auto_pause_after_each_episode": true,
-  "last_updated_utc": "2026-12-03T07:12:36Z",
+  "last_updated_utc": "2026-12-03T12:27:49Z",
   "episodes": {
     "EP-01": {
       "batch": 1,
       "series": "Series 1: AI Agents & Protocols",
-      "status": "PENDING",
-      "completed_steps": [],
-      "checksum_sha256": null,
-      "duration_sec": null,
-      "lufs_integrated": null,
-      "github_commit_sha": null,
-      "notes": ""
+      "status": "QA_PASSED_LOCAL",
+      "completed_steps": [
+        "STEP_1_ARCHITECT",
+        "STEP_2_SCRIPT",
+        "STEP_3_AUDIO",
+        "STEP_4_VISUALS",
+        "STEP_5_COMPOSITE",
+        "STEP_6_GROWTH_ASSETS"
+      ],
+      "checksum_sha256": "38c576c1f1ca948b784187ac1d0c369be61281e960cc1ac85479ec55617779cb",
+      "duration_sec": 75.92,
+      "lufs_integrated": -14.02,
+      "github_commit_sha": "1976bed2f9ad8a5e49c485c6c0912c08477a18d9",
+      "notes": "QA Gate PASSED locally (1080x1920@60fps, 75.92s, -14.02 LUFS, -1.45 dBTP). Pending GITHUB_REPO_URL for remote push + renders purge."
     },
     "EP-02": {
       "batch": 1,
