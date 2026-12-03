@@ -1,0 +1,102 @@
+{
+  "episode_id": "EP-01",
+  "batch": 1,
+  "series": "Series 1: AI Agents & Protocols",
+  "topic": "MCP (Model Context Protocol) vs. Traditional APIs",
+  "target_duration_sec": [70, 78],
+  "engine": "hybrid_manim_remotion",
+  "music_bed": "dark_tech_pulse_d_minor.wav",
+  "technical_verification": {
+    "protocol_spec": "Model Context Protocol (JSON-RPC 2.0 over stdio or Streamable HTTP)",
+    "core_math": "Reduces integration complexity from O(N x M) custom wrappers to O(N + M) standardized connectors",
+    "wire_methods": [
+      "initialize",
+      "tools/list",
+      "tools/call",
+      "resources/read"
+    ],
+    "key_nuance": "MCP does not delete backend REST/SQL APIs; it standardizes the AI-host-to-tool boundary so each data source is wrapped once as an MCP Server instead of N times per AI client."
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "name": "Pattern-Interrupt Hook",
+      "target_window_sec": [0.0, 4.2],
+      "goal": "Visual shock of fragile tangled API wrappers snapping into a glowing USB-C-style MCP Hub.",
+      "visual_blueprint": {
+        "manim": "6 LLM client nodes on top wired to 6 backend tool nodes below via 36 chaotic crimson spaghetti edges flashing 401 Error and Schema Broken badges. Camera punches in tight as a glowing cyan hexagonal MCP Hub slams into center frame.",
+        "remotion_overlay": "None during Beat 1 impact (keep visual silhouette razor-clean)."
+      },
+      "sfx": ["glitch_static", "bass_drop"],
+      "max_static_sec": 2.0
+    },
+    {
+      "beat_id": 2,
+      "name": "Agitation & Visual Proof (N x M Trap)",
+      "target_window_sec": [4.2, 16.5],
+      "goal": "Demonstrate the real maintenance nightmare: N models x M tools explodes into brittle glue code.",
+      "visual_blueprint": {
+        "manim": "Display MathTex N x M complexity equation with a live MetricCounter ticking rapidly upward: 4x5 = 20 -> 6x6 = 36 -> 10x10 = 100 custom connectors. Crimson failure ripples sweep across edges as Schema Drift and Auth Token Expired tags flash.",
+        "remotion_overlay": "None (full Manim telemetry & red cascade focus)."
+      },
+      "sfx": ["counter_tick", "error_buzz", "whoosh"],
+      "max_static_sec": 2.5
+    },
+    {
+      "beat_id": 3,
+      "name": "Atomic Technical Mechanism (N + M & JSON-RPC Wire Flow)",
+      "target_window_sec": [16.5, 59.5],
+      "goal": "Show exactly how MCP works under the hood: N + M topology, Host/Client/Server roles, dynamic tools/list discovery, and tools/call JSON-RPC execution.",
+      "sub_beats": [
+        {
+          "sub_id": "3A",
+          "window_sec": [16.5, 29.0],
+          "visual": "Manim magnetic vaporize: all 36 crimson spaghetti lines dissolve; clean cyan MCP Protocol Bus locks horizontally across the center. LLM Clients on top (Claude, Cursor, Custom Agent) connect once downward; MCP Servers below (Postgres, GitHub, Slack, Filesystem) plug once upward. MathTex morphs O(N x M) -> O(N + M) in emerald."
+        },
+        {
+          "sub_id": "3B",
+          "window_sec": [29.0, 42.5],
+          "visual": "Manim zooms slightly upward to make room for Remotion CodeDiffWindow overlay sliding into the lower-mid primary canvas: crisp 4-line JSON-RPC `tools/list` request and schema response lighting up line-by-line as spoken, proving dynamic runtime tool discovery."
+        },
+        {
+          "sub_id": "3C",
+          "window_sec": [42.5, 53.0],
+          "visual": "Remotion JSON overlay switches to `tools/call` payload invoking `query_postgres` with validated arguments. Synchronized cyan DataPacket orbs zip from Host -> MCP Bus -> Postgres Server and bounce emerald structured results back up."
+        },
+        {
+          "sub_id": "3D",
+          "window_sec": [53.0, 59.5],
+          "visual": "Architectural precision callout: highlight thin REST/SQL layer beneath each MCP Server so viewers see MCP standardizes the AI boundary rather than replacing databases or REST APIs."
+        }
+      ],
+      "sfx": ["whoosh", "lock_snap", "data_ping", "click", "data_ping", "success_chime"],
+      "max_static_sec": 2.5
+    },
+    {
+      "beat_id": 4,
+      "name": "Payoff, Lead Magnet CTA & Seamless Loop",
+      "target_window_sec": [59.5, 73.5],
+      "goal": "Lock in the 1-protocol engineering takeaway, display the 3.5s glassmorphic starter-repo CTA card, and bridge syntactically back to t=0.0s.",
+      "visual_blueprint": {
+        "manim": "Zoom out to unified glowing emerald/cyan MCP architecture with speed comparison badge: '1 Standard Protocol -> Infinite Tools'.",
+        "remotion_overlay": "Sleek 3.5-second GlassCtaCard sliding cleanly into primary canvas lower band: 'FREE PINNED REPO — MCP Starter Server (Python + TypeScript JSON-RPC template)'."
+      },
+      "sfx": ["success_chime", "pop", "whoosh"],
+      "seamless_loop_bridge": "Final line ends with '...which explains why...' flowing straight back into 'Everyone is still building fragile API wrappers for AI...'"
+    }
+  ],
+  "lead_magnet": {
+    "folder": "lead_magnet/mcp-starter-server",
+    "deliverables": [
+      "README.md",
+      "python_server/server.py",
+      "python_server/requirements.txt",
+      "typescript_server/index.ts",
+      "typescript_server/package.json"
+    ]
+  },
+  "monetization_hooks": {
+    "lead_magnet_cta": "Pinned comment GitHub starter template (Python + TypeScript MCP server)",
+    "affiliate_slot": "Cloud VPS hosting placeholder (deploy remote Streamable HTTP MCP servers)"
+  }
+}

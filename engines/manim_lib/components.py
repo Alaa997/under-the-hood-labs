@@ -199,7 +199,7 @@ class EdgeBeam(VGroup):
 
 
 class MetricCounter(VGroup):
-    """Animated monospace telemetry badge (e.g., latency ms, complexity count, cloud cost)."""
+    """Animated monospace telemetry badge using pre-cached JetBrains Mono glyphs (zero per-frame SVG I/O)."""
 
     def __init__(
         self,
@@ -214,6 +214,9 @@ class MetricCounter(VGroup):
     ) -> None:
         super().__init__(**kwargs)
         self.tracker = ValueTracker(initial_value)
+        self._prefix = prefix
+        self._suffix = suffix
+        self._decimals = decimals
         c = accent_color or COLORS["accent_primary_cyan"]
 
         self.bg = RoundedRectangle(
@@ -232,15 +235,45 @@ class MetricCounter(VGroup):
             color=COLORS["text_secondary"],
         ).move_to(self.bg.get_top() + DOWN * 0.24)
 
-        def _render_val() -> Text:
-            val = self.tracker.get_value()
-            fmt = f"{prefix}{val:,.{decimals}f}{suffix}" if decimals > 0 else f"{prefix}{int(round(val)):,}{suffix}"
-            t = Text(fmt, font="JetBrains Mono", weight="BOLD", font_size=30, color=c)
-            t.move_to(self.bg.get_bottom() + UP * 0.34)
-            return t
+        # Pre-render unique characters ONCE so per-frame updates do pure in-memory vector copies
+        charset = set("0123456789,.-+" + prefix + suffix)
+        self._glyph_cache: dict[str, Text] = {
+            ch: Text(ch, font="JetBrains Mono", weight="BOLD", font_size=30, color=c)
+            for ch in charset
+            if ch != " "
+        }
+        self._last_text = ""
+        self.value_mob = VGroup()
+        self._sync_digits(force=True)
 
-        self.value_mob = always_redraw(_render_val)
+        def _update_digits(mob: VGroup) -> None:
+            self._sync_digits(force=False)
+
+        self.value_mob.add_updater(_update_digits)
         self.add(self.bg, self.label_mob, self.value_mob)
+
+    def _format_value(self) -> str:
+        val = self.tracker.get_value()
+        if self._decimals > 0:
+            return f"{self._prefix}{val:,.{self._decimals}f}{self._suffix}"
+        return f"{self._prefix}{int(round(val)):,}{self._suffix}"
+
+    def _sync_digits(self, force: bool = False) -> None:
+        text = self._format_value()
+        if not force and text == self._last_text:
+            return
+        self._last_text = text
+        glyphs = VGroup()
+        for ch in text:
+            if ch == " ":
+                continue
+            tmpl = self._glyph_cache.get(ch)
+            if tmpl is not None:
+                glyphs.add(tmpl.copy())
+        if len(glyphs) > 0:
+            glyphs.arrange(RIGHT, buff=0.03)
+            glyphs.move_to(self.bg.get_bottom() + UP * 0.34)
+        self.value_mob.become(glyphs)
 
 
 class MemoryBlockGrid(VGroup):

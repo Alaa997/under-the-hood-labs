@@ -111,7 +111,7 @@ def mix_audio_master(
         capture_output=True,
     )
 
-    # Final two-pass loudnorm verification on full program mix -> -14.0 LUFS / -1.0 dBTP
+    # Pinpoint two-pass loudness calibration on full program mix -> -14.0 LUFS / <= -1.0 dBTP
     p1 = subprocess.run(
         [
             "ffmpeg", "-y", "-i", str(tmp_premix),
@@ -123,15 +123,12 @@ def mix_audio_master(
         check=True,
     )
     stats = json.loads(re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.DOTALL)[-1])
-    p2 = subprocess.run(
+    gain_db = float(ln["target_integrated_lufs"]) - float(stats["input_i"])
+    tp_limit = 10.0 ** ((float(ln["target_true_peak_dbtp"]) - 0.5) / 20.0)
+    subprocess.run(
         [
             "ffmpeg", "-y", "-i", str(tmp_premix),
-            "-af", (
-                f"loudnorm=I={ln['target_integrated_lufs']}:TP={ln['target_true_peak_dbtp']}:LRA={ln['target_lra']}:"
-                f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
-                f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
-                f"offset={stats['target_offset']}:linear=true:print_format=json"
-            ),
+            "-af", f"volume={gain_db:.2f}dB,aresample=192000,alimiter=level=false:limit={tp_limit:.4f}:attack=3:release=50,aresample=48000",
             "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le",
             str(final_mix_wav),
         ],
@@ -140,11 +137,22 @@ def mix_audio_master(
         check=True,
     )
     tmp_premix.unlink(missing_ok=True)
-    out_stats = json.loads(re.findall(r"\{[^{}]*\"output_i\"[^{}]*\}", p2.stderr, re.DOTALL)[-1])
+
+    p_ver = subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(final_mix_wav),
+            "-af", f"loudnorm=I={ln['target_integrated_lufs']}:TP={ln['target_true_peak_dbtp']}:LRA={ln['target_lra']}:print_format=json",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    ver_stats = json.loads(re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", p_ver.stderr, re.DOTALL)[-1])
     return {
-        "integrated_lufs": float(out_stats["output_i"]),
-        "true_peak_dbtp": float(out_stats["output_tp"]),
-        "lra": float(out_stats["output_lra"]),
+        "integrated_lufs": float(ver_stats["input_i"]),
+        "true_peak_dbtp": float(ver_stats["input_tp"]),
+        "lra": float(ver_stats["input_lra"]),
     }
 
 
@@ -168,25 +176,55 @@ def composite_episode(
     sfx_events = resolve_sfx_events(script_data, ts_data)
     mix_stats = mix_audio_master(voice_master, music_bed, sfx_events, duration_sec, final_mix_wav)
 
-    # Assemble video stack: base_video + optional alpha overlays + optional alpha kinetic captions
-    v_inputs: list[str] = ["-i", str(base_video)]
-    overlays = [p for p in [*overlay_videos, caption_overlay] if p is not None and p.exists()]
-    for ov in overlays:
-        v_inputs.extend(["-i", str(ov)])
-    audio_idx = 1 + len(overlays)
+    # Assemble video stack: optional seamless backdrop loop + base_video + alpha overlays + captions
+    backdrop_loop = REPO_ROOT / "shared_assets" / "backdrop_loop_9x16_60fps.mp4"
+    v_inputs: list[str] = []
+    vf_parts: list[str] = []
+    layer_idx = 0
+
+    if backdrop_loop.exists():
+        v_inputs.extend(["-stream_loop", "-1", "-i", str(backdrop_loop)])
+        vf_parts.append(
+            f"[{layer_idx}:v]scale={BRAND['canvas']['width']}:{BRAND['canvas']['height']}:flags=lanczos,"
+            f"fps={BRAND['canvas']['fps']},format=rgba[v_acc_0]"
+        )
+        cur = "[v_acc_0]"
+        layer_idx += 1
+        all_layers = [p for p in [base_video, *overlay_videos, caption_overlay] if p is not None and p.exists()]
+        for i, lv in enumerate(all_layers, start=1):
+            v_inputs.extend(["-i", str(lv)])
+            vf_parts.append(
+                f"[{layer_idx}:v]scale={BRAND['canvas']['width']}:{BRAND['canvas']['height']}:flags=lanczos,"
+                f"fps={BRAND['canvas']['fps']},format=rgba[ov_{i}]"
+            )
+            nxt = f"[v_acc_{i}]"
+            vf_parts.append(f"{cur}[ov_{i}]overlay=0:0:shortest=0:eof_action=pass{nxt}")
+            cur = nxt
+            layer_idx += 1
+    else:
+        v_inputs.extend(["-i", str(base_video)])
+        vf_parts.append(
+            f"[0:v]scale={BRAND['canvas']['width']}:{BRAND['canvas']['height']}:flags=lanczos,"
+            f"fps={BRAND['canvas']['fps']},format=rgba[v0]"
+        )
+        cur = "[v0]"
+        layer_idx = 1
+        overlays = [p for p in [*overlay_videos, caption_overlay] if p is not None and p.exists()]
+        for i, ov in enumerate(overlays, start=1):
+            v_inputs.extend(["-i", str(ov)])
+            vf_parts.append(
+                f"[{layer_idx}:v]scale={BRAND['canvas']['width']}:{BRAND['canvas']['height']}:flags=lanczos,"
+                f"fps={BRAND['canvas']['fps']},format=rgba[ov{i}]"
+            )
+            nxt = f"[v{i}]"
+            vf_parts.append(f"{cur}[ov{i}]overlay=0:0:shortest=0:eof_action=pass{nxt}")
+            cur = nxt
+            layer_idx += 1
+
+    audio_idx = layer_idx
     v_inputs.extend(["-i", str(final_mix_wav)])
-
-    vf_parts: list[str] = [
-        f"[0:v]scale={BRAND['canvas']['width']}:{BRAND['canvas']['height']}:flags=lanczos,fps={BRAND['canvas']['fps']},format=rgba[v0]"
-    ]
-    cur = "[v0]"
-    for i, _ in enumerate(overlays, start=1):
-        vf_parts.append(f"[{i}:v]scale={BRAND['canvas']['width']}:{BRAND['canvas']['height']}:flags=lanczos,fps={BRAND['canvas']['fps']},format=rgba[ov{i}]")
-        nxt = f"[v{i}]"
-        vf_parts.append(f"{cur}[ov{i}]overlay=0:0:shortest=0:eof_action=pass{nxt}")
-        cur = nxt
-
     vf_parts.append(f"{cur}format={BRAND['canvas']['pixel_format']}[vout]")
+    overlays = [p for p in [*overlay_videos, caption_overlay] if p is not None and p.exists()]
 
     subprocess.run(
         [

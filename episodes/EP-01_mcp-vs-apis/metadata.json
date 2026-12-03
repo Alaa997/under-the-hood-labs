@@ -1,0 +1,43 @@
+{
+  "episode_id": "EP-01",
+  "batch": 1,
+  "series": "Series 1: AI Agents & Protocols",
+  "playlist": "AI Agents & Production Protocols",
+  "youtube_shorts": {
+    "title": "MCP vs Traditional APIs Explained in 70 Seconds (Why Wrappers Break)",
+    "description": "Stop writing fragile N x M API wrappers for every AI model. Here is how the Model Context Protocol (MCP) uses JSON-RPC 2.0 (tools/list + tools/call) to flip AI integrations from O(N x M) spaghetti into a clean O(N + M) USB-C standard—without replacing your underlying REST APIs or SQL databases.\n\nFREE MCP Starter Server (Python + TypeScript JSON-RPC 2.0):\n-> GitHub Repo: [PINNED_LEAD_MAGNET_URL]\n\nDeploy remote Streamable HTTP MCP Servers (Cloud VPS Affiliate):\n-> [CLOUD_VPS_AFFILIATE_URL]\n\nKey Technical Concepts Covered:\n- The N x M AI-to-Tool integration bottleneck\n- MCP Host, Client, and Server topology over JSON-RPC 2.0\n- Dynamic runtime discovery via `tools/list` schemas\n- Validated tool execution via `tools/call`\n- Why MCP wraps REST/SQL instead of replacing them\n\n#mcp #aiagents #softwareengineering #systemdesign #modelcontextprotocol #coding #backend",
+    "tags": [
+      "Model Context Protocol",
+      "MCP explained",
+      "MCP vs API",
+      "AI agents architecture",
+      "JSON-RPC 2.0",
+      "AI engineering",
+      "system design",
+      "software architecture",
+      "LLM tool calling",
+      "backend engineering"
+    ],
+    "category_id": "28",
+    "made_for_kids": false
+  },
+  "tiktok": {
+    "caption": "Everyone is still building fragile API wrappers for AI—MCP just flipped the math from N×M to N+M. Full JSON-RPC wire breakdown in 70s. Free Python + TS MCP starter repo in bio/pinned comment. #mcp #aiagents #softwareengineer #coding #tech #systemdesign",
+    "hashtags": ["#mcp", "#aiagents", "#softwareengineer", "#systemdesign", "#backend", "#coding"]
+  },
+  "pinned_comment": "Grab the free copy-paste Python + TypeScript MCP Starter Server (full JSON-RPC tools/list + tools/call template) here -> [PINNED_LEAD_MAGNET_URL] | Hosting remote MCP servers? Deploy on our recommended Cloud VPS -> [CLOUD_VPS_AFFILIATE_URL]. What tool are you wiring up to MCP first?",
+  "eeat_metadata": {
+    "author_persona": "Senior Staff Systems Architect",
+    "technical_accuracy_verified": true,
+    "transformative_educational_value": "Original programmatic vector architecture breakdown of MCP JSON-RPC 2.0 wire mechanics and O(N x M) vs O(N + M) scaling.",
+    "compliance_duration_band_sec": [62, 88]
+  },
+  "thumbnail_props": {
+    "episodeId": "EP-01",
+    "seriesTag": "AI AGENTS & PROTOCOLS",
+    "headlineTop": "MCP vs. APIs",
+    "headlineAccent": "THE N+M SHIFT",
+    "metricBadge": "N×M Wrappers → 1 Protocol",
+    "accentColor": "#00E5FF"
+  }
+}

@@ -72,7 +72,8 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
             alignItems: "center",
             justifyContent: "center",
             flexWrap: "wrap",
-            gap: "14px",
+            columnGap: "24px",
+            rowGap: "10px",
             textAlign: "center",
           }}
         >
@@ -98,6 +99,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
                 key={`${w.start}-${idx}`}
                 style={{
                   display: "inline-block",
+                  padding: "0 4px",
                   fontFamily: `"${CAPTION_STYLE.font_family}", sans-serif`,
                   fontWeight: CAPTION_STYLE.font_weight,
                   fontSize: CAPTION_STYLE.font_size_px,

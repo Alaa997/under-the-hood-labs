@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 from typing import Any
 
-import manimpango
 import numpy as np
 
 # Ensure user-space TinyTeX (latex + dvisvgm) is always on PATH for Manim MathTex/Tex
@@ -35,14 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 BRAND_TOKENS_PATH = REPO_ROOT / "config" / "brand_tokens.json"
 FONTS_DIR = REPO_ROOT / "shared_assets" / "fonts"
 
-# Register bundled studio fonts with Pango so JetBrains Mono, Space Grotesk, and Inter always render
-if FONTS_DIR.exists():
-    for _ttf in sorted(FONTS_DIR.glob("*.ttf")):
-        try:
-            manimpango.register_font(str(_ttf))
-        except Exception:
-            pass
-
 with BRAND_TOKENS_PATH.open("r", encoding="utf-8") as _f:
     BRAND: dict[str, Any] = json.load(_f)
 
@@ -52,6 +43,72 @@ COLORS: dict[str, str] = BRAND["colors"]
 PX_PER_UNIT = 120.0
 FRAME_WIDTH = 9.0
 FRAME_HEIGHT = 16.0
+
+# Apply exact 9:16 coordinate frame + Windows PyAV safety at import time (prior to Camera/Scene.__init__)
+config.pixel_width = BRAND["canvas"]["width"]
+config.pixel_height = BRAND["canvas"]["height"]
+config.frame_rate = BRAND["canvas"]["fps"]
+config.frame_width = FRAME_WIDTH
+config.frame_height = FRAME_HEIGHT
+config.max_inflight_encoders = 1
+config.max_files_cached = 250
+
+from manim.scene import scene_file_writer as _sfw
+
+
+class _SyncPartialMovieEncodeJob:
+    """Synchronous main-thread replacement for Manim 0.22's threaded _PartialMovieEncodeJob."""
+
+    def __init__(self, *, animation_index: int, encoder: Any, frame_queue_size: int) -> None:
+        self.path = encoder.target
+        self.animation_index = animation_index
+        self.encoder = encoder
+        self._exception: BaseException | None = None
+        self._sealed = False
+        self._abort_requested = False
+
+    @property
+    def failed(self) -> bool:
+        return self._exception is not None
+
+    def put(self, repeat: int, frame: Any) -> None:
+        if self._exception is None and not self._abort_requested:
+            try:
+                self.encoder.write_frame(frame, repeat=repeat)
+            except BaseException as exc:
+                self._exception = exc
+
+    def seal(self) -> None:
+        if not self._sealed:
+            self._sealed = True
+            if self._abort_requested or self._exception is not None:
+                try:
+                    self.encoder.abort()
+                except Exception:
+                    pass
+            else:
+                try:
+                    self.encoder.finish()
+                except BaseException as exc:
+                    self._exception = exc
+
+    def abort(self) -> None:
+        self._abort_requested = True
+        self.seal()
+
+    def join(self) -> None:
+        if not self._sealed:
+            self.seal()
+        if self._exception is not None:
+            raise self._exception
+        if not self._abort_requested:
+            _sfw.logger.info(
+                f"Animation {self.animation_index} : Partial movie file written in %(path)s",
+                {"path": f"'{self.path}'"},
+            )
+
+
+_sfw._PartialMovieEncodeJob = _SyncPartialMovieEncodeJob
 
 
 def configure_vertical_hd(transparent: bool = False) -> None:
@@ -63,6 +120,9 @@ def configure_vertical_hd(transparent: bool = False) -> None:
     config.frame_height = FRAME_HEIGHT
     config.background_color = COLORS["background_deep"]
     config.transparent = transparent
+    # Prevent Windows PyAV multi-threaded encoder deadlocks in Manim 0.22.x
+    config.max_inflight_encoders = 1
+    config.max_files_cached = 250
 
 
 def px_to_manim(px_x: float, px_y: float) -> np.ndarray:
@@ -98,11 +158,11 @@ SNAPPY_EASE = rate_functions.ease_out_expo
 
 
 class StudioScene(MovingCameraScene):
-    """Base broadcast scene with animated dark micro-grid, radial vignette, and safe-zone layout."""
+    """Base broadcast scene with safe-zone layout (transparent by default for GPU backdrop compositing)."""
 
-    transparent_overlay: bool = False
+    transparent_overlay: bool = True
     show_safe_zone_debug: bool = False
-    enable_micro_motion: bool = True
+    enable_micro_motion: bool = False
 
     def setup(self) -> None:
         super().setup()

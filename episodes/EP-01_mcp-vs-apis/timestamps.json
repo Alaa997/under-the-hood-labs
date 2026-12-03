@@ -1,0 +1,1165 @@
+{
+  "episode_id": "EP-01",
+  "tts_provider": "local_kokoro_styletts2:am_michael:speed_scale=1.120",
+  "duration_sec": 75.924,
+  "loudness": {
+    "integrated_lufs": -14.15,
+    "true_peak_dbtp": -1.49,
+    "lra": 1.7
+  },
+  "word_count": 187,
+  "words": [
+    {
+      "word": "Everyone",
+      "start": 0.111,
+      "end": 0.432,
+      "score": 0.838
+    },
+    {
+      "word": "is",
+      "start": 0.472,
+      "end": 0.532,
+      "score": 0.794
+    },
+    {
+      "word": "still",
+      "start": 0.552,
+      "end": 0.752,
+      "score": 0.812
+    },
+    {
+      "word": "building",
+      "start": 0.792,
+      "end": 1.093,
+      "score": 0.774
+    },
+    {
+      "word": "fragile",
+      "start": 1.173,
+      "end": 1.553,
+      "score": 0.814,
+      "highlight": "crimson"
+    },
+    {
+      "word": "API",
+      "start": 1.673,
+      "end": 2.074,
+      "score": 0.86
+    },
+    {
+      "word": "wrappers",
+      "start": 2.134,
+      "end": 2.495,
+      "score": 0.828
+    },
+    {
+      "word": "for",
+      "start": 2.535,
+      "end": 2.655,
+      "score": 0.817
+    },
+    {
+      "word": "AI",
+      "start": 2.775,
+      "end": 3.095,
+      "score": 0.947
+    },
+    {
+      "word": "MCP",
+      "start": 3.376,
+      "end": 3.957,
+      "score": 0.812,
+      "highlight": "cyan"
+    },
+    {
+      "word": "just",
+      "start": 4.217,
+      "end": 4.377,
+      "score": 0.888
+    },
+    {
+      "word": "made",
+      "start": 4.437,
+      "end": 4.598,
+      "score": 0.856
+    },
+    {
+      "word": "most",
+      "start": 4.658,
+      "end": 4.858,
+      "score": 0.67
+    },
+    {
+      "word": "of",
+      "start": 4.878,
+      "end": 4.938,
+      "score": 0.75
+    },
+    {
+      "word": "them",
+      "start": 4.978,
+      "end": 5.098,
+      "score": 0.91
+    },
+    {
+      "word": "obsolete.",
+      "start": 5.198,
+      "end": 5.639,
+      "score": 0.95,
+      "highlight": "amber"
+    },
+    {
+      "word": "Think",
+      "start": 5.819,
+      "end": 5.98,
+      "score": 0.947
+    },
+    {
+      "word": "about",
+      "start": 6.02,
+      "end": 6.22,
+      "score": 0.916
+    },
+    {
+      "word": "how",
+      "start": 6.26,
+      "end": 6.38,
+      "score": 0.797
+    },
+    {
+      "word": "you",
+      "start": 6.42,
+      "end": 6.56,
+      "score": 0.922
+    },
+    {
+      "word": "connect",
+      "start": 6.58,
+      "end": 6.901,
+      "score": 0.873
+    },
+    {
+      "word": "models",
+      "start": 7.001,
+      "end": 7.342,
+      "score": 0.846
+    },
+    {
+      "word": "to",
+      "start": 7.382,
+      "end": 7.482,
+      "score": 0.987
+    },
+    {
+      "word": "tools.",
+      "start": 7.522,
+      "end": 7.862,
+      "score": 0.917,
+      "highlight": "cyan"
+    },
+    {
+      "word": "Four",
+      "start": 8.203,
+      "end": 8.423,
+      "score": 0.818
+    },
+    {
+      "word": "AI",
+      "start": 8.543,
+      "end": 8.824,
+      "score": 0.876
+    },
+    {
+      "word": "apps",
+      "start": 8.984,
+      "end": 9.164,
+      "score": 0.742
+    },
+    {
+      "word": "and",
+      "start": 9.204,
+      "end": 9.284,
+      "score": 0.841
+    },
+    {
+      "word": "five",
+      "start": 9.364,
+      "end": 9.645,
+      "score": 0.886
+    },
+    {
+      "word": "databases",
+      "start": 9.705,
+      "end": 10.366,
+      "score": 0.883
+    },
+    {
+      "word": "mean",
+      "start": 10.706,
+      "end": 10.887,
+      "score": 0.913
+    },
+    {
+      "word": "twenty",
+      "start": 11.027,
+      "end": 11.187,
+      "score": 0.828,
+      "highlight": "amber"
+    },
+    {
+      "word": "custom",
+      "start": 11.247,
+      "end": 11.608,
+      "score": 0.915
+    },
+    {
+      "word": "connectors.",
+      "start": 11.628,
+      "end": 12.168,
+      "score": 0.887
+    },
+    {
+      "word": "Ten",
+      "start": 12.469,
+      "end": 12.689,
+      "score": 0.626
+    },
+    {
+      "word": "by",
+      "start": 12.729,
+      "end": 12.849,
+      "score": 1.0
+    },
+    {
+      "word": "ten?",
+      "start": 12.87,
+      "end": 13.247,
+      "score": 0.957
+    },
+    {
+      "word": "A",
+      "start": 13.247,
+      "end": 13.341,
+      "score": 0.957
+    },
+    {
+      "word": "hundred",
+      "start": 13.341,
+      "end": 14.0,
+      "score": 0.736,
+      "highlight": "crimson"
+    },
+    {
+      "word": "brittle",
+      "start": 14.04,
+      "end": 14.32,
+      "score": 0.817,
+      "highlight": "crimson"
+    },
+    {
+      "word": "wrappers.",
+      "start": 14.36,
+      "end": 14.8,
+      "score": 0.841
+    },
+    {
+      "word": "One",
+      "start": 15.261,
+      "end": 15.401,
+      "score": 0.875
+    },
+    {
+      "word": "schema",
+      "start": 15.461,
+      "end": 15.781,
+      "score": 0.848
+    },
+    {
+      "word": "change",
+      "start": 15.841,
+      "end": 16.181,
+      "score": 0.818
+    },
+    {
+      "word": "breaks",
+      "start": 16.241,
+      "end": 16.501,
+      "score": 0.961,
+      "highlight": "crimson"
+    },
+    {
+      "word": "half",
+      "start": 16.561,
+      "end": 16.741,
+      "score": 0.897
+    },
+    {
+      "word": "your",
+      "start": 16.761,
+      "end": 16.901,
+      "score": 0.924
+    },
+    {
+      "word": "stack.",
+      "start": 16.921,
+      "end": 17.181,
+      "score": 0.823
+    },
+    {
+      "word": "Enter",
+      "start": 17.421,
+      "end": 17.681,
+      "score": 0.904
+    },
+    {
+      "word": "the",
+      "start": 17.721,
+      "end": 17.801,
+      "score": 0.832
+    },
+    {
+      "word": "Model",
+      "start": 17.861,
+      "end": 18.182,
+      "score": 0.91
+    },
+    {
+      "word": "Context",
+      "start": 18.242,
+      "end": 18.702,
+      "score": 0.924
+    },
+    {
+      "word": "Protocol",
+      "start": 18.762,
+      "end": 19.302,
+      "score": 0.906
+    },
+    {
+      "word": "USB-C",
+      "start": 19.762,
+      "end": 20.462,
+      "score": 0.83,
+      "highlight": "cyan"
+    },
+    {
+      "word": "for",
+      "start": 20.522,
+      "end": 20.642,
+      "score": 0.795
+    },
+    {
+      "word": "AI",
+      "start": 20.742,
+      "end": 21.063,
+      "score": 0.828
+    },
+    {
+      "word": "agents.",
+      "start": 21.163,
+      "end": 21.503,
+      "score": 0.869
+    },
+    {
+      "word": "Instead",
+      "start": 21.803,
+      "end": 22.083,
+      "score": 0.739
+    },
+    {
+      "word": "of",
+      "start": 22.103,
+      "end": 22.143,
+      "score": 1.0
+    },
+    {
+      "word": "N",
+      "start": 22.163,
+      "end": 22.183,
+      "score": 0.0
+    },
+    {
+      "word": "times",
+      "start": 22.443,
+      "end": 22.803,
+      "score": 0.787
+    },
+    {
+      "word": "M",
+      "start": 22.983,
+      "end": 23.083,
+      "score": 0.631
+    },
+    {
+      "word": "tangled",
+      "start": 23.123,
+      "end": 23.543,
+      "score": 0.852
+    },
+    {
+      "word": "glue,",
+      "start": 23.583,
+      "end": 23.863,
+      "score": 0.955
+    },
+    {
+      "word": "MCP",
+      "start": 24.424,
+      "end": 25.004,
+      "score": 0.865,
+      "highlight": "cyan"
+    },
+    {
+      "word": "flips",
+      "start": 25.064,
+      "end": 25.344,
+      "score": 0.784
+    },
+    {
+      "word": "it",
+      "start": 25.384,
+      "end": 25.444,
+      "score": 0.872
+    },
+    {
+      "word": "to",
+      "start": 25.484,
+      "end": 25.544,
+      "score": 0.749
+    },
+    {
+      "word": "N",
+      "start": 25.724,
+      "end": 25.784,
+      "score": 0.918
+    },
+    {
+      "word": "plus",
+      "start": 25.804,
+      "end": 26.064,
+      "score": 0.901
+    },
+    {
+      "word": "M.",
+      "start": 26.284,
+      "end": 26.364,
+      "score": 0.994
+    },
+    {
+      "word": "Every",
+      "start": 26.624,
+      "end": 26.824,
+      "score": 0.746
+    },
+    {
+      "word": "client",
+      "start": 26.885,
+      "end": 27.285,
+      "score": 0.873
+    },
+    {
+      "word": "speaks",
+      "start": 27.325,
+      "end": 27.605,
+      "score": 0.883
+    },
+    {
+      "word": "JSON-RPC;",
+      "start": 27.685,
+      "end": 28.805,
+      "score": 0.96,
+      "highlight": "cyan"
+    },
+    {
+      "word": "every",
+      "start": 29.405,
+      "end": 29.625,
+      "score": 0.765
+    },
+    {
+      "word": "backend",
+      "start": 29.685,
+      "end": 30.106,
+      "score": 0.744
+    },
+    {
+      "word": "runs",
+      "start": 30.166,
+      "end": 30.386,
+      "score": 0.826
+    },
+    {
+      "word": "one",
+      "start": 30.586,
+      "end": 30.726,
+      "score": 0.7
+    },
+    {
+      "word": "reusable",
+      "start": 30.866,
+      "end": 31.466,
+      "score": 0.815
+    },
+    {
+      "word": "MCP",
+      "start": 31.666,
+      "end": 32.266,
+      "score": 0.823,
+      "highlight": "cyan"
+    },
+    {
+      "word": "server.",
+      "start": 32.306,
+      "end": 32.646,
+      "score": 0.885
+    },
+    {
+      "word": "Here's",
+      "start": 32.867,
+      "end": 33.107,
+      "score": 0.598
+    },
+    {
+      "word": "what",
+      "start": 33.167,
+      "end": 33.327,
+      "score": 0.868
+    },
+    {
+      "word": "runs",
+      "start": 33.407,
+      "end": 33.687,
+      "score": 0.836
+    },
+    {
+      "word": "on",
+      "start": 33.747,
+      "end": 33.807,
+      "score": 0.824
+    },
+    {
+      "word": "the",
+      "start": 33.827,
+      "end": 33.887,
+      "score": 0.999
+    },
+    {
+      "word": "wire.",
+      "start": 33.947,
+      "end": 34.247,
+      "score": 0.924
+    },
+    {
+      "word": "First,",
+      "start": 34.467,
+      "end": 34.747,
+      "score": 0.88
+    },
+    {
+      "word": "the",
+      "start": 34.827,
+      "end": 34.927,
+      "score": 0.814
+    },
+    {
+      "word": "client",
+      "start": 34.967,
+      "end": 35.327,
+      "score": 0.877
+    },
+    {
+      "word": "sends",
+      "start": 35.347,
+      "end": 35.587,
+      "score": 0.78
+    },
+    {
+      "word": "a",
+      "start": 35.627,
+      "end": 35.667,
+      "score": 0.658
+    },
+    {
+      "word": "tools",
+      "start": 35.727,
+      "end": 36.068,
+      "score": 0.719,
+      "highlight": "cyan"
+    },
+    {
+      "word": "list",
+      "start": 36.108,
+      "end": 36.328,
+      "score": 0.839,
+      "highlight": "amber"
+    },
+    {
+      "word": "request.",
+      "start": 36.388,
+      "end": 36.888,
+      "score": 0.932
+    },
+    {
+      "word": "The",
+      "start": 37.388,
+      "end": 37.488,
+      "score": 0.897
+    },
+    {
+      "word": "server",
+      "start": 37.548,
+      "end": 37.909,
+      "score": 0.827
+    },
+    {
+      "word": "returns",
+      "start": 37.949,
+      "end": 38.43,
+      "score": 0.817
+    },
+    {
+      "word": "live",
+      "start": 38.51,
+      "end": 38.751,
+      "score": 0.904
+    },
+    {
+      "word": "JSON",
+      "start": 38.811,
+      "end": 39.532,
+      "score": 0.764
+    },
+    {
+      "word": "schemas",
+      "start": 39.592,
+      "end": 40.033,
+      "score": 0.905,
+      "highlight": "emerald"
+    },
+    {
+      "word": "for",
+      "start": 40.073,
+      "end": 40.193,
+      "score": 0.992
+    },
+    {
+      "word": "every",
+      "start": 40.333,
+      "end": 40.534,
+      "score": 0.931
+    },
+    {
+      "word": "action",
+      "start": 40.694,
+      "end": 40.974,
+      "score": 0.925
+    },
+    {
+      "word": "zero",
+      "start": 41.415,
+      "end": 41.756,
+      "score": 0.829
+    },
+    {
+      "word": "hardcoded",
+      "start": 41.816,
+      "end": 42.357,
+      "score": 0.822
+    },
+    {
+      "word": "glue",
+      "start": 42.417,
+      "end": 42.717,
+      "score": 0.93
+    },
+    {
+      "word": "when",
+      "start": 42.798,
+      "end": 42.958,
+      "score": 0.926
+    },
+    {
+      "word": "tools",
+      "start": 43.018,
+      "end": 43.379,
+      "score": 0.752,
+      "highlight": "cyan"
+    },
+    {
+      "word": "evolve.",
+      "start": 43.439,
+      "end": 43.799,
+      "score": 0.335
+    },
+    {
+      "word": "Next,",
+      "start": 44.08,
+      "end": 44.32,
+      "score": 0.954
+    },
+    {
+      "word": "when",
+      "start": 44.4,
+      "end": 44.521,
+      "score": 0.877
+    },
+    {
+      "word": "the",
+      "start": 44.541,
+      "end": 44.621,
+      "score": 0.832
+    },
+    {
+      "word": "model",
+      "start": 44.661,
+      "end": 44.941,
+      "score": 0.904
+    },
+    {
+      "word": "needs",
+      "start": 44.981,
+      "end": 45.202,
+      "score": 0.903
+    },
+    {
+      "word": "data,",
+      "start": 45.282,
+      "end": 45.603,
+      "score": 0.81
+    },
+    {
+      "word": "it",
+      "start": 45.943,
+      "end": 46.003,
+      "score": 0.982
+    },
+    {
+      "word": "fires",
+      "start": 46.083,
+      "end": 46.424,
+      "score": 0.873
+    },
+    {
+      "word": "a",
+      "start": 46.484,
+      "end": 46.524,
+      "score": 0.884
+    },
+    {
+      "word": "tools",
+      "start": 46.584,
+      "end": 46.945,
+      "score": 0.673,
+      "highlight": "cyan"
+    },
+    {
+      "word": "call",
+      "start": 47.005,
+      "end": 47.285,
+      "score": 0.914,
+      "highlight": "amber"
+    },
+    {
+      "word": "payload",
+      "start": 47.346,
+      "end": 47.806,
+      "score": 0.929
+    },
+    {
+      "word": "with",
+      "start": 47.846,
+      "end": 47.967,
+      "score": 0.874
+    },
+    {
+      "word": "validated",
+      "start": 48.047,
+      "end": 48.608,
+      "score": 0.908,
+      "highlight": "emerald"
+    },
+    {
+      "word": "arguments.",
+      "start": 48.748,
+      "end": 49.169,
+      "score": 0.873
+    },
+    {
+      "word": "The",
+      "start": 49.768,
+      "end": 49.868,
+      "score": 0.826
+    },
+    {
+      "word": "MCP",
+      "start": 50.008,
+      "end": 50.589,
+      "score": 0.795,
+      "highlight": "cyan"
+    },
+    {
+      "word": "server",
+      "start": 50.65,
+      "end": 51.01,
+      "score": 0.792
+    },
+    {
+      "word": "queries",
+      "start": 51.07,
+      "end": 51.451,
+      "score": 0.786
+    },
+    {
+      "word": "Postgres,",
+      "start": 51.531,
+      "end": 52.192,
+      "score": 0.796,
+      "highlight": "cyan"
+    },
+    {
+      "word": "GitHub,",
+      "start": 52.573,
+      "end": 53.074,
+      "score": 0.841,
+      "highlight": "cyan"
+    },
+    {
+      "word": "or",
+      "start": 53.494,
+      "end": 53.554,
+      "score": 0.837
+    },
+    {
+      "word": "your",
+      "start": 53.594,
+      "end": 53.755,
+      "score": 0.835
+    },
+    {
+      "word": "filesystem",
+      "start": 53.795,
+      "end": 54.396,
+      "score": 0.508
+    },
+    {
+      "word": "and",
+      "start": 54.496,
+      "end": 54.596,
+      "score": 0.688
+    },
+    {
+      "word": "returns",
+      "start": 54.636,
+      "end": 55.097,
+      "score": 0.834
+    },
+    {
+      "word": "clean",
+      "start": 55.197,
+      "end": 55.518,
+      "score": 0.87
+    },
+    {
+      "word": "structured",
+      "start": 55.558,
+      "end": 56.039,
+      "score": 0.848,
+      "highlight": "emerald"
+    },
+    {
+      "word": "output.",
+      "start": 56.139,
+      "end": 56.479,
+      "score": 0.922
+    },
+    {
+      "word": "No,",
+      "start": 56.72,
+      "end": 56.92,
+      "score": 0.999
+    },
+    {
+      "word": "MCP",
+      "start": 57.1,
+      "end": 57.681,
+      "score": 0.794,
+      "highlight": "cyan"
+    },
+    {
+      "word": "doesn't",
+      "start": 57.721,
+      "end": 57.962,
+      "score": 0.772
+    },
+    {
+      "word": "kill",
+      "start": 58.002,
+      "end": 58.202,
+      "score": 0.905
+    },
+    {
+      "word": "REST",
+      "start": 58.282,
+      "end": 58.603,
+      "score": 0.811,
+      "highlight": "amber"
+    },
+    {
+      "word": "or",
+      "start": 58.683,
+      "end": 58.783,
+      "score": 0.644
+    },
+    {
+      "word": "SQL",
+      "start": 58.863,
+      "end": 59.204,
+      "score": 0.651,
+      "highlight": "amber"
+    },
+    {
+      "word": "underneath.",
+      "start": 59.244,
+      "end": 59.645,
+      "score": 0.946
+    },
+    {
+      "word": "Your",
+      "start": 60.145,
+      "end": 60.306,
+      "score": 0.614
+    },
+    {
+      "word": "server",
+      "start": 60.346,
+      "end": 60.706,
+      "score": 0.761
+    },
+    {
+      "word": "still",
+      "start": 60.767,
+      "end": 60.987,
+      "score": 0.844
+    },
+    {
+      "word": "calls",
+      "start": 61.027,
+      "end": 61.307,
+      "score": 0.783
+    },
+    {
+      "word": "those",
+      "start": 61.347,
+      "end": 61.548,
+      "score": 0.815
+    },
+    {
+      "word": "APIs",
+      "start": 61.668,
+      "end": 62.209,
+      "score": 0.862
+    },
+    {
+      "word": "you",
+      "start": 62.67,
+      "end": 62.79,
+      "score": 0.916
+    },
+    {
+      "word": "just",
+      "start": 62.81,
+      "end": 62.95,
+      "score": 0.964
+    },
+    {
+      "word": "stop",
+      "start": 62.99,
+      "end": 63.251,
+      "score": 0.984
+    },
+    {
+      "word": "rewriting",
+      "start": 63.311,
+      "end": 63.752,
+      "score": 0.777
+    },
+    {
+      "word": "AI",
+      "start": 63.892,
+      "end": 64.232,
+      "score": 0.676
+    },
+    {
+      "word": "wrappers",
+      "start": 64.312,
+      "end": 64.693,
+      "score": 0.758
+    },
+    {
+      "word": "ten",
+      "start": 64.753,
+      "end": 64.954,
+      "score": 0.819
+    },
+    {
+      "word": "times.",
+      "start": 65.034,
+      "end": 65.414,
+      "score": 0.757
+    },
+    {
+      "word": "One",
+      "start": 65.795,
+      "end": 65.915,
+      "score": 0.815
+    },
+    {
+      "word": "standard",
+      "start": 65.955,
+      "end": 66.296,
+      "score": 0.882
+    },
+    {
+      "word": "protocol",
+      "start": 66.336,
+      "end": 66.857,
+      "score": 0.839
+    },
+    {
+      "word": "unlocks",
+      "start": 67.017,
+      "end": 67.418,
+      "score": 0.855
+    },
+    {
+      "word": "infinite",
+      "start": 67.518,
+      "end": 67.838,
+      "score": 0.856,
+      "highlight": "emerald"
+    },
+    {
+      "word": "tools",
+      "start": 67.898,
+      "end": 68.279,
+      "score": 0.82,
+      "highlight": "cyan"
+    },
+    {
+      "word": "for",
+      "start": 68.319,
+      "end": 68.439,
+      "score": 0.981
+    },
+    {
+      "word": "every",
+      "start": 68.58,
+      "end": 68.8,
+      "score": 0.797
+    },
+    {
+      "word": "model",
+      "start": 68.86,
+      "end": 69.161,
+      "score": 0.92
+    },
+    {
+      "word": "you",
+      "start": 69.201,
+      "end": 69.361,
+      "score": 0.874
+    },
+    {
+      "word": "ship.",
+      "start": 69.401,
+      "end": 69.641,
+      "score": 0.982
+    },
+    {
+      "word": "Grab",
+      "start": 70.222,
+      "end": 70.563,
+      "score": 0.943
+    },
+    {
+      "word": "the",
+      "start": 70.583,
+      "end": 70.683,
+      "score": 0.704
+    },
+    {
+      "word": "free",
+      "start": 70.723,
+      "end": 70.904,
+      "score": 0.933
+    },
+    {
+      "word": "Python",
+      "start": 70.944,
+      "end": 71.444,
+      "score": 0.835
+    },
+    {
+      "word": "and",
+      "start": 71.485,
+      "end": 71.585,
+      "score": 0.705
+    },
+    {
+      "word": "TypeScript",
+      "start": 71.645,
+      "end": 72.286,
+      "score": 0.948
+    },
+    {
+      "word": "MCP",
+      "start": 72.486,
+      "end": 73.087,
+      "score": 0.885,
+      "highlight": "cyan"
+    },
+    {
+      "word": "starter",
+      "start": 73.147,
+      "end": 73.568,
+      "score": 0.869,
+      "highlight": "amber"
+    },
+    {
+      "word": "server",
+      "start": 73.608,
+      "end": 73.929,
+      "score": 0.767
+    },
+    {
+      "word": "pinned",
+      "start": 73.969,
+      "end": 74.249,
+      "score": 0.797
+    },
+    {
+      "word": "below,",
+      "start": 74.309,
+      "end": 74.67,
+      "score": 0.943
+    },
+    {
+      "word": "because",
+      "start": 75.03,
+      "end": 75.311,
+      "score": 0.842
+    },
+    {
+      "word": "that's",
+      "start": 75.351,
+      "end": 75.591,
+      "score": 0.858
+    },
+    {
+      "word": "why",
+      "start": 75.651,
+      "end": 75.872,
+      "score": 0.994
+    }
+  ]
+}

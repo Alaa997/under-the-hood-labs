@@ -1,0 +1,93 @@
+{
+  "episode_id": "EP-01",
+  "title": "MCP vs. Traditional APIs",
+  "target_duration_sec": [70, 78],
+  "estimated_word_count": 185,
+  "voice_direction": "Authoritative, energetic senior staff engineer explaining a breakthrough over coffee. Crisp articulation, natural contractions, zero robotic monotony.",
+  "segments": [
+    {
+      "id": "beat_1_hook",
+      "beat": 1,
+      "speed": 1.04,
+      "text": "Everyone is still building fragile API wrappers for AI [pause:0.12s] [emphasis]MCP[/emphasis] just made most of them obsolete."
+    },
+    {
+      "id": "beat_2_agitation",
+      "beat": 2,
+      "speed": 1.03,
+      "text": "Think about how you connect models to tools. [pause:0.14s] Four AI apps and five databases mean twenty custom connectors. [pause:0.12s] Ten by ten? A hundred brittle wrappers. One schema change breaks half your stack."
+    },
+    {
+      "id": "beat_3a_nm_hub",
+      "beat": 3,
+      "speed": 1.02,
+      "text": "Enter the Model Context Protocol—[emphasis]USB-C[/emphasis] for AI agents. [pause:0.14s] Instead of N times M tangled glue, MCP flips it to N plus M. Every client speaks JSON-RPC; every backend runs one reusable MCP server."
+    },
+    {
+      "id": "beat_3b_tools_list",
+      "beat": 3,
+      "speed": 1.02,
+      "text": "Here's what runs on the wire. [pause:0.12s] First, the client sends a tools list request. The server returns live JSON schemas for every action—zero hardcoded glue when tools evolve."
+    },
+    {
+      "id": "beat_3c_tools_call",
+      "beat": 3,
+      "speed": 1.03,
+      "text": "Next, when the model needs data, it fires a tools call payload with validated arguments. The MCP server queries Postgres, GitHub, or your filesystem and returns clean structured output."
+    },
+    {
+      "id": "beat_3d_nuance",
+      "beat": 3,
+      "speed": 1.02,
+      "text": "No, MCP doesn't kill REST or SQL underneath. Your server still calls those APIs—you just stop rewriting AI wrappers ten times."
+    },
+    {
+      "id": "beat_4_payoff_loop",
+      "beat": 4,
+      "speed": 1.03,
+      "text": "One standard protocol unlocks infinite tools for every model you ship. Grab the free Python and TypeScript MCP starter server pinned below, because that's why"
+    }
+  ],
+  "highlight_keywords": {
+    "MCP": "cyan",
+    "fragile": "crimson",
+    "obsolete": "amber",
+    "twenty": "amber",
+    "hundred": "crimson",
+    "brittle": "crimson",
+    "breaks": "crimson",
+    "USB-C": "cyan",
+    "JSON-RPC": "cyan",
+    "tools": "cyan",
+    "list": "amber",
+    "schemas": "emerald",
+    "call": "amber",
+    "validated": "emerald",
+    "Postgres": "cyan",
+    "GitHub": "cyan",
+    "structured": "emerald",
+    "REST": "amber",
+    "SQL": "amber",
+    "infinite": "emerald",
+    "starter": "amber"
+  },
+  "sfx_cues": [
+    { "sfx": "glitch_static", "time_sec": 0.05, "gain_db": -14.0, "reason": "Chaotic crimson API spaghetti opening shock" },
+    { "sfx": "bass_drop", "anchor_word": "MCP", "occurrence": 1, "offset_sec": -0.04, "gain_db": -12.0, "reason": "Glowing cyan MCP Hub slams into center frame" },
+    { "sfx": "counter_tick", "anchor_word": "twenty", "occurrence": 1, "offset_sec": -0.02, "gain_db": -14.0, "reason": "N x M counter ticks 4x5 = 20" },
+    { "sfx": "counter_tick", "anchor_word": "hundred", "occurrence": 1, "offset_sec": -0.02, "gain_db": -13.0, "reason": "N x M counter climbs to 10x10 = 100" },
+    { "sfx": "error_buzz", "anchor_word": "breaks", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.0, "reason": "Schema Broken red ripple cascade" },
+    { "sfx": "whoosh", "anchor_word": "Enter", "occurrence": 1, "offset_sec": -0.05, "gain_db": -14.0, "reason": "Vaporize tangled spaghetti edges" },
+    { "sfx": "lock_snap", "anchor_word": "plus", "occurrence": 1, "offset_sec": 0.0, "gain_db": -12.5, "reason": "Clean N + M architecture locks into place" },
+    { "sfx": "data_ping", "anchor_word": "JSON-RPC", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.0, "reason": "Standardized JSON-RPC beams ignite" },
+    { "sfx": "click", "anchor_word": "list", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.5, "reason": "Remotion tools/list JSON overlay slides in" },
+    { "sfx": "data_ping", "anchor_word": "schemas", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.5, "reason": "Dynamic JSON Schema lines highlight" },
+    { "sfx": "click", "anchor_word": "call", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.0, "reason": "Remotion tools/call JSON overlay activates" },
+    { "sfx": "data_ping", "anchor_word": "Postgres", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.0, "reason": "Packet hits Postgres MCP server" },
+    { "sfx": "data_ping", "anchor_word": "GitHub", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.5, "reason": "Packet hits GitHub MCP server" },
+    { "sfx": "success_chime", "anchor_word": "structured", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.0, "reason": "Clean emerald structured response returns" },
+    { "sfx": "pop", "anchor_word": "REST", "occurrence": 1, "offset_sec": 0.0, "gain_db": -15.0, "reason": "Highlight underlying REST/SQL backend layer" },
+    { "sfx": "success_chime", "anchor_word": "infinite", "occurrence": 1, "offset_sec": 0.0, "gain_db": -13.0, "reason": "1 Standard Protocol -> Infinite Tools badge lock" },
+    { "sfx": "pop", "anchor_word": "Grab", "occurrence": 1, "offset_sec": 0.0, "gain_db": -14.0, "reason": "Glassmorphic Lead Magnet CTA card slides in" }
+  ]
+}

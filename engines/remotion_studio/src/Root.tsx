@@ -5,6 +5,8 @@ import { KineticCaptions } from "./components/KineticCaptions";
 import { ThumbnailCard } from "./components/ThumbnailCard";
 import { BrowserDevTools } from "./components/BrowserDevTools";
 import { GlassCtaCard } from "./components/GlassCtaCard";
+import { StudioBackdropLoop } from "./components/StudioBackdropLoop";
+import { Ep01Overlay } from "./episodes/Ep01Overlay";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -94,6 +96,35 @@ export const RemotionRoot: React.FC = () => {
           enterSec: 0,
           exitSec: 3.5,
           transparent: true,
+        }}
+      />
+
+      <Composition
+        id="StudioBackdropLoop"
+        component={StudioBackdropLoop}
+        durationInFrames={CANVAS.fps * 4}
+        fps={CANVAS.fps}
+        width={CANVAS.width}
+        height={CANVAS.height}
+      />
+
+      <Composition
+        id="Ep01Overlay"
+        component={Ep01Overlay}
+        durationInFrames={CANVAS.fps * 76}
+        fps={CANVAS.fps}
+        width={CANVAS.width}
+        height={CANVAS.height}
+        defaultProps={{
+          words: [],
+          toolsListStartSec: 30,
+          schemasStartSec: 36,
+          toolsCallStartSec: 44,
+          structuredStartSec: 52,
+          nuanceStartSec: 56,
+          payoffStartSec: 63,
+          ctaStartSec: 67,
+          durationSec: 75,
         }}
       />
     </>

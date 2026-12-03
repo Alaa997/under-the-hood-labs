@@ -1,0 +1,30 @@
+{
+  "episode_id": "EP-01",
+  "passed": true,
+  "checksum_sha256": "38c576c1f1ca948b784187ac1d0c369be61281e960cc1ac85479ec55617779cb",
+  "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "duration_sec": 75.924
+  },
+  "loudness": {
+    "integrated_lufs": -14.02,
+    "true_peak_dbtp": -1.45,
+    "lra": 1.7
+  },
+  "silence_gaps": [],
+  "static_segments": [],
+  "lead_magnet_files": [
+    "lead_magnet\\mcp-starter-server\\README.md",
+    "lead_magnet\\mcp-starter-server\\python_server\\requirements.txt",
+    "lead_magnet\\mcp-starter-server\\python_server\\server.py",
+    "lead_magnet\\mcp-starter-server\\typescript_server\\index.ts",
+    "lead_magnet\\mcp-starter-server\\typescript_server\\package.json"
+  ],
+  "failures": []
+}
