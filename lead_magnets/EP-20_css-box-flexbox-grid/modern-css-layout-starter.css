@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Modern CSS Layout Starter — Zero-Guesswork Geometry Reset & Recipes
+   Series 5: Web & Frontend Internals (EP-20)
+   ========================================================================== */
+
+/* 1. GLOBAL BOX-MODEL RESET
+   Packs padding and borders INSIDE declared width/height so width: 100% + padding
+   never triggers phantom horizontal scrollbars. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  overflow-x: clip; /* Prevents off-canvas animations from creating scrollbars */
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 2. FLEX & GRID TRACK OVERFLOW GUARDRAIL
+   Flex and Grid items default to min-width: auto, allowing long URLs or <pre>
+   blocks to blow out their parent column. Apply to text/code wrappers. */
+.prevent-track-blowout {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 3. 1D FLOWS — FLEXBOX RECIPES (Single Axis: Content-Out) */
+.flex-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.flex-cluster-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 4. 2D LAYOUTS — CSS GRID RECIPES (Rows x Columns: Layout-In) */
+
+/* Responsive Auto-Fit Card Grid — Zero Media Queries Required */
+.grid-responsive-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
+}
+
+/* Holy-Grail App Shell (Header / Sidebar + Main / Footer) */
+.grid-app-shell {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-areas:
+    "header  header"
+    "sidebar main"
+    "footer  footer";
+}
+
+@media (max-width: 768px) {
+  .grid-app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+  }
+}

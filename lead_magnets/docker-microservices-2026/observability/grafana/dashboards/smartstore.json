@@ -1,0 +1,30 @@
+{
+  "title": "AI-Powered Smart Store — Microservices Live Health",
+  "uid": "smartstore-2026",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Services Up",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(up)", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "C# API Request Rate (req/s)",
+      "gridPos": { "h": 8, "w": 9, "x": 6, "y": 0 },
+      "targets": [{ "expr": "sum by (job) (rate(http_requests_received_total[1m]))", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "AI Recommender p95 Latency (s)",
+      "gridPos": { "h": 8, "w": 9, "x": 15, "y": 0 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(ai_recommend_latency_seconds_bucket[1m])) by (le))", "refId": "A" }]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+name: smartstore-dev
+
+services:
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: smartstore-gateway
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      frontend:
+        condition: service_started
+      product-api:
+        condition: service_started
+      user-api:
+        condition: service_started
+      ai-recommender:
+        condition: service_started
+    networks:
+      - smartstore-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: smartstore-frontend
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - smartstore-net
+
+  product-api:
+    build:
+      context: ./services/product-api
+      dockerfile: Dockerfile.dev
+    container_name: smartstore-product-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DOTNET_USE_POLLING_FILE_WATCHER=true
+      - ConnectionStrings__Postgres=Host=postgres;Port=5432;Database=${POSTGRES_DB:-smartstore_db};Username=${POSTGRES_USER:-smartstore};Password=${POSTGRES_PASSWORD:-change_me_in_production_2026}
+    volumes:
+      - ./services/product-api:/src
+      - /src/bin
+      - /src/obj
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - smartstore-net
+
+  user-api:
+    build:
+      context: ./services/user-api
+      dockerfile: Dockerfile.dev
+    container_name: smartstore-user-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DOTNET_USE_POLLING_FILE_WATCHER=true
+      - ConnectionStrings__Postgres=Host=postgres;Port=5432;Database=${POSTGRES_DB:-smartstore_db};Username=${POSTGRES_USER:-smartstore};Password=${POSTGRES_PASSWORD:-change_me_in_production_2026}
+    volumes:
+      - ./services/user-api:/src
+      - /src/bin
+      - /src/obj
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - smartstore-net
+
+  ai-recommender:
+    build:
+      context: ./services/ai-recommender
+      dockerfile: Dockerfile.dev
+    container_name: smartstore-ai-recommender
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - PRODUCT_API_URL=http://product-api:5001
+    volumes:
+      - ./services/ai-recommender:/app
+    depends_on:
+      product-api:
+        condition: service_started
+    networks:
+      - smartstore-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartstore-postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-smartstore}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change_me_in_production_2026}
+      - POSTGRES_DB=${POSTGRES_DB:-smartstore_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartstore} -d ${POSTGRES_DB:-smartstore_db}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - smartstore-net
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: smartstore-prometheus
+    profiles: ["observability"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - smartstore-net
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: smartstore-grafana
+    profiles: ["observability"]
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD:-smartstore_admin}
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    networks:
+      - smartstore-net
+
+volumes:
+  postgres_data:
+
+networks:
+  smartstore-net:
+    driver: bridge

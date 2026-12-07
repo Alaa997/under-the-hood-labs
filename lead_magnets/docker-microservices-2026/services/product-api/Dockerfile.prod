@@ -1,0 +1,17 @@
+# Stage 1: Build with full .NET 8 SDK (~850MB-1.5GB)
+FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+WORKDIR /src
+
+COPY ProductApi.csproj ./
+RUN dotnet restore -r linux-musl-x64
+
+COPY . ./
+RUN dotnet publish ProductApi.csproj -c Release -r linux-musl-x64 --no-restore --self-contained false -o /app/publish
+
+# Stage 2: Distroless Chiseled Runtime (~50MB, zero shell, non-root user)
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-noble-chiseled AS final
+WORKDIR /app
+USER $APP_UID
+COPY --from=build /app/publish .
+EXPOSE 5001
+ENTRYPOINT ["dotnet", "ProductApi.dll"]

@@ -1,0 +1,14 @@
+title = "Pre-Commit Secret Shield Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-live-api-token"
+description = "Block live OpenAI / Stripe / Cloud secret prefixes"
+regex = '''(?i)(sk-live-[a-z0-9]{20,}|sk-proj-[a-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[a-zA-Z0-9]{36})'''
+entropy = 3.5
+
+[allowlist]
+description = "Allow template placeholders in .env.example"
+paths = ['''\.env\.example$''']

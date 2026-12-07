@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "product-api"
+    static_configs:
+      - targets: ["product-api:5001"]
+
+  - job_name: "user-api"
+    static_configs:
+      - targets: ["user-api:5002"]
+
+  - job_name: "ai-recommender"
+    static_configs:
+      - targets: ["ai-recommender:8000"]

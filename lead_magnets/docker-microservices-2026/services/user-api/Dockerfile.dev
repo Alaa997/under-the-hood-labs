@@ -1,0 +1,10 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0
+WORKDIR /src
+
+COPY UserApi.csproj ./
+RUN dotnet restore
+
+COPY . ./
+EXPOSE 5002
+
+ENTRYPOINT ["dotnet", "watch", "run", "--non-interactive", "--urls", "http://0.0.0.0:5002"]
